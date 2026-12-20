@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // This site has no server side. `next build` runs with output: "export"
+  // and emits plain HTML/CSS/JS into ./out, so the Worker only serves
+  // files — there is no `main` entrypoint and no Node runtime involved.
+  //
+  // NOTE: `name` must match the Worker that already exists in the
+  // Cloudflare dashboard, otherwise `wrangler deploy` creates a second one.
+  "name": "editphotovideo",
+  "compatibility_date": "2026-12-20",
+
+  "assets": {
+    "directory": "./out",
+
+    // next.config.ts sets trailingSlash: true, which exports /photo/index.html.
+    // auto-trailing-slash matches that: /photo/ serves the file and /photo
+    // redirects to it.
+    "html_handling": "auto-trailing-slash",
+
+    // Serve the exported out/404.html for unknown paths. Not
+    // "single-page-application": the routes are real prerendered pages,
+    // and answering 200 for everything would let typos be indexed.
+    "not_found_handling": "404-page"
+  }
+}
