@@ -48,7 +48,7 @@ export default function Nav() {
           href="/photo"
           className="ml-auto shrink-0 rounded-full bg-bright px-5 py-2.5 text-[0.9375rem] font-semibold text-night transition-transform hover:scale-[1.03] md:ml-0"
         >
-          Open editor
+          Edit photos
         </Link>
       </div>
     </header>

@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import PhotoEditor from "../../components/editor/PhotoEditor";
+import ToolHub from "../../components/ToolHub";
 
 export const metadata: Metadata = {
-  title: "Free Photo Editor — Crop, Retouch and Export With No Watermark",
+  title: "Free Photo Editing Tools — Crop, Resize, Blur, Filters | EPV",
   description:
-    "Crop a photo to any shape, hide text with a colour-matched brush, adjust colour and export at full resolution. Free, no sign-up, no watermark, and nothing is uploaded.",
+    "Pick a photo tool and start straight away: crop, straighten, resize, adjust colour, apply filters, add text, blur a face or export. Free, no sign-up, no watermark, nothing uploaded.",
   alternates: { canonical: "/photo/" },
   openGraph: {
     type: "website",
     url: "https://editphotovideo.com/photo/",
-    title: "Free Photo Editor — No Sign-Up, No Watermark",
+    title: "Free Photo Editing Tools — No Sign-Up, No Watermark",
     description:
-      "Crop, retouch and export photos in your browser. Nothing is uploaded and nothing is watermarked.",
+      "Crop, resize, blur, add text and export photos in your browser. Nothing is uploaded.",
   },
   robots: { index: true, follow: true },
 };
 
 export default function PhotoPage() {
-  return <PhotoEditor />;
+  return <ToolHub />;
 }

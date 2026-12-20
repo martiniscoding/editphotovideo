@@ -21,7 +21,7 @@ export default function CtaBand() {
               href="/photo"
               className="inline-flex w-full items-center justify-center rounded-full bg-coral px-7 py-3.5 text-[1rem] font-bold text-on-coral transition-transform hover:scale-[1.03] sm:w-auto"
             >
-              Open the photo editor
+              Edit a photo
             </Link>
             <Link
               href="/video"

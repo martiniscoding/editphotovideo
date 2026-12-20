@@ -95,6 +95,10 @@ export default function PhotoEditor() {
   const lastLabel = useRef({ label: "", at: 0 });
 
   const [tool, setTool] = useState<Tool>("pan");
+  /** The tool /photo asked for, held until the first photo is open. */
+  const pendingToolRef = useRef<Tool | null>(null);
+  /** A panel or dialog the picker asked for, held until a photo is open. */
+  const pendingLinkRef = useRef<string | null>(null);
   const [cropDraft, setCropDraft] = useState<Crop | null>(null);
   const [aspect, setAspect] = useState<number | null>(null);
   const [comparing, setComparing] = useState(false);
@@ -233,6 +237,38 @@ export default function PhotoEditor() {
     setTool(t);
   }, []);
 
+  /**
+   * /photo links in with ?tool=…, so someone who clicked "Blur & redact"
+   * arrives with the brush already in hand instead of on a bare canvas.
+   *
+   * The request is held rather than acted on at once. Most people arrive here
+   * with nothing open: the panels are not in the DOM yet and there is nothing
+   * to export, so running it on mount would silently do nothing. It is played
+   * back when a photo is actually there — on restore, or on the first open.
+   */
+  const applyPendingLink = useCallback(() => {
+    if (!pendingLinkRef.current) return;
+    // Two frames. The panels are rendered by the same update that opened the
+    // photo, and itemsRef is written inside that update's reducer, so neither
+    // is ready until React has committed and painted.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const want = pendingLinkRef.current;
+        if (!want || !itemsRef.current.length) return;
+        pendingLinkRef.current = null;
+
+        if (want === "export") {
+          setExporting(true);
+          return;
+        }
+        const panel = want === "rotate" ? "transform" : want === "filters" ? "adjust" : want;
+        document
+          .getElementById(`panel-${panel}`)
+          ?.scrollIntoView({ block: "start", behavior: "smooth" });
+      }),
+    );
+  }, []);
+
   /* ---------- opening photos ---------- */
   /**
    * Opens any number of files in one go. Whatever can be decoded is added and
@@ -275,7 +311,9 @@ export default function PhotoEditor() {
       const first = added[0];
       setItems((cur) => [...cur, ...added]);
       setActiveId(first.id);
-      selectTool("pan");
+      selectTool(pendingToolRef.current ?? "pan");
+      pendingToolRef.current = null;
+      applyPendingLink();
       setSelectedId(null);
       setActivePreset(null);
       setBrush((b) => ({
@@ -292,7 +330,7 @@ export default function PhotoEditor() {
       );
       void requestPersistence();
     },
-    [push, setItems, setActiveId, selectTool],
+    [push, setItems, setActiveId, selectTool, applyPendingLink],
   );
 
   /** Moves the tools onto another open photo. */
@@ -341,6 +379,24 @@ export default function PhotoEditor() {
       cancelled = true;
     };
   }, [setItems, setActiveId]);
+
+  /* ---------- opened from the tool picker ---------- */
+
+  useEffect(() => {
+    if (restoring) return;
+    const want = new URLSearchParams(window.location.search).get("tool");
+    if (!want) return;
+    const id = requestAnimationFrame(() => {
+      if (want === "crop" || want === "brush" || want === "shape" || want === "text") {
+        pendingToolRef.current = want;
+        selectTool(want);
+        return;
+      }
+      pendingLinkRef.current = want;
+      applyPendingLink();
+    });
+    return () => cancelAnimationFrame(id);
+  }, [restoring, selectTool, applyPendingLink]);
 
   /* ---------- autosave ---------- */
   useEffect(() => {
@@ -939,6 +995,7 @@ export default function PhotoEditor() {
                 onDelete={deleteObject}
               />
 
+              <div id="panel-adjust">
               <AdjustPanel
                 adjust={doc.adjust}
                 histogram={histogram}
@@ -962,7 +1019,9 @@ export default function PhotoEditor() {
                   );
                 }}
               />
+              </div>
 
+              <div id="panel-transform">
               <TransformPanel
                 doc={doc}
                 onRotate={rotate}
@@ -974,12 +1033,15 @@ export default function PhotoEditor() {
                   )
                 }
               />
+              </div>
 
+              <div id="panel-resize">
               <OutputPanel
                 natural={outSize}
                 resize={doc.resize}
                 onResize={(r) => applyDoc((d) => ({ ...d, resize: r }), `resize-${Date.now()}`)}
               />
+              </div>
 
               <Group title="This photo" collapsible defaultOpen={false}>
                 <dl className="space-y-1 font-mono text-[0.75rem] text-shell-text">
