@@ -1,0 +1,22 @@
+# Cloudflare Pages header rules. Copied verbatim into ./out at build time.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# Next generates the social preview image without a file extension,
+# so the type has to be declared or scrapers reject it.
+/opengraph-image
+  Content-Type: image/png
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Needed later for multi-threaded ffmpeg.wasm (SharedArrayBuffer).
+# Turning this on blocks cross-origin embeds, so leave it off until the
+# editors actually need it:
+# /*
+#   Cross-Origin-Opener-Policy: same-origin
+#   Cross-Origin-Embedder-Policy: require-corp

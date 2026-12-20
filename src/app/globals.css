@@ -1,0 +1,408 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dichroic.
+
+     The colour comes from the enlarger head in a darkroom: cyan, magenta and
+     yellow filters dialled over a white lamp. Magenta carries every primary
+     action, cyan marks what is live or selected, amber warns. Neutrals are
+     tinted violet rather than grey, so the chrome has hue in it even where it
+     is quiet.
+
+     One rule governs the whole palette: nothing saturated touches the canvas
+     surround. A photograph is judged against what surrounds it, so that one
+     surface stays near-neutral and the colour lives in the chrome around it. */
+
+  /* Light surfaces */
+  --color-paper: #fbf7fb;
+  --color-mist: #f3ecf5;
+  --color-mist-deep: #d9cce2;
+  --color-line: #e7deec;
+  --color-line-strong: #c9b9d4;
+
+  /* Ink */
+  --color-ink: #16101c;
+  --color-ink-soft: #5b5068;
+  --color-ink-faint: #8f849c;
+
+  /* The primary fill. */
+  --color-accent: #f19f80;
+  --color-accent-soft: #c4714f;
+
+  /* -------------------------------------------------------------------------
+     Editor chrome
+
+     The same surfaces and the same three accents as the landing page, so the
+     site and the tool read as one product. The editor is darker only where it
+     has to be: --color-shell is the surface a photograph is judged against, so
+     it stays the page colour and never takes a tint of its own.
+
+     The accents keep the roles they have on the landing page:
+       coral  — the primary action (Save, Apply, Import)
+       violet — state: the live tool, the selected photo, a moved slider
+       mint   — something finished or safe
+  ------------------------------------------------------------------------- */
+  --color-shell: #131319;      /* canvas surround; the landing page colour */
+  --color-shell-2: #1c1c25;    /* panel and header; the landing card */
+  --color-shell-3: #24242e;    /* a raised control */
+  --color-shell-line: #30303f;
+  --color-shell-text: #a9a7ba; /* 6.4:1 on the panel */
+
+  /* Coral: the primary action. The `green-*` names are kept because the
+     editor components are written against them — the values, not the names,
+     are what the screen shows. */
+  --color-green: #f19f80;
+  --color-green-bright: #f6b39a;
+  --color-green-deep: #c4714f;
+  --color-green-ink: #19121f; /* 8.8:1 on coral */
+  --color-green-glow: rgb(241 159 128 / 0.45);
+  --color-mint: #a2e1c2;
+  --color-mint-deep: #7fcfa6;
+
+  /* Violet marks what is live or selected; mint marks what is done. */
+  --color-cyan: #b5a9f9;
+  --color-lime: #a2e1c2;
+
+  /* Focus rings and the slider accent used by the editor's own stylesheet. */
+  --color-focus: #c4714f;
+  --color-focus-on-shell: #b5a9f9;
+  --color-green-on-shell: #b5a9f9;      /* 8.8:1 against --color-shell */
+  --color-green-on-shell-soft: #c6bdfb; /* its hover */
+
+  /* -------------------------------------------------------------------------
+     Landing page
+
+     Sampled from the design. The editor above is built from the same values
+     under its own names, so the two surfaces stay in step.
+  ------------------------------------------------------------------------- */
+  --color-night: #131319;      /* page; shared with the editor's canvas surround */
+  --color-slab: #1c1c25;       /* cards, rows, app chrome */
+  --color-slab-2: #16161d;     /* the app mockup's canvas well */
+  --color-edge: #252531;       /* hairline on a card */
+  --color-edge-dash: #30303f;  /* the dashed step cards */
+  --color-violet: #b5a9f9;
+  --color-violet-dim: #29253e; /* icon tile behind a violet glyph */
+  --color-coral: #f19f80;
+  --color-coral-dim: #372723;
+  --color-mint: #a2e1c2;
+  --color-on-violet: #19142e;  /* 10.4:1 on violet */
+  --color-on-coral: #19121f;   /* 9.6:1 on coral */
+  --color-bright: #eeedf5;
+  --color-dim: #c9c7d7;
+  --color-muted: #a9a7ba;      /* 7.0:1 on night */
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-public), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-bright);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  /* Nothing here is meant to scroll sideways. `clip` rather than `hidden`,
+     because `hidden` would make body a scroll container and break the sticky nav. */
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-violet);
+  color: var(--color-on-violet);
+}
+
+/* The focus ring is set per surface. The magenta primary is only 3.5:1 on
+   white, so --color-focus is a deeper magenta at 5.8:1 there; the dark editor
+   shell overrides it below with cyan, which is far brighter against its own
+   background than any magenta could be. */
+:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion
+--------------------------------------------------------------------------- */
+
+@keyframes epv-rise {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes epv-settle {
+  from { opacity: 0; transform: perspective(1800px) rotateX(8deg) translate3d(0, 38px, 0) scale(0.97); }
+  to   { opacity: 1; transform: perspective(1800px) rotateX(0deg) translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes epv-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.5; }
+  50%      { transform: translate3d(2%, -4%, 0) scale(1.15); opacity: 0.8; }
+}
+
+@keyframes epv-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes epv-blink {
+  0%, 45%   { opacity: 1; }
+  55%, 100% { opacity: 0.25; }
+}
+
+@keyframes epv-sheen {
+  from { transform: translate3d(-120%, 0, 0); }
+  to   { transform: translate3d(320%, 0, 0); }
+}
+
+@keyframes epv-swap {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.epv-in { animation: epv-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.epv-in-shell { animation: epv-settle 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.epv-d1 { animation-delay: 0.05s; }
+.epv-d2 { animation-delay: 0.15s; }
+.epv-d3 { animation-delay: 0.25s; }
+.epv-d4 { animation-delay: 0.35s; }
+.epv-d5 { animation-delay: 0.45s; }
+
+.epv-drift { animation: epv-drift 13s ease-in-out infinite; }
+.epv-blink { animation: epv-blink 1.6s steps(1, end) infinite; }
+.epv-swap { animation: epv-swap 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.epv-marquee-track { animation: epv-marquee 42s linear infinite; will-change: transform; }
+.epv-marquee-reverse { animation-direction: reverse; }
+.epv-marquee { overflow: hidden; }
+.epv-marquee:hover .epv-marquee-track,
+.epv-marquee:focus-within .epv-marquee-track { animation-play-state: paused; }
+
+.epv-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+/* ---------------------------------------------------------------------------
+   Orbit
+   The four promises circle the headline. They are laid out as a plain centred
+   row first; the orbit is layered on only where there is room for it and the
+   browser can follow a motion path, so the text is never obscured on a phone.
+--------------------------------------------------------------------------- */
+
+@keyframes epv-orbit {
+  from { offset-distance: 0%; }
+  to   { offset-distance: 100%; }
+}
+
+@media (min-width: 1280px) {
+  @supports (offset-path: path("M0,0")) {
+    .epv-orbit-field {
+      position: absolute;
+      left: 50%;
+      /* Anchored to the top of the headline block, not to 50% of a height
+         that changes with the copy, so the ring's clearances stay put. */
+      top: -51px;
+      width: 1060px;
+      height: 420px;
+      margin-left: -530px;
+      pointer-events: none;
+    }
+
+    .epv-orbit-field .epv-orbit-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      /* An ellipse: wide enough to clear the headline, shallow enough to stay
+         clear of the buttons underneath it. */
+      offset-path: path("M 990,210 A 460,210 0 1,1 70,210 A 460,210 0 1,1 990,210");
+      offset-rotate: 0deg;
+      offset-anchor: 50% 50%;
+      animation: epv-orbit 46s linear infinite;
+    }
+
+    .epv-orbit-card:nth-child(1) { animation-delay: 0s; }
+    .epv-orbit-card:nth-child(2) { animation-delay: -11.5s; }
+    .epv-orbit-card:nth-child(3) { animation-delay: -23s; }
+    .epv-orbit-card:nth-child(4) { animation-delay: -34.5s; }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll reveal and reading progress
+--------------------------------------------------------------------------- */
+
+[data-reveal] { opacity: 1; }
+[data-reveal="armed"] { opacity: 0; transform: translate3d(0, 22px, 0); }
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes epv-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.epv-progress { transform: scaleX(0); transform-origin: 0 50%; }
+
+@supports (animation-timeline: scroll()) {
+  .epv-progress {
+    animation: epv-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* FAQ accordion: height is animated only where `auto` can be interpolated. */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+
+  .epv-faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                content-visibility 0.34s allow-discrete;
+  }
+  .epv-faq[open]::details-content { block-size: auto; }
+}
+
+.epv-faq summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal="armed"] { opacity: 1; transform: none; }
+  .epv-progress { animation: none !important; transform: scaleX(0); }
+
+  /* Rows stand still, so drop the fade, let people scroll them by hand, and
+     hide the duplicate copy that only exists to make the loop seamless. */
+  .epv-fade-x { mask-image: none; -webkit-mask-image: none; }
+  .epv-marquee { overflow-x: auto; }
+  .epv-marquee-track > ul[aria-hidden="true"] { display: none; }
+
+  /* Park the orbit back into a readable row. */
+  .epv-orbit-field { position: static !important; width: auto !important;
+    height: auto !important; margin: 0 !important; }
+  .epv-orbit-field .epv-orbit-card { position: static !important;
+    offset-path: none !important; animation: none !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   Photo editor chrome (/photo)
+
+   Scoped to the editor only: the marketing pages never use these classes.
+--------------------------------------------------------------------------- */
+
+/* On the near-black shell the light-page focus ring all but disappears. */
+.epv-shell :focus-visible { outline-color: var(--color-focus-on-shell); }
+
+/* Slider.
+   The visible track is the input's own runnable track, so the whole 24px-tall
+   control takes pointer events instead of only a 6px stripe. --epv-fill is set
+   per slider and paints the filled portion, which is what makes the sign and
+   the magnitude readable at a glance. */
+.epv-range {
+  --epv-thumb: 20px;
+  --epv-track: 6px;
+  --epv-fill: var(--color-shell-line);
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.epv-range::-webkit-slider-runnable-track {
+  height: var(--epv-track);
+  border-radius: 999px;
+  background: var(--epv-fill);
+}
+
+.epv-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--epv-thumb);
+  height: var(--epv-thumb);
+  margin-top: calc((var(--epv-track) - var(--epv-thumb)) / 2);
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--color-green-on-shell);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+  transition: transform 0.12s ease;
+}
+
+.epv-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+
+.epv-range::-moz-range-track {
+  height: var(--epv-track);
+  border-radius: 999px;
+  background: var(--epv-fill);
+  border: 0;
+}
+
+.epv-range::-moz-range-thumb {
+  width: var(--epv-thumb);
+  height: var(--epv-thumb);
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--color-green-on-shell);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+}
+
+.epv-range:disabled { cursor: not-allowed; }
+
+/* Fingers need a bigger target than a mouse pointer does. */
+@media (pointer: coarse) {
+  .epv-range { --epv-thumb: 26px; height: 32px; }
+}
+
+/* The editor panel is a long scroll of controls; a hairline scrollbar keeps it
+   from stealing attention from the photograph. */
+.epv-scroll { scrollbar-width: thin; scrollbar-color: var(--color-shell-line) transparent; }
+.epv-scroll::-webkit-scrollbar { width: 9px; height: 9px; }
+.epv-scroll::-webkit-scrollbar-track { background: transparent; }
+.epv-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-shell-line);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.epv-scroll::-webkit-scrollbar-thumb:hover { background: var(--color-green); background-clip: content-box; }
+
+/* The transparent-pixel checkerboard behind the canvas. */
+.epv-checker {
+  background-image:
+    linear-gradient(45deg, #ffffff10 25%, transparent 25%),
+    linear-gradient(-45deg, #ffffff10 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ffffff10 75%),
+    linear-gradient(-45deg, transparent 75%, #ffffff10 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+
+@keyframes epv-toast-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+.epv-toast { animation: epv-toast-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* The mobile bottom sheet slides rather than appearing. */
+@keyframes epv-sheet-up {
+  from { transform: translate3d(0, 100%, 0); }
+  to   { transform: none; }
+}
+.epv-sheet { animation: epv-sheet-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes epv-spin { to { transform: rotate(360deg); } }
+.epv-spin { animation: epv-spin 0.9s linear infinite; }
