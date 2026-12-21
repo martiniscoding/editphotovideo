@@ -26,12 +26,12 @@ const PHOTO: Tool[] = [
     ),
   },
   {
-    name: "Remove background",
-    blurb: "Cut out the subject in a click.",
+    name: "Blur & redact",
+    blurb: "Mosaic a face, a number plate or a name.",
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-        <path d="M6.5 2.5 8 6.4l3.9 1.5L8 9.4l-1.5 3.9L5 9.4 1.1 7.9 5 6.4z" fill="currentColor" />
-        <path d="M14 11l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="currentColor" />
+        <rect x="2.8" y="2.8" width="14.4" height="14.4" rx="3" {...S} />
+        <path d="M6 10h2.6M11.4 10H14M6 13.2h4M10 6.8h4" {...S} />
       </svg>
     ),
   },
@@ -45,8 +45,8 @@ const PHOTO: Tool[] = [
     ),
   },
   {
-    name: "Text & stickers",
-    blurb: "Add words, shapes and fun extras.",
+    name: "Text & shapes",
+    blurb: "Add words, arrows and callouts.",
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
         <path d="M4 4.5h12M10 4.5v11M7 15.5h6" {...S} />
@@ -54,8 +54,8 @@ const PHOTO: Tool[] = [
     ),
   },
   {
-    name: "Collage",
-    blurb: "Lay out several photos at once.",
+    name: "Many photos at once",
+    blurb: "Open a batch and edit them side by side.",
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
         <rect x="2.6" y="2.6" width="6.2" height="6.2" rx="1.6" {...S} />
