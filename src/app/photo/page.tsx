@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import ToolHub from "../../components/ToolHub";
 
 export const metadata: Metadata = {
-  title: "Free Photo Editing Tools — Crop, Resize, Blur, Filters | EPV",
+  // The root layout appends " | EPV" via its title template.
+  title: "Free Photo Editing Tools — Crop, Resize, Blur",
   description:
     "Pick a photo tool and start straight away: crop, straighten, resize, adjust colour, apply filters, add text, blur a face or export. Free, no sign-up, no watermark, nothing uploaded.",
   alternates: { canonical: "/photo/" },
