@@ -64,15 +64,15 @@ export default function ShortcutsDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-[70] grid place-items-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] grid place-items-center bg-ink/40 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="shortcuts-title"
       onPointerDown={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="max-h-[86vh] w-full max-w-[44rem] overflow-y-auto rounded-[14px] bg-shell-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] ring-1 ring-shell-line">
+      <div className="max-h-[86vh] w-full max-w-[44rem] overflow-y-auto rounded-[14px] bg-shell-2 shadow-[0_40px_90px_-30px_rgba(22,16,28,0.35)] ring-1 ring-shell-line">
         <div className="sticky top-0 flex items-center justify-between gap-4 border-b border-shell-line bg-shell-2/95 px-5 py-4 backdrop-blur">
-          <h2 id="shortcuts-title" className="flex items-center gap-2.5 font-display text-[1.0625rem] font-bold text-white">
+          <h2 id="shortcuts-title" className="flex items-center gap-2.5 font-display text-[1.0625rem] font-bold text-shell-ink">
             <Icon.Keyboard />
             Keyboard shortcuts
           </h2>
@@ -80,7 +80,7 @@ export default function ShortcutsDialog({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="grid h-9 w-9 place-items-center rounded-full text-shell-text hover:bg-white/10 hover:text-white"
+            className="grid h-9 w-9 place-items-center rounded-full text-shell-text hover:bg-shell-ink/10 hover:text-shell-ink"
           >
             <Icon.Close />
           </button>
@@ -96,7 +96,7 @@ export default function ShortcutsDialog({ onClose }: { onClose: () => void }) {
                   <div key={k} className="flex items-baseline justify-between gap-4">
                     <dt className="text-[0.8125rem] text-shell-text">{v}</dt>
                     <dd>
-                      <kbd className="rounded-[5px] border border-shell-line bg-shell-3 px-1.5 py-0.5 font-mono text-[0.75rem] text-white">
+                      <kbd className="rounded-[5px] border border-shell-line bg-shell-3 px-1.5 py-0.5 font-mono text-[0.75rem] text-shell-ink">
                         {k}
                       </kbd>
                     </dd>

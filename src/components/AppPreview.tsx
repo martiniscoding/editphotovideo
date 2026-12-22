@@ -14,7 +14,7 @@ function Slider({ label, value, fill }: { label: string; value: string; fill: nu
         <span className="text-[0.8125rem] text-dim">{label}</span>
         <span className="font-mono text-[0.75rem] tabular-nums text-muted">{value}</span>
       </div>
-      <div className="mt-2 h-1.5 w-full rounded-full bg-[#2a2a36]">
+      <div className="mt-2 h-1.5 w-full rounded-full bg-mist-deep">
         <div className="h-full rounded-full bg-violet" style={{ width: `${fill}%` }} />
       </div>
     </div>
@@ -42,7 +42,7 @@ export default function AppPreview() {
   return (
     <div className="relative">
       {/* floating labels */}
-      <span className="absolute -left-6 top-[13%] z-20 hidden -rotate-6 items-center gap-2 rounded-full bg-violet px-4 py-2 text-[0.8125rem] font-semibold text-on-violet shadow-[0_12px_30px_-12px_rgba(0,0,0,0.8)] sm:inline-flex">
+      <span className="absolute -left-6 top-[13%] z-20 hidden -rotate-6 items-center gap-2 rounded-full bg-violet px-4 py-2 text-[0.8125rem] font-semibold text-on-violet shadow-[0_12px_30px_-12px_rgba(22,16,28,0.3)] sm:inline-flex">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path
             d="M8 1.5 9.4 5.3 13.2 6.7 9.4 8.1 8 11.9 6.6 8.1 2.8 6.7 6.6 5.3z"
@@ -53,7 +53,7 @@ export default function AppPreview() {
         Background removed
       </span>
 
-      <span className="absolute -right-6 bottom-[12%] z-20 hidden rotate-[5deg] items-center gap-2 rounded-full bg-coral px-4 py-2 text-[0.8125rem] font-semibold text-on-coral shadow-[0_12px_30px_-12px_rgba(0,0,0,0.8)] sm:inline-flex">
+      <span className="absolute -right-6 bottom-[12%] z-20 hidden rotate-[5deg] items-center gap-2 rounded-full bg-coral px-4 py-2 text-[0.8125rem] font-semibold text-on-coral shadow-[0_12px_30px_-12px_rgba(22,16,28,0.3)] sm:inline-flex">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <circle cx="4" cy="4" r="2.1" stroke="currentColor" strokeWidth="1.4" />
           <circle cx="4" cy="12" r="2.1" stroke="currentColor" strokeWidth="1.4" />
@@ -62,7 +62,7 @@ export default function AppPreview() {
         Clip trimmed
       </span>
 
-      <span className="absolute left-10 -bottom-5 z-20 hidden items-center gap-2 rounded-full bg-slab px-4 py-2.5 text-[0.8125rem] font-medium text-bright shadow-[0_12px_30px_-12px_rgba(0,0,0,0.8)] ring-1 ring-edge sm:inline-flex">
+      <span className="absolute left-10 -bottom-5 z-20 hidden items-center gap-2 rounded-full bg-slab px-4 py-2.5 text-[0.8125rem] font-medium text-bright shadow-[0_12px_30px_-12px_rgba(22,16,28,0.3)] ring-1 ring-edge sm:inline-flex">
         <span className="h-2 w-2 rounded-full bg-mint" />
         Ready to download · $0.00
       </span>
@@ -71,9 +71,9 @@ export default function AppPreview() {
         {/* window bar */}
         <div className="flex items-center gap-3 px-5 py-4">
           <span aria-hidden="true" className="flex shrink-0 gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#34343f]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#34343f]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#34343f]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-mist-deep" />
+            <span className="h-2.5 w-2.5 rounded-full bg-mist-deep" />
+            <span className="h-2.5 w-2.5 rounded-full bg-mist-deep" />
           </span>
           <span className="truncate font-mono text-[0.8125rem] text-muted">golden-hour.jpg</span>
 
@@ -177,7 +177,7 @@ export default function AppPreview() {
               {["Auto-enhance", "Remove BG", "Vintage", "B&W"].map((c) => (
                 <span
                   key={c}
-                  className="rounded-full bg-[#24242e] px-3 py-1.5 text-[0.75rem] text-dim"
+                  className="rounded-full bg-mist px-3 py-1.5 text-[0.75rem] text-dim"
                 >
                   {c}
                 </span>

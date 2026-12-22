@@ -82,7 +82,7 @@ export default function Hero() {
           </Link>
           <a
             href="#features"
-            className="inline-flex w-full items-center justify-center rounded-full bg-slab px-7 py-3.5 text-[1rem] font-bold text-bright ring-1 ring-edge transition-colors hover:bg-[#23232e] sm:w-auto"
+            className="inline-flex w-full items-center justify-center rounded-full bg-slab px-7 py-3.5 text-[1rem] font-bold text-bright ring-1 ring-edge transition-colors hover:bg-mist sm:w-auto"
           >
             See every feature
           </a>

@@ -22,10 +22,18 @@ export type SessionIndex = { entries: SessionEntry[]; activeId: string; savedAt:
 export type RestoredImage = { id: string; name: string; doc: Doc; blob: Blob };
 export type RestoredSession = { images: RestoredImage[]; activeId: string; savedAt: number };
 
-function open(): Promise<IDBDatabase> {
+/**
+ * The `epv` database is shared with the video editor, which adds stores of its
+ * own and so raises the version number. Opening at a pinned version would then
+ * fail with a VersionError and this editor would quietly stop restoring work,
+ * so the version is never named: open whatever is there, and only bump when
+ * the store this module needs is genuinely absent.
+ */
+function openAt(version?: number): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB, 1);
+    const req = version === undefined ? indexedDB.open(DB) : indexedDB.open(DB, version);
     req.onupgradeneeded = () => {
+      // Create only what is missing: the video editor's stores must survive.
       if (!req.result.objectStoreNames.contains(STORE)) {
         req.result.createObjectStore(STORE);
       }
@@ -33,6 +41,14 @@ function open(): Promise<IDBDatabase> {
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
   });
+}
+
+async function open(): Promise<IDBDatabase> {
+  const db = await openAt();
+  if (db.objectStoreNames.contains(STORE)) return db;
+  const version = db.version + 1;
+  db.close();
+  return openAt(version);
 }
 
 function put(db: IDBDatabase, key: string, value: unknown) {

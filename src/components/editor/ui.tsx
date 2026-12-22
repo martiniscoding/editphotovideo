@@ -62,8 +62,8 @@ export function Slider({
           }}
           className={`min-w-[48px] rounded-[5px] px-1.5 py-1 text-right font-mono text-[0.75rem] tabular-nums transition-colors ${
             changed
-              ? "text-green-on-shell hover:bg-white/10 hover:text-white"
-              : "text-shell-text/55 hover:bg-white/10 hover:text-shell-text"
+              ? "text-green-on-shell hover:bg-shell-ink/10 hover:text-shell-ink"
+              : "text-shell-text/55 hover:bg-shell-ink/10 hover:text-shell-text"
           }`}
         >
           {shown}
@@ -129,7 +129,7 @@ export function LogSlider({
           type="button"
           aria-label={`${label} is ${shown}. Reset to default.`}
           onClick={() => onChange(Math.round(Math.exp(lo + span * 0.25)))}
-          className="min-w-[48px] rounded-[5px] px-1.5 py-1 text-right font-mono text-[0.75rem] tabular-nums text-green-on-shell transition-colors hover:bg-white/10 hover:text-white"
+          className="min-w-[48px] rounded-[5px] px-1.5 py-1 text-right font-mono text-[0.75rem] tabular-nums text-green-on-shell transition-colors hover:bg-shell-ink/10 hover:text-shell-ink"
         >
           {shown}
         </button>
@@ -181,7 +181,7 @@ export function Group({
             aria-expanded={open}
             aria-controls={id}
             onClick={() => setOpen((v) => !v)}
-            className="-ml-1 flex items-center gap-1.5 rounded px-1 py-0.5 font-display text-[0.8125rem] font-extrabold uppercase tracking-[0.1em] text-white hover:text-green-on-shell"
+            className="-ml-1 flex items-center gap-1.5 rounded px-1 py-0.5 font-display text-[0.8125rem] font-extrabold uppercase tracking-[0.1em] text-shell-ink hover:text-green-on-shell"
           >
             <svg
               width="10"
@@ -195,7 +195,7 @@ export function Group({
             {title}
           </button>
         ) : (
-          <h3 className="font-display text-[0.8125rem] font-extrabold uppercase tracking-[0.1em] text-white">
+          <h3 className="font-display text-[0.8125rem] font-extrabold uppercase tracking-[0.1em] text-shell-ink">
             {title}
           </h3>
         )}
@@ -245,7 +245,7 @@ export function Chip({
       } ${
         active
           ? "border-green-on-shell bg-green-on-shell font-semibold text-shell"
-          : "border-shell-line bg-shell-3 text-shell-text hover:border-green-on-shell/70 hover:text-white"
+          : "border-shell-line bg-shell-3 text-shell-text hover:border-green-on-shell/70 hover:text-shell-ink"
       }`}
     >
       {children}
@@ -279,7 +279,7 @@ export function BarButton({
           ? "bg-green text-green-ink hover:bg-green-bright"
           : danger
             ? "border border-red-500/40 text-red-300 hover:bg-red-500/20 hover:text-red-100"
-            : "text-shell-text hover:bg-white/10 hover:text-white"
+            : "text-shell-text hover:bg-shell-ink/10 hover:text-shell-ink"
       }`}
     >
       {children}
@@ -310,14 +310,14 @@ export function ToolButton({
       disabled={disabled}
       title={`${label} (${shortcut})`}
       className={`group relative grid h-12 w-12 shrink-0 place-items-center rounded-[10px] transition-colors disabled:cursor-not-allowed disabled:opacity-25 ${
-        active ? "bg-green-on-shell text-shell" : "text-shell-text hover:bg-white/10 hover:text-white"
+        active ? "bg-green-on-shell text-shell" : "text-shell-text hover:bg-shell-ink/10 hover:text-shell-ink"
       }`}
     >
       {children}
       <span className="sr-only">{label}</span>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-full top-1/2 z-30 ml-2 hidden -translate-y-1/2 whitespace-nowrap rounded-[8px] bg-shell px-2.5 py-1.5 text-[0.75rem] font-medium text-white opacity-0 shadow-lg ring-1 ring-shell-line transition-opacity group-hover:opacity-100 lg:block"
+        className="pointer-events-none absolute left-full top-1/2 z-30 ml-2 hidden -translate-y-1/2 whitespace-nowrap rounded-[8px] bg-ink px-2.5 py-1.5 text-[0.75rem] font-medium text-paper opacity-0 shadow-lg ring-1 ring-ink transition-opacity group-hover:opacity-100 lg:block"
       >
         {label} <span className="ml-1 font-mono text-shell-text">{shortcut}</span>
       </span>
@@ -423,7 +423,7 @@ export function NumberField({
             const n = Number(e.target.value);
             if (Number.isFinite(n)) onChange(Math.min(max, Math.max(min, Math.round(n))));
           }}
-          className="h-10 w-full min-w-0 rounded-[8px] border border-shell-line bg-shell-3 px-2.5 font-mono text-[0.8125rem] tabular-nums text-white outline-none focus:border-green-on-shell"
+          className="h-10 w-full min-w-0 rounded-[8px] border border-shell-line bg-shell-3 px-2.5 font-mono text-[0.8125rem] tabular-nums text-shell-ink outline-none focus:border-green-on-shell"
         />
         {suffix && (
           <span className="pointer-events-none absolute right-2.5 font-mono text-[0.6875rem] text-shell-text/70">
@@ -454,7 +454,7 @@ export function TextInput({
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-10 w-full rounded-[8px] border border-shell-line bg-shell-3 px-2.5 text-[0.875rem] text-white outline-none focus:border-green-on-shell"
+        className="h-10 w-full rounded-[8px] border border-shell-line bg-shell-3 px-2.5 text-[0.875rem] text-shell-ink outline-none focus:border-green-on-shell"
       />
     </div>
   );

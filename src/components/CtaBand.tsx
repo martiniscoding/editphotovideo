@@ -24,8 +24,8 @@ export default function CtaBand() {
               Edit a photo
             </Link>
             <Link
-              href="/video"
-              className="inline-flex w-full items-center justify-center rounded-full bg-night px-7 py-3.5 text-[1rem] font-bold text-bright ring-1 ring-edge transition-colors hover:bg-[#1f1f2a] sm:w-auto"
+              href="/video/edit/"
+              className="inline-flex w-full items-center justify-center rounded-full bg-night px-7 py-3.5 text-[1rem] font-bold text-bright ring-1 ring-edge transition-colors hover:bg-mist sm:w-auto"
             >
               Open the video editor
             </Link>

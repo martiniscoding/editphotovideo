@@ -111,9 +111,9 @@ const OBJ_HIT = 11;
  */
 const UI = {
   /** Live and selected: the violet the rest of the product uses for state. */
-  live: "#b5a9f9",
-  /** The surround behind the picture. Near-neutral on purpose. */
-  mat: "#101016",
+  live: "#5a46d6",
+  /** The backing under the picture. Near-neutral on purpose. */
+  mat: "#f1eef6",
   scrim: "rgba(12,12,18,0.68)",
   pill: "rgba(16,16,24,0.9)",
   rule: "rgba(255,255,255,0.32)",
@@ -376,7 +376,7 @@ const EditorCanvas = forwardRef<CanvasHandle, Props>(function EditorCanvas(
       if (sx > cssW || sy > cssH || sx + sw < 0 || sy + sh < 0) continue;
 
       ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.6)";
+      ctx.shadowColor = "rgba(22,16,28,0.28)";
       ctx.shadowBlur = isActive ? 34 : 18;
       ctx.shadowOffsetY = isActive ? 10 : 5;
       ctx.fillStyle = UI.mat;
@@ -392,7 +392,7 @@ const EditorCanvas = forwardRef<CanvasHandle, Props>(function EditorCanvas(
         ctx.lineWidth = 2;
         ctx.strokeRect(sx - 1, sy - 1, sw + 2, sh + 2);
       } else if (!isActive) {
-        ctx.strokeStyle = "rgba(255,255,255,0.14)";
+        ctx.strokeStyle = "rgba(22,16,28,0.16)";
         ctx.lineWidth = 1;
         ctx.strokeRect(sx - 0.5, sy - 0.5, sw + 1, sh + 1);
       }
@@ -405,7 +405,7 @@ const EditorCanvas = forwardRef<CanvasHandle, Props>(function EditorCanvas(
         ctx.textBaseline = "alphabetic";
         ctx.textAlign = "left";
         const label = item.name.length > 24 ? item.name.slice(0, 23) + "…" : item.name;
-        ctx.fillStyle = isActive ? UI.live : "rgba(255,255,255,0.45)";
+        ctx.fillStyle = isActive ? UI.live : "rgba(22,16,28,0.45)";
         ctx.fillText(label, sx, sy - 7);
         ctx.restore();
       }

@@ -48,10 +48,10 @@ export default function Toasts({
           key={t.id}
           type="button"
           onClick={() => onDismiss(t.id)}
-          className={`epv-toast pointer-events-auto flex max-w-[90vw] items-center gap-2.5 rounded-full px-4 py-2.5 text-[0.8125rem] font-semibold shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] ring-1 ${
+          className={`epv-toast pointer-events-auto flex max-w-[90vw] items-center gap-2.5 rounded-full px-4 py-2.5 text-[0.8125rem] font-semibold shadow-[0_12px_40px_-12px_rgba(22,16,28,0.4)] ring-1 ${
             t.tone === "bad"
-              ? "bg-red-950/95 text-red-100 ring-red-700/60"
-              : "bg-shell-2/95 text-white ring-shell-line"
+              ? "bg-red-700 text-red-50 ring-red-800/40"
+              : "bg-shell-2/95 text-shell-ink ring-shell-line"
           } backdrop-blur`}
         >
           <span

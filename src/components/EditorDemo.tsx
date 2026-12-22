@@ -62,14 +62,14 @@ function Readout({ label, value, unit }: { label: string; value: number; unit?: 
     <div>
       <div className="flex items-baseline justify-between gap-3 text-[0.75rem]">
         <span className="text-shell-text">{label}</span>
-        <span className="font-mono tabular-nums text-white/90">
+        <span className="font-mono tabular-nums text-shell-ink">
           {shown}
           {unit}
         </span>
       </div>
-      <div className="mt-1.5 h-1 rounded-full bg-white/10">
+      <div className="mt-1.5 h-1 rounded-full bg-shell-3">
         <div
-          className="h-full rounded-full bg-white transition-[width] duration-75"
+          className="h-full rounded-full bg-violet transition-[width] duration-75"
           style={{ width: `${Math.min(100, pct)}%` }}
         />
       </div>
@@ -164,17 +164,17 @@ export default function EditorDemo() {
         className="pointer-events-none absolute inset-x-0 -top-10 bottom-0 -z-10 overflow-hidden"
       >
         <div
-          className="epv-drift absolute left-1/2 top-0 h-[26rem] w-[38rem] -translate-x-1/2 rounded-full bg-white/25 blur-[90px]"
+          className="epv-drift absolute left-1/2 top-0 h-[26rem] w-[38rem] -translate-x-1/2 rounded-full bg-violet/15 blur-[90px]"
         />
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-shell-line bg-shell shadow-[0_40px_90px_-40px_rgba(5,19,13,0.85)]">
+      <div className="overflow-hidden rounded-2xl border border-shell-line bg-shell shadow-[0_40px_90px_-40px_rgba(22,16,28,0.35)]">
         {/* ---------------- window chrome ---------------- */}
         <div className="flex items-center gap-3 border-b border-shell-line bg-shell-2 px-3 py-2.5 sm:gap-4 sm:px-4">
           <div aria-hidden="true" className="hidden shrink-0 gap-1.5 sm:flex">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+            <span className="h-2.5 w-2.5 rounded-full bg-mist-deep" />
+            <span className="h-2.5 w-2.5 rounded-full bg-mist-deep" />
+            <span className="h-2.5 w-2.5 rounded-full bg-mist-deep" />
           </div>
 
           <div
@@ -198,8 +198,8 @@ export default function EditorDemo() {
                   onKeyDown={onTabKey}
                   className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-[0.8125rem] font-semibold capitalize transition-colors sm:px-4 ${
                     active
-                      ? "bg-white text-ink"
-                      : "text-shell-text hover:text-white"
+                      ? "bg-ink text-paper"
+                      : "text-shell-text hover:text-ink"
                   }`}
                 >
                   <ToolIcon name={m === "photo" ? "Crop" : "Trim"} />
@@ -218,7 +218,7 @@ export default function EditorDemo() {
 
           <span
             aria-hidden="true"
-            className="ml-auto flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[0.75rem] font-semibold text-white md:ml-0"
+            className="ml-auto flex shrink-0 items-center gap-1.5 rounded-full bg-coral px-3 py-1.5 text-[0.75rem] font-semibold text-on-coral md:ml-0"
           >
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
               <path
@@ -245,7 +245,7 @@ export default function EditorDemo() {
                 key={tool}
                 title={tool}
                 className={`grid h-9 w-9 place-items-center rounded-lg transition-colors duration-300 ${
-                  i === 1 ? "bg-white/15 text-white" : "text-shell-text"
+                  i === 1 ? "bg-violet-dim text-violet" : "text-shell-text"
                 }`}
               >
                 <ToolIcon name={tool} />
@@ -284,7 +284,7 @@ export default function EditorDemo() {
                     />
                   </div>
 
-                  <span className="pointer-events-none absolute left-3 top-3 rounded-md bg-shell/70 px-2 py-1 text-[0.6875rem] font-medium text-white/80 backdrop-blur-sm">
+                  <span className="pointer-events-none absolute left-3 top-3 rounded-md bg-shell/80 px-2 py-1 text-[0.6875rem] font-medium text-ink/80 backdrop-blur-sm">
                     Original
                   </span>
                   <span className="pointer-events-none absolute right-3 top-3 rounded-md bg-white px-2 py-1 text-[0.6875rem] font-semibold text-ink">
@@ -304,7 +304,7 @@ export default function EditorDemo() {
                     aria-valuenow={Math.round(100 - wipe)}
                     aria-valuetext={`${Math.round(100 - wipe)} percent edited`}
                     onKeyDown={onPhotoKeyDown}
-                    className="absolute top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-shell bg-white text-ink shadow-[0_4px_18px_rgba(5,19,13,0.6)] transition-transform hover:scale-110"
+                    className="absolute top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-shell bg-white text-ink shadow-[0_4px_18px_rgba(22,16,28,0.45)] transition-transform hover:scale-110"
                     style={{ left: `${wipe}%` }}
                   >
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -327,12 +327,12 @@ export default function EditorDemo() {
                   className="absolute inset-0"
                 >
                 <Scene id="video-frame" t={clipValue} className="absolute inset-0 h-full w-full" />
-                <span className="pointer-events-none absolute bottom-3 left-3 rounded-md bg-shell/80 px-2 py-1 font-mono text-[0.6875rem] tabular-nums text-white backdrop-blur-sm">
+                <span className="pointer-events-none absolute bottom-3 left-3 rounded-md bg-shell/85 px-2 py-1 font-mono text-[0.6875rem] tabular-nums text-ink backdrop-blur-sm">
                   {timecode(clipValue * CLIP_SECONDS)}
                 </span>
-                <span className="pointer-events-none absolute right-3 top-3 flex items-center gap-1.5 rounded-md bg-shell/80 px-2 py-1 text-[0.6875rem] font-semibold text-white backdrop-blur-sm">
+                <span className="pointer-events-none absolute right-3 top-3 flex items-center gap-1.5 rounded-md bg-shell/85 px-2 py-1 text-[0.6875rem] font-semibold text-ink backdrop-blur-sm">
                   <span
-                    className={`h-1.5 w-1.5 rounded-full bg-white ${pinned ? "" : "epv-blink"}`}
+                    className={`h-1.5 w-1.5 rounded-full bg-coral ${pinned ? "" : "epv-blink"}`}
                   />
                   1080p
                 </span>
@@ -349,7 +349,7 @@ export default function EditorDemo() {
           >
             {isPhoto ? (
               <div className="space-y-4">
-                <p className="text-[0.6875rem] font-semibold tracking-wide text-white/70">
+                <p className="text-[0.6875rem] font-semibold tracking-wide text-shell-ink">
                   Adjustments
                 </p>
                 <Readout label="Exposure" value={graded * 0.62} />
@@ -364,7 +364,7 @@ export default function EditorDemo() {
               </div>
             ) : (
               <div className="space-y-4">
-                <p className="text-[0.6875rem] font-semibold tracking-wide text-white/70">
+                <p className="text-[0.6875rem] font-semibold tracking-wide text-shell-ink">
                   Clip
                 </p>
                 <Readout label="Volume" value={0.72} />
@@ -372,7 +372,7 @@ export default function EditorDemo() {
                 <div className="space-y-2 border-t border-shell-line pt-3">
                   {["Trimmed to 9.8s", "2 captions", "Music bed added"].map((line) => (
                     <p key={line} className="flex items-center gap-2 text-[0.75rem] text-shell-text">
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-violet" />
                       {line}
                     </p>
                   ))}
@@ -394,7 +394,7 @@ export default function EditorDemo() {
         >
           {isPhoto ? (
             <div className="flex h-full flex-col justify-center gap-3">
-              <p className="text-[0.6875rem] font-semibold text-white/70">
+              <p className="text-[0.6875rem] font-semibold text-shell-ink">
                 Everything stays on this device
               </p>
               <ul className="flex flex-wrap gap-2">
@@ -403,7 +403,7 @@ export default function EditorDemo() {
                     key={tool}
                     className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[0.75rem] ${
                       i === 1
-                        ? "border-white/60 bg-white/10 text-white"
+                        ? "border-violet/50 bg-violet-dim text-violet"
                         : "border-shell-line text-shell-text"
                     }`}
                   >
@@ -439,7 +439,7 @@ export default function EditorDemo() {
                 <div className="pointer-events-none absolute inset-y-0 left-[7%] right-[9%] rounded-md border-2 border-white" />
 
                 <div
-                  className="pointer-events-none absolute -top-1 bottom-[-0.25rem] w-[2px] bg-white shadow-[0_0_10px_rgba(255,255,255,0.85)]"
+                  className="pointer-events-none absolute -top-1 bottom-[-0.25rem] w-[2px] bg-violet shadow-[0_0_0_1px_rgba(255,255,255,0.85)]"
                   style={{ left: `${playPct}%` }}
                 />
                 <button
@@ -451,7 +451,7 @@ export default function EditorDemo() {
                   aria-valuenow={Number((clipValue * CLIP_SECONDS).toFixed(2))}
                   aria-valuetext={`${timecode(clipValue * CLIP_SECONDS)} of 12 seconds`}
                   onKeyDown={onVideoKeyDown}
-                  className="absolute -top-2 h-4 w-4 -translate-x-1/2 rotate-45 rounded-[3px] bg-white shadow-[0_0_10px_rgba(255,255,255,0.85)] transition-transform hover:scale-125"
+                  className="absolute -top-2 h-4 w-4 -translate-x-1/2 rotate-45 rounded-[3px] bg-violet shadow-[0_0_0_1.5px_rgba(255,255,255,0.9)] transition-transform hover:scale-125"
                   style={{ left: `${playPct}%` }}
                 />
               </div>
@@ -465,7 +465,7 @@ export default function EditorDemo() {
                   {Array.from({ length: 160 }, (_, i) => (
                     <span
                       key={i}
-                      className="flex-1 rounded-[1px] bg-white/65"
+                      className="flex-1 rounded-[1px] bg-violet/55"
                       style={{ height: `${amplitude(i) * 100}%` }}
                     />
                   ))}
@@ -477,10 +477,10 @@ export default function EditorDemo() {
                   Captions
                 </span>
                 <div className="relative h-6 flex-1 rounded bg-shell">
-                  <span className="absolute inset-y-0 left-[10%] right-[58%] flex items-center truncate rounded border-l-2 border-white bg-white/20 px-2 text-[0.625rem] text-white">
+                  <span className="absolute inset-y-0 left-[10%] right-[58%] flex items-center truncate rounded border-l-2 border-violet bg-violet/15 px-2 text-[0.625rem] text-ink">
                     the lake at six
                   </span>
-                  <span className="absolute inset-y-0 left-[48%] right-[14%] flex items-center truncate rounded border-l-2 border-white bg-white/20 px-2 text-[0.625rem] text-white">
+                  <span className="absolute inset-y-0 left-[48%] right-[14%] flex items-center truncate rounded border-l-2 border-violet bg-violet/15 px-2 text-[0.625rem] text-ink">
                     before the light went
                   </span>
                 </div>

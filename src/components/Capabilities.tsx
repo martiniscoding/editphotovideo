@@ -69,6 +69,15 @@ const PHOTO: Tool[] = [
 
 const VIDEO: Tool[] = [
   {
+    name: "Crop & reframe",
+    blurb: "Any ratio, live handles, full size out.",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+        <path d="M5.5 1.5v13h13M1.5 5.5h13v13" {...S} />
+      </svg>
+    ),
+  },
+  {
     name: "Trim & cut",
     blurb: "Keep the good bits, drop the rest.",
     icon: (
@@ -117,6 +126,16 @@ const VIDEO: Tool[] = [
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
         <circle cx="10" cy="10" r="7.6" {...S} />
         <path d="M10 6.4V10l2.8 1.8" {...S} />
+      </svg>
+    ),
+  },
+  {
+    name: "Improve quality",
+    blurb: "Clean up a soft clip, export it bigger.",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+        <path d="m10 1.8 1.9 4.3 4.3 1.9-4.3 1.9L10 14.2 8.1 9.9 3.8 8l4.3-1.9z" {...S} />
+        <path d="M15.5 13.5 16.3 15l1.5.8-1.5.8-.8 1.5-.8-1.5-1.5-.8 1.5-.8z" {...S} />
       </svg>
     ),
   },

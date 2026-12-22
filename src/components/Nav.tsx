@@ -44,12 +44,23 @@ export default function Nav() {
           </ul>
         </nav>
 
-        <Link
-          href="/photo"
-          className="ml-auto shrink-0 rounded-full bg-bright px-5 py-2.5 text-[0.9375rem] font-semibold text-night transition-transform hover:scale-[1.03] md:ml-0"
-        >
-          Edit photos
-        </Link>
+        {/* Both editors are reachable from every page. Video is the heavier
+            of the two, so it gets the quieter of the two pills rather than
+            competing with photo for the same emphasis. */}
+        <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
+          <Link
+            href="/video/edit/"
+            className="rounded-full bg-slab px-4 py-2.5 text-[0.9375rem] font-semibold text-bright ring-1 ring-edge transition-colors hover:bg-slab-2 sm:px-5"
+          >
+            Edit video
+          </Link>
+          <Link
+            href="/photo"
+            className="rounded-full bg-bright px-4 py-2.5 text-[0.9375rem] font-semibold text-night transition-transform hover:scale-[1.03] sm:px-5"
+          >
+            Edit photos
+          </Link>
+        </div>
       </div>
     </header>
   );

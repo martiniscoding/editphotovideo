@@ -1,95 +1,95 @@
 @import "tailwindcss";
 
 @theme {
-  /* Dichroic.
+  /* Dichroic, printed.
 
-     The colour comes from the enlarger head in a darkroom: cyan, magenta and
-     yellow filters dialled over a white lamp. Magenta carries every primary
-     action, cyan marks what is live or selected, amber warns. Neutrals are
-     tinted violet rather than grey, so the chrome has hue in it even where it
-     is quiet.
+     The palette began in a darkroom — cyan, magenta and yellow dialled over a
+     white lamp — and it now sits on the paper rather than on the lamp. The
+     page is white, the ink is near-black with a violet cast, and the three
+     accents keep the roles they always had: coral carries every primary
+     action, violet marks what is live or selected, mint marks what is done.
 
-     One rule governs the whole palette: nothing saturated touches the canvas
-     surround. A photograph is judged against what surrounds it, so that one
-     surface stays near-neutral and the colour lives in the chrome around it. */
+     One rule still governs the whole palette: nothing saturated touches the
+     canvas surround. A photograph is judged against what surrounds it, so that
+     one surface stays white and the colour lives in the chrome around it. */
 
   /* Light surfaces */
-  --color-paper: #fbf7fb;
-  --color-mist: #f3ecf5;
-  --color-mist-deep: #d9cce2;
-  --color-line: #e7deec;
-  --color-line-strong: #c9b9d4;
+  --color-paper: #ffffff;
+  --color-mist: #f6f4f9;
+  --color-mist-deep: #e6e0ec;
+  --color-line: #e8e3ee;
+  --color-line-strong: #cfc6da;
 
   /* Ink */
   --color-ink: #16101c;
-  --color-ink-soft: #5b5068;
-  --color-ink-faint: #8f849c;
+  --color-ink-soft: #564d64;
+  --color-ink-faint: #7c7389;
 
-  /* The primary fill. */
-  --color-accent: #f19f80;
-  --color-accent-soft: #c4714f;
+  /* The primary fill. Deep enough that white type sits on it at 5.9:1. */
+  --color-accent: #c75429;
+  --color-accent-soft: #a8431f;
 
   /* -------------------------------------------------------------------------
      Editor chrome
 
      The same surfaces and the same three accents as the landing page, so the
-     site and the tool read as one product. The editor is darker only where it
-     has to be: --color-shell is the surface a photograph is judged against, so
-     it stays the page colour and never takes a tint of its own.
+     site and the tool read as one product. --color-shell is the surface a
+     photograph is judged against, so it stays the page colour — white — and
+     never takes a tint of its own.
 
-     The accents keep the roles they have on the landing page:
        coral  — the primary action (Save, Apply, Import)
        violet — state: the live tool, the selected photo, a moved slider
        mint   — something finished or safe
   ------------------------------------------------------------------------- */
-  --color-shell: #131319;      /* canvas surround; the landing page colour */
-  --color-shell-2: #1c1c25;    /* panel and header; the landing card */
-  --color-shell-3: #24242e;    /* a raised control */
-  --color-shell-line: #30303f;
-  --color-shell-text: #a9a7ba; /* 6.4:1 on the panel */
+  --color-shell: #ffffff;      /* canvas surround; the landing page colour */
+  --color-shell-2: #f7f5fa;    /* panel and header; the landing card */
+  --color-shell-3: #efecf4;    /* a raised control */
+  --color-shell-line: #e2dcec;
+  --color-shell-ink: #16101c;  /* the strongest text on the panel */
+  --color-shell-text: #5f5770; /* 6.6:1 on the panel */
 
   /* Coral: the primary action. The `green-*` names are kept because the
      editor components are written against them — the values, not the names,
      are what the screen shows. */
-  --color-green: #f19f80;
-  --color-green-bright: #f6b39a;
-  --color-green-deep: #c4714f;
-  --color-green-ink: #19121f; /* 8.8:1 on coral */
-  --color-green-glow: rgb(241 159 128 / 0.45);
-  --color-mint: #a2e1c2;
-  --color-mint-deep: #7fcfa6;
+  --color-green: #c75429;
+  --color-green-bright: #a8431f;
+  --color-green-deep: #8e3718;
+  --color-green-ink: #ffffff; /* 5.9:1 on coral */
+  --color-green-glow: rgb(199 84 41 / 0.28);
+  --color-mint: #1f8a5b;
+  --color-mint-deep: #16734a;
 
   /* Violet marks what is live or selected; mint marks what is done. */
-  --color-cyan: #b5a9f9;
-  --color-lime: #a2e1c2;
+  --color-cyan: #5a46d6;
+  --color-lime: #1f8a5b;
 
   /* Focus rings and the slider accent used by the editor's own stylesheet. */
-  --color-focus: #c4714f;
-  --color-focus-on-shell: #b5a9f9;
-  --color-green-on-shell: #b5a9f9;      /* 8.8:1 against --color-shell */
-  --color-green-on-shell-soft: #c6bdfb; /* its hover */
+  --color-focus: #a8431f;
+  --color-focus-on-shell: #5a46d6;
+  --color-green-on-shell: #5a46d6;      /* 7.6:1 against --color-shell */
+  --color-green-on-shell-soft: #4733b8; /* its hover */
 
   /* -------------------------------------------------------------------------
      Landing page
 
-     Sampled from the design. The editor above is built from the same values
-     under its own names, so the two surfaces stay in step.
+     The editor above is built from the same values under its own names, so the
+     two surfaces stay in step.
   ------------------------------------------------------------------------- */
-  --color-night: #131319;      /* page; shared with the editor's canvas surround */
-  --color-slab: #1c1c25;       /* cards, rows, app chrome */
-  --color-slab-2: #16161d;     /* the app mockup's canvas well */
-  --color-edge: #252531;       /* hairline on a card */
-  --color-edge-dash: #30303f;  /* the dashed step cards */
-  --color-violet: #b5a9f9;
-  --color-violet-dim: #29253e; /* icon tile behind a violet glyph */
-  --color-coral: #f19f80;
-  --color-coral-dim: #372723;
-  --color-mint: #a2e1c2;
-  --color-on-violet: #19142e;  /* 10.4:1 on violet */
-  --color-on-coral: #19121f;   /* 9.6:1 on coral */
-  --color-bright: #eeedf5;
-  --color-dim: #c9c7d7;
-  --color-muted: #a9a7ba;      /* 7.0:1 on night */
+  --color-night: #ffffff;      /* page; shared with the editor's canvas surround */
+  --color-slab: #f7f5fa;       /* cards, rows, app chrome */
+  --color-slab-2: #efecf4;     /* the app mockup's canvas well */
+  --color-edge: #e6e1ee;       /* hairline on a card */
+  --color-edge-dash: #d4cce0;  /* the dashed step cards */
+  --color-violet: #5a46d6;
+  --color-violet-dim: #ece9fc; /* icon tile behind a violet glyph */
+  --color-coral: #c75429;
+  --color-coral-dim: #fcebe3;
+  --color-mint: #1f8a5b;
+  --color-on-violet: #ffffff;  /* 8.2:1 on violet */
+  --color-on-coral: #ffffff;   /* 5.9:1 on coral */
+  --color-bright: #16101c;
+  --color-dim: #3d3549;
+  --color-muted: #655c74;      /* 7.1:1 on white */
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-public), ui-sans-serif, system-ui, sans-serif;
@@ -111,14 +111,13 @@ body {
 }
 
 ::selection {
-  background: var(--color-violet);
-  color: var(--color-on-violet);
+  background: #ddd6fb;
+  color: var(--color-ink);
 }
 
-/* The focus ring is set per surface. The magenta primary is only 3.5:1 on
-   white, so --color-focus is a deeper magenta at 5.8:1 there; the dark editor
-   shell overrides it below with cyan, which is far brighter against its own
-   background than any magenta could be. */
+/* The focus ring is set per surface. On white both the violet and the coral
+   are dark enough to be seen against the page, so the one ring serves the
+   whole site; the editor shell only re-states it below. */
 :focus-visible {
   outline: 2px solid var(--color-violet);
   outline-offset: 3px;
@@ -303,7 +302,7 @@ body {
    Scoped to the editor only: the marketing pages never use these classes.
 --------------------------------------------------------------------------- */
 
-/* On the near-black shell the light-page focus ring all but disappears. */
+/* The editor keeps the violet ring even where the surface under it changes. */
 .epv-shell :focus-visible { outline-color: var(--color-focus-on-shell); }
 
 /* Slider.
@@ -314,7 +313,7 @@ body {
 .epv-range {
   --epv-thumb: 20px;
   --epv-track: 6px;
-  --epv-fill: var(--color-shell-line);
+  --epv-fill: var(--color-shell-3);
   width: 100%;
   height: 24px;
   background: transparent;
@@ -336,9 +335,9 @@ body {
   height: var(--epv-thumb);
   margin-top: calc((var(--epv-track) - var(--epv-thumb)) / 2);
   border-radius: 50%;
-  background: #ffffff;
-  border: 2px solid var(--color-green-on-shell);
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+  background: var(--color-green-on-shell);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(22, 16, 28, 0.3);
   transition: transform 0.12s ease;
 }
 
@@ -355,9 +354,9 @@ body {
   width: var(--epv-thumb);
   height: var(--epv-thumb);
   border-radius: 50%;
-  background: #ffffff;
-  border: 2px solid var(--color-green-on-shell);
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+  background: var(--color-green-on-shell);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(22, 16, 28, 0.3);
 }
 
 .epv-range:disabled { cursor: not-allowed; }
@@ -369,11 +368,11 @@ body {
 
 /* The editor panel is a long scroll of controls; a hairline scrollbar keeps it
    from stealing attention from the photograph. */
-.epv-scroll { scrollbar-width: thin; scrollbar-color: var(--color-shell-line) transparent; }
+.epv-scroll { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
 .epv-scroll::-webkit-scrollbar { width: 9px; height: 9px; }
 .epv-scroll::-webkit-scrollbar-track { background: transparent; }
 .epv-scroll::-webkit-scrollbar-thumb {
-  background: var(--color-shell-line);
+  background: var(--color-line-strong);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: content-box;
@@ -383,10 +382,10 @@ body {
 /* The transparent-pixel checkerboard behind the canvas. */
 .epv-checker {
   background-image:
-    linear-gradient(45deg, #ffffff10 25%, transparent 25%),
-    linear-gradient(-45deg, #ffffff10 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #ffffff10 75%),
-    linear-gradient(-45deg, transparent 75%, #ffffff10 75%);
+    linear-gradient(45deg, #16101c14 25%, transparent 25%),
+    linear-gradient(-45deg, #16101c14 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #16101c14 75%),
+    linear-gradient(-45deg, transparent 75%, #16101c14 75%);
   background-size: 18px 18px;
   background-position: 0 0, 0 9px, 9px -9px, -9px 0;
 }

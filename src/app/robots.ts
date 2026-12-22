@@ -11,8 +11,6 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // The video editor is still a placeholder.
-        disallow: ["/video/"],
       },
     ],
     sitemap: `${SITE}/sitemap.xml`,

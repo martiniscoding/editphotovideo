@@ -94,15 +94,15 @@ export default function ExportDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-[rgba(6,5,10,0.72)] p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 grid place-items-center bg-[rgba(22,16,28,0.42)] p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="export-title"
       onPointerDown={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="epv-shell w-full max-w-[26rem] overflow-hidden rounded-[14px] border border-shell-line bg-shell-2 shadow-[0_30px_80px_-24px_rgba(0,0,0,0.85)]">
+      <div className="epv-shell w-full max-w-[26rem] overflow-hidden rounded-[14px] border border-shell-line bg-shell-2 shadow-[0_30px_80px_-24px_rgba(22,16,28,0.28)]">
         <div className="flex items-center justify-between border-b border-shell-line px-5 py-4">
-          <h2 id="export-title" className="font-display text-[1.0625rem] font-bold text-white">
+          <h2 id="export-title" className="font-display text-[1.0625rem] font-bold text-shell-ink">
             {batch ? `Save ${items.length} photos` : "Save your photo"}
           </h2>
           <BarButton onClick={onClose} title="Close">
@@ -134,7 +134,7 @@ export default function ExportDialog({
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-[6px] border border-shell-line bg-shell-3 px-3 py-2 text-[0.875rem] text-white outline-none focus:border-green"
+              className="w-full rounded-[6px] border border-shell-line bg-shell-3 px-3 py-2 text-[0.875rem] text-shell-ink outline-none focus:border-green"
             />
           </Group>
         )}

@@ -403,7 +403,7 @@ export function TextPanel({
           rows={2}
           aria-label="Text content"
           onChange={(e) => patch(id, { text: e.target.value }, `text-edit-${id}`)}
-          className="w-full resize-y rounded-[8px] border border-shell-line bg-shell-3 px-2.5 py-2 text-[0.875rem] text-white outline-none focus:border-green-on-shell"
+          className="w-full resize-y rounded-[8px] border border-shell-line bg-shell-3 px-2.5 py-2 text-[0.875rem] text-shell-ink outline-none focus:border-green-on-shell"
         />
         <div className="mt-2.5 grid grid-cols-3 gap-1.5">
           {FONTS.map((f) => (
@@ -494,7 +494,7 @@ export function ObjectsPanel({
                 className={`flex items-center gap-0.5 rounded-[8px] border px-1.5 py-1 transition-colors ${
                   active
                     ? "border-green-on-shell bg-green-on-shell/10"
-                    : "border-transparent hover:border-shell-line hover:bg-white/5"
+                    : "border-transparent hover:border-shell-line hover:bg-shell-ink/5"
                 }`}
               >
                 <button type="button" onClick={() => onSelect(o.id)} className="flex min-w-0 flex-1 items-center gap-2 py-1 text-left">
@@ -503,7 +503,7 @@ export function ObjectsPanel({
                   </span>
                   <span
                     className={`truncate text-[0.8125rem] ${
-                      o.hidden ? "text-shell-text/40 line-through" : active ? "text-white" : "text-shell-text"
+                      o.hidden ? "text-shell-text/40 line-through" : active ? "text-shell-ink" : "text-shell-text"
                     }`}
                   >
                     {objectLabel(o)}
@@ -514,7 +514,7 @@ export function ObjectsPanel({
                   onClick={() => onToggle(o.id)}
                   title={o.hidden ? "Show" : "Hide"}
                   aria-label={o.hidden ? `Show ${objectLabel(o)}` : `Hide ${objectLabel(o)}`}
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] text-shell-text hover:bg-white/10 hover:text-white"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] text-shell-text hover:bg-shell-ink/10 hover:text-shell-ink"
                 >
                   {o.hidden ? <Icon.EyeOff /> : <Icon.Eye />}
                 </button>
@@ -523,7 +523,7 @@ export function ObjectsPanel({
                   onClick={() => onMove(o.id, 1)}
                   title="Bring forward"
                   aria-label={`Bring ${objectLabel(o)} forward`}
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] text-shell-text hover:bg-white/10 hover:text-white"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] text-shell-text hover:bg-shell-ink/10 hover:text-shell-ink"
                 >
                   <Icon.Up />
                 </button>
@@ -532,7 +532,7 @@ export function ObjectsPanel({
                   onClick={() => onMove(o.id, -1)}
                   title="Send backward"
                   aria-label={`Send ${objectLabel(o)} backward`}
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] text-shell-text hover:bg-white/10 hover:text-white"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] text-shell-text hover:bg-shell-ink/10 hover:text-shell-ink"
                 >
                   <Icon.Down />
                 </button>
@@ -601,7 +601,7 @@ export function AdjustPanel({
               <button
                 type="button"
                 onClick={onReset}
-                className="flex min-h-[32px] items-center gap-1 rounded-[6px] px-1.5 text-[0.75rem] text-shell-text hover:bg-white/10 hover:text-green-on-shell"
+                className="flex min-h-[32px] items-center gap-1 rounded-[6px] px-1.5 text-[0.75rem] text-shell-text hover:bg-shell-ink/10 hover:text-green-on-shell"
               >
                 <Icon.Reset />
                 Reset all
@@ -687,7 +687,7 @@ export function OutputPanel({
           className={`grid h-10 w-10 shrink-0 place-items-center rounded-[8px] border transition-colors ${
             locked
               ? "border-green-on-shell bg-green-on-shell/15 text-green-on-shell"
-              : "border-shell-line text-shell-text hover:text-white"
+              : "border-shell-line text-shell-text hover:text-shell-ink"
           }`}
         >
           {locked ? <Icon.Lock /> : <Icon.Unlock />}
@@ -788,7 +788,7 @@ export function ImagesPanel({
           <button
             type="button"
             onClick={onFitAll}
-            className="rounded-full px-2.5 py-1 text-[0.75rem] font-medium text-shell-text transition-colors hover:bg-shell-3 hover:text-white"
+            className="rounded-full px-2.5 py-1 text-[0.75rem] font-medium text-shell-text transition-colors hover:bg-shell-3 hover:text-shell-ink"
           >
             Fit all
           </button>
@@ -822,7 +822,7 @@ export function ImagesPanel({
                   <span className="min-w-0 flex-1">
                     <span
                       className={`block truncate text-[0.8125rem] font-medium ${
-                        active ? "text-cyan" : "text-white"
+                        active ? "text-cyan" : "text-shell-ink"
                       }`}
                     >
                       {it.name}
@@ -837,7 +837,7 @@ export function ImagesPanel({
                   type="button"
                   onClick={() => onClose(it.id)}
                   title={`Close ${it.name}`}
-                  className="shrink-0 rounded-full p-1.5 text-shell-text opacity-0 transition-opacity hover:bg-shell-line hover:text-white focus-visible:opacity-100 group-hover:opacity-100"
+                  className="shrink-0 rounded-full p-1.5 text-shell-text opacity-0 transition-opacity hover:bg-shell-line hover:text-shell-ink focus-visible:opacity-100 group-hover:opacity-100"
                 >
                   <Icon.Close />
                 </button>

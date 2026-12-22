@@ -9,7 +9,9 @@ const H = 72;
 /**
  * A live RGB histogram of exactly what is on the canvas. Channels are drawn
  * with `lighter` so overlaps go white, the way they do in a real editor —
- * grey means all three channels agree.
+ * grey means all three channels agree. That additive blend only reads on a
+ * dark plot, so the well behind the trace stays near-black even though the
+ * panel around it is white.
  */
 export default function Histogram({ data }: { data: Hist | null }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -26,7 +28,7 @@ export default function Histogram({ data }: { data: Hist | null }) {
     ctx.clearRect(0, 0, W, H);
 
     // Grid: quarter stops, the reference marks you actually use.
-    ctx.strokeStyle = "rgba(168,162,196,0.16)";
+    ctx.strokeStyle = "rgba(255,255,255,0.14)";
     ctx.lineWidth = 1;
     for (let i = 1; i < 4; i++) {
       const x = (W / 4) * i;
@@ -37,7 +39,7 @@ export default function Histogram({ data }: { data: Hist | null }) {
     }
 
     if (!data) {
-      ctx.fillStyle = "rgba(168,162,196,0.45)";
+      ctx.fillStyle = "rgba(255,255,255,0.45)";
       ctx.font = "11px ui-sans-serif, system-ui";
       ctx.textAlign = "center";
       ctx.fillText("No image", W / 2, H / 2 + 4);
@@ -70,13 +72,13 @@ export default function Histogram({ data }: { data: Hist | null }) {
   }, [data]);
 
   return (
-    <div className="overflow-hidden rounded-[7px] border border-shell-line bg-shell">
+    <div className="overflow-hidden rounded-[7px] border border-shell-line bg-shell-2">
       <canvas
         ref={ref}
         role="img"
         aria-label="Histogram of the current image"
         style={{ width: "100%", height: H }}
-        className="block"
+        className="block bg-ink"
       />
       <div className="flex justify-between border-t border-shell-line px-2 py-1 font-mono text-[0.6875rem] text-shell-text/70">
         <span>blacks</span>

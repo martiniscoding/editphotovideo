@@ -751,7 +751,7 @@ export default function PhotoEditor() {
             onPointerUp={() => setComparing(false)}
             onPointerLeave={() => setComparing(false)}
             disabled={!dirty || !hasImage}
-            className="inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[0.8125rem] font-medium text-shell-text transition-colors hover:bg-shell-3 hover:text-white disabled:opacity-35"
+            className="inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[0.8125rem] font-medium text-shell-text transition-colors hover:bg-shell-3 hover:text-shell-ink disabled:opacity-35"
           >
             <Icon.Eye />
             <span className="hidden sm:inline">Original</span>
@@ -770,7 +770,7 @@ export default function PhotoEditor() {
             onClick={() => canvasRef.current?.fit()}
             title="Fit to screen (Cmd+0)"
             disabled={!hasImage}
-            className="h-9 rounded-full px-2 font-mono text-[0.75rem] tabular-nums text-shell-text hover:bg-shell-3 hover:text-white disabled:opacity-35"
+            className="h-9 rounded-full px-2 font-mono text-[0.75rem] tabular-nums text-shell-text hover:bg-shell-3 hover:text-shell-ink disabled:opacity-35"
           >
             {hasImage ? `${Math.round(zoomPct * 100)}%` : "—"}
           </button>
@@ -818,7 +818,7 @@ export default function PhotoEditor() {
                     : "border-shell-line bg-shell-2/80"
                 }`}
               >
-                <h2 className="font-display text-[1.75rem] font-bold leading-tight tracking-[-0.02em] text-white">
+                <h2 className="font-display text-[1.75rem] font-bold leading-tight tracking-[-0.02em] text-shell-ink">
                   Open your photos
                 </h2>
                 <p className="mx-auto mt-3 max-w-[38ch] text-[0.9375rem] leading-relaxed text-shell-text">
@@ -885,18 +885,18 @@ export default function PhotoEditor() {
               <Group title="Start here">
                 <ol className="space-y-3 text-[0.8125rem] leading-relaxed text-shell-text">
                   <li>
-                    <span className="font-semibold text-white">Add your photos.</span> Drop them
+                    <span className="font-semibold text-shell-ink">Add your photos.</span> Drop them
                     on the page, paste them, or use Choose photos. Open several and they
                     sit side by side on one board.
                   </li>
                   <li>
-                    <span className="font-semibold text-white">Edit them.</span> Click a photo
+                    <span className="font-semibold text-shell-ink">Edit them.</span> Click a photo
                     to work on it: crop to any shape, hide anything with the colour-matched
                     brush, add text and shapes, and tune the colour. Each photo keeps its own
                     edits and its own undo.
                   </li>
                   <li>
-                    <span className="font-semibold text-white">Save them.</span> One photo or
+                    <span className="font-semibold text-shell-ink">Save them.</span> One photo or
                     all of them at once, full resolution, PNG, JPEG or WebP, with no watermark.
                   </li>
                 </ol>
