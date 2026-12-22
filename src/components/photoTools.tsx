@@ -105,10 +105,10 @@ export const TOOLS: PhotoTool[] = [
   },
   {
     id: "convert",
-    name: "Convert & export",
-    blurb: "Save as PNG, JPG or WebP at full resolution.",
+    name: "Convert format",
+    blurb: "PNG, JPG, WebP, AVIF, BMP or an icon pack. Many at once.",
     group: "edit",
-    href: "/photo/edit/?tool=export",
+    href: "/photo/convert/",
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M10 2.6v9.2m0 0L6.2 8M10 11.8 13.8 8M3.4 16.4h13.2" {...S} />
@@ -152,6 +152,87 @@ export const TOOLS: PhotoTool[] = [
       </svg>
     ),
   },
+  {
+    id: "compress",
+    name: "Compress to a size",
+    blurb: "Name a size — 20 KB for a form — and land under it.",
+    group: "edit",
+    href: "/photo/compress/",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M2.8 4.2h14.4M2.8 15.8h14.4" {...S} />
+        <path d="M10 6.6v2.6m0 1.6v2.6M7.4 8.4 10 5.8l2.6 2.6M7.4 11.6 10 14.2l2.6-2.6" {...S} />
+      </svg>
+    ),
+  },
+  {
+    id: "pdf",
+    name: "Photos to PDF",
+    blurb: "Many photos, one document, in the order you choose.",
+    group: "make",
+    href: "/photo/pdf/",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M4.4 2.8h7l4.2 4.2v10.2H4.4z" {...S} />
+        <path d="M11.2 2.8V7h4.4" {...S} />
+      </svg>
+    ),
+  },
+  {
+    id: "palette",
+    name: "Colours & palette",
+    blurb: "Pick any pixel, or pull the whole palette out.",
+    group: "make",
+    href: "/photo/palette/",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.4" {...S} />
+        <circle cx="7.2" cy="8" r="1.3" fill="currentColor" />
+        <circle cx="12.6" cy="8.6" r="1.3" fill="currentColor" />
+        <circle cx="9.6" cy="13" r="1.3" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
+    id: "background",
+    name: "Remove background",
+    blurb: "Keys out a flat backdrop. Not hair, not fur.",
+    group: "make",
+    href: "/photo/background/",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M2.8 2.8h4.4v4.4H2.8zM12.8 2.8h4.4v4.4h-4.4zM2.8 12.8h4.4v4.4H2.8zM12.8 12.8h4.4v4.4h-4.4z" {...S} />
+        <circle cx="10" cy="10" r="3.2" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
+    id: "passport",
+    name: "Passport & ID photo",
+    blurb: "Exact sizes, guide overlay and a sheet to print.",
+    group: "make",
+    href: "/photo/passport/",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="3.4" y="2.4" width="13.2" height="15.2" rx="2" {...S} />
+        <circle cx="10" cy="8" r="2.4" {...S} />
+        <path d="M6.4 14.6c.9-1.9 2.1-2.8 3.6-2.8s2.7.9 3.6 2.8" {...S} />
+      </svg>
+    ),
+  },
+  {
+    id: "metadata",
+    name: "Remove EXIF & GPS",
+    blurb: "See where a photo says it was taken, then strip it.",
+    group: "protect",
+    href: "/photo/metadata/",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M10 17.4s5.4-4.3 5.4-8.4a5.4 5.4 0 1 0-10.8 0c0 4.1 5.4 8.4 5.4 8.4z" {...S} />
+        <path d="M7.8 9h4.4" {...S} />
+      </svg>
+    ),
+  },
 ];
 
 /**
@@ -159,14 +240,10 @@ export const TOOLS: PhotoTool[] = [
  * page says what is coming without pretending any of it is ready.
  */
 export const COMING: string[] = [
-  "Compress to a target size",
-  "Remove EXIF & GPS",
-  "Images to PDF",
-  "Batch download as ZIP",
-  "Colour picker & palette",
+  "Auto-enhance",
+  "Select part of a photo",
   "Custom .cube filters",
   "Watermark",
   "Collage",
-  "Passport & ID photo",
-  "Remove background",
+  "Upscale",
 ];

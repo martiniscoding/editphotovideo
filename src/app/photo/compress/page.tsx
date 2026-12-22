@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import Compress from "../../../components/tools/Compress";
+
+export const metadata: Metadata = {
+  // The root layout appends " | EPV" via its title template.
+  title: "Compress a Photo to 20 KB, 100 KB or Any Size",
+  description:
+    "Compress a photo to an exact file size — 20 KB, 50 KB, 100 KB, 1 MB — for an upload form that will not take it. Free, no sign-up, no watermark, and nothing is uploaded.",
+  alternates: { canonical: "/photo/compress/" },
+  openGraph: {
+    type: "website",
+    url: "https://editphotovideo.com/photo/compress/",
+    title: "Compress a Photo to a Target File Size — Free, No Upload",
+    description:
+      "Name the size the form will accept and get a file at or under it. Runs on your device; the photo is never uploaded.",
+  },
+  robots: { index: true, follow: true },
+};
+
+export default function CompressPage() {
+  return <Compress />;
+}
