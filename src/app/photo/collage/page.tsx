@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import Collage from "../../../components/tools/Collage";
+
+export const metadata: Metadata = {
+  // The root layout appends " | EPV" via its title template.
+  title: "Photo Collage Maker — Grid, Mosaic and Strip Layouts",
+  description:
+    "Make a photo collage free: grid, mosaic, feature or strip layouts, any aspect ratio, your own gaps, rounded corners and transparent PNG. Nothing uploaded.",
+  alternates: { canonical: "/photo/collage/" },
+  openGraph: {
+    type: "website",
+    url: "https://editphotovideo.com/photo/collage/",
+    title: "Free Photo Collage Maker — No Upload, No Watermark",
+    description:
+      "Arrange several photos on one canvas and download it. Four layouts, any aspect ratio, built in your browser.",
+  },
+  robots: { index: true, follow: true },
+};
+
+export default function CollagePage() {
+  return <Collage />;
+}

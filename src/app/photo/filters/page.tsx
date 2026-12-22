@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import Filters from "../../../components/tools/Filters";
+
+export const metadata: Metadata = {
+  // The root layout appends " | EPV" via its title template.
+  title: "Photo Filters Online — 29 Looks Previewed on Your Photo",
+  description:
+    "Free photo filters online: 29 film, mood, portrait and black-and-white looks previewed on your own photo, each with a strength slider. Add a .cube LUT.",
+  alternates: { canonical: "/photo/filters/" },
+  openGraph: {
+    type: "website",
+    url: "https://editphotovideo.com/photo/filters/",
+    title: "Photo Filters Online — Previewed on Your Own Photo",
+    description:
+      "Twenty-nine looks rendered on your picture, not a stock swatch, each with a strength slider — plus your own .cube LUT. Nothing is uploaded.",
+  },
+  robots: { index: true, follow: true },
+};
+
+export default function FiltersPage() {
+  return <Filters />;
+}

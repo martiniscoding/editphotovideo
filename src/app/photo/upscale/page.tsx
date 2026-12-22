@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import Upscale from "../../../components/tools/Upscale";
+
+export const metadata: Metadata = {
+  // The root layout appends " | EPV" via its title template.
+  title: "Upscale an Image — Enlarge a Photo 2x or 4x Without Blur",
+  description:
+    "Enlarge a photo 2x or 4x with Lanczos3 resampling and unsharp masking — sharper than a plain resize. Free, no sign-up, no watermark, nothing uploaded.",
+  alternates: { canonical: "/photo/upscale/" },
+  openGraph: {
+    type: "website",
+    url: "https://editphotovideo.com/photo/upscale/",
+    title: "Upscale an Image — Free, Private, No AI Hype",
+    description:
+      "Enlarge a photo 2x or 4x with the best classical resampling there is. Runs on your device; the photo is never uploaded.",
+  },
+  robots: { index: true, follow: true },
+};
+
+export default function UpscalePage() {
+  return <Upscale />;
+}

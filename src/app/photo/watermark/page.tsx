@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+import Watermark from "../../../components/tools/Watermark";
+
+const description =
+  "Add a text or logo watermark to one photo or a whole batch — tiled or in a corner — and download a ZIP. Free, no sign-up, nothing uploaded.";
+
+export const metadata: Metadata = {
+  // The root layout appends " | EPV" via its title template.
+  title: "Add a Watermark to Photos — Batch, Tiled, Text or Logo",
+  description,
+  alternates: { canonical: "/photo/watermark/" },
+  openGraph: {
+    type: "website",
+    url: "https://editphotovideo.com/photo/watermark/",
+    title: "Watermark Photos in Batch — Free, No Upload",
+    description:
+      "Stamp your name or logo on a hundred photos at once, tiled across the frame or tucked in a corner. Runs on your device; the photos are never uploaded.",
+  },
+  robots: { index: true, follow: true },
+};
+
+export default function WatermarkPage() {
+  return <Watermark />;
+}

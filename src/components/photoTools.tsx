@@ -80,9 +80,9 @@ export const TOOLS: PhotoTool[] = [
   {
     id: "filters",
     name: "Filters",
-    blurb: "Twenty-nine looks, each one dialled to taste.",
+    blurb: "Twenty-nine looks on your own photo, each one dialled to taste.",
     group: "edit",
-    href: "/photo/edit/?tool=filters",
+    href: "/photo/filters/",
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <circle cx="7.4" cy="7.4" r="4.6" {...S} />
@@ -233,17 +233,64 @@ export const TOOLS: PhotoTool[] = [
       </svg>
     ),
   },
+  {
+    id: "enhance",
+    name: "Auto enhance",
+    blurb: "One tap, and a plain list of every change it made.",
+    group: "edit",
+    href: "/photo/enhance/",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M6.6 2.8 7.7 5.9l3.1 1.1-3.1 1.1-1.1 3.1-1.1-3.1L2.4 7l3.1-1.1z" {...S} />
+        <path d="M13.6 10.4l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" {...S} />
+      </svg>
+    ),
+  },
+  {
+    id: "upscale",
+    name: "Upscale",
+    blurb: "Enlarge with Lanczos sharpening. No invented detail.",
+    group: "edit",
+    href: "/photo/upscale/",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M3.2 8.2V3.4h4.8M16.8 11.8v4.8h-4.8" {...S} />
+        <path d="M3.4 3.6 8.6 8.8M16.6 16.4l-5.2-5.2" {...S} />
+      </svg>
+    ),
+  },
+  {
+    id: "collage",
+    name: "Collage",
+    blurb: "Grid, mosaic or strip. Drag the photos into the order you want.",
+    group: "make",
+    href: "/photo/collage/",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2.8" y="2.8" width="6" height="8.4" rx="1.2" {...S} />
+        <rect x="11.2" y="2.8" width="6" height="4.6" rx="1.2" {...S} />
+        <rect x="11.2" y="9.6" width="6" height="7.6" rx="1.2" {...S} />
+        <rect x="2.8" y="13.4" width="6" height="3.8" rx="1.2" {...S} />
+      </svg>
+    ),
+  },
+  {
+    id: "watermark",
+    name: "Watermark",
+    blurb: "Text or a logo, tiled across the frame. Many photos at once.",
+    group: "protect",
+    href: "/photo/watermark/",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2.6" y="4.2" width="14.8" height="11.6" rx="1.8" {...S} />
+        <path d="M5.8 12.6 8.4 9.4l2 2.2 2.2-3 2.4 4" {...S} />
+      </svg>
+    ),
+  },
 ];
 
 /**
  * Shipped as engine code but not yet given a screen. Listed plainly so the
  * page says what is coming without pretending any of it is ready.
  */
-export const COMING: string[] = [
-  "Auto-enhance",
-  "Select part of a photo",
-  "Custom .cube filters",
-  "Watermark",
-  "Collage",
-  "Upscale",
-];
+export const COMING: string[] = ["Select part of a photo"];

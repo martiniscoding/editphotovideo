@@ -36,7 +36,10 @@ export function ToolPage({
     <>
       <header className="border-b border-edge bg-night">
         <div className="mx-auto flex h-16 w-full max-w-[1100px] items-center gap-3 px-5 sm:h-[72px] sm:gap-6 sm:px-8">
-          <Link href="/photo/" className="shrink-0 text-[0.9375rem] text-dim hover:text-bright">
+          <Link
+            href="/photo/"
+            className="-my-3 shrink-0 py-3 text-[0.9375rem] text-dim hover:text-bright"
+          >
             ← All tools
           </Link>
           <Link
@@ -116,6 +119,7 @@ export function DropZone({
       <input
         ref={input}
         type="file"
+        aria-label={label}
         accept={accept}
         multiple={multiple}
         className="sr-only"
@@ -178,6 +182,13 @@ export function Chips<T extends string>({
         <button
           key={o.id}
           type="button"
+          // Row renders a <label>, and a <label> around a button makes the
+          // button's accessible name the label's whole text -- every chip in a
+          // group announced identically. An explicit aria-label wins over that.
+          aria-label={o.label}
+          // Selected state was carried by colour alone, which announces as
+          // nothing at all.
+          aria-pressed={o.id === value}
           disabled={o.disabled}
           title={o.title}
           onClick={() => onChange(o.id)}

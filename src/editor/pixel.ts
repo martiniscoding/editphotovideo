@@ -413,8 +413,17 @@ function runGL(canvas: HTMLCanvasElement, p: ToneParams, seed: number): boolean 
   } finally {
     for (const o of created) {
       if (!o) continue;
-      if (gl.isTexture(o as WebGLTexture)) gl.deleteTexture(o as WebGLTexture);
-      else if (gl.isFramebuffer(o as WebGLFramebuffer)) gl.deleteFramebuffer(o as WebGLFramebuffer);
+      // Not gl.isTexture / gl.isFramebuffer. Those reject a wrong-typed
+      // argument outright -- gl.isTexture(framebuffer) throws a TypeError
+      // rather than returning false -- and this runs in a `finally`, so the
+      // throw escaped past the `catch` that exists to fall back to the CPU.
+      // Any photo with clarity set builds a framebuffer, so the whole render
+      // threw on every WebGL2 machine.
+      //
+      // They also answer false for an object that was never bound, which left
+      // untouched textures undeleted. `instanceof` is right on both counts.
+      if (o instanceof WebGLTexture) gl.deleteTexture(o);
+      else if (o instanceof WebGLFramebuffer) gl.deleteFramebuffer(o);
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
