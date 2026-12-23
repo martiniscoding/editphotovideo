@@ -195,8 +195,8 @@ export const TOOLS: PhotoTool[] = [
   },
   {
     id: "background",
-    name: "Remove background",
-    blurb: "Keys out a flat backdrop. Not hair, not fur.",
+    name: "Green screen & backdrops",
+    blurb: "Key out one flat colour. Instant, nothing to download.",
     group: "make",
     href: "/photo/background/",
     icon: (
@@ -284,6 +284,20 @@ export const TOOLS: PhotoTool[] = [
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <rect x="2.6" y="4.2" width="14.8" height="11.6" rx="1.8" {...S} />
         <path d="M5.8 12.6 8.4 9.4l2 2.2 2.2-3 2.4 4" {...S} />
+      </svg>
+    ),
+  },
+  {
+    id: "cutout",
+    name: "Remove background",
+    blurb: "Cuts a person out of a real photo, hair included. Fix it by hand.",
+    group: "make",
+    href: "/photo/remove-background/",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M10 3.2a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4z" {...S} />
+        <path d="M4.3 17v-1.1a4.4 4.4 0 0 1 4.4-4.4h2.6a4.4 4.4 0 0 1 4.4 4.4V17" {...S} />
+        <path d="M2.2 2.2h1.6M16.2 2.2h1.6M2.2 17.8h1.6" {...S} strokeDasharray="0.1 2.4" />
       </svg>
     ),
   },
