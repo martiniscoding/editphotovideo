@@ -314,6 +314,9 @@ export default function IdPhoto() {
   const [sigMade, setSigMade] = useState<Made | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  // Measured, not guessed from a breakpoint: the panel's own content width.
+  const [avail, setAvail] = useState(560);
   const dragRef = useRef<{ mode: Handle; px: number; py: number; box: FaceBox } | null>(null);
   const blobUrls = useRef<string[]>([]);
 
@@ -400,9 +403,31 @@ export default function IdPhoto() {
 
   // Fit the preview into the column without ever enlarging: an upscaled preview
   // would flatter a photo that has too few pixels to print.
-  const scale = img ? Math.min(1, 560 / img.width, 520 / img.height) : 1;
+  //
+  // The cap has to come from the column we are actually in, not a constant. A
+  // fixed 560 is a desktop column width, and `scale` is not only the preview's
+  // size -- the crop box and every pointer coordinate are divided by it. So a
+  // canvas wider than the phone could not simply be clamped in CSS: it widened
+  // the layout viewport to 620px, which pushed the whole page sideways and
+  // shrank the type on every panel.
+  const cap = Math.min(560, avail);
+  const scale = img ? Math.min(1, cap / img.width, 520 / img.height) : 1;
   const dispW = img ? Math.round(img.width * scale) : 0;
   const dispH = img ? Math.round(img.height * scale) : 0;
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    // ResizeObserver rather than a window listener: the column can change width
+    // without the window doing so, and the callback is async, so this never
+    // sets state during the effect body.
+    const ro = new ResizeObserver(([entry]) => {
+      const w = Math.round(entry.contentRect.width);
+      if (w > 0) setAvail((prev) => (prev === w ? prev : w));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [img]);
 
   useEffect(() => {
     const el = canvasRef.current;
@@ -726,9 +751,30 @@ export default function IdPhoto() {
           </Panel>
         ) : (
           <Panel title="3. Put the box on your head, chin to crown">
-            <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
-              <div className="relative shrink-0 select-none" style={{ width: dispW, height: dispH }}>
-                <canvas ref={canvasRef} className="block rounded-[12px]" style={{ width: dispW, height: dispH }} />
+            <div
+              ref={stageRef}
+              // An implicit `auto` track sizes to its item's min-content, and the
+              // preview carries an inline pixel width, so on a phone the single
+              // column became 560px wide and took the layout viewport with it.
+              className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]"
+            >
+              {/*
+                max-w-full is the circuit breaker, not decoration. The observer
+                above measures the grid, and the canvas is inside the grid, so
+                without a clamp the canvas sets the width it is measured from
+                and 560 stays 560 forever. Clamped, the first frame cannot push
+                the layout out, the observer reports the real column, and the
+                second frame is correctly sized.
+              */}
+              <div
+                className="relative max-w-full shrink-0 select-none"
+                style={{ width: dispW, height: dispH }}
+              >
+                <canvas
+                  ref={canvasRef}
+                  className="block max-w-full rounded-[12px]"
+                  style={{ width: dispW, height: dispH }}
+                />
                 <div
                   data-handle="move"
                   onPointerDown={startDrag}
@@ -813,7 +859,7 @@ export default function IdPhoto() {
                   )}
                 </div>
 
-                <div className="flex flex-wrap gap-3">
+                <div className="fixed inset-x-0 bottom-0 z-30 flex flex-wrap gap-3 border-t border-edge bg-night/95 px-5 py-3 backdrop-blur-sm sm:static sm:z-auto sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
                   <Button onClick={makePhoto} disabled={busy}>
                     {busy ? "Working…" : `Make the ${px.w} x ${px.h} photo`}
                   </Button>

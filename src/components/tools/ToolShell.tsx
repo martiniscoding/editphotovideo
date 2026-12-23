@@ -53,9 +53,12 @@ export function ToolPage({
       </header>
 
       <main id="main" className="flex-1">
-        {/* pb-28 leaves room for the pinned action bar some tools show on a
-              phone, so it never covers the last thing on the page. */}
-        <div className="mx-auto w-full max-w-[1100px] px-5 pb-28 pt-12 sm:px-8 sm:py-16">
+        {/* Room for the pinned action bar some tools show on a phone, so it
+            never covers the last thing on the page. Sized against the tallest
+            bar we ship, not the common one: the remove-background bar wraps to
+            145px, and at pb-36 the credits line underneath it sat flush
+            against the bar's top edge with nothing to spare. */}
+        <div className="mx-auto w-full max-w-[1100px] px-5 pb-44 pt-12 sm:px-8 sm:py-16">
           <h1 className="font-display text-[clamp(1.875rem,5vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-bright">
             {title}
           </h1>

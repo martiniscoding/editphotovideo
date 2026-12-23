@@ -4,11 +4,15 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Wordmark from "./Wordmark";
 
+/* `route: true` is a real page; the rest are anchors on the landing page.
+   Guides is a route, and it is the only link into /blog/ from the site chrome —
+   without it the whole article subtree is an island that nothing points at. */
 const LINKS = [
-  { href: "#features", label: "Features" },
-  { href: "#how", label: "How it works" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+  { href: "#features", label: "Features", route: false },
+  { href: "#how", label: "How it works", route: false },
+  { href: "#pricing", label: "Pricing", route: false },
+  { href: "/blog/", label: "Guides", route: true },
+  { href: "#faq", label: "FAQ", route: false },
 ];
 
 export default function Nav() {
@@ -29,16 +33,22 @@ export default function Nav() {
     >
       <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center gap-6 px-5 sm:h-[72px] sm:px-8">
         <Link href="/" aria-label="editphotovideo.com home" className="shrink-0">
-          <Wordmark />
+          <Wordmark collapse />
         </Link>
 
         <nav aria-label="Main" className="mx-auto hidden md:block">
           <ul className="flex items-center gap-8 text-[0.9375rem]">
-            {LINKS.map(({ href, label }) => (
+            {LINKS.map(({ href, label, route }) => (
               <li key={href}>
-                <a href={href} className="text-dim transition-colors hover:text-bright">
-                  {label}
-                </a>
+                {route ? (
+                  <Link href={href} className="text-dim transition-colors hover:text-bright">
+                    {label}
+                  </Link>
+                ) : (
+                  <a href={href} className="text-dim transition-colors hover:text-bright">
+                    {label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

@@ -2,13 +2,19 @@
  * The mark: a coral tile carrying the initials, then the domain set as the
  * wordmark. The ".com" stays coral so the name reads as an address, which is
  * the whole promise — somewhere you go, not something you install.
+ *
+ * `collapse` drops the domain on a phone and keeps the tile. Set on a 390px
+ * screen the full mark is 204px wide — over half the viewport — which pushed
+ * the two header buttons off the right edge of the home page.
  */
 export default function Wordmark({
   tone = "bright",
   domain = true,
+  collapse = false,
 }: {
   tone?: "bright" | "ink";
   domain?: boolean;
+  collapse?: boolean;
 }) {
   return (
     <span className="inline-flex items-center gap-2.5">
@@ -21,8 +27,8 @@ export default function Wordmark({
       {domain ? (
         <span
           className={`font-display text-[1.0625rem] font-extrabold tracking-[-0.025em] ${
-            tone === "ink" ? "text-on-violet" : "text-bright"
-          }`}
+            collapse ? "hidden sm:inline" : ""
+          } ${tone === "ink" ? "text-on-violet" : "text-bright"}`}
         >
           editphotovideo<span className="text-coral">.com</span>
         </span>
