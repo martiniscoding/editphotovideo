@@ -53,7 +53,9 @@ export function ToolPage({
       </header>
 
       <main id="main" className="flex-1">
-        <div className="mx-auto w-full max-w-[1100px] px-5 py-12 sm:px-8 sm:py-16">
+        {/* pb-28 leaves room for the pinned action bar some tools show on a
+              phone, so it never covers the last thing on the page. */}
+        <div className="mx-auto w-full max-w-[1100px] px-5 pb-28 pt-12 sm:px-8 sm:py-16">
           <h1 className="font-display text-[clamp(1.875rem,5vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-bright">
             {title}
           </h1>

@@ -6,7 +6,7 @@
  * street. This module is the other half — a trained model that looks at the
  * photo and decides, per pixel, how much of it is person.
  *
- * The model is MODNet (Apache-2.0, see /credits/). It is a portrait matter:
+ * The model is MODNet (Apache-2.0, see /licences/). It is a portrait matter:
  * it was trained on humans and it knows about humans. A product shot or a dog
  * will produce *something*, and that something is often wrong. The UI says so
  * rather than letting the result imply otherwise.

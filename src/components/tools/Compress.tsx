@@ -344,7 +344,15 @@ export default function Compress() {
               </div>
             </Panel>
 
-            <div className="flex flex-wrap items-center gap-3">
+            {/*
+              Sticky on a phone only. Measured on an iPhone viewport: once a
+              photo was open this row sat past y=1452 against a 664px screen,
+              because the controls sit between the picture and the button --
+              two screens of scrolling to reach the thing you came to press.
+              Nothing overflowed; it was simply out of reach. From `sm` up it
+              behaves exactly as before, where it was never the problem.
+            */}
+            <div className="fixed inset-x-0 bottom-0 z-30 flex flex-wrap items-center gap-3 border-t border-edge bg-night/95 px-5 py-3 backdrop-blur-sm sm:static sm:z-auto sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
               <Button onClick={() => void run()} disabled={running || targetBytes === null}>
                 {running ? "Working…" : result ? "Run again" : "Compress"}
               </Button>
