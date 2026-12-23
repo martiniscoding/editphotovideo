@@ -586,12 +586,16 @@ export default function Background() {
   const ateSubject = stats ? stats.kept < KEPT_TOO_LITTLE : false;
   const ateCentre = stats ? stats.centreErased > CENTRE_ERASED_SUSPECT : false;
 
+  // The h1 is the narrow job, not "remove a background": that head query
+  // belongs to /photo/remove-background/, which mattes real photographs.
+  // Sending both pages after it would have them compete, and the colour keyer
+  // would lose on the photos most people arrive with.
   const lede =
-    "Key out a flat backdrop and keep it transparent, swap it for a colour, or blur it. " +
-    "Runs in your browser; the photo is never uploaded.";
+    "Key out a green screen or an even, flat backdrop by colour, then keep it transparent, " +
+    "swap it or blur it. Instant, with no model to download, and the photo is never uploaded.";
 
   return (
-    <ToolPage title="Remove or replace a background" lede={lede}>
+    <ToolPage title="Key out a green screen or a flat backdrop" lede={lede}>
       {/* What this is, stated before anyone uploads a portrait and concludes
           the site is broken. */}
       <div className="mb-8 grid gap-3">
