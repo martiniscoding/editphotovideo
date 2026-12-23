@@ -6,9 +6,12 @@ export const metadata: Metadata = {
   description:
     "Crop a photo to any shape, hide text with a colour-matched brush, adjust colour and export at full resolution. Free, no sign-up, no watermark, and nothing is uploaded.",
   alternates: { canonical: "/photo/edit/" },
+  // Relative on purpose: metadataBase in the root layout resolves it. An
+  // absolute URL here would be used as-is and silently ignore the base, so
+  // the origin would have to be corrected in every one of these files.
   openGraph: {
     type: "website",
-    url: "https://editphotovideo.com/photo/edit/",
+    url: "/photo/edit/",
     title: "Free Photo Editor — No Sign-Up, No Watermark",
     description:
       "Crop, retouch and export photos in your browser. Nothing is uploaded and nothing is watermarked.",

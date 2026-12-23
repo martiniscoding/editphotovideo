@@ -15,9 +15,12 @@ export const metadata: Metadata = {
   description:
     "Key out a green screen or a flat, even backdrop by colour, then keep it transparent, swap it or blur it. Instant, no model to download, nothing uploaded.",
   alternates: { canonical: "/photo/background/" },
+  // Relative on purpose: metadataBase in the root layout resolves it. An
+  // absolute URL here would be used as-is and silently ignore the base, so
+  // the origin would have to be corrected in every one of these files.
   openGraph: {
     type: "website",
-    url: "https://editphotovideo.com/photo/background/",
+    url: "/photo/background/",
     title: "Green Screen & Flat Backdrop Remover — Free, No Upload",
     description:
       "Key out a green screen or an even backdrop by colour, then keep it transparent, swap it or blur it. Runs in your browser; nothing is uploaded.",

@@ -8,9 +8,12 @@ export const metadata: Metadata = {
   description:
     "Remove the background from a photo of a person, free and unlimited at full resolution. No account, no watermark, and the photo never leaves your device.",
   alternates: { canonical: "/photo/remove-background/" },
+  // Relative on purpose: metadataBase in the root layout resolves it. An
+  // absolute URL here would be used as-is and silently ignore the base, so
+  // the origin would have to be corrected in every one of these files.
   openGraph: {
     type: "website",
-    url: "https://editphotovideo.com/photo/remove-background/",
+    url: "/photo/remove-background/",
     title: "Remove the Background from a Photo — Free, No Upload",
     description:
       "A portrait matting model that runs in your browser. Transparent PNG at full resolution, unlimited, with a brush to fix the edges by hand.",

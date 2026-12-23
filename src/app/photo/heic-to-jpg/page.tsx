@@ -8,9 +8,12 @@ export const metadata: Metadata = {
   description:
     "Convert HEIC to JPG or PNG in your browser. Drop iPhone photos, get JPGs back. No upload, no sign-up, no watermark and no limit on how many.",
   alternates: { canonical: "/photo/heic-to-jpg/" },
+  // Relative on purpose: metadataBase in the root layout resolves it. An
+  // absolute URL here would be used as-is and silently ignore the base, so
+  // the origin would have to be corrected in every one of these files.
   openGraph: {
     type: "website",
-    url: "https://editphotovideo.com/photo/heic-to-jpg/",
+    url: "/photo/heic-to-jpg/",
     title: "Convert HEIC to JPG — Free, No Upload, No Sign-Up",
     description:
       "Turn the HEIC photos an iPhone saves into ordinary JPGs. The conversion runs on your device; the photos are never uploaded.",

@@ -10,9 +10,12 @@ export const metadata: Metadata = {
   title: "Add a Watermark to Photos — Batch, Tiled, Text or Logo",
   description,
   alternates: { canonical: "/photo/watermark/" },
+  // Relative on purpose: metadataBase in the root layout resolves it. An
+  // absolute URL here would be used as-is and silently ignore the base, so
+  // the origin would have to be corrected in every one of these files.
   openGraph: {
     type: "website",
-    url: "https://editphotovideo.com/photo/watermark/",
+    url: "/photo/watermark/",
     title: "Watermark Photos in Batch — Free, No Upload",
     description:
       "Stamp your name or logo on a hundred photos at once, tiled across the frame or tucked in a corner. Runs on your device; the photos are never uploaded.",

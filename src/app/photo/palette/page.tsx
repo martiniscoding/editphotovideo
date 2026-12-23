@@ -8,9 +8,12 @@ export const metadata: Metadata = {
   description:
     "Point at any pixel to read its HEX, RGB, HSL and CMYK code, and pull the photo's dominant palette out as CSS variables, JSON or a PNG strip. Free, no sign-up, nothing uploaded.",
   alternates: { canonical: "/photo/palette/" },
+  // Relative on purpose: metadataBase in the root layout resolves it. An
+  // absolute URL here would be used as-is and silently ignore the base, so
+  // the origin would have to be corrected in every one of these files.
   openGraph: {
     type: "website",
-    url: "https://editphotovideo.com/photo/palette/",
+    url: "/photo/palette/",
     title: "Colour Picker From Image — Hex Codes and Palettes",
     description:
       "Read the exact colour of any pixel and extract a photo's palette in your browser. Nothing is uploaded.",

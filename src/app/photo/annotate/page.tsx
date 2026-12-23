@@ -8,9 +8,12 @@ export const metadata: Metadata = {
   description:
     "Draw arrows, boxes and numbered steps on a screenshot, then download it. Free, no sign-up, and the image is never uploaded off your device.",
   alternates: { canonical: "/photo/annotate/" },
+  // Relative on purpose: metadataBase in the root layout resolves it. An
+  // absolute URL here would be used as-is and silently ignore the base, so
+  // the origin would have to be corrected in every one of these files.
   openGraph: {
     type: "website",
-    url: "https://editphotovideo.com/photo/annotate/",
+    url: "/photo/annotate/",
     title: "Annotate a Screenshot — Arrows and Numbered Steps, Free",
     description:
       "Mark up a screenshot with arrows, boxes and auto-numbered steps. Runs on your device; the image is never uploaded.",

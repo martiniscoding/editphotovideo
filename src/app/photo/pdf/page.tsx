@@ -8,9 +8,12 @@ export const metadata: Metadata = {
   description:
     "Turn photos and scans into one PDF in your browser. Set the page order, page size, margin and a size limit. Free, no sign-up, no watermark, nothing uploaded.",
   alternates: { canonical: "/photo/pdf/" },
+  // Relative on purpose: metadataBase in the root layout resolves it. An
+  // absolute URL here would be used as-is and silently ignore the base, so
+  // the origin would have to be corrected in every one of these files.
   openGraph: {
     type: "website",
-    url: "https://editphotovideo.com/photo/pdf/",
+    url: "/photo/pdf/",
     title: "Photos to PDF — Free, No Sign-Up, No Watermark",
     description:
       "Combine images into a single PDF, in order, at the page size you need. Nothing is uploaded.",
