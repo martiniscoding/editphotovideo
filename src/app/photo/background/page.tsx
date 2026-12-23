@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Background from "../../../components/tools/Background";
+import ToolGuides from "../../../components/tools/ToolGuides";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
@@ -25,5 +26,10 @@ export const metadata: Metadata = {
 };
 
 export default function BackgroundToolPage() {
-  return <Background />;
+  return (
+    <>
+      <Background />
+      <ToolGuides path="/photo/background/" />
+    </>
+  );
 }

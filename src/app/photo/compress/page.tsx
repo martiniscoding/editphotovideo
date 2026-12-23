@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Compress from "../../../components/tools/Compress";
+import ToolGuides from "../../../components/tools/ToolGuides";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
@@ -18,5 +19,10 @@ export const metadata: Metadata = {
 };
 
 export default function CompressPage() {
-  return <Compress />;
+  return (
+    <>
+      <Compress />
+      <ToolGuides path="/photo/compress/" />
+    </>
+  );
 }

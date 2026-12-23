@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Watermark from "../../../components/tools/Watermark";
+import ToolGuides from "../../../components/tools/ToolGuides";
 
 const description =
   "Add a text or logo watermark to one photo or a whole batch — tiled or in a corner — and download a ZIP. Free, no sign-up, nothing uploaded.";
@@ -20,5 +21,10 @@ export const metadata: Metadata = {
 };
 
 export default function WatermarkPage() {
-  return <Watermark />;
+  return (
+    <>
+      <Watermark />
+      <ToolGuides path="/photo/watermark/" />
+    </>
+  );
 }

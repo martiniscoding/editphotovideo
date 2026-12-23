@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Filters from "../../../components/tools/Filters";
+import ToolGuides from "../../../components/tools/ToolGuides";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
@@ -18,5 +19,10 @@ export const metadata: Metadata = {
 };
 
 export default function FiltersPage() {
-  return <Filters />;
+  return (
+    <>
+      <Filters />
+      <ToolGuides path="/photo/filters/" />
+    </>
+  );
 }

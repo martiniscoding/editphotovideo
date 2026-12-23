@@ -1,5 +1,6 @@
 import type { Metadata as NextMetadata } from "next";
 import MetadataTool from "../../../components/tools/Metadata";
+import ToolGuides from "../../../components/tools/ToolGuides";
 
 export const metadata: NextMetadata = {
   // The root layout appends " | EPV" via its title template.
@@ -18,5 +19,10 @@ export const metadata: NextMetadata = {
 };
 
 export default function PhotoMetadataPage() {
-  return <MetadataTool />;
+  return (
+    <>
+      <MetadataTool />
+      <ToolGuides path="/photo/metadata/" />
+    </>
+  );
 }

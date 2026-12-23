@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Enhance from "../../../components/tools/Enhance";
+import ToolGuides from "../../../components/tools/ToolGuides";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
@@ -18,5 +19,10 @@ export const metadata: Metadata = {
 };
 
 export default function EnhancePage() {
-  return <Enhance />;
+  return (
+    <>
+      <Enhance />
+      <ToolGuides path="/photo/enhance/" />
+    </>
+  );
 }

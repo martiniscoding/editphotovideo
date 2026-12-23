@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Crop from "../../../components/tools/Crop";
+import ToolGuides from "../../../components/tools/ToolGuides";
 
 export const metadata: Metadata = {
   title: "Crop a Photo Online — Free Image Cropper, Any Ratio",
@@ -17,5 +18,10 @@ export const metadata: Metadata = {
 };
 
 export default function CropPage() {
-  return <Crop />;
+  return (
+    <>
+      <Crop />
+      <ToolGuides path="/photo/crop/" />
+    </>
+  );
 }

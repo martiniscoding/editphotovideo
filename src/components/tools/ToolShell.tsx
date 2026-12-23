@@ -53,12 +53,13 @@ export function ToolPage({
       </header>
 
       <main id="main" className="flex-1">
-        {/* Room for the pinned action bar some tools show on a phone, so it
-            never covers the last thing on the page. Sized against the tallest
-            bar we ship, not the common one: the remove-background bar wraps to
-            145px, and at pb-36 the credits line underneath it sat flush
-            against the bar's top edge with nothing to spare. */}
-        <div className="mx-auto w-full max-w-[1100px] px-5 pb-44 pt-12 sm:px-8 sm:py-16">
+        {/* The clearance for the pinned phone action bar is NOT here. It used
+            to be, and that was right until ToolGuides started rendering after
+            </main>: the gap then sat between the tool and the guides, leaving
+            the guides themselves under the bar. It belongs at the true end of
+            the page, so ToolGuides owns it -- every route that renders this
+            shell renders that too. */}
+        <div className="mx-auto w-full max-w-[1100px] px-5 pb-6 pt-12 sm:px-8 sm:py-16">
           <h1 className="font-display text-[clamp(1.875rem,5vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-bright">
             {title}
           </h1>
