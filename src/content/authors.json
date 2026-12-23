@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "epv-team",
+    "name": "The EPV Team",
+    "role": "Editors, EPV",
+    "bio": "EPV is a small team that builds browser-based photo and video tools which never upload your files. We write these guides from the support questions we actually get — the upload form that will not accept a 3 MB photo, the passport application rejected twice, the video editor that stamps its logo on your export.",
+    "avatar": "/blog/authors/epv-team.svg",
+    "expertise": [
+      "Image compression and file-format trade-offs",
+      "Browser imaging APIs: Canvas, WebCodecs, WebGL",
+      "Document and ID photo specifications"
+    ],
+    "social": [
+      {
+        "label": "editphotovideo.com",
+        "url": "https://editphotovideo.com/"
+      }
+    ]
+  }
+]

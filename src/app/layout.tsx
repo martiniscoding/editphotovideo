@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Public_Sans } from "next/font/google";
 import "./globals.css";
+import { SITE } from "../lib/site";
 
 const display = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -13,8 +14,6 @@ const sans = Public_Sans({
   subsets: ["latin"],
   display: "swap",
 });
-
-const SITE = "https://editphotovideo.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -41,7 +40,11 @@ export const metadata: Metadata = {
   creator: "EPV",
   publisher: "EPV",
   category: "technology",
-  alternates: { canonical: "/" },
+  /* No `alternates` here on purpose. Metadata merges field by field, so a
+     canonical set on the root layout is inherited by every page that does not
+     declare its own — which made the 404 artefacts claim to be the homepage,
+     and would silently canonicalise away the next page added without one.
+     Each route sets its own, via lib/metadata.ts for content pages. */
   openGraph: {
     type: "website",
     url: SITE,
@@ -96,6 +99,20 @@ const jsonLd = {
       url: SITE,
       description:
         "EPV builds free, browser-based photo and video editing tools that keep your files on your own device.",
+      /* publisher.logo is recommended on Article, and every BlogPosting on the
+         site references this node rather than restating it. PNG, not the
+         site's SVG icon: Google does not accept SVG for structured-data
+         images, so an SVG here would be silently inert. */
+      logo: {
+        "@type": "ImageObject",
+        "@id": `${SITE}/#logo`,
+        url: `${SITE}/epv-logo.png`,
+        contentUrl: `${SITE}/epv-logo.png`,
+        width: 600,
+        height: 600,
+        caption: "EPV",
+      },
+      image: { "@id": `${SITE}/#logo` },
     },
     {
       "@type": "WebApplication",

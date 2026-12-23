@@ -4,9 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "admin": "node scripts/admin.mjs",
+    "feeds": "node scripts/gen-feeds.mjs",
+    "build": "node scripts/gen-feeds.mjs && next build && node scripts/strip-admin.mjs && node scripts/check-links.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:layout": "node scripts/check-layout.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

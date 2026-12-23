@@ -405,3 +405,131 @@ body {
 
 @keyframes epv-spin { to { transform: rotate(360deg); } }
 .epv-spin { animation: epv-spin 0.9s linear infinite; }
+
+/* ---------------------------------------------------------------------------
+   Article prose (/blog)
+
+   Hand-rolled rather than @tailwindcss/typography: the palette is already
+   defined above and a prose plugin would bring its own greys that do not match
+   the ink scale. Everything here is plain CSS on the elements MDX emits, so an
+   article page ships no component code for its body.
+--------------------------------------------------------------------------- */
+
+.epv-prose {
+  color: var(--color-dim);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.epv-prose > * + * { margin-top: 1.25em; }
+
+.epv-prose h2,
+.epv-prose h3,
+.epv-prose h4 {
+  font-family: var(--font-display);
+  color: var(--color-bright);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  /* scroll-margin keeps a TOC jump clear of the sticky header. */
+  scroll-margin-top: 6rem;
+}
+
+.epv-prose h2 { margin-top: 2.5em; font-size: 1.625rem; font-weight: 700; }
+.epv-prose h3 { margin-top: 2em; font-size: 1.25rem; font-weight: 700; }
+.epv-prose h4 { margin-top: 1.75em; font-size: 1.0625rem; font-weight: 700; }
+
+/* rehype-autolink-headings wraps the heading text in an anchor. It should read
+   as a heading, not as a link, until someone hovers it. */
+.epv-prose h2 > a,
+.epv-prose h3 > a,
+.epv-prose h4 > a {
+  color: inherit;
+  text-decoration: none;
+}
+.epv-prose h2 > a:hover,
+.epv-prose h3 > a:hover,
+.epv-prose h4 > a:hover { color: var(--color-violet); }
+
+.epv-prose a {
+  color: var(--color-violet);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--color-violet) 40%, transparent);
+}
+.epv-prose a:hover { text-decoration-color: currentColor; }
+
+.epv-prose strong { color: var(--color-bright); font-weight: 650; }
+
+.epv-prose ul,
+.epv-prose ol { padding-left: 1.3em; }
+.epv-prose ul { list-style: disc; }
+.epv-prose ol { list-style: decimal; }
+.epv-prose li { margin-top: 0.5em; }
+.epv-prose li::marker { color: var(--color-muted); }
+.epv-prose li > ul,
+.epv-prose li > ol { margin-top: 0.5em; }
+
+.epv-prose blockquote {
+  border-left: 3px solid var(--color-violet);
+  padding: 0.25em 0 0.25em 1.1em;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.epv-prose code {
+  font-size: 0.875em;
+  background: var(--color-slab);
+  border: 1px solid var(--color-edge);
+  border-radius: 5px;
+  padding: 0.12em 0.38em;
+  color: var(--color-bright);
+}
+
+.epv-prose pre {
+  background: var(--color-slab);
+  border: 1px solid var(--color-edge);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.epv-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+
+.epv-prose img {
+  border-radius: 16px;
+  border: 1px solid var(--color-edge);
+  /* Width and height attributes come from the markup; this keeps the box
+     responsive without giving up the reserved aspect ratio. */
+  height: auto;
+  max-width: 100%;
+}
+
+.epv-prose hr {
+  border: 0;
+  border-top: 1px solid var(--color-edge);
+  margin-top: 2.5em;
+}
+
+.epv-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  display: block;
+  overflow-x: auto;
+}
+.epv-prose th,
+.epv-prose td {
+  border: 1px solid var(--color-edge);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+.epv-prose th {
+  background: var(--color-slab);
+  color: var(--color-bright);
+  font-weight: 650;
+}
+
+.epv-prose :focus-visible { outline-offset: 2px; }

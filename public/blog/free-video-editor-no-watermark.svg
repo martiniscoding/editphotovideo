@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="0" y="0" width="1200" height="630" fill="none" stroke="#e6e1ee" stroke-width="2"/>
+  <g>
+  <rect x="760" y="150" width="340" height="190" rx="16" fill="#16101c"/>
+  <polygon points="905,210 960,245 905,280" fill="#ffffff"/>
+  <rect x="760" y="360" width="340" height="18" rx="9" fill="#efecf4"/>
+  <rect x="760" y="360" width="150" height="18" rx="9" fill="#1f8a5b"/>
+  <rect x="760" y="396" width="90" height="36" rx="8" fill="#ece9fc"/>
+  <rect x="862" y="396" width="140" height="36" rx="8" fill="#fcebe3"/>
+  </g>
+  <rect x="0" y="606" width="1200" height="24" fill="#16101c"/>
+  <text x="72" y="118" font-family="Verdana,DejaVu Sans,sans-serif" font-size="24" font-weight="700" letter-spacing="2" fill="#1f8a5b">VIDEO GUIDE</text>
+  <text x="72" y="226" font-family="Verdana,DejaVu Sans,sans-serif" font-size="58" font-weight="700" fill="#16101c">A free video editor</text>
+  <text x="72" y="300" font-family="Verdana,DejaVu Sans,sans-serif" font-size="58" font-weight="700" fill="#16101c">with no watermark</text>
+  <text x="72" y="540" font-family="Verdana,DejaVu Sans,sans-serif" font-size="24" fill="#655c74">editphotovideo.com — free, no sign-up, nothing uploaded</text>
+</svg>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Wordmark from "./Wordmark";
+import { getCategories } from "../lib/content";
 
 const EDITORS = [
   { href: "/photo", label: "Photo editor", route: true },
@@ -15,11 +16,17 @@ const PROMISE = [
   "Nothing uploaded to a server",
 ];
 
+/* Footer is a Server Component and is rendered by the landing page, both tool
+   hubs and the blog shell, which makes it the one place a link reaches every
+   page on the site. The guides column is what stops /blog/ being an island
+   that only the sitemap knows about. */
 export default function Footer() {
+  const categories = getCategories();
+
   return (
     <footer className="border-t border-edge">
       <div className="mx-auto w-full max-w-[1280px] px-5 py-14 sm:px-8 sm:py-16">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
             <Wordmark />
             <p className="mt-5 max-w-[34ch] text-[0.9375rem] leading-[1.65] text-muted">
@@ -46,6 +53,34 @@ export default function Footer() {
                   )}
                 </li>
               ))}
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="footer-guides">
+            <h2 id="footer-guides" className="font-display text-[0.9375rem] font-bold text-bright">
+              Guides
+            </h2>
+            <ul className="mt-4 space-y-3 text-[0.9375rem] text-muted">
+              <li>
+                <Link href="/blog/" className="transition-colors hover:text-bright">
+                  All guides
+                </Link>
+              </li>
+              {categories.map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    href={`/blog/category/${c.slug}/`}
+                    className="transition-colors hover:text-bright"
+                  >
+                    {c.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/blog/archive/" className="transition-colors hover:text-bright">
+                  Archive
+                </Link>
+              </li>
             </ul>
           </nav>
 

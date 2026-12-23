@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored third-party assets served as-is (onnxruntime WASM glue).
+    // Not our source, and not something we can fix warnings in.
+    "public/**",
   ]),
 ]);
 

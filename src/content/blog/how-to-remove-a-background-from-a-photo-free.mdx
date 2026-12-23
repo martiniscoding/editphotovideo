@@ -1,0 +1,132 @@
+---
+title: "How to Remove a Background From a Photo, Free and Without Uploading It"
+slug: how-to-remove-a-background-from-a-photo-free
+description: "Cut a subject out of a photo and export a clean transparent PNG — what automatic matting gets right, where it fails, and how to fix the edges."
+date: 2026-11-21
+author: epv-team
+category: Photo guides
+tags: [background removal, transparency, png, cutout, remove.bg alternative]
+cover:
+  path: /blog/remove-background-free.svg
+  alt: "A portrait on the left and the same subject cut out onto a transparent checkerboard on the right"
+  width: 1200
+  height: 630
+draft: false
+featured: false
+relatedTools:
+  - /photo/remove-background/
+  - /photo/background/
+  - /photo/passport/
+faq:
+  - q: "What happened to remove.bg?"
+    a: "remove.bg shut down on 1 December 2026. The domain now redirects to Canva's background remover, and Canva's help centre confirms the functionality migrated there on that date. Canva's version requires a paid Canva plan, so check their current plan terms before you rely on it, and see the options below."
+  - q: "Is removing a background really free, with no watermark?"
+    a: "On EPV, yes — the matting model runs in your browser, so there is no per-image server cost to recoup and nothing to gate behind a sign-up. Many other free tools do the cutout free and then charge for the full-resolution download, which is the step you actually need."
+  - q: "Why does the cutout look wrong around hair?"
+    a: "Hair is a matting problem rather than a segmentation problem: individual strands are partly transparent, so each edge pixel is a blend of hair and background. A model that outputs a hard yes-or-no mask cannot represent that, and you get either a halo of old background or a chopped-off fringe."
+  - q: "What format should I save a cutout in?"
+    a: "PNG, or WebP if whatever you are sending it to accepts it. JPEG has no alpha channel at all, so saving a cutout as JPEG silently fills the transparent area with black or white."
+  - q: "Can I remove the background from several photos at once?"
+    a: "Run them one at a time if edge quality matters. Batch tools apply the same threshold to every image, and the one photo in the set with a low-contrast background is the one that comes out wrong."
+---
+
+Background removal went from a twenty-minute job with the pen tool to a one-second automatic operation in about five years. The automatic version is genuinely good — and it fails in specific, predictable ways that are worth knowing before you send the result to a print shop or a passport office.
+
+## What happened to remove.bg
+
+If you are here because the tool you used to use has stopped working: remove.bg shut down on 1 December 2026. The domain now issues a redirect to Canva's background remover, and Canva's help centre states that remove.bg's background removal functionality migrated to Canva on that date.
+
+That matters practically, because the replacement is not a like-for-like swap. Canva's background remover requires a paid Canva plan — check their current plan terms, which change — whereas remove.bg had a free tier that let you preview at full size and download at a reduced resolution. If you were using the free tier for occasional one-off cutouts, there is no free path through the redirect.
+
+The options worth knowing about:
+
+- **Canva**, via the redirect, if you already pay for it and are working inside Canva anyway.
+- **GIMP or Photoshop**, if you want manual control and already have them installed. Slower, and better on the hard cases.
+- **[EPV's background remover](/photo/remove-background/)**, which runs the matting model in your browser: free, unlimited, full resolution, no account, and your photo is not sent anywhere.
+
+No tool in that list is right for every photo. The rest of this guide is about which cases are easy, which are not, and how to tell before you commit.
+
+## What the tool is actually doing
+
+A background remover runs a segmentation model over the image. The model has been trained on a large number of photographs in which a human has marked which pixels are subject and which are background, and it predicts the same thing for yours. The output is a mask: a greyscale image the same size as the photo, where white means "keep" and black means "drop".
+
+There is a second, older technique worth knowing about, because it is better than the model on a specific class of photo: **keying**. Instead of asking a model what the subject is, keying picks a background colour and removes every pixel close to it. On a green screen, a plain studio backdrop or a product shot on white, keying is faster, sharper and entirely predictable — which is why EPV keeps it as a separate [green screen and backdrop remover](/photo/background/) rather than folding it into the automatic tool. If your subject is on a green screen or a plain white background, keying by colour is faster, gives a sharper edge, and needs no model download at all. On an ordinary photo of a person in a room, keying is useless and the model is the only option.
+
+The model's mask is then used as the alpha channel of the output, which is why the result has to be saved as a format with transparency — [PNG or WebP](/photo/convert/), not JPEG.
+
+Two things follow from this, and they explain almost every disappointing result:
+
+**The model has an opinion about what the subject is.** It was trained mostly on people, pets and products centred in the frame. Give it a photo with two people where you only want one, or a subject that is small and off to one side, and it will make a reasonable guess that is not your guess.
+
+**A mask is a per-pixel decision, and some pixels are genuinely both.** A strand of hair thinner than one pixel does not cover that pixel; it tints it. The correct alpha value is somewhere in the middle. Models that output hard masks cannot say "60% hair", so they say either 0% or 100%, and you get a halo or a haircut.
+
+## The workflow
+
+1. **Start from the largest version of the photo you have.** The mask is computed at the model's input resolution and then scaled up to yours. Starting from a 400 px copy and enlarging afterwards gives you a soft mask stretched over a soft photo.
+2. **Open it in the [background remover](/photo/remove-background/)** and let the automatic pass run. The first run downloads the model; after that it is cached and takes a second or two.
+3. **Look at the edges before anything else.** Zoom in on the hairline, on any gap between an arm and a torso, and on anything semi-transparent — glasses, a glass, a plastic bag.
+4. **Repair with the brush.** Add back what was wrongly removed, erase what was wrongly kept. Most photos need ten or fifteen seconds of this.
+5. **Export as PNG.** If the result is going onto a known solid background — a white product page, a blue ID photo backdrop — flatten it onto that colour instead and export JPEG, which will be much smaller.
+
+## Where automatic removal fails, and what to do
+
+**Hair and fur.** The classic case. If the background behind the hair is a plain, light colour and the hair is dark, results are usually good. If the background is busy or similar in tone to the hair, expect trouble. The practical fix is to shoot or choose a photo with contrast between subject and background — more effective than any amount of post-hoc correction.
+
+**Low contrast at the edge.** A grey jumper against a grey wall gives the model nothing to find. It will put the boundary somewhere plausible and it will wobble. Brush this one by hand; there is no clever setting that recovers information the photo does not contain.
+
+**Thin structures.** Chair legs, bicycle spokes, the handle of a mug, earrings. These are often dropped entirely because they occupy too few pixels for the model to commit to. Zoom in and paint them back.
+
+**Transparency.** Sunglasses, bottles, veils, net curtains. A segmentation mask is binary at heart and real transparency is not, so you will get either a solid lens or a missing one. For product photography this is the case where a manual selection still wins.
+
+**Shadows.** People are often surprised that the shadow goes. It usually should — a shadow cast on the old background makes no sense on the new one — but a contact shadow where a product meets a surface is what makes the product look like it is sitting on something rather than floating. If you need it, composite it back by hand or keep a thin strip of the original underneath.
+
+## Getting the edges right
+
+Three adjustments do most of the work:
+
+**Feather.** One pixel of softening on the mask edge removes the "cut out with scissors" look. More than two or three pixels and the subject starts to look like it is behind frosted glass.
+
+**Contract.** Pulling the mask inward by a pixel is the standard fix for a halo of old background clinging to the edge. It is a blunt instrument — it eats a pixel of your subject everywhere, including where there was no halo — but on a light background with a dark subject it is almost always an improvement.
+
+**Decontaminate.** Edge pixels keep a tint of the background they came from. A subject cut from a green lawn carries a faint green rim onto a white page. Pulling that colour out of the boundary pixels is the single most effective edge adjustment, and the one most often missing from quick online tools.
+
+## Checking the result
+
+Put the cutout on a background that is the *opposite* tone of the original. If the photo was shot on white, preview the cutout on black. Every halo, every missed pixel, every soft edge becomes obvious immediately. On a matching background they are invisible until someone else looks at it on their screen.
+
+Then check it at 100%, not fitted to the window. A cutout that looks perfect at thumbnail size routinely has a ragged two-pixel fringe that shows up the moment it is printed.
+
+## What to do with the cutout
+
+- **ID and passport photos.** Removing the background and replacing it with the plain white or light grey the authority specifies is one of the most common reasons to do this at all. The [passport photo tool](/photo/passport/) handles the backdrop, the head sizing and the print sheet together, which is less error-prone than doing them in three places.
+- **Product listings.** Most marketplaces want pure white. Export the cutout, flatten onto `#FFFFFF`, and save as JPEG — the file will be a fraction of the PNG's size and no one can tell the difference on a white page.
+- **Collages and composites.** Transparent PNGs drop straight into the [collage maker](/photo/collage/), which is the quickest way to put several cut-out subjects onto one sheet.
+- **Presentations and documents.** A cutout with a real alpha channel sits on any slide background. A JPEG with a white box around it does not, and everyone can see it.
+
+## A claim you can check in ten seconds
+
+Background removal gets applied to photographs of people — frequently children — and usually by services that require you to upload the photo before they will do anything. That upload is a copy on someone else's disk, under a policy you did not read, for a period you were not told.
+
+Every tool in this space says your files are safe. None of those claims are worth much, including ours, because you cannot check any of them from the outside. So here is the version you can falsify instead of the version you have to believe:
+
+1. Open your browser's developer tools and go to the **Network** tab.
+2. Load the tool and let it finish.
+3. Clear the list, then drop a photo in and edit it.
+
+Your photo generates no requests. Nothing is uploaded, and nothing goes to a third-party host at all — every request the page makes is for its own code, served from this domain.
+
+**One honest caveat, because it is the thing a sceptic will spot.** A matting model is a file of learned weights, and that file has to reach your machine before it can do anything. On a model-based remover the Network tab will therefore *not* be empty the first time.
+
+Here is exactly what you will see. Nothing downloads until you click, and the button tells you the size before you commit to it. It reads:
+
+> Download the model (26.46 MB) and remove the background
+
+The weights are served from this domain — self-hosted, not pulled from a third-party model host — and cached per device, so a repeat visit fetches about 24.7 KB instead. A lighter, faster model is offered as well, at its own stated size. The model is MODNet, under the Apache 2.0 licence.
+
+Putting the number on the button, before the click, is the opposite of how large downloads are usually handled, and that is deliberate. A tool that only keys a flat colour — like the [green screen and backdrop remover](/photo/background/) — has no model and fetches nothing beyond the page itself.
+
+That download is worth understanding rather than glossing over, because it is the whole architectural difference. The model travels to your photo. The alternative, which is what every upload-first service does, is that your photo travels to the model — onto hardware you do not control, where a copy of your face now sits. One of those directions is reversible and the other is not.
+
+Everything after that download happens on your own CPU and GPU. Turn your connection off once the page has loaded and the tool keeps working, which is the shortest proof of the point.
+
+The tools are free, unwatermarked and need no account, and that is the whole product rather than a trial of it.

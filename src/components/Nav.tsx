@@ -31,13 +31,18 @@ export default function Nav() {
         lifted ? "border-edge bg-night/90 backdrop-blur-md" : "border-transparent bg-night"
       }`}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center gap-6 px-5 sm:h-[72px] sm:px-8">
+      {/* Gaps tighten between md and lg. The link row appears at md, and at
+          768px the wordmark, five links and two CTA pills do not fit at the
+          full spacing — the header overflowed by 31px even before Guides was
+          added, and by 111px after. Both gaps relax again at lg, where there
+          is room. */}
+      <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center gap-3 px-5 sm:h-[72px] sm:px-8 lg:gap-6">
         <Link href="/" aria-label="editphotovideo.com home" className="shrink-0">
           <Wordmark collapse />
         </Link>
 
         <nav aria-label="Main" className="mx-auto hidden md:block">
-          <ul className="flex items-center gap-8 text-[0.9375rem]">
+          <ul className="flex items-center gap-4 text-[0.875rem] lg:gap-8 lg:text-[0.9375rem]">
             {LINKS.map(({ href, label, route }) => (
               <li key={href}>
                 {route ? (
@@ -60,13 +65,13 @@ export default function Nav() {
         <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
           <Link
             href="/video/edit/"
-            className="rounded-full bg-slab px-4 py-2.5 text-[0.9375rem] font-semibold text-bright ring-1 ring-edge transition-colors hover:bg-slab-2 sm:px-5"
+            className="rounded-full bg-slab px-4 py-2.5 text-[0.9375rem] font-semibold text-bright ring-1 ring-edge transition-colors hover:bg-slab-2 sm:px-5 md:px-4 lg:px-5"
           >
             Edit video
           </Link>
           <Link
             href="/photo"
-            className="rounded-full bg-bright px-4 py-2.5 text-[0.9375rem] font-semibold text-night transition-transform hover:scale-[1.03] sm:px-5"
+            className="rounded-full bg-bright px-4 py-2.5 text-[0.9375rem] font-semibold text-night transition-transform hover:scale-[1.03] sm:px-5 md:px-4 lg:px-5"
           >
             Edit photos
           </Link>

@@ -7,9 +7,14 @@ import FreeSection from "../components/FreeSection";
 import Faq from "../components/Faq";
 import CtaBand from "../components/CtaBand";
 import Footer from "../components/Footer";
+import LatestGuides from "../components/blog/LatestGuides";
 import { FAQ } from "../components/faqData";
+import { SITE } from "../lib/site";
 
 export const metadata: Metadata = {
+  // Set here rather than in the root layout: Next merges `alternates` field by
+  // field, so a canonical on the layout is inherited by every page that does
+  // not set its own, quietly telling Google that each of them is the homepage.
   alternates: { canonical: "/" },
 };
 
@@ -17,7 +22,7 @@ export const metadata: Metadata = {
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": "https://editphotovideo.com/#faq",
+  "@id": `${SITE}/#faq`,
   mainEntity: FAQ.map(({ q, a }) => ({
     "@type": "Question",
     name: q,
@@ -34,6 +39,7 @@ export default function Home() {
         <Capabilities />
         <HowItWorks />
         <FreeSection />
+        <LatestGuides />
         <Faq />
         <CtaBand />
       </main>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/video/" },
   openGraph: {
     type: "website",
-    url: "https://editphotovideo.com/video/",
+    url: "/video/",
     title: "Free Video Editing Tools — No Sign-Up, No Watermark",
     description:
       "Crop, trim, join, caption and export video in your browser. Nothing is uploaded.",

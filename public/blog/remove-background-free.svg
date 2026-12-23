@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="0" y="0" width="1200" height="630" fill="none" stroke="#e6e1ee" stroke-width="2"/>
+  <g>
+  <rect x="760" y="140" width="150" height="250" rx="14" fill="#ece9fc" stroke="#5a46d6" stroke-width="2"/>
+  <circle cx="835" cy="215" r="34" fill="#5a46d6"/>
+  <path d="M785 350 q50 -70 100 0 z" fill="#5a46d6"/>
+  <rect x="950" y="140" width="150" height="250" rx="14" fill="none" stroke="#5a46d6" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="1025" cy="215" r="34" fill="#16101c"/>
+  <path d="M975 350 q50 -70 100 0 z" fill="#16101c"/>
+  </g>
+  <rect x="0" y="606" width="1200" height="24" fill="#16101c"/>
+  <text x="72" y="118" font-family="Verdana,DejaVu Sans,sans-serif" font-size="24" font-weight="700" letter-spacing="2" fill="#5a46d6">PHOTO GUIDE</text>
+  <text x="72" y="226" font-family="Verdana,DejaVu Sans,sans-serif" font-size="58" font-weight="700" fill="#16101c">Remove a background</text>
+  <text x="72" y="300" font-family="Verdana,DejaVu Sans,sans-serif" font-size="58" font-weight="700" fill="#16101c">from a photo, free</text>
+  <text x="72" y="540" font-family="Verdana,DejaVu Sans,sans-serif" font-size="24" fill="#655c74">editphotovideo.com — free, no sign-up, nothing uploaded</text>
+</svg>

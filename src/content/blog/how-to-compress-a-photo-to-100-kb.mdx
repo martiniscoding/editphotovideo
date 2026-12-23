@@ -1,0 +1,116 @@
+---
+title: "How to Compress a Photo to 100 KB (or 20 KB, or 1 MB)"
+slug: how-to-compress-a-photo-to-100-kb
+description: "A practical guide to hitting an exact photo file size for an upload form — what actually controls the number, and what to give up first."
+date: 2026-11-04
+updated: 2026-12-18
+author: epv-team
+category: Photo guides
+tags: [compression, jpeg, file size, upload forms]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: false
+featured: true
+relatedTools:
+  - /photo/compress/
+  - /photo/convert/
+  - /photo/upscale/
+howTo:
+  name: "Compress a photo to a target file size"
+  steps:
+    - name: "Open the compressor"
+      text: "Open the EPV photo compressor and drop in the photo. Nothing is uploaded — the file is decoded in your browser."
+    - name: "Enter the size the form demands"
+      text: "Type the exact limit, such as 100 KB. Read it off the error message rather than guessing."
+    - name: "Let it search for the quality setting"
+      text: "The tool encodes repeatedly, halving in on the highest JPEG quality that still lands under your limit."
+    - name: "Reduce the pixel dimensions if quality alone is not enough"
+      text: "If the result looks blotchy, cut the long edge to 1600 px or 1200 px and compress again. Fewer pixels at good quality beats more pixels at bad quality."
+    - name: "Check it at full size before you submit"
+      text: "Zoom to 100% and look at faces, text and flat areas like sky. Those are where compression damage shows first."
+faq:
+  - q: "Why does my 100 KB photo get rejected when the form says 100 KB?"
+    a: "Some forms measure in kibibytes (1 KB = 1024 bytes) and some in kilobytes (1 KB = 1000 bytes), and a few count the base64-encoded size, which is about a third larger than the file. Aim for 10–15% under the stated limit and the ambiguity stops mattering."
+  - q: "Does compressing a photo twice make it worse?"
+    a: "Yes. JPEG is lossy and the damage accumulates, so each save discards a little more. Always compress from the original file rather than from a copy you compressed last week."
+  - q: "Should I use WebP instead of JPEG to hit a small size?"
+    a: "WebP is roughly 25–30% smaller than JPEG at matched quality, so it is the better format when you control what reads the file. For an upload form, use whatever the form accepts — a rejected WebP at 60 KB is worth less than an accepted JPEG at 95 KB."
+  - q: "Can I compress a photo without losing any quality at all?"
+    a: "Only a little. Lossless optimisation — stripping metadata, re-packing the entropy coding — typically saves 5–15%. Getting a 4 MB photo to 100 KB is a 97% reduction, and that can only come from discarding detail."
+---
+
+Somewhere between the photo your phone takes and the form that wants it, there is a number. The phone makes a 4 MB file. The form says 100 KB. Nothing in between explains how to get from one to the other, and the form's error message is usually some variant of "file too large" with no advice attached.
+
+This guide is about getting to that number deliberately, rather than by exporting at random quality settings until something sticks.
+
+## What actually controls a photo's file size
+
+Three things, in roughly this order of leverage:
+
+**Pixel dimensions.** A JPEG's size scales with pixel count. A 4000 × 3000 photo has four times the pixels of a 2000 × 1500 one, and roughly four times the data to encode. This is the biggest lever and the one people reach for last, because it feels like throwing something away.
+
+**Quality setting.** The JPEG quality slider — 0 to 100 — controls how aggressively the encoder rounds off detail in each 8 × 8 block of the image. The relationship is not linear. Dropping from 95 to 85 typically halves the file and is close to invisible. Dropping from 60 to 50 saves much less and looks noticeably worse.
+
+**Content.** A photo of a clear sky compresses to a fraction of the size of a photo of gravel, at identical dimensions and quality. Fine texture is expensive; flat areas are nearly free. This is why one photo sails under 100 KB and the next one from the same camera refuses to.
+
+Metadata matters too, but less than people expect: EXIF, GPS and a camera thumbnail together usually account for 10–60 KB. Worth stripping — and worth stripping for privacy anyway — but not the answer on its own.
+
+## The method
+
+The naive approach is to guess a quality setting, export, check the size, and guess again. That works, but it takes five or six rounds and usually overshoots — you end up at quality 40 when quality 62 would have fitted.
+
+The better approach is a binary search. Encode at quality 50. If the result is under the target, try 75. If that is still under, try 87. Each attempt halves the remaining range, so eight or nine encodes land on the highest quality that fits, to within one step. That is what the [EPV photo compressor](/photo/compress/) does when you give it a size target: it runs the search in your browser, against the actual file, and shows you the result.
+
+The important part is that it searches for the *highest* quality that fits, not the first setting that happens to work. Those are different numbers, and the gap between them is visible on faces.
+
+### When quality alone is not enough
+
+There is a floor. Below roughly quality 55, JPEG starts producing artefacts that no amount of cleverness hides: blocking in the sky, ringing around high-contrast edges, a mottled look on skin. If the search has driven quality below that floor and the file is still too big, you have run out of road in that dimension.
+
+The fix is to reduce the pixel dimensions and start again. A 2400 px photo at quality 80 looks far better than a 4000 px photo at quality 35, and will often be smaller. Halving the long edge cuts the pixel count by four, which usually buys back twenty or thirty quality points.
+
+Some practical dimension targets:
+
+| Use | Long edge | Typical size |
+| --- | --- | --- |
+| Government or job application upload | 1200–1600 px | 80–200 KB |
+| Forum or chat attachment | 1600–2000 px | 200–400 KB |
+| Full-width web hero image | 2000–2400 px | 250–500 KB |
+| Print at 10 × 15 cm | 1800 px | quality matters more than size |
+
+## Hitting a specific number
+
+**100 KB** is the common one, and it is achievable for almost any photograph at 1200–1600 px on the long edge. Expect quality to land somewhere in the 70s for a simple subject and the low 60s for something detailed.
+
+**20 KB** is genuinely tight. It is normally asked for by older government portals that were specified in about 2008 and never revised. You will need to go down to roughly 600–800 px and accept visible softening. If the photo is a document scan rather than a photograph, convert it to PNG or greyscale first — flat scans compress very differently from photographs, and a greyscale PNG of a form often beats a colour JPEG of it.
+
+**1 MB** is comfortable. Most photos reach it at full resolution with quality in the 80s. If a 1 MB limit is causing trouble, check that you are not uploading an unmodified HEIC or a 48-megapixel "Pro" capture; [converting to JPEG](/photo/convert/) alone often solves it.
+
+## Mistakes that cost you quality for nothing
+
+**Screenshotting the photo.** A screenshot of a photo is a new photo at your screen's resolution, re-encoded, usually as a PNG that is larger than what you started with. It solves nothing and loses detail permanently.
+
+**Compressing an already-compressed file.** Every JPEG save discards detail, and the losses stack. If you compressed a photo to 500 KB last month and now need 100 KB, go back to the original and compress once, to 100 KB.
+
+**Using the wrong format for the content.** Photographs belong in JPEG (or WebP, or AVIF). Screenshots, diagrams, logos and anything with flat colour and sharp text belong in PNG — a JPEG of a screenshot is both larger and uglier, because JPEG's whole design assumes smooth gradients and gets confused by hard edges.
+
+**Upscaling to meet a minimum, then compressing to meet a maximum.** Some forms demand both a minimum pixel size and a maximum file size. If you have to [enlarge a small photo](/photo/upscale/), do that first, then compress once. Doing it in the other order wastes the quality you just paid for.
+
+## Checking the result honestly
+
+Look at the compressed file at 100% zoom, not at thumbnail size. Three places show damage first:
+
+- **Faces**, especially around the eyes and the edge of the hairline.
+- **Flat gradients**, particularly sky, where blocking shows up as faint rectangular patches.
+- **Text**, which goes fuzzy and develops a halo before anything else does.
+
+If those look acceptable, the file is fine. If they do not, reduce the dimensions rather than fighting for another two quality points.
+
+## A note on where this happens
+
+Every compressor in this guide's workflow runs in the browser: the photo is decoded, re-encoded and measured on your own machine. You do not have to take that on faith. Open the Network tab in your browser's developer tools, let the page finish loading, clear the list, then drop a photo in and compress it — your photo generates no requests. Nothing is uploaded, and nothing goes to a third-party host. That matters more than it sounds when the file is a scan of your passport or a picture of your child for a school portal. If a compression site requires you to upload the file first, the copy on their server is governed by a policy you did not read.
+
+The [compressor](/photo/compress/) is free, needs no account, and adds no watermark. Give it the number the form asked for and it will find the quality setting that fits.
