@@ -19,7 +19,7 @@ export default function ToolHub() {
       <header className="border-b border-edge bg-night">
         <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center gap-3 px-5 sm:h-[72px] sm:gap-6 sm:px-8">
           <Link href="/" aria-label="editphotovideo.com home" className="shrink-0">
-            <Wordmark />
+            <Wordmark collapse />
           </Link>
           <Link
             href="/photo/edit/"
