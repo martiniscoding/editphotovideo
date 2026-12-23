@@ -439,7 +439,7 @@ export default function Metadata() {
 
         {items.length > 0 && (
           <Panel title="Removing metadata">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 fixed inset-x-0 bottom-0 z-30 border-t border-edge bg-night/95 px-5 py-3 backdrop-blur-sm sm:static sm:z-auto sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
               <label className="flex cursor-pointer items-center gap-2.5 text-[0.9375rem] text-dim">
                 <input
                   type="checkbox"

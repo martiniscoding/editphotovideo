@@ -39,6 +39,7 @@
 
 const ORIGIN = process.env.ORIGIN ?? "http://localhost:3000";
 const WIDTHS = [320, 390];
+const HEIGHT = 640;
 
 /* Routes with an upload, measured twice: empty, then with a photo loaded. */
 const TOOL_ROUTES = [
@@ -95,8 +96,28 @@ function measure() {
       `<${el.tagName.toLowerCase()} class="${String(el.className).slice(0, 48)}">`,
     );
   }
+  // The action the visitor came to press. `tone` already distinguished it from
+  // the quiet "use another photo" sort of button; data-tone just makes that
+  // visible from out here. Disabled counts: a disabled primary button is the
+  // page telling someone what to do next, so it still has to be on screen.
+  const primary = [...document.querySelectorAll('button[data-tone="primary"]')]
+    .filter((b) => b.offsetParent !== null)[0] ?? null;
+  const pr = primary?.getBoundingClientRect();
+
+  // Scrolled to the foot of the page, is anything left underneath the pinned
+  // bar? Checked across <main> AND the guides aside, because the aside is the
+  // last thing on a tool page and the bar floats over whatever is there.
+  const bar = document.querySelector(".fixed.bottom-0");
+  const barTop = bar ? bar.getBoundingClientRect().top : Infinity;
+
   return {
     stylesheets: document.styleSheets.length,
+    primaryLabel: primary ? (primary.innerText || "").trim().slice(0, 40) : null,
+    // Measured against the first screen, with no scrolling done first.
+    primaryOnScreen: primary ? pr.top < window.innerHeight && pr.bottom > 0 : null,
+    primaryTop: primary ? Math.round(pr.top + window.scrollY) : null,
+    barPosition: bar ? getComputedStyle(bar).position : null,
+    barTop,
     // innerWidth, not the requested width: content that cannot shrink widens
     // the layout viewport itself, which is how a 560px canvas took a 390px
     // phone to 620 and shrank the type on every panel of the page.
@@ -117,7 +138,7 @@ for (const width of WIDTHS) {
     const loadable = TOOL_ROUTES.includes(route);
     for (const withPhoto of loadable ? [false, true] : [false]) {
       const context = await browser.newContext({
-        viewport: { width, height: 640 },
+        viewport: { width, height: HEIGHT },
         isMobile: true,
         hasTouch: true,
         deviceScaleFactor: 2,
@@ -144,6 +165,24 @@ for (const width of WIDTHS) {
         const m = await page.evaluate(measure);
         checked++;
 
+        // Second look, from the foot of the page: what the bar covers is only
+        // knowable once there is nothing left to scroll.
+        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+        await page.waitForTimeout(400);
+        const covered = await page.evaluate(() => {
+          const bar = document.querySelector(".fixed.bottom-0");
+          if (!bar) return null;
+          const top = bar.getBoundingClientRect().top;
+          for (const el of document.querySelectorAll("main *, aside *")) {
+            if (bar.contains(el) || el.children.length) continue;
+            const r = el.getBoundingClientRect();
+            if (r.height > 3 && (el.innerText || "").trim() && r.bottom > top + 0.5) {
+              return (el.innerText || "").trim().slice(0, 40);
+            }
+          }
+          return null;
+        });
+
         if (m.stylesheets === 0) {
           failures.push(`${where}: no stylesheet loaded, so nothing here is a real measurement`);
         } else if (m.overflow !== 0) {
@@ -154,6 +193,13 @@ for (const width of WIDTHS) {
           );
         } else if (errors.length) {
           failures.push(`${where}: ${errors[0]}`);
+        } else if (withPhoto && m.primaryLabel && !m.primaryOnScreen) {
+          failures.push(
+            `${where}: "${m.primaryLabel}" is at y=${m.primaryTop} on a ${HEIGHT}px screen -- ` +
+              `the action the visitor came for is off the first screen`,
+          );
+        } else if (covered) {
+          failures.push(`${where}: the pinned bar covers "${covered}" at the foot of the page`);
         }
       } catch (e) {
         failures.push(`${where}: ${e.message.split("\n")[0]}`);

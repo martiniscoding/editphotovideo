@@ -733,9 +733,11 @@ export default function Collage() {
                   </Warn>
                 </div>
               )}
-              <Button onClick={save} disabled={busy || lossyAlpha}>
-                {busy ? "Drawing…" : "Download the collage"}
-              </Button>
+              <div className="flex flex-wrap items-center gap-3 fixed inset-x-0 bottom-0 z-30 border-t border-edge bg-night/95 px-5 py-3 backdrop-blur-sm sm:static sm:z-auto sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
+                <Button onClick={save} disabled={busy || lossyAlpha}>
+                  {busy ? "Drawing…" : "Download the collage"}
+                </Button>
+              </div>
               <div className="mt-4 space-y-3">
                 {error && <Warn>{error}</Warn>}
                 {result && (

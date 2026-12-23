@@ -269,6 +269,12 @@ export function Button({
       type={type}
       onClick={onClick}
       disabled={disabled}
+      /* Exposed so scripts/check-layout.mjs can find the action a visitor
+         came to press. The distinction already existed in `tone`; it was
+         just invisible from outside, which meant the one property that
+         matters most on a phone -- can you reach the button -- could
+         regress without any check noticing. */
+      data-tone={tone}
       className={`rounded-full px-5 py-2.5 text-[0.9375rem] font-bold transition-transform disabled:cursor-not-allowed disabled:opacity-40 enabled:hover:scale-[1.03] ${
         tone === "primary"
           ? "bg-coral text-on-coral"
