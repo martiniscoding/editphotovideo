@@ -61,7 +61,17 @@ const MAX_EDGE = 1024;
 const CACHE_NAME = "epv-models-v1";
 /** The wasm runtime, cached by hand for the same reason the weights are: so the
     second visit costs nothing even if the host forgets a Cache-Control header. */
-const WASM_URL = "/ort/ort-wasm-simd-threaded.wasm";
+/* Model and runtime paths carry a version, so a far-future `immutable`
+   cache header is safe on them: the URL changes when the bytes do, and a
+   browser that cached the old one is never asked to revalidate the new.
+   Without that, `immutable` would mean a model fix could never reach anyone
+   who had already visited.
+
+   The directory for each model is the first 8 hex of its sha256; the
+   runtime's is the onnxruntime-web package version. REPLACING EITHER FILE
+   MEANS CHANGING ITS DIRECTORY TOO -- otherwise caches keep serving the old
+   bytes from the same URL, which is the exact failure this guards against. */
+const WASM_URL = "/ort/1.31.1/ort-wasm-simd-threaded.wasm";
 
 /* ---------------------------------------------------------------- state -- */
 
@@ -79,7 +89,7 @@ async function ort(id: number, signalCancelled: () => boolean): Promise<OrtModul
       // same in every browser beats a fast path that silently differs, and the
       // WebGPU binary is twice the download for a tool used once or twice.
       const mod = (await import("onnxruntime-web/wasm")) as unknown as OrtModule;
-      mod.env.wasm.wasmPaths = "/ort/";
+      mod.env.wasm.wasmPaths = "/ort/1.31.1/";
       // Hand onnxruntime the binary rather than letting it fetch: it goes
       // through the same cache as the weights, so a return visit downloads
       // nothing at all, and it can never reach for the default jsDelivr URL.

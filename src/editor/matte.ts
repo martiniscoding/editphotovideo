@@ -57,7 +57,7 @@ export const MODELS: readonly ModelSpec[] = [
   {
     id: "fast",
     label: "Fast",
-    url: "/models/modnet/modnet-quantized.onnx",
+    url: "/models/modnet/92e49898/modnet-quantized.onnx",
     bytes: 6_632_188,
     transferBytes: 5_228_355,
     note: "8-bit weights. Quicker to download and to run; edges on fine hair are a little coarser.",
@@ -65,7 +65,7 @@ export const MODELS: readonly ModelSpec[] = [
   {
     id: "best",
     label: "Best quality",
-    url: "/models/modnet/modnet.onnx",
+    url: "/models/modnet/07c308cf/modnet.onnx",
     bytes: 25_888_640,
     transferBytes: 23_957_549,
     note: "Full 32-bit weights, exactly as published. Slower on both counts, and the one to use for hair.",
