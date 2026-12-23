@@ -12,6 +12,7 @@ import {
   bytes,
   download,
   stem,
+  toCanvas,
 } from "./ToolShell";
 import {
   describeMetadata,
@@ -22,6 +23,9 @@ import {
   type StripReport,
 } from "../../editor/exif";
 import { makeZip } from "../../editor/zip";
+import { exifTiffAsJpeg, readHeicMetadata } from "../../editor/heicExif";
+import { decodeHeic } from "../../editor/heic";
+import { encode } from "../../editor/encode";
 
 /**
  * See and remove photo metadata.
@@ -31,19 +35,39 @@ import { makeZip } from "../../editor/zip";
  * body, the shutter speed, the tag dump — is secondary.
  *
  * The rule that shapes most of the code below: never claim a file was cleaned
- * unless the engine says it was. `stripExifWithReport` re-muxes JPEG and PNG
- * only; for HEIC, WebP, AVIF, GIF and TIFF it hands the original file straight
- * back with `supported: false`. A UI that showed a green tick there would send
- * someone off to post a HEIC that still carries their home address — worse
- * than no tool at all, because they would have stopped worrying.
+ * unless something measured says it was. `stripExifWithReport` re-muxes JPEG
+ * and PNG only; for WebP, AVIF, GIF and TIFF it hands the original file
+ * straight back with `supported: false`. A UI that showed a green tick there
+ * would send someone off to post a file that still carries their home address
+ * — worse than no tool at all, because they would have stopped worrying.
+ *
+ * HEIC used to fall in that second group, which was the worst possible place
+ * for it: it is what an iPhone shoots, it almost always carries GPS, and this
+ * page simply waved it through. It now has a route of its own, and that route
+ * is honest about what it costs. A HEIC cannot be re-muxed — its item offset
+ * table points at absolute byte positions, so removing a block moves the
+ * pixels out from under their own pointers — so the metadata is READ out of
+ * the container (`heicExif.ts`, parsed by the same EXIF code as everything
+ * else) and the photo is DECODED AND RE-ENCODED as a JPEG that carries none.
+ * That is a re-compression, it is said plainly in the result, and the output
+ * is re-inspected afterwards so the "nothing left" claim is a measurement
+ * rather than a promise.
  */
 
 /* --------------------------------------------------------------- formats ---- */
 
 type Format = "JPEG" | "PNG" | "WebP" | "GIF" | "AVIF" | "HEIC" | "TIFF" | "unknown";
 
-/** Containers the strip path re-muxes. Kept in step with exif.ts by hand. */
-const STRIPPABLE: ReadonlyArray<Format> = ["JPEG", "PNG"];
+/** Containers the strip path re-muxes byte for byte. Kept in step with exif.ts by hand. */
+const REMUXABLE: ReadonlyArray<Format> = ["JPEG", "PNG"];
+
+/**
+ * Containers we can clean at all. HEIC is on this list but not on REMUXABLE:
+ * it is cleaned by re-encoding, which costs a generation of quality. The two
+ * lists are kept apart so no message can accidentally promise the cheap route
+ * for the expensive one.
+ */
+const STRIPPABLE: ReadonlyArray<Format> = ["JPEG", "PNG", "HEIC"];
 
 /**
  * Sniff the container from its leading bytes rather than trusting the file
@@ -75,6 +99,19 @@ async function sniff(file: File): Promise<Format> {
 
 type Describe = Awaited<ReturnType<typeof describeMetadata>>;
 
+type Cleaned = {
+  blob: Blob;
+  report: StripReport;
+  /** True when the file was re-encoded rather than re-muxed, i.e. the HEIC path. */
+  converted: boolean;
+  /**
+   * What a fresh read of the OUTPUT found. The success message is written from
+   * this, not from what we intended to do, so a strip that silently failed
+   * cannot be reported as a strip that worked.
+   */
+  verified: Describe | null;
+};
+
 type Item = {
   id: string;
   file: File;
@@ -82,7 +119,12 @@ type Item = {
   describe: Describe;
   exif: ExifData | null;
   showAll: boolean;
-  cleaned: { blob: Blob; report: StripReport } | null;
+  cleaned: Cleaned | null;
+  /**
+   * Set when a container we can normally read refused to parse. "We could not
+   * look" must never render as "there was nothing to find".
+   */
+  unreadable: boolean;
   error: string | null;
 };
 
@@ -160,6 +202,82 @@ function summaryRows(exif: ExifData): Array<{ label: string; value: string }> {
   return rows;
 }
 
+/* ------------------------------------------------------------- heic path ---- */
+
+/**
+ * Read what a HEIC is carrying.
+ *
+ * The Exif block inside a HEIC is the same TIFF structure a JPEG carries, so
+ * it is lifted out of the container and handed to the ordinary `readExif`
+ * wrapped in a throwaway JPEG. One parser, one set of results, no second
+ * implementation to drift out of step with the first.
+ */
+async function inspectHeic(
+  file: File,
+): Promise<{ describe: Describe; exif: ExifData | null; unreadable: boolean }> {
+  const meta = await readHeicMetadata(file);
+  if (meta.itemTypes.length === 0) {
+    // The container defeated the parser. Say so; do not report "clean".
+    return { describe: EMPTY_DESCRIBE, exif: null, unreadable: true };
+  }
+
+  let exif: ExifData | null = null;
+  if (meta.exifTiff) {
+    const asJpeg = exifTiffAsJpeg(meta.exifTiff);
+    if (asJpeg) exif = await readExif(asJpeg);
+  }
+
+  return {
+    describe: {
+      exif: meta.exifBytes > 0,
+      gps: exif?.gps != null,
+      iccProfile: meta.iccBytes > 0,
+      xmp: meta.xmpBytes > 0,
+      // A HEIC has no JPEG comment segment, and IPTC inside one is vanishingly
+      // rare; claiming either without looking would be guessing.
+      comment: false,
+      thumbnail: exif?.hasThumbnail ?? false,
+      bytes: meta.totalBytes,
+    },
+    exif,
+    // An Exif item we could see but not parse is still a thing we cannot
+    // describe, so the UI must not imply we read it all.
+    unreadable: meta.exifBytes > 0 && exif === null,
+  };
+}
+
+/**
+ * Clean a HEIC by decoding it and writing a new JPEG.
+ *
+ * Canvas encoding writes pixels and nothing else: no Exif, no GPS, no XMP.
+ * The result is checked rather than assumed — `describeMetadata` is run over
+ * the output and reported next to the claim.
+ */
+async function convertHeic(file: File): Promise<Cleaned> {
+  const before = await readHeicMetadata(file);
+  const decoded = await decodeHeic(file);
+  const canvas = toCanvas(decoded.bitmap);
+  decoded.bitmap.close();
+  const blob = await encode(canvas, "image/jpeg", 0.92);
+  canvas.width = 0;
+  canvas.height = 0;
+  const verified = await describeMetadata(blob);
+  return {
+    blob,
+    report: {
+      strippedBytes: before.totalBytes,
+      // Any rotation a HEIC carries is in its container properties, and the
+      // decoder applies it before we ever see the pixels. Nothing is left to
+      // drop, so there is nothing to warn about.
+      orientationDropped: null,
+      keptIcc: false,
+      supported: true,
+    },
+    converted: true,
+    verified,
+  };
+}
+
 /* ------------------------------------------------------------------ page ---- */
 
 export default function Metadata() {
@@ -175,13 +293,25 @@ export default function Metadata() {
       const id = `${Date.now()}-${i}-${file.name}`;
       const format = await sniff(file);
       try {
-        // describeMetadata and readExif both only understand JPEG and PNG. For
-        // anything else they return "nothing here", which is NOT the same as
-        // "there is nothing here" — so we never call them for other formats.
-        const readable = format === "JPEG" || format === "PNG";
-        const describe = readable ? await describeMetadata(file) : EMPTY_DESCRIBE;
-        const exif = readable ? await readExif(file) : null;
-        made.push({ id, file, format, describe, exif, showAll: false, cleaned: null, error: null });
+        // describeMetadata and readExif only understand JPEG and PNG, and a
+        // HEIC needs its container unpicked first. For everything else they
+        // would return "nothing here", which is NOT the same as "there is
+        // nothing here" — so they are never called for those formats.
+        if (format === "HEIC") {
+          const { describe, exif, unreadable } = await inspectHeic(file);
+          made.push({
+            id, file, format, describe, exif,
+            showAll: false, cleaned: null, unreadable, error: null,
+          });
+        } else {
+          const readable = format === "JPEG" || format === "PNG";
+          const describe = readable ? await describeMetadata(file) : EMPTY_DESCRIBE;
+          const exif = readable ? await readExif(file) : null;
+          made.push({
+            id, file, format, describe, exif,
+            showAll: false, cleaned: null, unreadable: false, error: null,
+          });
+        }
       } catch {
         made.push({
           id,
@@ -191,6 +321,7 @@ export default function Metadata() {
           exif: null,
           showAll: false,
           cleaned: null,
+          unreadable: true,
           error: "This file could not be read. It may be damaged.",
         });
       }
@@ -206,33 +337,62 @@ export default function Metadata() {
     [addFiles],
   );
 
+  const cleanFile = useCallback(
+    async (item: Item): Promise<Cleaned> => {
+      if (item.format === "HEIC") return convertHeic(item.file);
+      const result = await stripExifWithReport(item.file, { keepIcc });
+      // Only a supported strip produced a new file worth re-reading; the
+      // unsupported path hands back the original, which there is no point
+      // inspecting because nothing was done to it.
+      const verified =
+        result.report.supported && REMUXABLE.indexOf(item.format) >= 0
+          ? await describeMetadata(result.blob)
+          : null;
+      return { ...result, converted: false, verified };
+    },
+    [keepIcc],
+  );
+
   const stripOne = useCallback(
     async (id: string) => {
       const target = items.find((it) => it.id === id);
       if (!target) return;
       setBusy(true);
-      const result = await stripExifWithReport(target.file, { keepIcc });
-      setItems((prev) => prev.map((it) => (it.id === id ? { ...it, cleaned: result } : it)));
+      try {
+        const result = await cleanFile(target);
+        setItems((prev) => prev.map((it) => (it.id === id ? { ...it, cleaned: result } : it)));
+      } catch (e) {
+        const why = e instanceof Error ? e.message : "This file could not be cleaned.";
+        setItems((prev) => prev.map((it) => (it.id === id ? { ...it, error: why } : it)));
+      }
       setBusy(false);
     },
-    [items, keepIcc],
+    [items, cleanFile],
   );
 
   const stripAll = useCallback(async () => {
     setBusy(true);
-    const results = new Map<string, { blob: Blob; report: StripReport }>();
+    const results = new Map<string, Cleaned>();
+    const failures = new Map<string, string>();
     for (const it of items) {
       if (it.error) continue;
-      results.set(it.id, await stripExifWithReport(it.file, { keepIcc }));
+      if (STRIPPABLE.indexOf(it.format) < 0) continue;
+      try {
+        results.set(it.id, await cleanFile(it));
+      } catch (e) {
+        failures.set(it.id, e instanceof Error ? e.message : "This file could not be cleaned.");
+      }
     }
     setItems((prev) =>
       prev.map((it) => {
         const r = results.get(it.id);
-        return r ? { ...it, cleaned: r } : it;
+        if (r) return { ...it, cleaned: r };
+        const f = failures.get(it.id);
+        return f ? { ...it, error: f } : it;
       }),
     );
     setBusy(false);
-  }, [items, keepIcc]);
+  }, [items, cleanFile]);
 
   const toggleAll = useCallback((id: string) => {
     setItems((prev) => prev.map((it) => (it.id === id ? { ...it, showAll: !it.showAll } : it)));
@@ -274,7 +434,7 @@ export default function Metadata() {
           onFiles={onFiles}
           multiple
           label="Drop photos here to read their metadata"
-          hint="JPEG, PNG and more — nothing is uploaded"
+          hint="JPEG, PNG and iPhone HEIC — nothing is uploaded"
         />
 
         {items.length > 0 && (
@@ -323,9 +483,10 @@ export default function Metadata() {
         {items.length === 0 && (
           <Note>
             What this reads: Exif (camera, date, GPS), XMP, IPTC captions, JPEG comments, embedded
-            thumbnails and colour profiles. What it removes: the same, from JPEG and PNG files, by
-            rebuilding the container around the untouched compressed pixels — so removing metadata does not
-            re-compress your photo or cost it any quality.
+            thumbnails and colour profiles, in JPEG, PNG and the HEIC an iPhone shoots. What it removes:
+            the same. A JPEG or PNG is rebuilt around its untouched compressed pixels, so removing metadata
+            costs it no quality at all. A HEIC cannot be rebuilt that way, so it is converted to a JPEG
+            instead — which does re-compress it, and which the result says plainly.
           </Note>
         )}
       </div>
@@ -397,15 +558,37 @@ function FileCard({
       {!strippable && !item.error && (
         <div className="mb-4">
           <Warn>
-            This is a {format} file. This tool reads and removes metadata in JPEG and PNG only, so it
-            cannot tell you what a {format} carries — and a {format} straight from a phone usually carries
-            GPS. Treat it as if it still has everything. To clean it, export or save it as a JPEG first,
-            then bring the JPEG back here.
+            This is a {format} file. This tool reads and removes metadata in JPEG, PNG and HEIC only, so
+            it cannot tell you what a {format} carries — and a {format} straight from a phone usually
+            carries GPS. Treat it as if it still has everything. To clean it, export or save it as a JPEG
+            first, then bring the JPEG back here.
           </Warn>
         </div>
       )}
 
-      {strippable && !named && describe.bytes === 0 && !item.error && (
+      {/* A container we should have been able to read, but could not. */}
+      {strippable && item.unreadable && !item.error && (
+        <div className="mb-4">
+          <Warn>
+            Parts of this file could not be read, so what is listed below may not be everything it
+            carries. Treat it as if it still has metadata until the cleaned copy says otherwise.
+          </Warn>
+        </div>
+      )}
+
+      {/* HEIC is cleanable, but not for free. Say the price before the button. */}
+      {format === "HEIC" && !item.error && (
+        <div className="mb-4">
+          <Note>
+            A HEIC cannot have its metadata cut out in place — the container records where every block
+            of the file sits, so removing one moves the photo out from under its own pointers. Removing
+            metadata here therefore converts the photo to a JPEG, which is a re-compression: the picture
+            is the same, the pixels are encoded afresh. Your original HEIC is not touched.
+          </Note>
+        </div>
+      )}
+
+      {strippable && !item.unreadable && !named && describe.bytes === 0 && !item.error && (
         <div className="mb-4">
           <Ok>No metadata found in this file. Nothing to remove.</Ok>
         </div>
@@ -444,7 +627,7 @@ function FileCard({
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <Button onClick={onStrip} disabled={busy || !strippable || item.error !== null}>
-          Remove metadata
+          {format === "HEIC" ? "Remove metadata and convert to JPG" : "Remove metadata"}
         </Button>
         {!strippable && <Note>Not available for {format}.</Note>}
       </div>
@@ -456,15 +639,23 @@ function FileCard({
 
 /* ----------------------------------------------------------- strip result ---- */
 
-function StripResult({
-  item,
-  cleaned,
-}: {
-  item: Item;
-  cleaned: { blob: Blob; report: StripReport };
-}) {
-  const { report, blob } = cleaned;
+/** What a fresh read of the output actually found, named in the order people read. */
+function leftovers(d: Describe): string[] {
+  const out: string[] = [];
+  if (d.gps) out.push("GPS location");
+  if (d.exif) out.push("Exif");
+  if (d.xmp) out.push("XMP");
+  if (d.comment) out.push("comments / IPTC");
+  if (d.thumbnail) out.push("an embedded thumbnail");
+  return out;
+}
+
+function StripResult({ item, cleaned }: { item: Item; cleaned: Cleaned }) {
+  const { report, blob, converted, verified } = cleaned;
   const ext = item.format === "PNG" ? "png" : "jpg";
+  // The ICC profile is not a privacy concern and is kept on request, so it is
+  // not counted as something left behind.
+  const remaining = verified ? leftovers(verified) : null;
 
   // The unsupported path returns the ORIGINAL blob. No success message, and no
   // download that could be mistaken for a cleaned copy.
@@ -480,14 +671,51 @@ function StripResult({
     );
   }
 
+  // If a fresh read of the OUTPUT still finds something, that is what gets
+  // said — never the success message. A green tick over a file that still
+  // carries GPS is the one failure this page exists to prevent.
+  if (remaining && remaining.length > 0) {
+    return (
+      <div className="mt-4 grid gap-3">
+        <Warn>
+          <strong className="font-bold">This copy is not clean.</strong> Reading the result back
+          still finds {remaining.join(", ")} in it. Do not treat it as safe to post. Please report
+          this file type — it means the removal did not do what it claimed.
+        </Warn>
+        <div>
+          <Button
+            tone="quiet"
+            onClick={() => download(blob, `${stem(item.file.name)}-NOT-clean.${ext}`)}
+          >
+            Download it anyway ({bytes(blob.size)})
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="mt-4 grid gap-3">
       <Ok>
-        {report.strippedBytes > 0
-          ? `Removed ${bytes(report.strippedBytes)} of metadata. The pixels were copied across untouched, so there is no quality loss.`
-          : "There was no metadata to remove, so this copy is the same as the original."}
+        {converted
+          ? report.strippedBytes > 0
+            ? `Removed ${bytes(report.strippedBytes)} of metadata by converting the photo to a JPG. The new file carries no Exif, no GPS and no XMP.`
+            : "No metadata was found, and the photo was converted to a JPG that carries none."
+          : report.strippedBytes > 0
+            ? `Removed ${bytes(report.strippedBytes)} of metadata. The pixels were copied across untouched, so there is no quality loss.`
+            : "There was no metadata to remove, so this copy is the same as the original."}
         {report.keptIcc ? " The colour profile was kept, as asked." : ""}
+        {verified ? " Checked by reading the result back." : ""}
       </Ok>
+
+      {converted && (
+        <Note>
+          This is a new JPG, not your HEIC with the metadata cut out — see above for why that is not
+          possible. It was written at quality 92, so it is a second generation of lossy compression
+          on top of the HEIC&rsquo;s own. The colour profile the HEIC carried went with the rest of
+          the metadata; the browser tags the new file as plain sRGB.
+        </Note>
+      )}
 
       {report.orientationDropped !== null && (
         <Warn>

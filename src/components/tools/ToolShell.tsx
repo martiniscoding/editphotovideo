@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { decodeHeic, isHeic } from "../../editor/heic";
 
 /**
  * The shared furniture for a single-purpose tool page under /photo/<tool>.
@@ -69,7 +70,11 @@ export function ToolPage({
 export function DropZone({
   onFiles,
   multiple = false,
-  accept = "image/*",
+  // `image/*` alone hides HEIC in the picker on some platforms, because the
+  // OS does not always map the extension to an image type. The explicit
+  // extensions cost nothing and are the difference between an iPhone user
+  // seeing their photos and seeing an empty folder.
+  accept = "image/*,.heic,.heif,.hif",
   label = "Drop a photo here",
   hint = "or click to choose — it never leaves your device",
 }: {
@@ -314,20 +319,40 @@ export function stem(name: string): string {
   return name.replace(/\.[^.]+$/, "") || "photo";
 }
 
-/** Decode a file to a bitmap, with a message a person can act on. */
+/**
+ * Decode a file to a bitmap, with a message a person can act on.
+ *
+ * Every tool goes through here, so this is also where HEIC support lives: an
+ * iPhone shoots HEIC by default, and Chrome, Firefox and Edge cannot decode
+ * it. The browser gets first refusal — Safari decodes HEIC in the operating
+ * system and needs no help — and only a genuine failure on a file that really
+ * is a HEIC reaches `decodeHeic`, which may then fetch a WebAssembly decoder.
+ * Nothing is downloaded on any other path.
+ */
 export async function decode(file: File): Promise<ImageBitmap> {
   try {
     return await createImageBitmap(file);
   } catch {
-    const ext = (file.name.match(/\.([^.]+)$/)?.[1] ?? "").toUpperCase();
-    // HEIC is the common one: iPhones shoot it and Chrome cannot decode it.
-    if (/HEIC|HEIF/.test(ext)) {
-      throw new Error(
-        `${file.name} is a ${ext} file, which this browser cannot open. On an iPhone, Settings → Camera → Formats → Most Compatible saves JPEGs instead.`,
-      );
-    }
-    throw new Error(`${file.name} could not be opened. It may be damaged or in a format this browser does not read.`);
+    // Fall through: work out why before blaming the file.
   }
+
+  if (await isHeic(file)) {
+    try {
+      const { bitmap } = await decodeHeic(file, { skipNative: true });
+      return bitmap;
+    } catch (err) {
+      const why = err instanceof Error ? err.message : String(err);
+      throw new Error(`${file.name} is a HEIC photo and it could not be opened. ${why}`);
+    }
+  }
+
+  const ext = (file.name.match(/\.([^.]+)$/)?.[1] ?? "").toUpperCase();
+  if (/HEIC|HEIF/.test(ext)) {
+    throw new Error(
+      `${file.name} is named like a ${ext} file but does not contain one, so it could not be opened. It may be damaged.`,
+    );
+  }
+  throw new Error(`${file.name} could not be opened. It may be damaged or in a format this browser does not read.`);
 }
 
 /** Draw a bitmap into a canvas so the engine modules can work on pixels. */

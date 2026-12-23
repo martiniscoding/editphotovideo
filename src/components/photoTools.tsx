@@ -301,6 +301,19 @@ export const TOOLS: PhotoTool[] = [
       </svg>
     ),
   },
+  {
+    id: "heic",
+    name: "HEIC to JPG",
+    blurb: "Open the photos an iPhone actually takes. Many at once.",
+    group: "edit",
+    href: "/photo/heic-to-jpg/",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="5.4" y="1.8" width="9.2" height="16.4" rx="2" {...S} />
+        <path d="M8.2 14.6h3.6" {...S} />
+      </svg>
+    ),
+  },
 ];
 
 /**

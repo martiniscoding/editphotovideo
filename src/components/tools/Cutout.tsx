@@ -961,7 +961,7 @@ export default function Cutout() {
         </p>
         <p>
           Model and runtime credits are on the{" "}
-          <a className="underline underline-offset-2" href="/credits/">
+          <a className="underline underline-offset-2" href="/licences/">
             credits page
           </a>
           .
