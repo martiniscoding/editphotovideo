@@ -120,7 +120,7 @@ export const TOOLS: PhotoTool[] = [
     name: "Add text",
     blurb: "Headlines, captions and outlines you can place anywhere.",
     group: "make",
-    href: "/photo/edit/?tool=text",
+    href: "/photo/add-text/",
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M4 4.5h12M10 4.5v11M7 15.5h6" {...S} />
@@ -130,9 +130,9 @@ export const TOOLS: PhotoTool[] = [
   {
     id: "shapes",
     name: "Arrows & shapes",
-    blurb: "Point at the thing you are talking about.",
+    blurb: "Arrows, boxes and numbered steps on a screenshot.",
     group: "make",
-    href: "/photo/edit/?tool=shape",
+    href: "/photo/annotate/",
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M3.4 16.6 16.6 3.4M16.6 3.4h-6M16.6 3.4v6" {...S} />
