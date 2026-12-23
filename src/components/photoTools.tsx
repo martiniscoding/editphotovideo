@@ -43,7 +43,7 @@ export const TOOLS: PhotoTool[] = [
     name: "Crop & straighten",
     blurb: "Trim to any ratio, or level a crooked horizon.",
     group: "edit",
-    href: "/photo/edit/?tool=crop",
+    href: "/photo/crop/",
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M5.5 1.5v13h13M1.5 5.5h13v13" {...S} />
@@ -55,7 +55,7 @@ export const TOOLS: PhotoTool[] = [
     name: "Rotate & flip",
     blurb: "Quarter turns, mirroring and free-angle tilt.",
     group: "edit",
-    href: "/photo/edit/?tool=rotate",
+    href: "/photo/rotate/",
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M3.2 10a6.8 6.8 0 1 1 2 4.8" {...S} />
@@ -95,7 +95,7 @@ export const TOOLS: PhotoTool[] = [
     name: "Resize",
     blurb: "Exact pixels, or a percentage of what you started with.",
     group: "edit",
-    href: "/photo/edit/?tool=resize",
+    href: "/photo/resize/",
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M2.8 2.8h7v7h-7z" {...S} />
@@ -144,7 +144,7 @@ export const TOOLS: PhotoTool[] = [
     name: "Blur & redact",
     blurb: "Mosaic a face, a number plate or a name.",
     group: "protect",
-    href: "/photo/edit/?tool=brush",
+    href: "/photo/blur-face/",
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <rect x="2.8" y="2.8" width="14.4" height="14.4" rx="3" {...S} />

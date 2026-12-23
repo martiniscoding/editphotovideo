@@ -50,6 +50,20 @@ export default function ToolHub() {
               <span className="hidden text-muted/60 sm:inline">·</span>
               <span>Your photos never leave your device.</span>
             </p>
+            {/*
+              Every site in this category makes this claim, and some of them
+              are lying, so a visitor has no way to tell us apart by reading.
+              The one thing that does separate us is that ours survives being
+              checked -- opening a photo and working on it issues no network
+              request at all, which anyone can see for themselves in a few
+              seconds. Measured, not assumed: page load fetches this site's
+              own files and nothing else, and editing fetches nothing.
+            */}
+            <p className="mt-3 max-w-[52ch] text-[0.875rem] leading-[1.6] text-muted">
+              You do not have to take that on trust. Open your browser&rsquo;s
+              developer tools, switch to the Network tab, and edit a photo.
+              Nothing is sent. There is nothing to send it to.
+            </p>
           </div>
         </section>
 

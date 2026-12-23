@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import Crop from "../../../components/tools/Crop";
+
+export const metadata: Metadata = {
+  title: "Crop a Photo Online — Free Image Cropper, Any Ratio",
+  description:
+    "Crop a photo to any ratio or an exact pixel size. Drag the box or use the keyboard, see the dimensions live. Free, no sign-up, and nothing is uploaded.",
+  alternates: { canonical: "/photo/crop/" },
+  openGraph: {
+    type: "website",
+    url: "https://editphotovideo.com/photo/crop/",
+    title: "Crop a Photo Online — Free, No Upload",
+    description:
+      "Drag a box, lock it to 1:1, 16:9 or anything else, and crop to the pixel. Runs on your device; the photo is never uploaded.",
+  },
+  robots: { index: true, follow: true },
+};
+
+export default function CropPage() {
+  return <Crop />;
+}
