@@ -1,0 +1,124 @@
+---
+title: "How to Fix a Photo That Came Out Too Dark"
+slug: fix-a-dark-photo
+description: "Brightening a dark photo reveals noise that was always there. Which control to reach for, how far to push it, and how to tell when to stop."
+date: 2027-05-11
+author: epv-team
+category: Photo guides
+tags: [exposure, brightness, enhance, noise]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/enhance/
+  - /photo/filters/
+howTo:
+  name: "Brighten a photo that came out too dark"
+  steps:
+    - name: "Work out which kind of dark it is"
+      text: "A uniformly dark photo is underexposed. A dark subject against a bright window is backlit. They need different controls, and using the wrong one makes the picture worse."
+    - name: "Start with the automatic pass and read what it did"
+      text: "Open the enhancer and let it analyse the photo. It reports the sliders it moved and why, which tells you what it saw in the histogram before you start adjusting anything by hand."
+    - name: "Lift shadows for a backlit subject, exposure for a dark frame"
+      text: "Raising overall exposure on a backlit shot blows the window out completely while barely helping the face. Lifting the shadows opens the subject and leaves the bright areas where they are."
+    - name: "Restore the black point"
+      text: "Brightening lifts everything, including the darkest pixels, which makes the photo look washed out. Pulling the blacks back down restores the contrast you just flattened."
+    - name: "Zoom to 100% and look at the shadows"
+      text: "This is where the cost shows. Noise and colour blotches in the areas you just opened up are the limit of what the file can give you — stop before they dominate."
+faq:
+  - q: "Why does my photo look grainy after I brighten it?"
+    a: "The grain was always there. In a dark area the sensor recorded very little light, so the ratio of signal to electronic noise is poor. Brightening multiplies both equally, which makes a faint, invisible noise pattern into a visible one. Nothing was added; the noise was revealed."
+  - q: "Should I increase exposure or lift the shadows?"
+    a: "Exposure when the whole frame is dark. Shadows when the dark part is a subject against a bright background. Exposure moves everything, so on a backlit photo it blows out the bright areas long before the subject becomes usable."
+  - q: "Can a completely black photo be recovered?"
+    a: "No. Where the sensor recorded nothing there is nothing to amplify, and pixels clipped to zero have lost the difference between them. A very dark photo often has more left in it than it looks, but a genuinely black one is empty."
+  - q: "Is it better to fix a dark photo or retake it?"
+    a: "Retake it if you can. One stop of correction in software is roughly free; three stops costs visible noise and colour shifts that no amount of processing fully removes. Two seconds of pointing at a brighter area or turning on a lamp beats any slider."
+---
+
+Brightening a dark photo always works. The question is what it costs, and the cost is noise — not noise that the software adds, but noise that was in the file from the moment the shutter closed and that you could not see.
+
+Understanding that one fact tells you how far to push and when to stop, which is the part no brightening tool explains.
+
+## Two different problems that both look dark
+
+Before touching anything, decide which of these you have, because the right control is different.
+
+**Underexposed.** The whole frame is dark. Not enough light reached the sensor: a dim room, a fast shutter, a small aperture, the camera metering for something bright. The histogram is bunched toward the left with nothing at the right end.
+
+**Backlit.** The frame is not dark — the *subject* is. Someone standing in front of a window, a face against a bright sky, a person in a doorway. The histogram has plenty at the right end and a lump at the left.
+
+Reaching for overall brightness on a backlit photo is the standard mistake. Raising exposure moves every pixel, so by the time the face is usable the window behind it is a sheet of white. The correct move is to lift only the dark end and leave the bright end alone.
+
+The [photo enhancer](/photo/enhance/) detects backlighting specifically — when the middle of the frame is much darker than its surroundings — and responds by raising shadows rather than exposure, which is the same decision a person would make if they had looked at the histogram.
+
+## Start with the automatic pass, then read what it says
+
+Auto-enhance has a bad reputation, earned by tools that apply an unnamed change and leave you guessing. It is useful when it tells you what it did.
+
+The engine here does not touch pixels directly. It measures the photo — the black point, the white point, the median, how much of the tonal range is actually occupied, how many pixels are clipped at each end — and returns slider values. Those land in the ordinary controls, so the result is adjustable, undoable, and legible: you get a line saying it opened up the dark areas and by how much.
+
+That makes the automatic pass worth running even if you intend to do it by hand, because it is a readout of what is wrong with the photo. If it reports a large shadow lift, the photo is backlit. If it reports a big exposure change, the whole frame was dark. If it reports almost nothing, the photo was fine and your monitor is dim.
+
+It is also willing to do nothing. A photo that is already well exposed gets back an almost empty set of changes — which is the opposite of the usual failure, where auto-enhance mangles pictures that were correct.
+
+## The controls, in the order to use them
+
+**Exposure** multiplies the whole picture. The blunt instrument, and the right one when the entire frame is too dark. It is also the adjustment people notice being wrong, so move it in small amounts.
+
+**Shadows** lifts the dark end without moving the bright end. This is the one that rescues a backlit subject. It is also where noise lives, so it is the control with the most immediate cost.
+
+**Blacks** sets where true black sits. This matters more than it sounds: brightening lifts the darkest pixels off zero, and a photo with no true black in it looks washed out and flat however bright it is. After any significant lift, pull the blacks back down until there is a small amount of genuine black again. This single move is what makes a corrected photo look like a photograph rather than a lifted one.
+
+**Highlights** pulls the bright end down. Useful on a backlit shot to recover some of the window, though only if there is detail left to recover — pixels already clipped to pure white contain nothing.
+
+**Contrast** widens the gap between light and dark. After a shadow lift the photo is flatter, and a little contrast puts the shape back. Not much: moving the black and white points already adds apparent contrast, so this is a finishing touch rather than a main control.
+
+**Whites** sets where true white sits, the mirror of blacks.
+
+## Where the noise comes from
+
+A digital sensor counts photons. In a bright area it counts a great many, and the random variation between neighbouring pixels is small compared with the signal. In a dark area it counts very few, and the same random variation is now a large fraction of the total. There is also a fixed amount of electronic noise from the sensor and its readout, which does not scale down just because the scene was dark.
+
+So the dark parts of your photo have a poor ratio of signal to noise, and have had since capture. Brightening multiplies both the signal and the noise by the same factor. The picture gets lighter and the noise becomes visible.
+
+Two consequences:
+
+**Nothing was added.** A tool that "introduces noise when you brighten" is not doing anything to your photo. It is showing you what is there.
+
+**Colour noise appears before luminance noise.** The first sign of over-brightening is usually blotchy red, green and magenta patches in shadow areas rather than visible grain, because the three colour channels are each noisy independently.
+
+If the file is a JPEG, there is a second effect. JPEG allocates fewer bits to dark areas, so the shadows are more coarsely quantised. Stretching them reveals **banding** — visible steps where a smooth gradient should be. A raw file has far more latitude here; a JPEG from a phone has very little.
+
+## How far to push, and how to know
+
+A rough rule, and it is only a rule of thumb: **one stop of lift is nearly free, two is visible, three is damage.** In slider terms, a modest correction is almost always fine and a heroic one almost always looks like a heroic one.
+
+The way to judge is to stop looking at the whole image.
+
+1. **Zoom to 100%.** Not fitted to the window. Shadow noise is invisible at thumbnail size and obvious at full size, and the people who look at your photo will zoom.
+2. **Look at the flattest dark area in the frame** — a shadowed wall, a dark jumper, the corner of a room. Smooth areas show noise and banding first; detailed ones hide them.
+3. **Check the colour, not just the brightness.** Blotchy colour in the shadows is the signal to stop.
+4. **Compare against the original.** The enhancer gives you a draggable split over a single image rather than two thumbnails, because a tone correction is invisible at thumbnail size — which is exactly why people distrust auto-enhance in the first place.
+
+Stop one notch before the point where it starts to look wrong, not at it. Compression and resizing on the way to wherever the photo is going will exaggerate what is there.
+
+## What to do when it is not enough
+
+**Accept less.** A photo that is slightly dark and clean usually looks better than one that is correctly bright and noisy. Darkness reads as a mood; noise reads as a mistake.
+
+**Convert to black and white.** Colour noise is the ugliest part of a lifted shadow, and it disappears entirely in monochrome. Luminance grain in a black-and-white image reads as film rather than as a fault, which is why this rescue works so often. The [filters](/photo/filters/) include black-and-white treatments with a strength control, so you can take it as far as the photo needs.
+
+**Crop to the part that worked.** If the subject is lit and the surroundings are not, a tighter crop removes the problem rather than fixing it.
+
+**Retake it.** Two seconds of turning on a lamp, moving the subject toward a window, or asking them to turn around beats every slider in this article. Software corrects; it does not record light that was never there.
+
+## One thing brightening will not do
+
+It will not sharpen anything. A photo taken in low light is frequently blurred as well as dark, because the camera held the shutter open to compensate. Brightening it reveals that the subject was also moving.
+
+That is a separate and much less recoverable problem — motion blur and defocus destroy information rather than merely burying it — and no amount of exposure work addresses it. If the colours also look wrong rather than merely dark, that is its own diagnosis: [fixing a photo with the wrong colour cast](/blog/fix-a-colour-cast/) deals with hue rather than brightness, and indoor photos frequently need both.

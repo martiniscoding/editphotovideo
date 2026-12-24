@@ -1,0 +1,119 @@
+---
+title: "How to Blur a Face in a Photo, Permanently"
+slug: blur-a-face-in-a-photo
+description: "A blur drawn in a viewer is not a blur in the file. How to hide a face so the original pixels are destroyed, and when a solid box is the only safe choice."
+date: 2027-03-09
+author: epv-team
+category: Privacy
+tags: [blur, face, privacy, redaction]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/blur-face/
+  - /photo/metadata/
+howTo:
+  name: "Blur a face in a photo permanently"
+  steps:
+    - name: "Open the photo in a tool that edits pixels, not layers"
+      text: "Drop the photo into the face and plate blur tool. It overwrites the source pixels inside the image data before the file is encoded, so there is no layer to peel off afterwards."
+    - name: "Draw over the face"
+      text: "Use the ellipse for a face and drag it a little larger than you think you need. Include the hairline, the ears and the jaw — a cropped blur leaves recognisable edges around it."
+    - name: "Choose the method by what you are hiding"
+      text: "Blur or pixelation is usually enough for a face in a snapshot. For anything written down — a name badge, a plate, a document — choose solid fill instead, because it is the only method that leaves nothing behind."
+    - name: "Save as PNG unless the file has to be small"
+      text: "A lossy format rings around a hard redaction edge, and those ripples trace the shape of what you covered. PNG avoids it entirely."
+    - name: "Check the saved file, not the preview"
+      text: "Reopen the downloaded image and look at the hidden area. The tool also re-decodes the export and reports how many distinct tones survived inside each region, which is the number that matters."
+faq:
+  - q: "Is blurring a face permanent?"
+    a: "It depends entirely on the tool. A blur applied as a layer, a mask or an annotation in a viewer sits on top of the original pixels, which are still in the file. A destructive blur overwrites those pixels before the file is written, and then it is permanent."
+  - q: "Can a blurred face be unblurred?"
+    a: "Not recovered in the forensic sense, but blur reduces rather than removes. Against a small set of candidates — a number plate, a short word, a six-digit code — software can render each candidate, blur it the same way and compare. Against a face in a crowd there is usually no candidate list to try, which is why blur is acceptable for faces and not for text."
+  - q: "Should I use blur, pixelation or a black box?"
+    a: "A solid box, whenever the thing you are hiding could be guessed from a short list. Blur and pixelation for faces in casual photos, where they look less aggressive and the risk is low. If you are not sure, use the box."
+  - q: "Does hiding a face also hide where the photo was taken?"
+    a: "No. The coordinates are in the file's metadata, and the street outside the window is in the picture. Both need handling separately."
+  - q: "Is there a tool that finds the faces automatically?"
+    a: "Our tool does not detect faces for you — you draw over what needs to go. That is slower on a crowd and it has the advantage that nothing is missed because a detector did not recognise a face turned away from the camera."
+---
+
+The word that matters in this job is **permanently**, and it is not a figure of speech. There are two completely different things software calls "blurring a face", and only one of them changes the file you send.
+
+**A drawn-on blur** — a layer in an editor, a markup annotation in a PDF or screenshot viewer, a shape in a presentation — sits *on top of* the image. The original pixels are untouched underneath. Anyone who opens the file in the right application can move the shape, delete it, or export the layer beneath it. People have published documents this way and had the covered material read back out within hours.
+
+**A destructive blur** overwrites the pixels before the file is written. There is no layer, no mask, no original kept anywhere to recover. That is what the [face and plate blur tool](/photo/blur-face/) does: the region is overwritten inside the image data and the file is then encoded from that, so what reaches your disk is the only version that exists.
+
+If you take one thing from this page: flatten, export, and then check the exported file. Not the preview.
+
+Hiding a face is also only one of the things a photo gives away — the coordinates and the camera identity sit in the file alongside the picture, and [what your photos reveal about you](/blog/what-your-photos-reveal-about-you/) covers the rest of that list.
+
+## Pick the method before you draw
+
+There are three ways to hide something and they are not equally safe. The difference is not cosmetic.
+
+**Solid fill** replaces every pixel in the region with one flat colour. Nothing of the original survives, whatever it was. This is the only method that is unconditionally safe.
+
+**Pixelation** replaces each block with the average of that block. That is heavy information loss — and the surviving grid of averages is a low-resolution version of what was there.
+
+**Blur** is a convolution: each output pixel is a weighted mixture of its neighbours. Also heavy loss, also not removal.
+
+For a face in a holiday snapshot, blur or pixelation is fine, and it is fine for a practical reason rather than a mathematical one: there is no list of candidates to test against. Nobody can enumerate every human face, blur each one and look for a match.
+
+For anything drawn from a small set, the same reasoning runs the other way. Digits, number plates, postcodes, short words, a six-digit code — there are only so many possibilities, and software can render them all, apply the same blur, and compare. That attack is public and it is old. For those, use the solid fill. The full argument, with the cases where it has actually mattered, is in [pixelation is not redaction](/blog/pixelation-is-not-redaction/).
+
+Our tool says which category each method falls into on the panel where you choose it, rather than letting the three options look interchangeable.
+
+## Drawing over a face properly
+
+A few things make the difference between a blur that works and one that is decorative.
+
+**Go bigger than the face.** Include the hairline, both ears and the jaw. A tight oval around the eyes and nose leaves the head shape, the hairstyle and the ear outline — and ears are more individually distinctive than most people assume.
+
+**Cover the whole head when it is the only face in shot.** If the photo is of one person and their face is obscured, identity usually leaks from the hair, the build and the clothing anyway. Deciding whether blurring achieves anything at all is part of the job; sometimes the honest answer is that the photo should not be published.
+
+**Do not forget the reflections.** Mirrors, windows, glasses, a glossy table, a car's paintwork. A face can appear more than once in a frame.
+
+**Check for other faces.** In a crowd shot, blurring the one person you noticed and missing the three behind them is common. Work systematically left to right.
+
+Our tool gives you a rectangle, an ellipse and a brush. The ellipse suits a face; the rectangle suits plates, text and document fields; the brush handles awkward shapes. Every region can be moved with the arrow keys and typed in as exact pixel coordinates, which matters when you are doing the same crop on a set of images.
+
+## Format matters more than you would think
+
+Save the redacted image as **PNG** unless you have a reason not to.
+
+A hard-edged redaction is exactly the kind of boundary that lossy compression handles badly. JPEG and WebP ring around high-contrast edges, and those ripples trace the outline of what you covered. They do not reveal the content, but they advertise the shape and the position, and at heavy compression they can make a solid block look textured.
+
+If the file must be a JPEG, keep the quality high. Our tool warns you when you select a lossy format and explains why, and the measurement it reports afterwards will show a "solid" block coming back as several hundred near-identical tones — that is compression noise around the block rather than the original showing through, and it is the reason PNG is the safe default.
+
+## Metadata goes too, and that is on purpose
+
+Hiding a face does nothing about the coordinates in the file. A blurred photo of a child outside a house, with the house's latitude and longitude in its EXIF, has solved the smaller problem.
+
+The blur tool drops all metadata on export — no Exif, no GPS, no XMP, no comments — because the export writes fresh pixels into a new file and carries nothing across. You cannot keep it on that page, which is the right default for a redaction tool. If the photo you are redacting also carried location, the tool tells you so when you load it, with the coordinates spelled out.
+
+If what you need is to clean metadata without changing any pixels, that is the [metadata cleaner](/photo/metadata/) instead, and [removing GPS location data](/blog/remove-gps-location-from-a-photo/) covers it properly.
+
+## Verify the file you are about to send
+
+Previews lie. Not maliciously — a preview is a rendering, and the question is what is in the bytes.
+
+So after you download:
+
+1. **Reopen the saved file** in a different application from the one that made it. A browser is fine.
+2. **Look at the hidden area at 100%.** Not fitted to the window.
+3. **Read the measurement.** Our tool decodes the file it just saved and counts the distinct tones left inside each region, then tells you the number. One single colour means nothing of the original is left. A grid of several hundred means a reduced version of what was there is still present — which is the honest description of what pixelation does, said as a number rather than a green tick.
+
+That last step is the whole reason to prefer a tool that measures its own output. "Redacted" is a claim; "this region is now one colour" is a fact about the file on your disk.
+
+## A note on where the work happens
+
+The photos people blur are, by definition, the ones they are not comfortable sharing — faces, children, documents, addresses. Most tools in this category ask you to upload that file to a server before they will do anything.
+
+This one does not. The photo is opened by the tab, the pixels are overwritten in your browser, and the file is written back out by your own machine. No copy of it exists anywhere else. You can confirm that rather than believe it: open developer tools at the Network tab, let the page finish loading, clear the list, then load your photo and redact it. The tool issues no network requests while you work.
+
+If the thing you need to hide is on a screen rather than in a photograph, the workflow is slightly different and there is an extra step people forget — [redacting a screenshot so it stays redacted](/blog/redact-a-screenshot-safely/) covers it. And if it is a number plate in a car listing, there is a reason to check before you blur: [blurring a plate before selling a car](/blog/blur-a-number-plate-before-selling-a-car/).

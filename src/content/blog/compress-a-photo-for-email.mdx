@@ -1,0 +1,102 @@
+---
+title: "How to Compress a Photo to Email It"
+slug: compress-a-photo-for-email
+description: "Email caps the whole message, not each photo, and encoding adds about a third. Here is the arithmetic, and why resizing ten photos beats crushing one."
+date: 2027-05-11
+author: epv-team
+category: Photo guides
+tags: [email, file size, compression, attachments]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+  - /photo/pdf/
+faq:
+  - q: "Why did my 24 MB of photos bounce from a 25 MB limit?"
+    a: "Attachments are encoded into the message body as text, and that encoding adds roughly a third to their size. Twenty-four megabytes of files becomes about thirty-two megabytes of message. Keep the total of your files to around two-thirds of the stated cap and it stops happening."
+  - q: "What size should a photo be for email?"
+    a: "For someone to look at on a screen, 1600 pixels on the long edge at good quality is plenty, and usually lands between 200 and 500 KB. Send the original only if the recipient is going to print it or edit it, and say so."
+  - q: "Is a cloud link better than an attachment?"
+    a: "For anything over a few megabytes, yes — it does not bounce, it does not sit in the recipient's mailbox forever, and you can revoke it. The trade is that it expires, needs an internet connection to open, and sometimes requires an account the recipient does not want."
+  - q: "Should I zip the photos first?"
+    a: "It will not help. JPEG and PNG are already compressed, so a zip of them is within a percent or two of the same size. Zipping is for keeping a set together, not for shrinking it."
+---
+
+The thing that makes email different from every other size limit: **the cap applies to the whole message, not to each photo.** Ten attachments of 4 MB is a 40 MB message, however reasonable each individual file looked.
+
+That changes the right move. For a single photo against a form's limit, you compress one file hard. For email, you almost always resize all ten moderately instead, and the result looks better and arrives.
+
+## The arithmetic you are actually up against
+
+Two numbers matter and only one of them is advertised.
+
+**Your provider's cap.** Gmail's personal accounts are widely reported at 25 MB for sending; sources disagree about Outlook.com, giving either 20 or 25 MB. Work and school accounts are set by an administrator and can be anything. Find your own rather than assume — it is in your provider's help pages, and it is usually in the bounce message you just received.
+
+**The encoding overhead, which is not advertised.** Email bodies are text. A JPEG is not text, so it gets encoded into one — the standard method turns every three bytes into four. That is a **33% increase**, applied to every attachment, before the message leaves.
+
+So a 25 MB cap is really about 18 MB of actual files. This is the single commonest reason a carefully assembled batch that measured 24 MB in the folder bounces anyway.
+
+The working rule: **keep the total of your files to around two-thirds of the stated limit.** For a 25 MB cap, aim for 16–17 MB of photos.
+
+## Work out the per-photo budget before you compress anything
+
+Divide, then decide.
+
+> per-photo budget = (cap × 0.66) ÷ number of photos
+
+Twelve photos against a 25 MB cap gives roughly 1.3 MB each. Three photos against the same cap gives 5.5 MB each, which means you probably do not need to do anything at all.
+
+This is worth thirty seconds because it tells you which problem you have. A 1.3 MB budget is comfortable for a resized photo. A 200 KB budget means you are sending too many photos in one message and should split it or use a link.
+
+## Resize first — it is almost always the whole answer
+
+A photograph straight off a phone is 3,000 to 4,000 pixels on the long edge. The person receiving it will look at it in a mail client window perhaps 800 pixels wide. You are sending four times the detail that will ever be displayed and paying for it in bounced messages.
+
+Resize the long edge to **1600 pixels**. On any normal photograph that lands somewhere between 200 and 500 KB at good quality, which means twenty photos fit comfortably in a message that previously could not hold five — and on the recipient's screen it is indistinguishable from the original.
+
+Only go below 1600 px if the budget demands it. 1200 px still looks fine in an email. Below about 800 px it begins to look like a thumbnail when opened full-screen.
+
+If you have a hard total to hit, the [compressor](/photo/compress/) takes an explicit target per file and finds the highest quality that fits it, rather than making you guess at a slider. Its **Balanced** strategy gives up a little quality, then a little size, then buys quality back, which is the right default here; **Shrink first** is better when the photos are going to be looked at on a phone and sharpness matters more than scale.
+
+## When to compress hard instead
+
+Three cases invert the advice.
+
+**The recipient needs the original.** A printer, a designer, an insurance assessor, a lawyer. Do not compress at all — send a link, or send one photo per message. Sending a 400 KB version of a photograph someone is going to print at A3 wastes everyone's time and they will have to ask again.
+
+**It is a document rather than a photograph.** A scan of a form, a contract, a certificate. These compress completely differently: they are text on white, so greyscale and reduced resolution beat quality reduction, and the target is legibility rather than appearance. [Compressing a scan](/blog/compress-a-scanned-document/) is a different procedure with a different answer.
+
+**There are more than about fifteen images.** Stop attaching and start linking. Fifteen photos is a slow message to send, a slow one to download, and a permanent resident of someone's mailbox quota.
+
+## Put documents in one PDF, not ten attachments
+
+If what you are emailing is a set of scanned pages — an application, an invoice, a set of certificates — [combine them into a single PDF](/photo/pdf/) rather than attaching ten JPEGs.
+
+This is better for three unrelated reasons: the recipient gets one file in the right order instead of ten they have to sort out, the PDF is usually smaller than the sum of its parts, and many organisations will only accept one file anyway.
+
+## The things that do not work
+
+**Zipping.** JPEG and PNG are already compressed. A zip archive of photos is typically within one or two percent of the originals' combined size. Zip to keep a set together, never to shrink it.
+
+**Pasting photos into a Word document.** This usually makes the message larger, not smaller, because the document carries the images plus its own overhead, and some versions embed a full-resolution copy alongside the displayed one.
+
+**Screenshotting the photos.** A screenshot is a fresh image at your screen's resolution, usually saved as PNG, which is a poor format for photographs. It frequently produces a *larger* file than the original.
+
+**Forwarding photos you received over a chat app.** They have already been recompressed once and will be recompressed again. If a photo has been through WhatsApp, what you are forwarding is already a degraded copy — [and the degradation is worse than most people realise](/blog/why-whatsapp-ruins-photo-quality/).
+
+## A quick route for the common case
+
+1. Work out the budget: cap × 0.66, divided by the number of photos.
+2. Resize everything to 1600 px on the long edge.
+3. Check the folder total. If it fits, stop.
+4. If it does not, set an explicit per-file target in the [compressor](/photo/compress/) and run them through.
+5. If it still does not, you are sending too many photos in one message. Split it, or send a link.
+
+If the limit you are fighting is a web form rather than a mailbox, the constraint is per-file and the strategy is different — [hitting an exact file size](/blog/how-to-compress-a-photo-to-100-kb/) is the right page for that, and [working out which number the form actually means](/blog/image-file-size-vs-dimensions/) comes before either.
+
+All of the resizing and compressing described here happens in your browser. Nothing is uploaded, no third-party requests are made, and you can watch that in the Network tab: let the page finish loading, clear the list, then drop photos in. They generate no requests.

@@ -1,0 +1,105 @@
+---
+title: "Strip Metadata Before You Send a Document Photo"
+slug: strip-metadata-before-sending-a-document
+description: "Sending a photo of your passport or payslip to a landlord or employer? The file says where you took it and on what. How to clean it, and what else to check."
+date: 2027-03-23
+author: epv-team
+category: Privacy
+tags: [metadata, privacy, documents, exif]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/metadata/
+  - /photo/pdf/
+faq:
+  - q: "Why does it matter if a document photo has metadata?"
+    a: "Because you are sending it to someone you do not know, through a channel you do not control, and the file will be stored by them for an unknown length of time. The coordinates say where you live. The camera serial links that file to every other photo you have taken. Neither is information the recipient asked for or needs."
+  - q: "Does converting photos to a PDF remove the metadata?"
+    a: "Not reliably. A PDF has its own metadata — producer, author, creation date — and depending on how it was made, the embedded images can carry theirs across. Clean the images first, then build the PDF, and check what the PDF itself reports."
+  - q: "Should I strip metadata before or after compressing?"
+    a: "Either works. If the file has to meet a size limit, strip first — metadata can be tens of kilobytes, which occasionally makes the difference on a tight limit, and compressing afterwards will not add it back."
+  - q: "Is it rude or suspicious to send a cleaned file?"
+    a: "No, and nobody will notice. A cleaned JPEG is an ordinary JPEG. The recipient sees the same picture; it simply has nothing attached to it beyond the picture."
+---
+
+Sending a photo of a passport page to a letting agent, a payslip to a lender, or an ID card to a marketplace buyer is a different situation from posting a holiday photo. The recipient is a stranger, often a business, and the file lands in a system you know nothing about: an email archive, a CRM, a shared drive, a third-party verification service, a laptop. It will persist, and you will never be told where.
+
+The picture is the part you meant to send. The metadata is not, and it is straightforward to remove.
+
+This is the professional-context version of [removing GPS location data](/blog/remove-gps-location-from-a-photo/) — same tool, different threat model, and some additional things to check that do not apply to a snapshot. For the full inventory of what a photo file carries, see [what your photos reveal about you](/blog/what-your-photos-reveal-about-you/).
+
+## What you are actually attaching
+
+A photo of a document taken on a phone typically carries:
+
+**Your coordinates, to six decimal places.** You photographed the document at your kitchen table, so the file contains your home address as a pair of numbers. You are frequently sending it to someone who is assessing you as a tenant, a borrower or a counterparty — people with a professional interest in where you live, who did not ask and should not be told by accident.
+
+**The exact time.** 23:40 on a Sunday is a small thing to reveal and it is still something.
+
+**The device.** Make, model, and on many cameras a body serial number. The serial links this file to every other photo taken on that device. If you are dealing with a marketplace buyer, a landlord and an employer in the same month, all three now hold a token that ties their copies together.
+
+**Edit history and author fields.** If the photo went through a photo manager or an editor, XMP can carry a name, a copyright line and the software version. Some people's libraries have had their full name configured in an export preset for years.
+
+**An embedded thumbnail.** A small copy of the image, generated at capture. Normally identical to the picture, occasionally out of date with it.
+
+None of this is in the document. All of it is in the file.
+
+## Clean it in one pass
+
+Drop the photo — or all of them at once — into the [metadata viewer and cleaner](/photo/metadata/). It reads JPEG, PNG and the HEIC an iPhone shoots, lists what each file carries, and removes it. Several files at a time come back as a ZIP.
+
+Three details that matter for this use case specifically:
+
+**JPEG and PNG lose nothing.** The file is rebuilt around the same untouched compressed pixels and the metadata blocks are simply not written. There is no re-encoding and no quality loss, which matters when the document has small print on it that has to stay legible.
+
+**HEIC is converted rather than cleaned in place.** An iPhone's HEIC records where every block of the file sits by byte offset, so removing one moves the picture out from under its own pointers. Cleaning therefore means decoding and writing a new JPEG — a second generation of lossy compression. For a document photo that is usually acceptable and it is a real cost, so it is worth knowing before you press the button. If the document is dense text and legibility is marginal, consider whether a JPEG original would have been better.
+
+**Unsupported formats are reported, not waved through.** WebP, AVIF, GIF and TIFF are not rewritten, and the tool says so plainly rather than handing back an unchanged file with a tick. A false all-clear on a passport photo is worse than no tool at all.
+
+**The colour profile is optional.** There is a checkbox to keep the ICC profile, which describes how the colours should be interpreted and says nothing about you. Keeping it changes nothing about privacy and stops a scan looking slightly flat on some screens.
+
+Then **verify**: load the cleaned file back in and read it. A tool that says it worked and a file that is clean are different claims, and the one you care about is the file you are about to attach.
+
+## The orientation trap, which bites hardest here
+
+Phones often store a photo in the sensor's orientation and add an Exif Orientation tag telling software how to rotate it. That tag is metadata. Strip it and a document photo that looked upright arrives sideways — which, for something a human has to read and approve, means a rejection and an awkward email.
+
+Rotate first so the turn is baked into the pixels, using the [rotate tool](/photo/rotate/), then clean. The cleaner warns you when the file you have loaded is relying on that tag, and that warning is the cue.
+
+## What is still in the picture
+
+Metadata cleaning does nothing about the frame, and document photos have a particular set of things in the frame.
+
+**The surroundings.** A document photographed on a desk shows the desk: other paperwork, a laptop screen, a letter with a different address on it, a child's drawing with a school name. Crop tight to the document. The [cropper](/photo/crop/) takes five seconds and is the highest-value thing on this list.
+
+**Fields the recipient does not need.** A payslip has your salary on it and also your national insurance number, your employee ID and sometimes your bank account. A bank statement has every transaction. If the recipient asked for proof of income, they do not need your weekly supermarket spend. Covering the rest is legitimate and normal — use a solid block rather than a blur, because anything written is guessable from a short list. [Pixelation is not redaction](/blog/pixelation-is-not-redaction/) explains why, and the [redaction tool](/photo/blur-face/) does it destructively, overwriting the pixels rather than drawing over them.
+
+**Reflections.** Glossy document, overhead light, phone in the reflection — and sometimes the room, or you.
+
+**The other side.** Thin paper shows through. A payslip photographed against a window can be read from behind.
+
+## If you are sending a PDF
+
+Bundling several photos into one PDF is often what is actually being asked for, and the [photos-to-PDF tool](/photo/pdf/) does it in the browser.
+
+Clean the images **before** building the PDF, not after. A PDF is a container: depending on how it was produced, the images inside it can carry their original metadata across, and the PDF adds its own layer of producer, author and creation-date fields on top. Cleaning the inputs first means there is nothing to carry.
+
+And if the PDF came from somewhere else — a scanner app, an office suite, a form filler — check what it says about itself before you forward it. Document properties in any PDF reader will show the author and producer fields.
+
+## A sensible routine
+
+For anything that goes to a stranger:
+
+1. **Crop** to the document.
+2. **Cover** fields the recipient does not need, with a solid block.
+3. **Rotate** if the file depends on an orientation tag.
+4. **Strip** the metadata, and read the cleaned file back to confirm.
+5. **Name it** so the clean copy is obviously the one to attach. The commonest real failure is not a tool failing; it is sending the original because it had the familiar filename.
+6. **Compress** if there is a size limit — the [compressor](/photo/compress/) hits an exact target, and stripping first occasionally saves enough on its own.
+
+The whole sequence takes about two minutes and it runs on your own machine. That last part is not incidental for this particular job: a photograph of your passport is exactly the kind of file that should not be sitting in a queue on somebody else's server while it waits to be processed. Nothing here is uploaded, and if you would rather check than take that on trust, open developer tools at the Network tab, let the page finish loading, clear the list, and then do the work.

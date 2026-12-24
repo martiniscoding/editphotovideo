@@ -1,0 +1,117 @@
+---
+title: "How to Compress a Scanned Document Under 1 MB"
+slug: compress-a-scanned-document
+description: "Scans are text on white, so the advice that works for photographs is wrong. Greyscale and resolution beat the quality slider, and legibility is the only test."
+date: 2027-05-18
+author: epv-team
+category: Photo guides
+tags: [scanning, documents, compression, pdf]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+  - /photo/pdf/
+howTo:
+  name: "Compress a scanned document to a size limit"
+  steps:
+    - name: "Rescan in greyscale if you can"
+      text: "Set the scanner or scanning app to greyscale rather than colour. A document has no colour information worth keeping, and dropping the two colour channels removes roughly two-thirds of the data before any compression."
+    - name: "Set the resolution to 200 or 300 DPI, not 600"
+      text: "Scanner defaults are frequently far higher than a form needs. 300 DPI is archival quality for text; 200 DPI is legible and a little over half the data."
+    - name: "Crop to the page"
+      text: "Scanner beds capture the lid and the margins. Cropping to the document's own edges removes pixels you are paying for and makes the page easier to read."
+    - name: "Compress to the target"
+      text: "Give the compressor the exact limit. Use JPEG for anything with photographic content or a stamp, and PNG for pure black text on white, where it is both smaller and sharper."
+    - name: "Combine the pages into one PDF"
+      text: "Most portals accept exactly one file. Assemble the pages in order, choose A4 or Letter, and set a size budget for the whole document."
+    - name: "Read it before you send it"
+      text: "Open the result at 100% and read the smallest text on the page — a reference number, a date, a signature. Legibility is the only quality test that matters here."
+faq:
+  - q: "Why is my scan bigger than a photograph?"
+    a: "Scanner defaults. A 600 DPI colour scan of an A4 page is about 35 million pixels, which is several times a phone photograph. Dropping to 300 DPI greyscale removes most of that before compression does anything."
+  - q: "Should a scan be JPEG or PNG?"
+    a: "PNG for crisp black text on white — it is lossless, usually smaller for that content, and JPEG puts a visible halo around every letter. JPEG for anything with photographs, stamps, coloured letterheads or a shaded background."
+  - q: "Does greyscale really help that much?"
+    a: "Yes. A colour image stores three channels; greyscale stores one. That is roughly a two-thirds reduction before the compressor has done anything, and on a document you lose nothing you needed."
+  - q: "My PDF is over the limit. Do I compress the PDF or the images?"
+    a: "The images, then rebuild the PDF. A PDF of photographs is mostly the photographs, so shrinking them is what moves the number. Compressing an assembled PDF usually just re-encodes those same images a second time, adding a generation of damage."
+---
+
+Almost every guide to shrinking an image assumes the image is a photograph. A scan is not a photograph, and following photograph advice on a scan produces a file that is both too large and hard to read.
+
+The difference: a photograph is continuous tone, where every pixel differs slightly from its neighbour. A scanned document is mostly one colour — white — with a small amount of very high-contrast detail on top. Those compress by completely different mechanisms, so the levers are different and so is the test for whether you have gone too far.
+
+## The three levers, in order of how much they give you
+
+**1. Colour depth.** This is the big one and almost nobody uses it. A colour scan stores three channels per pixel. Greyscale stores one. Switching to greyscale removes about two-thirds of the data before compression begins, and a document that is black ink on white paper contains no colour worth keeping.
+
+Set it at the scanner or in the scanning app, not afterwards. Most scanner drivers and phone scanning apps have a Colour / Greyscale / Black-and-white choice and default to colour.
+
+The exception is anything with a coloured stamp, a seal, a signature in blue ink that needs to be visibly blue, or a photograph on the page. Then stay in colour, and lean harder on the other two levers.
+
+**2. Resolution.** Scanner defaults are routinely 600 DPI, which is an archival setting. An A4 page at 600 DPI in colour is around 35 megapixels — several times a phone photograph, which is why people are surprised at the file size.
+
+- **300 DPI** is the standard for documents that will be printed or read by a machine. Text is crisp and small print is legible.
+- **200 DPI** is comfortably legible for ordinary body text and is a little over half the data of 300.
+- **150 DPI** starts to soften small print. Acceptable for a reference copy, risky for something being verified.
+
+Halving the DPI quarters the pixel count. This is the largest lever after colour depth.
+
+**3. Quality, last.** On a photograph the quality slider is the first thing you reach for. On a document it is the last, because JPEG's failure mode on text is particularly ugly: a grey halo around every letter, known as ringing, which appears long before anything else degrades and makes the page look dirty at exactly the moment someone is trying to read it.
+
+## The format choice is not the usual one
+
+For scans the answer inverts the normal advice.
+
+**PNG wins for pure black text on white.** PNG compresses by finding repetition, and a page that is 95% identical white pixels repeats magnificently. A clean black-on-white A4 scan is frequently *smaller* as a PNG than as a JPEG, and it is perfectly sharp because PNG is lossless. Converting such a page to JPEG to make it smaller is a mistake in both directions.
+
+**JPEG wins when the page has photographic content**: a photo, a shaded background, a scan that picked up paper texture or a shadow across the page, a coloured letterhead. PNG cannot compress that and the file balloons.
+
+So the decision is about what is on the page, not about what a scan "should" be. If you are unsure, try both — it takes a minute, and [the broader rule for choosing between them](/blog/jpeg-or-png-which-to-use/) is the same rule.
+
+Set the format explicitly in the [compressor](/photo/compress/), which offers JPEG, WebP and PNG, and tells you plainly that in PNG mode quality cannot be traded for bytes — only pixels can. For a scan that is usually the right trade.
+
+## Crop the page
+
+Scanner beds capture the whole bed: the lid, the shadow at the hinge, two centimetres of nothing down each side. On a phone scan, the desk.
+
+[Cropping to the document's own edges](/photo/crop/) removes pixels you are storing for no reason, often 10–20% of the image, and it makes the page easier to read. Do it before compressing, not after, so the pixel budget goes on the document rather than the desk.
+
+## Assembling the PDF
+
+Most portals that ask for a scan want one file, which means a PDF, which means order and page size matter.
+
+[Combine the pages](/photo/pdf/) in reading order — the tool appends rather than reorders, so dropping in a forgotten page later does not scramble the sequence you set. Choose **A4** or **Letter** according to where the document is going, and **Contain** rather than Cover as the fit, so nothing is cropped off the edge of a page that someone may need to read a reference number from.
+
+One detail worth knowing because it changes the order you work in: a JPEG placed into the PDF is embedded as-is, byte for byte. Anything else gets re-encoded on the way in. So if you want precise control over what the pages look like, compress each page to JPEG *first* and then assemble; the PDF will preserve exactly what you made. The PDF tool also takes a size budget for the whole document, which is the thing to use when the portal's limit is on the PDF rather than on each page.
+
+## Reading it is the only test that counts
+
+Forget the usual advice about checking faces and skies. For a document there is one test:
+
+**Open the result at 100% and read the smallest thing on the page.** A reference number, a date of birth, a decimal point in an amount, the name under a signature. If you can read all of those, you are done. If you cannot, nobody downstream can either, and the submission will come back.
+
+Pay particular attention to:
+
+- **Numbers**, which have no context to help a reader guess. A smudged 3 and 8 are indistinguishable in a way that a smudged word is not.
+- **Signatures**, which are fine strokes on a light background and are the first thing to vanish.
+- **Stamps and seals**, often printed faintly in the first place.
+
+## If you still cannot get under the limit
+
+In this order:
+
+1. **Greyscale**, if you have not already and the page allows it.
+2. **200 DPI** instead of 300.
+3. **Crop tighter.**
+4. **Split the submission**, if the portal allows more than one file. Two legible pages beat one unreadable combined file.
+5. **Rescan rather than re-compress.** Compressing an already-compressed scan stacks two generations of damage. Going back to the scanner and choosing better settings costs two minutes and produces a far better file.
+
+If the limit you are hitting is on a photograph rather than a document — a passport photo, a signature image, a form portrait — the advice reverses and [the general approach to an exact file size](/blog/how-to-compress-a-photo-to-100-kb/) is the right starting point instead. And if the scan is a signature for an application form, that has [its own set of problems](/blog/scan-a-signature-for-an-online-form/), most of which are about contrast rather than size.
+
+All of this runs in your browser. Scanned documents are exactly the category you would least like to upload to a stranger's server — bank statements, payslips, identity documents — and nothing here leaves your machine. No third-party requests are made, and you can confirm it: open the Network tab, let the page finish loading, clear the list, then drop a scan in. It generates no requests.

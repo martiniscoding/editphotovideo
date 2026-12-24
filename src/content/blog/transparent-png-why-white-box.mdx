@@ -1,0 +1,95 @@
+---
+title: "Transparent PNGs: Why Yours Has a White Box"
+slug: transparent-png-why-white-box
+description: "Four separate faults make a transparent PNG show a white or black rectangle, and they look identical. A ten-second test tells you which one you have."
+date: 2027-06-01
+author: epv-team
+category: File formats
+tags: [png, transparency, troubleshooting, conversion]
+cover:
+  path: /blog/remove-background-free.svg
+  alt: "A portrait on the left and the same subject cut out onto a transparent checkerboard on the right"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/remove-background/
+  - /photo/convert/
+faq:
+  - q: "Why does my PNG have a white background when I said transparent?"
+    a: "Either the transparency is not in the file — it was saved as JPEG, or flattened on export — or it is in the file and the thing displaying it cannot show it. Those are different problems with different fixes, and they look exactly the same on screen."
+  - q: "Does saving as PNG make a background transparent?"
+    a: "No. PNG can store transparency; it does not create it. Something has to remove the background first, and then PNG is the right format to save the result in."
+  - q: "Why is my transparent PNG black instead of white in some places?"
+    a: "Black is what you get when transparency is flattened by software that does not ask. White is what you get when it is flattened by software that assumes a document. Both mean the same thing: the alpha channel was discarded at some step."
+  - q: "Does a white checkerboard mean my image is broken?"
+    a: "The opposite. A grey-and-white checkerboard is how editors draw nothing at all — it means the transparency is intact. Problems look like a solid rectangle, not a checkerboard."
+---
+
+A transparent PNG showing a white rectangle has four possible causes, they produce an identical result on screen, and three of the four fixes do nothing for the other three problems. So before changing anything, find out which one you have.
+
+**The ten-second test.** Drop the file on [the converter](/photo/convert/) and choose JPG as the target. If a background-colour control appears, the file genuinely has an alpha channel with see-through pixels in it — the tool only asks when it has detected transparency that needs somewhere to land. If no colour control appears, the transparency is not in the file and no amount of fiddling downstream will bring it back.
+
+That single test splits the four causes into two pairs.
+
+## The transparency is not in the file
+
+### Cause 1: it went through JPEG at some point
+
+JPEG has no alpha channel. Not a weak one, not an optional one — the format cannot represent a see-through pixel. Anything that passes through JPEG comes out with a solid colour where the transparency was, usually white, sometimes black.
+
+This happens more often than people realise, because the journey is rarely obvious. An editor exported JPEG by default. A messaging app re-compressed the attachment. A CMS generated thumbnails as JPEG. Someone emailed it and the client "optimised" it. The file arrives named `.png` after a later conversion and looks like a PNG that failed.
+
+**The fix:** go back to the version before the JPEG step. If there is none, the background has to be removed again from whatever you have — which is a cutout job, not a format job, and [the background remover](/photo/remove-background/) is what does it.
+
+### Cause 2: it was flattened on export
+
+The file is a genuine PNG and the transparency was discarded while saving.
+
+This is the design of most editors: there is a background layer, and unless you hide or delete it, "export as PNG" exports what you see, white rectangle and all. Some tools also have an explicit flatten step, a "background colour" setting in the export dialog, or a canvas that is opaque by default, and a few quietly fill transparency when you resize or change the colour mode.
+
+**The fix:** in the editor, hide the background layer and export again. If you are exporting a cutout, check that the thumbnail in the export dialog shows a checkerboard rather than white — that preview is telling you exactly what is about to be written.
+
+## The transparency is in the file, and something is hiding it
+
+### Cause 3: the viewer is drawing white behind it
+
+A transparent image has to be composited onto something to be displayed, and every program picks its own something. Operating-system image viewers and browsers commonly use white, or a theme-dependent colour, with no indication that the image itself is transparent. Editors draw a checkerboard. Dark-mode viewers may use dark grey, which is why the same file can look like it has a white box on one machine and a dark one on another.
+
+So "it looks white in Photos" is not evidence of anything. The checkerboard convention exists precisely because there is no other way to show nothing at all.
+
+**The fix:** nothing to fix. Confirm with the test above and move on to where the image is actually going.
+
+### Cause 4: the destination cannot handle alpha
+
+The file is correct, the viewer is fine, and the place you are putting it refuses to respect transparency.
+
+Common offenders: older versions of office and presentation software, email templates, some print-shop and signage portals, upload forms that normalise everything to JPEG on the way in, and e-commerce platforms that composite product images onto a white canvas by policy. Each of these flattens your alpha onto a colour you did not choose.
+
+**The fix:** choose the colour yourself instead of letting them. Convert the PNG to JPG deliberately, with the background set to whatever the destination's own background is, and upload that — [PNG to JPG: what you lose](/blog/png-to-jpg-what-you-lose/) goes through the trade-off. A JPEG with a correctly matched white background looks perfect on a white page and will never surprise you later; a PNG at the mercy of someone else's compositing will.
+
+## A fifth case that is not a bug
+
+Sometimes there is nothing wrong at all: the image has a white background because nobody ever removed it. A photograph of a product on a white sheet is a photograph of a white sheet, not a cutout. Saving it as PNG changes nothing — PNG supports transparency, it does not generate it.
+
+If this is you, the job is a cutout: [the background remover](/photo/remove-background/) handles people and hair with a matting model, and [the colour-based remover](/photo/background/) is sharper when the subject sits on a flat studio backdrop or a green screen. Both export PNG at full resolution, with the alpha channel intact, and the longer version of that workflow is in [how to remove a background from a photo](/blog/how-to-remove-a-background-from-a-photo-free/).
+
+## Two more ways to check a file without installing anything
+
+The converter test at the top is the definitive one, because it inspects the actual pixels. Two quicker checks are worth knowing for a quick sanity test.
+
+**Drag the file onto a browser tab.** Browsers composite transparent images onto the page behind them, which is usually white — so this tells you little on its own. It becomes useful when you switch the browser or the operating system to dark mode: a genuinely transparent PNG changes background with the theme, while a flattened one keeps its white rectangle.
+
+**Look at the file size.** A cutout PNG of a person at full resolution is typically a few megabytes, because lossless compression plus photographic detail is expensive. A file of a few hundred kilobytes claiming to be a full-resolution photographic cutout has usually been through a lossy step somewhere, and lossy steps are where alpha channels go to die.
+
+Neither is conclusive. Both take three seconds, which is sometimes all the certainty you need before you send the file.
+
+## Keeping transparency once you have it
+
+- **Save and send PNG, or WebP** if everything downstream accepts it. WebP keeps alpha and is substantially smaller — worth it for web use, not worth it for a file you are emailing to someone with unknown software.
+- **Never round-trip through JPEG.** Convert PNG to JPEG at the very last step, for the specific destination that demands it, and keep the PNG.
+- **Check the edges, not just the middle.** A cutout that was flattened onto white and re-cut will have a pale fringe where the old background is still blended into the semi-transparent edge pixels. Hair is where this shows first.
+- **Watch the file size.** A PNG cutout of a photograph is large, because lossless compression plus photographic detail is an expensive combination. That is normal, and it is the price of the alpha channel.
+
+For where PNG sits among the formats that can and cannot carry transparency, [the formats guide](/blog/image-file-formats-explained/) has the table.

@@ -1,0 +1,108 @@
+---
+title: "US Visa Photo: 600x600 Pixels Under 240 KB"
+slug: us-visa-photo-600x600-under-240kb
+description: "The digital photo spec for DS-160, immigrant visa and DV entries — and why 240 KB is far more generous than it sounds once you do the arithmetic."
+date: 2027-02-18
+author: epv-team
+category: Photo guides
+tags: [visa photo, usa, dv lottery, file size]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/passport/
+  - /photo/compress/
+  - /photo/resize/
+howTo:
+  name: "Prepare a 600x600 US visa photo under 240 KB"
+  steps:
+    - name: "Shoot or scan at high resolution"
+      text: "Start from the largest file you have. If you are scanning a printed 2x2 inch photo, scan at 300 dpi or more — 150 dpi gives you only 300x300 pixels, which is half what the upload needs."
+    - name: "Crop to a square"
+      text: "The photo must be square: height equal to width. Crop to a 1:1 ratio before you do anything about size."
+    - name: "Resize to exactly 600 x 600"
+      text: "Set the output to 600 pixels wide and 600 pixels tall. In the passport tool, the custom size of 50.8 mm by 50.8 mm at 300 DPI produces exactly that, because 50.8 mm is two inches and two inches at 300 dpi is 600 pixels."
+    - name: "Save as JPEG in full colour"
+      text: "The format must be JPEG and the colour depth 24-bit. A greyscale or black-and-white photo is not accepted, whatever its file size."
+    - name: "Only now check the file size"
+      text: "A 600x600 JPEG is usually well under 240 KB already. If yours is over, compress it with a quality-first setting so the pixel dimensions are held at 600x600 and only the encoder quality moves."
+faq:
+  - q: "What are the US visa photo requirements?"
+    a: "As quoted from travel.state.gov: JPEG format, maximum file size 240 KB, dimensions 600 x 600 pixels in a square aspect ratio with height equal to width, and 24-bit colour. If the photo is scanned from a print, the scanner resolution must be at least 150 dpi."
+  - q: "Is 600 x 600 a minimum or an exact size?"
+    a: "Treat it as the size to build. Several commercial sites quote a wider range with a larger upper bound for Diversity Visa entries; we could not find that range in any official source, so we are not repeating the number. Build to 600 x 600, which is the figure the State Department's own photo requirements page gives."
+  - q: "My photo is over 240 KB. What do I do?"
+    a: "First check it really is 600 x 600 pixels and really is a JPEG. At that size, 240 KB is a generous budget — about 5.5 bits per pixel, where a good JPEG portrait usually needs one or two. Being over almost always means the file is a PNG, or it is still at full camera resolution. Fix the dimensions and the format first; compression is the last step, not the first."
+  - q: "Is this the same as a US passport photo?"
+    a: "No. A passport application wants a printed 2 x 2 inch photograph, and the State Department publishes no pixel count for it. These digital figures are for visa and Diversity Visa submissions. The photograph itself can be the same shot; the deliverable is not."
+---
+
+If you are filling in a DS-160, submitting an immigrant visa application or entering the Diversity Visa lottery, the photo you upload has to be a **JPEG, 600 x 600 pixels, square, in 24-bit colour, and no larger than 240 KB**.
+
+Those are the four numbers. The rest of this page is about the order to apply them in, because doing it the usual way round — compressing first and worrying about dimensions later — is what produces a file that is technically under the limit and still rejected.
+
+This is the digital spec. If you want the printed 2 x 2 inch photograph for a passport application, that is [a different set of requirements](/blog/us-passport-photo-requirements/).
+
+## Where the figures come from
+
+From the State Department's visa photo requirements page at [travel.state.gov](https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html). Its servers refuse automated requests, so we are quoting the page as indexed rather than as read, and you should **confirm all four figures on the live page before you submit**:
+
+- Image file format: **JPEG**
+- Maximum file size: **240 KB**
+- Dimensions: **600 x 600 pixels**, square, height equal to width
+- Colour depth: **24-bit colour**
+- If the image is scanned from a print: scanner resolution of **at least 150 dpi**
+
+One figure we are deliberately not giving you: several commercial guides state a wider range with a larger upper bound, especially for Diversity Visa entries. We could not source any such range from the State Department, so we are not repeating the number. Build to 600 x 600 and leave it there.
+
+## 240 KB is not the hard part
+
+Work out what the budget actually allows. A 600 x 600 image is 360,000 pixels. 240 KB is 245,760 bytes, or 1,966,080 bits. Divide one by the other and you have about **5.5 bits per pixel** to spend.
+
+A well-encoded JPEG portrait is comfortable at one to two bits per pixel. At 5.5 you are not compressing, you are barely trying. A 600 x 600 photograph saved from any reasonable tool at high quality typically lands somewhere between 60 KB and 150 KB.
+
+So if your file is over 240 KB, compression is almost certainly not your problem. One of these is:
+
+**It is still at camera resolution.** A 4032 x 4032 crop is 45 times as many pixels as the upload wants. Resize it; do not compress it.
+
+**It is a PNG.** A photographic PNG is routinely three to five times the size of the equivalent JPEG, and the specification asks for JPEG anyway. Convert, do not crush.
+
+**It is carrying baggage.** Some camera and editing apps embed a full-size preview, an ICC profile and a long EXIF block. On a small image that can be a substantial share of the file. Re-saving from a tool that does not copy metadata across removes it.
+
+Fix whichever of those applies and the byte count usually takes care of itself.
+
+## The order that works
+
+**1. Crop square.** Height equal to width, with your head positioned the way a US photo wants it — the same geometry as the printed 2 x 2, since the frame is the same shape. If you are matching the printed head range, that is 49% to 69% of the frame height, and [measuring head height](/blog/head-height-in-a-passport-photo/) explains how to find the chin-to-crown line properly.
+
+**2. Resize to exactly 600 x 600.** Not 598, not 602. The [passport tool's](/photo/passport/) custom size does this cleanly if you give it 50.8 mm by 50.8 mm at 300 DPI: 50.8 mm is exactly two inches, and two inches at 300 dpi is exactly 600 pixels. If you have already cropped square and only need the resize, [setting an exact width and height](/photo/resize/) is the smaller job.
+
+**3. Save as JPEG, in colour.** 24-bit colour means ordinary RGB. A greyscale JPEG is 8-bit and will not do, and neither will a black-and-white conversion that happens to look smart. If your phone was in a monochrome photo mode, reshoot.
+
+**4. Check the size, and only then compress.** If after all that you are still over 240 KB, compress with the pixel dimensions locked.
+
+That last point matters more than it sounds. Most size-targeting tools will throw pixels away to hit a byte budget, because for an ordinary photo that is the right trade. Here it is exactly wrong: the pixel dimensions *are* the requirement. In [the compressor](/photo/compress/), choose the **"Spend quality first"** strategy, which drops encoder quality as far as it will go before removing a single pixel. Set the target a little under the limit — 220 KB rather than 240 KB — so that nothing about how the receiving system counts bytes can push you over. The reasoning behind hitting an exact file size, and what you give up first, is in [how to compress a photo to 100 KB](/blog/how-to-compress-a-photo-to-100-kb/).
+
+## Scanning a printed photo: the 150 dpi trap
+
+The specification allows a scanned print and asks for a scanner resolution of at least 150 dpi. Follow that minimum literally and you will fail.
+
+A 2 x 2 inch print scanned at 150 dpi is 300 x 300 pixels. The upload needs 600 x 600. The two requirements are both stated and they do not agree at the minimum — **scan at 300 dpi or better**, which gives you 600 x 600 from a 2-inch print exactly. Scanning higher and resizing down afterwards is fine too.
+
+Resizing down is fine and loses nothing you need. Resizing *up* from 300 x 300 is not: enlarging cannot recover detail the scan never captured, and the result is soft in a way that reads as a poor-quality photograph rather than as a small one.
+
+## What the numbers do not cover
+
+Everything about the photograph itself — plain background, neutral expression, mouth closed, eyes open and visible, no glasses, nothing covering the face, taken recently, no filters — is set out on the same State Department page, and the general versions are in [how to make a passport photo at home](/blog/how-to-make-a-passport-photo-at-home/). The digital specification tells you nothing about whether the photograph is acceptable; it only tells you whether the file is.
+
+This is worth taking seriously for a Diversity Visa entry in particular. Registration opens once a year. A file that bounces during the DS-160 can be replaced in two minutes; an entry that fails on its photograph waits for the next registration period.
+
+## Before you upload
+
+Open the file's properties and confirm three things with your own eyes: the format says JPEG, the dimensions say 600 x 600, the size says under 240 KB. Then look at the photograph itself at full size and check the four things that actually get photos rejected — head size, a shadow on the background, a smile, and glare. [Why passport photos get rejected](/blog/why-passport-photos-get-rejected/) has the full list in frequency order.
+
+All the cropping, resizing and compressing above happens in your browser. The photo is never sent anywhere, and the page makes no third-party requests. You can watch that happen: open the Network tab in developer tools, let the page finish loading, clear the list, then do the work.

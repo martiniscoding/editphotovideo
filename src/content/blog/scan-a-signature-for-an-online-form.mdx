@@ -1,0 +1,134 @@
+---
+title: "How to Scan a Signature for an Online Form"
+slug: scan-a-signature-for-an-online-form
+description: "A signature upload fails because of grey paper and shadow, not file size. How to get black ink on white paper out of a phone camera, and keep it legible."
+date: 2027-03-26
+author: epv-team
+category: Photo guides
+tags: [signature, scanning, upload forms, contrast]
+cover:
+  path: /blog/passport-photo-at-home.svg
+  alt: "A head-and-shoulders photo with dashed guides marking the required head height"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+  - /photo/compress/
+  - /photo/enhance/
+howTo:
+  name: "Scan a signature for an online application"
+  steps:
+    - name: "Sign large, in black ink, on unlined white paper"
+      text: "Use a pen with a thick stroke — a gel pen or a marker rather than a fine ballpoint — and sign at about twice the size you normally would, across the middle of a plain sheet."
+    - name: "Light the paper from the side opposite your phone"
+      text: "Put the sheet flat on a table near a window. Daylight should fall across the paper without your body or your phone casting a shadow on it."
+    - name: "Shoot from directly above"
+      text: "Hold the phone parallel to the paper, centred over the signature. Tilting the phone makes the signature a trapezoid, which some validators reject outright."
+    - name: "Crop tightly to the signature"
+      text: "Trim right down to the ink, leaving only a small even margin. Blank paper is pixels and kilobytes spent on nothing."
+    - name: "Push the contrast until the paper is white"
+      text: "Raise the white point until the background is clean white and lower the black point until the strokes are solid black. Stop before the thin strokes start breaking up."
+    - name: "Compress to the window the form specifies"
+      text: "Give the compressor the target in kilobytes and aim for the middle of the permitted range, not its edge. Then look at the result at full size and check no stroke has vanished."
+faq:
+  - q: "Can I just photograph my signature instead of scanning it?"
+    a: "Yes, and for most forms a phone photograph taken properly is better than a flatbed scan, because it is faster and the resolution is more than enough. The things that make it work are the light and the angle, not the device."
+  - q: "Why does my signature look grey instead of black?"
+    a: "Because the camera exposed for the whole scene. White paper filling the frame fools the metering into darkening everything, so white paper becomes light grey and black ink becomes dark grey. Fixing the black and white points afterwards solves it completely."
+  - q: "Can I sign on a touchscreen instead?"
+    a: "Some forms accept it and the result is usually poor — a finger on glass produces a signature that does not resemble yours, which matters when it is compared against the one you write at a verification desk. Pen and paper, photographed, is more reliable."
+  - q: "Should the signature image have a transparent background?"
+    a: "Not for an upload form, which wants a plain image file. Transparency matters when you are placing a signature onto a PDF or a letterhead, and that is a different job with a different method."
+---
+
+A signature upload almost never fails because the file is too big. It fails because what you uploaded is **dark grey ink on light grey paper, with a shadow across it**, and after compression to a small file the thinner strokes have broken up into dots.
+
+The fix is at the paper and the light, not at the compression settings. Five minutes spent there produces a file you keep and reuse for years.
+
+## Why the grey happens
+
+Point a phone camera at a sheet of white paper and the camera's metering sees a very bright scene. It compensates by darkening everything, because it has been built on the assumption that an average scene averages out to mid-grey.
+
+So the paper comes out light grey rather than white. The ink, which was already not quite black, comes out dark grey. The contrast between them is a fraction of what it was on the desk in front of you, and that reduced contrast is what then has to survive being compressed into a small JPEG.
+
+Everything below is either about increasing that contrast before the photograph, or restoring it afterwards.
+
+## Before you pick up the phone
+
+**Black ink.** Not blue, unless the form specifically asks for blue. Black on white is the highest-contrast combination available and it is what every validator is tuned for.
+
+**A pen with a thick stroke.** This matters more than anything else on this page. A fine ballpoint lays down a stroke that may be one or two pixels wide by the time the image has been resized and compressed — and a one-pixel stroke is exactly what a lossy encoder discards first. A gel pen, a rollerball or a fine marker gives you three or four times the stroke width for free.
+
+**Unlined white paper.** Ruled lines are competing marks. They survive compression as well as your signature does, they confuse automatic cropping, and some portals refuse lined paper outright.
+
+**Sign large.** Two or three times your normal size, across the middle of the sheet. You will crop down, and every pixel you add now is detail that survives the reduction. Signing small and then enlarging the photograph does the opposite.
+
+**Sign the way you actually sign.** This is a specimen that may be compared against what you write at a verification desk under pressure. A careful calligraphic version you cannot reproduce is a problem later.
+
+## Taking the photograph
+
+**Paper flat on a table near a window.** Not held in your hand, not propped against anything.
+
+**Daylight across the paper, not through your own shadow.** Stand so that the light reaches the sheet without you or the phone blocking it. If one side of the image is darker than the other, you are in the way — move.
+
+**Phone directly above, parallel to the paper.** Looking straight down. A tilted phone produces a signature that is a trapezoid rather than a rectangle, which looks wrong and can fail an aspect-ratio check.
+
+**No flash.** It produces a hotspot in the middle, a shadow at the edges, and glare off the ink.
+
+**Fill the frame reasonably.** Get close enough that the signature occupies most of the image, without getting so close that the phone cannot focus. Tap on the signature to force the focus there.
+
+Take three or four. It costs nothing.
+
+## Cropping
+
+[Crop tightly to the ink](/photo/crop/), leaving a small even margin on all four sides.
+
+This is not cosmetic. A signature image that is mostly blank paper spends most of its pixels — and most of its kilobyte budget — storing nothing. Crop the margins away and the same file size buys you two or three times the detail in the part that matters.
+
+Keep the margin **even**. A signature jammed against the left edge with a large space on the right looks like a mistake, and where a form specifies a shape for the signature box, an off-centre crop is the thing that misses it.
+
+Many forms want a wide, short shape — a signature box rather than a square. Check the specification before you crop, because re-cropping from the master is free and re-shooting is not.
+
+## Fixing the contrast
+
+This is the step that turns a usable image into a good one, and it is two adjustments.
+
+In the [photo enhancer](/photo/enhance/), the **Levels only** mode sets the black point and the white point and touches nothing else — which is exactly the operation you want here. If you prefer to do it by hand, raise **Whites** until the paper is clean white with no grey cast, and lower **Blacks** until the strokes are solid rather than charcoal.
+
+Watch the thin parts while you do it. Push the white point too far and the faint connecting strokes between letters disappear entirely, which is worse than a slightly grey background. The target is: paper indistinguishable from white, strokes solid and complete, nothing missing.
+
+If your form permits it, **greyscale is also worth considering**. A signature has no colour information worth keeping, and dropping two of the three colour channels removes roughly two-thirds of the data before compression starts — which means the strokes survive a tight size limit far better. Check the specification first; some forms require a colour image even for a signature.
+
+## Hitting the size limit
+
+Now the file is in good shape, the size is the easy part.
+
+Give [the compressor](/photo/compress/) the exact target the form stated and let it find the highest quality that fits. **Aim for the middle of the permitted range rather than its edge** — many forms set a minimum as well as a maximum, and a signature squeezed to the smallest possible file is both rejected and unreadable.
+
+Then look at the result at 100% zoom and check that no stroke has vanished. This takes five seconds and it is the only quality test that matters for this particular image.
+
+If the form's number seems impossible, check whether the problem is the number or the arithmetic: [kilobytes are counted two different ways](/blog/kb-vs-kib-why-forms-reject-your-file/), and some portals measure the encoded upload rather than the file.
+
+## Keep the master
+
+One good signature photograph, uncropped and uncompressed, stored somewhere you will find it. Every future application gets a fresh file produced from that master.
+
+Never produce the next application's file from the last one's upload. JPEG damage accumulates, and a signature is exactly the kind of fine-line content that shows it — by the third generation the strokes are ragged.
+
+## Related jobs that are not this one
+
+**A signature for a PDF or a letterhead** needs a transparent background rather than a white one, which is a different operation entirely: [making a scanned signature transparent](/blog/make-a-scanned-signature-transparent/) uses colour keying rather than cropping and contrast.
+
+**A thumb impression** is a physical technique before it is an imaging one, and [the ink amount decides everything](/blog/thumb-impression-for-an-exam-form/).
+
+**A handwritten declaration** is several lines of text rather than one mark, which changes the legibility calculation completely — [that one is about keeping text readable at a small size](/blog/handwritten-declaration-for-a-form/).
+
+A reader preparing one of these usually needs all three, which is why they are separate pages rather than one long one. The [general method for form images](/blog/photo-and-signature-size-for-online-forms/) ties them together.
+
+## Where this happens
+
+A signature image is a reusable specimen of your handwriting, and it is worth not uploading it to a free website in order to crop it.
+
+Everything here runs in your browser: the image is decoded, cropped, adjusted, compressed and saved on your own machine. It is never sent anywhere, and no third-party requests are made. Open the Network tab in your browser's developer tools, let the page finish loading, clear the list, then work — your file generates no requests.

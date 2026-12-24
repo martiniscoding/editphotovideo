@@ -1,0 +1,108 @@
+---
+title: "How to Compress a Photo Without Losing Quality"
+slug: compress-a-photo-without-losing-quality
+description: "The honest version: truly lossless compression saves 5–15%. Here is what that buys you, and how to go further while keeping the damage invisible."
+date: 2027-02-16
+author: epv-team
+category: Photo guides
+tags: [compression, quality, jpeg, lossless]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+  - /photo/convert/
+faq:
+  - q: "Is there such a thing as lossless photo compression?"
+    a: "Yes, and it saves far less than people expect. Stripping metadata and re-packing a JPEG's entropy coding typically recovers 5–15% with every pixel bit-identical. PNG and WebP also have lossless modes. None of them will turn 4 MB into 100 KB."
+  - q: "What quality setting is safe?"
+    a: "For most photographs, quality 85 is visually indistinguishable from the original at normal viewing sizes and roughly halves the file against quality 95. Below about 55 the artefacts become obvious regardless of the image."
+  - q: "Does saving a JPEG repeatedly degrade it?"
+    a: "Yes. Each save re-quantises the image and the losses accumulate, which is why the tenth-generation copy of a meme looks the way it does. Always work from the original rather than from a copy you compressed previously."
+  - q: "Will converting to WebP or AVIF preserve quality better?"
+    a: "At the same file size, yes — both are meaningfully more efficient than JPEG. The catch is compatibility: use them where you control what opens the file, and stay on JPEG for an upload form that has not said it accepts anything else."
+---
+
+"Compress without losing quality" is, strictly read, a request for something that mostly does not exist. Lossless optimisation of a photograph recovers somewhere around 5–15%. If you are here because a form wants your 4 MB photo at 100 KB, no honest page can promise you that without loss.
+
+What *is* achievable, and worth doing properly, is compression where the loss is invisible at the size the image will actually be viewed. That is a real and useful target, and it is a different one.
+
+## What lossless actually gets you
+
+Three things count as genuinely lossless, meaning every pixel comes out bit-identical:
+
+**Stripping metadata.** EXIF, GPS coordinates, colour profiles and the embedded preview thumbnail that cameras write. Together these are commonly 10–60 KB. On a 6 MB photograph that is noise; on a 200 KB photo it is a tenth of the file. Worth doing anyway for reasons that have nothing to do with size — a photograph you are about to email carries [more about you than you probably intend](/blog/what-your-photos-reveal-about-you/).
+
+**Re-packing the entropy coding.** A JPEG's final stage is a Huffman-coded bitstream, and most encoders use generic tables rather than tables optimised for your specific image. Recomputing them is free in quality terms and typically saves 5–10%.
+
+**Choosing a better format losslessly.** PNG and WebP both have true lossless modes. For a photograph, lossless WebP is usually somewhat smaller than PNG and much larger than a good JPEG.
+
+Add those up and you have maybe 15%. That is the whole honest answer to the literal question, and almost nobody who searches for it wants to stop there.
+
+## The useful question instead
+
+The real question is: *how much can I take out before anyone can tell?*
+
+Quite a lot, as it happens, and the relationship is deeply non-linear. On a typical photograph:
+
+| Quality | Size vs original | What you can see |
+| --- | --- | --- |
+| 95 | baseline | Nothing. This is near-transparent encoding. |
+| 85 | roughly half | Nothing at normal viewing size. Faint softening at 400% zoom. |
+| 75 | roughly a third | Slight texture loss in fine detail. Fine for screens. |
+| 60 | roughly a quarter | Visible on flat gradients like sky. Acceptable for a thumbnail. |
+| 40 | roughly a sixth | Obvious blocking and ringing. |
+
+The step from 95 to 85 halves the file and costs essentially nothing. The step from 60 to 50 saves very little and costs a great deal. Almost everybody's instinct is to drag the slider to the middle, which is exactly the wrong region: the cheap savings are all at the top.
+
+So the practical rule is to find the highest quality setting that meets your constraint, not the first one that does. That is a search, and it is tedious by hand — which is what the [photo compressor](/photo/compress/) automates: give it a target and it encodes repeatedly, narrowing in on the top of the range that fits, against your actual file rather than an average.
+
+## The lever nobody wants to pull
+
+If quality alone will not get you there, reduce the pixel dimensions. People resist this because it feels like throwing something away, and the arithmetic says otherwise.
+
+A 4000-pixel-wide photo shown in a 900-pixel-wide slot on a web page is displaying about one fifth of the pixels you are storing. The rest is paid for and never seen. Halving the long edge quarters the pixel count and typically buys back twenty or thirty quality points — and a 2000 px image at quality 85 looks dramatically better than a 4000 px image at quality 40, while being smaller.
+
+The exception is when the image will be printed, or when a form has set a pixel minimum. Then dimensions are fixed and quality is your only lever. [Which number to fix first](/blog/image-file-size-vs-dimensions/) depends entirely on which of them the form has nailed down.
+
+## Where the damage shows first
+
+Compress, then look at the result at 100% zoom — not fitted to the window, where everything looks fine. Three places fail before anything else:
+
+**Faces**, particularly the eyes, the edge of the hairline and the transition from cheek to background. Skin is a smooth gradient with fine texture on top, which is the hardest thing JPEG does.
+
+**Flat gradients**, especially sky. JPEG works in 8 × 8 blocks, and on a smooth gradient those blocks become visible as faint rectangular patches long before anything else breaks.
+
+**Text and hard edges.** A halo appears around high-contrast boundaries — ringing, the compression artefact that makes screenshots look dirty. If your image contains text, JPEG is the wrong format for it and no quality setting fixes that; use PNG, or see [how to choose between them](/blog/jpeg-or-png-which-to-use/).
+
+If those three look right, the file is fine. If they do not, reduce the dimensions rather than fight for two more quality points.
+
+## The mistakes that cost quality for nothing
+
+**Compressing a compressed file.** JPEG loss is cumulative and irreversible. If you compressed a photo to 500 KB last month and now need 200 KB, go back to the original and compress once. Two generations of loss at a moderate setting look worse than one generation at an aggressive one.
+
+**Screenshotting.** A screenshot is a new image at your screen's pixel density, re-encoded, usually as PNG. It is a quality generation lost and often a larger file.
+
+**Converting JPEG to PNG "to protect it".** PNG is lossless, so it will faithfully preserve every compression artefact already in the JPEG, at roughly three times the size. Lossless is not restorative. There are [two situations where JPG to PNG is right](/blog/jpg-to-png-when-it-helps/) and this is not one of them.
+
+**Applying a filter and re-saving.** Every edit-and-save cycle is a generation. Do all your edits, then export once.
+
+## When a different format is the right answer
+
+Changing format is the one move that improves the quality-per-byte trade rather than merely picking a point on it.
+
+WebP is roughly 25–30% smaller than JPEG at matched visual quality, and AVIF is smaller again. If you control what reads the file — your own website, your own archive — [converting](/photo/convert/) is the single biggest win available, and the quality question stops being a trade-off.
+
+If the file is going into an upload form, do not do this. A rejected WebP at 60 KB is worth less than an accepted JPEG at 95 KB, and plenty of portals accept JPG and nothing else.
+
+## A different kind of "losing quality"
+
+One thing worth separating out, because it accounts for a lot of disappointed searches: if your photo looks soft or smeared and you are hoping compression settings are the cause, they probably are not. Focus and motion blur are captured problems, not encoding problems, and [no amount of re-saving recovers them](/blog/fix-a-blurry-photo/). Compression damage looks blocky and ringed; blur looks soft and smooth. They are easy to tell apart at 100% zoom, and only one of them is fixable after the fact.
+
+## Where the work happens
+
+The compression described here runs in your browser. The file is decoded, re-encoded and measured on your own machine; your photo is never sent anywhere and nothing goes to a third-party host. Check it rather than take it on trust: open the Network tab in developer tools, let the page load, clear the list, then compress something. Your photo generates no requests.

@@ -1,0 +1,108 @@
+---
+title: "Image File Size vs Dimensions: What Forms Mean"
+slug: image-file-size-vs-dimensions
+description: "Upload forms ask for two different numbers — kilobytes and pixels — and reject you for getting the wrong one. What each measures, and which one your form means."
+date: 2027-01-26
+author: epv-team
+category: Photo guides
+tags: [file size, dimensions, pixels, upload forms]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+  - /photo/resize/
+faq:
+  - q: "Is 200 KB the same as 200 pixels?"
+    a: "No, and they are not convertible. Kilobytes measure how much disk space the file occupies. Pixels measure how many dots of colour the image is made of. Two photos with identical pixel dimensions can differ in file size by a factor of ten."
+  - q: "My form says 3.5 cm × 4.5 cm but I am uploading a file. What do I do?"
+    a: "Centimetres describe a printed size, so a form that asks for them digitally is really asking for a shape — a 3.5:4.5 aspect ratio. Crop to that ratio and ignore the units. If the form also gives a DPI figure, multiply: centimetres ÷ 2.54 × DPI gives you the pixel count it expects."
+  - q: "Which number should I fix first?"
+    a: "Dimensions, always. Pixel count is the biggest single input to file size, so cropping and resizing first often brings the file under the limit on its own, and it never undoes itself. Compressing first and then resizing throws away the quality you just paid for."
+  - q: "Why does the same photo have a different file size on my phone and my laptop?"
+    a: "Because something re-encoded it in transit. Messaging apps, email clients and cloud sync all recompress images by default, and some convert HEIC to JPEG on the way. The file on your laptop is a different file, not a copy."
+---
+
+A form asks for a photo "between 20 KB and 50 KB, 200 × 230 pixels". Two numbers, two units, and no explanation of which one is failing when the upload is refused.
+
+They measure completely different things, neither one predicts the other, and the fix for one is not the fix for the other. This page is the vocabulary. Everything else about hitting an upload limit depends on getting this straight first.
+
+## The two numbers
+
+**Pixel dimensions** describe what the image *is*. A digital photograph is a grid of coloured dots, and the dimensions tell you how big that grid is: 4000 wide by 3000 tall means twelve million dots. Dimensions are a property of the picture. They do not change when you email it, copy it or rename it.
+
+**File size** describes what the image *costs to store*. It is measured in kilobytes and megabytes and it is the result of squeezing those twelve million dots into a file through a compression algorithm. It changes every time the file is re-saved.
+
+The relationship between them is one-way and loose. More pixels generally means a bigger file. But the *content* matters enormously: a 4000 × 3000 photograph of a clear blue sky might save as 900 KB, and a 4000 × 3000 photograph of a gravel driveway from the same camera might save as 6 MB. Same dimensions, seven times the file. Fine texture is expensive to encode; flat areas are nearly free.
+
+This is why you cannot answer "how many pixels is 100 KB?" It is like asking how many pages a kilogram is.
+
+## Why a form asks for both
+
+Because the two numbers protect against two different problems.
+
+The **pixel minimum** exists so the image is usable. If a passport office prints your photo at 35 mm wide, a 120-pixel-wide file will print as a visible grid of squares. A minimum pixel dimension is a quality floor.
+
+The **file size maximum** exists so the server survives. Ten thousand applicants uploading 8 MB photos is 80 GB of storage and a great deal of bandwidth, usually on infrastructure specified a decade ago. A maximum file size is a cost ceiling.
+
+The two constraints pull in opposite directions, which is exactly why these forms are annoying. You are being asked for enough pixels to be legible and few enough bytes to be cheap, and the gap between them is where people get stuck. If that is where you are, the [guide to hitting an exact file size](/blog/how-to-compress-a-photo-to-100-kb/) is the practical answer; the rest of this page is about reading the requirement correctly in the first place.
+
+## The four units you will actually see
+
+**Kilobytes and megabytes (KB, MB).** File size. Note that 1 MB is 1,000 KB for some systems and 1,024 KB for others — a difference that occasionally matters, and which has [its own failure mode worth knowing about](/blog/kb-vs-kib-why-forms-reject-your-file/).
+
+**Pixels (px).** Dimensions. Always given as width × height, in that order. A requirement of "200 × 230" is 200 wide and 230 tall — a portrait shape.
+
+**Centimetres or millimetres (cm, mm).** A physical size. These belong to print. On a digital upload form they are a leftover from when the same specification covered a photograph you posted in an envelope, and what they are really telling you is the *shape*: 3.5 cm × 4.5 cm means an aspect ratio of roughly 7:9. Crop to that ratio and you have satisfied the intent.
+
+**DPI or PPI.** Dots per inch — the bridge between the other two. DPI is the number that converts a physical size into a pixel count, and on its own it means nothing at all. A file "at 300 DPI" with no physical size attached is a tag in the metadata that no screen will ever use.
+
+If a form gives you centimetres *and* a DPI figure, it has handed you the pixel count without saying so:
+
+> pixels = centimetres ÷ 2.54 × DPI
+
+So 3.5 cm at 300 DPI is 3.5 ÷ 2.54 × 300 ≈ 413 pixels. That arithmetic is the whole trick, and it is why two guides to the same form can quote wildly different pixel numbers — they assumed different DPI.
+
+## Reading a requirement line correctly
+
+Three shapes of requirement, and what each one is actually asking for. **The figures below are invented** — they are there to show how the units behave, not to tell you what any particular form wants, because that changes and yours will differ.
+
+**"Photo must be JPG, max 100 KB."** Only a file-size ceiling. No dimension constraint at all, which means you are free to shrink the picture as much as you like to get under the number. This is the easiest case and people routinely make it hard by refusing to reduce dimensions.
+
+**"Photo must be 200 × 230 pixels, 20–50 KB."** A fixed dimension *and* a size window. The dimensions are now locked, so the only lever left is compression quality. Note the *minimum* file size too — some portals reject a file that is suspiciously small, on the theory that it must be unreadable. Aim for the middle of the window, not the bottom.
+
+**"Photo size 3.5 cm × 4.5 cm, 200 DPI, less than 50 KB."** Physical size plus DPI plus a ceiling. Convert first: 3.5 ÷ 2.54 × 200 ≈ 276 px wide, 4.5 ÷ 2.54 × 200 ≈ 354 px tall. Now you have a normal pixel-and-bytes problem.
+
+The one thing never to do is assume a form means what a guide on another site said it means. Specifications change between cycles and between departments, and the number printed on your own form is the only one that is binding.
+
+## Which number to fix first
+
+Dimensions. Always dimensions.
+
+Pixel count is the largest single input to file size and it is the one you control cleanly. Halving the long edge of an image quarters the pixel count, which typically cuts the file by something close to the same factor — and unlike turning the quality slider down, the result still looks sharp, just smaller.
+
+The order that works:
+
+1. **Crop to the required shape.** If the form wants a portrait ratio and your photo is landscape, this has to happen anyway, and it removes pixels for free. The [crop tool](/photo/crop/) will hold a fixed ratio while you position the frame.
+2. **Resize to the required pixel dimensions**, or, if none are specified, to something sensible — 1200 to 1600 px on the long edge covers almost every upload form ever written. The [resize tool](/photo/resize/) takes exact numbers.
+3. **Compress to the file-size target** last, from the already-correctly-sized image. The [compressor](/photo/compress/) searches for the highest quality setting that still lands under your number, rather than making you guess.
+
+Doing this in the other order wastes effort: you compress a 4000-pixel image down to 100 KB, then resize it to 400 pixels, and now you have a 400-pixel image carrying all the compression damage that was needed to squeeze 4000 pixels into 100 KB. It will look far worse than if you had resized first.
+
+## The thing that trips up the most people
+
+A photo that is "too big" is almost never too big in only one sense, and the error message rarely tells you which. "File too large" is a byte problem. "Image does not meet the minimum size" is a pixel problem — and it means your photo is too *small*, which panicking people often respond to by compressing it further, making everything worse.
+
+Read the unit in the error. KB and MB mean bytes. Px, cm and DPI mean picture. If the message gives no unit at all, work through the [diagnostic list for uploads that will not go through](/blog/why-is-my-photo-too-big-to-upload/), which is ordered by how often each cause turns out to be the real one.
+
+And if the form belongs to an exam or a government application, the specification is in the notice or bulletin you downloaded, not in the error message — the [method for working from the notice](/blog/photo-and-signature-size-for-online-forms/) is a different discipline from fighting with the upload box.
+
+## One practical note
+
+Everything described here — cropping, resizing, compressing — happens inside your browser on this site. Your photo is never sent anywhere and there are no third-party requests. You can check that rather than believe it: open the Network tab in your browser's developer tools, let the page finish loading, clear the list, then drop a photo in and work on it. Your photo generates no requests.
+
+That matters more than usual for this particular category of file, because the images people are resizing to 50 KB at eleven at night are passport scans, signatures and photographs of their own children.

@@ -1,0 +1,88 @@
+---
+title: "Do Online Photo Tools Upload Your Files?"
+slug: do-online-photo-tools-upload-your-files
+description: "Most of them do, and the ones that promise to delete your file afterwards are telling you it was uploaded. Here is how to tell the difference yourself."
+date: 2027-01-26
+author: epv-team
+category: Photo guides
+tags: [privacy, uploads, browser tools, security]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+  - /photo/metadata/
+faq:
+  - q: "Do online image compressors upload my photos?"
+    a: "Most do. Compression is cheap to run on a server and server-side tools are easier to build, so the common architecture is upload, process, download. A handful run entirely in your browser instead. The quickest tell is a retention promise: a tool that says it deletes your files after a set number of hours is telling you it received them."
+  - q: "Is it safe to upload photos to a free online tool?"
+    a: "It depends what is in the photo and who the tool is. For a holiday snap, the realistic risk is low. For a passport scan, a bank statement, a medical image, a client's unreleased work or a photograph of a child, you are handing a copy to an organisation whose security, staffing, jurisdiction and lifespan you know nothing about — and the copy stays handed over even if the page later says it was deleted."
+  - q: "What does 'we delete your files after 48 hours' actually mean?"
+    a: "It means the file was transmitted over the internet, written to a disk you do not control, and was readable by the operator for that window. The deletion claim is unverifiable from outside and says nothing about logs, backups, caches or what happened during the window. It is a reasonable promise to make and a bad thing to rely on."
+  - q: "How can I tell whether a tool runs in my browser?"
+    a: "Watch the clock. A genuinely client-side tool handles a 40 MB file in the time it takes to read it off disk, with no transfer bar and no delay that scales with your upload speed. Then confirm it properly in your browser's network panel, which takes about a minute."
+---
+
+Most of them do. That is the honest answer to the question in the title, and the reason is not sinister: processing an image on a server is simpler to build, works identically on every device, and costs almost nothing per image. Upload, process, download is the default architecture for a web tool, and the default is what most tools are.
+
+What matters is that you can tell which kind you are using, in about a minute, without taking anyone's word for it. This article is the reasoning; [the procedure is here](/blog/check-in-devtools-whether-a-site-uploads/).
+
+## Three architectures, and how they behave
+
+**Server-side.** Your file is transmitted to a machine somewhere, processed there, and the result is sent back. Nearly every tool with a queue, a progress bar that fills while nothing visibly happens, or a limit on file size and batch count is this. So is every tool with a privacy policy that discusses retention periods.
+
+**Client-side.** The processing code — JavaScript, WebAssembly, WebGL — is downloaded to your browser and runs on your own processor. The file is opened from disk the same way any file input opens one, and never goes anywhere. The page is a program you ran, not a service you sent something to.
+
+**Hybrid.** The common and least transparent case. The simple operations run in your browser; the one feature that needs a model or a licensed library goes to a server. A tool can be entirely honest about this and most are not, because "runs in your browser" is a better headline than "runs in your browser except for the thing you came here for".
+
+## Four tells before you open any developer tools
+
+**The retention promise is a confession.** If a tool's page or policy says files are deleted after some number of hours, the files were uploaded. There is nothing to delete otherwise. [TinyPNG](https://tinypng.com/) states it plainly on its own homepage — files are retained "for a maximum of 48 hours, after which they are permanently deleted" — which is a straightforwardly honest thing to publish, and also a clear statement that your image sits on their disk for up to two days.
+
+**Limits imply a server.** "Up to 20 images, max 5 MB each", which is TinyPNG's published free tier, is the shape of a resource budget. Code running on your own machine has no reason to cap you at twenty files; your machine's memory is the only limit, and it is not 5 MB.
+
+**The clock.** Drop a 40 MB file into a client-side tool and work begins immediately, because the file only has to be read off your own disk. Drop it into a server-side tool and there is a delay proportional to your *upload* speed — the slowest number in most home connections, often a fifth or a tenth of the download figure. If a big file takes conspicuously longer to get started than a small one, that is a transfer.
+
+**The sign-up wall.** An account is a way to meter a resource. A page that runs on your hardware has no per-image cost to meter, which is why requiring an account to use one is odd, and why requiring an account tells you something about where the work is happening.
+
+## The honest competition, since this is not a one-sided story
+
+Several well-known tools genuinely do run on your device, and saying otherwise to make ourselves look better would be exactly the sort of claim this article exists to warn about.
+
+[Photopea](https://www.photopea.com/), the browser Photoshop substitute, states it on its homepage in plain words: "There are no uploads. Photopea runs on your device, using your CPU and your GPU." And: "All files open instantly, and never leave your device." It is a genuinely local image editor and a far more capable one than anything here for layer work.
+
+[Squoosh](https://github.com/GoogleChromeLabs/squoosh), Google Chrome Labs' compressor, is also local: its own documentation says it "does not send your image to a server" and that all compression happens locally. It does report basic visitor analytics, including before-and-after file sizes — which is a useful illustration that "my file is not uploaded" and "this page tells nobody anything about me" are two separate claims, and a tool can be truthful about the first while the second is not quite true.
+
+So the category is not "everyone uploads except us". It is "most upload, several do not, and almost nobody tells you which they are on the page where you make the decision".
+
+## What an upload actually costs you
+
+The risk is not that someone is sitting there looking at your photographs. It is more structural than that, and worth stating precisely so you can judge it for your own files.
+
+A copy of your file exists on infrastructure you do not control. During its life there it is readable by the operator and by anyone who compromises them, it may be replicated into backups and caches with their own lifetimes, and it is subject to the laws of whichever jurisdiction the servers are in rather than yours. If the file carries metadata — and most photos do — then the GPS coordinates, timestamp and camera serial number went with it, which is a separate conversation covered in [what your photos reveal about you](/blog/what-your-photos-reveal-about-you/).
+
+And services end. [remove.bg](https://www.remove.bg/), for years the default answer to "remove a background online", shut down its standalone service on 1 December 2026; the site now redirects to Canva's background remover, and Canva's version requires a paid plan. That is not a scandal — it is an ordinary acquisition and sunset, announced in advance — but it is a demonstration of something structural. A workflow that depends on a hosted service depends on that service continuing to exist, on the terms you agreed to, at the price you agreed to. Code that runs in your browser can be abandoned too, but the copy that reached your machine keeps working the day after the company changes its mind.
+
+Set against all this: for a photo of your lunch, the realistic risk is approximately zero. Judge it by the file. A passport scan, a bank statement, a medical image, an unreleased piece of client work, a photograph of a child — those deserve the local tool. A screenshot of a menu does not need a threat model.
+
+## What we claim, stated narrowly enough to be checkable
+
+Every tool on this site processes your file in your browser. Nothing is uploaded, there is no server doing the work, and there are no third-party requests — the fonts are served from this domain rather than a font CDN, and there is no analytics script, no tag manager and no embedded widget phoning anywhere.
+
+Scope that the way you should scope anyone's version of it: **the page itself has to load.** Opening the site downloads HTML, CSS, JavaScript and fonts from this domain, and your browser may prefetch the next page you are likely to visit. Those are real network requests and you will see them. The claim is about what happens to your file: once the page is loaded, selecting a photo and working on it issues no request carrying it, or anything derived from it, anywhere.
+
+There is one deliberate exception and it is the interesting one. The background remover runs a matting model, and a model is a file that has to get to your machine somehow. Nothing is downloaded until you press the button, the button is labelled with the actual size, and the download comes from this domain rather than a third-party CDN: about 5 MB over the wire for the fast model, about 24 MB for the high-quality one, plus roughly 4 MB of runtime. Those numbers are from the source and the button quotes them before you commit.
+
+The framing worth holding on to is that this is the opposite direction of travel from an upload. **The model comes to your photo. Your photo does not go to the model.** It is a larger download than most pages and it is still not a transfer of your file.
+
+One thing we specifically do not claim: that the site works offline. There is no service worker here, so the page cannot load with the network off. Processing happens on your device; loading the page does not. Those are different sentences and only one of them is true.
+
+## Do not take any of this on trust
+
+Everything above is a claim, including ours, and claims about privacy are exactly the kind that are cheap to make. The useful move is not to find a tool with a convincing privacy page. It is to learn the one-minute check that settles it for any tool, including this one: open the browser's network panel, let the page finish loading, clear the log, then do the thing you came to do and watch what happens.
+
+That is [a short procedure with a handful of gotchas](/blog/check-in-devtools-whether-a-site-uploads/), and once you know it you never have to believe a marketing sentence about privacy again. Run it on the [compressor](/photo/compress/) and on the [metadata viewer](/photo/metadata/) here, and run it on whatever you were going to use instead.

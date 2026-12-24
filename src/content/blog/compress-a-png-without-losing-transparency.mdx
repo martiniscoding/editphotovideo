@@ -1,0 +1,107 @@
+---
+title: "How to Compress a PNG Without Losing Transparency"
+slug: compress-a-png-without-losing-transparency
+description: "PNG has no quality slider, so the JPEG playbook does not work and converting kills the alpha channel. What actually shrinks a PNG, and the format that keeps the transparency."
+date: 2027-05-07
+author: epv-team
+category: Photo guides
+tags: [png, transparency, compression, file size]
+cover:
+  path: /blog/remove-background-free.svg
+  alt: "A portrait on the left and the same subject cut out onto a transparent checkerboard on the right"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+  - /photo/convert/
+faq:
+  - q: "Why does my PNG have no quality slider?"
+    a: "Because PNG compression is lossless by definition — it reproduces every original pixel exactly. There is no quality to trade away. The only levers are the number of pixels and the number of distinct colours."
+  - q: "Will converting my PNG to JPG keep the transparent background?"
+    a: "No. JPEG has no alpha channel at all, so the transparent area is filled in — usually with black, occasionally with white, and you find out after the fact. If you need transparency and a small file, use WebP instead."
+  - q: "Does lossy WebP really keep transparency?"
+    a: "Yes. Unlike JPEG, WebP supports an alpha channel in its lossy mode, which is why it is the right export for a cut-out that has to be small. Check that whatever you are uploading to accepts WebP first."
+  - q: "My PNG is a photograph and it is enormous. What went wrong?"
+    a: "Nothing went wrong; PNG is simply the wrong format for photographs. Lossless compression of continuous-tone image data barely compresses at all. If the photo has no transparency, it belongs in JPEG or WebP."
+---
+
+Everything you know about shrinking a JPEG is wrong for a PNG, and the two most common pieces of advice — turn down the quality, or convert it to JPG — do not apply and destroy the transparency respectively.
+
+PNG compression is **lossless**. The file reconstructs every original pixel exactly, which is why there is no quality slider: there is no quality to give away. That single fact explains every frustration in this category.
+
+## What actually makes a PNG big
+
+Three things, and none of them is a quality setting.
+
+**Pixel count.** Same as every other format. A 4000-pixel-wide image has four times the data of a 2000-pixel one.
+
+**Number of distinct colours.** This is the PNG-specific one. PNG compresses by finding repetition, and an image with eight flat colours repeats enormously well. A photograph, where almost every pixel differs slightly from its neighbour, repeats hardly at all. A logo at 2000 px might be 40 KB; a photograph at 2000 px might be 6 MB.
+
+**The alpha channel.** Transparency is a fourth channel of data alongside red, green and blue. A soft, feathered edge with thousands of partial-transparency values is expensive; a hard-edged cut-out where every pixel is either fully opaque or fully clear is cheap.
+
+So the question to ask is not "how do I compress this PNG" but "what kind of image is this?" The answer is different for a logo, a screenshot and a photograph with a cut-out background.
+
+## If it is flat-colour art: reduce the colour count
+
+Logos, icons, diagrams, flat illustrations. These are what PNG was designed for, and the lever is **quantisation** — reducing the image to a smaller palette.
+
+A 24-bit PNG stores three bytes per pixel. An 8-bit palette PNG stores one byte per pixel plus a small colour table, and for art that genuinely contains only a few dozen colours the result is visually identical at a fraction of the size. Reductions of 60–70% are routine, and transparency survives because PNG palettes can carry alpha.
+
+This is the one case where a specialist PNG optimiser earns its place, because quantisation is a different operation from re-encoding. If the art has subtle gradients, watch for banding — the gradient is where a reduced palette shows.
+
+## If it is a photograph: it should not be a PNG
+
+A photograph saved as PNG is typically three to five times larger than the same photograph as a good JPEG, and no amount of PNG optimisation closes that gap, because the gap is the entire point of lossy compression.
+
+If the photograph has no transparency, [convert it](/photo/convert/) and the problem evaporates. If you are not sure whether the transparency is real — plenty of PNGs have a fully opaque alpha channel doing nothing — open it on a dark background and look.
+
+## If it is a photograph *with* transparency: use WebP
+
+This is the case the usual advice handles badly, and it has a clean answer.
+
+A cut-out subject on a transparent background is photographic content plus an alpha channel. PNG stores it losslessly and enormously. JPEG would be small and cannot store alpha at all — convert and the transparent region fills with black.
+
+**WebP does both.** Lossy WebP supports a full alpha channel, so a cut-out exported as lossy WebP keeps its transparency at a fraction of the PNG's size. For a cut-out from the [background remover](/photo/remove-background/) destined for a website, this is almost always the right export.
+
+The caveat is compatibility, and it is the usual one: every current browser reads WebP, and some older upload forms and desktop applications do not. If you are uploading to something that has only said "PNG or JPG", stay on PNG.
+
+## If you have a hard size limit
+
+Sometimes none of the above gets you under a specific number, and you have to hit the number.
+
+With PNG the only remaining lever is pixel count, and the [compressor](/photo/compress/) is explicit about this: in PNG mode it tells you that quality cannot be traded for bytes, only pixels can. Give it a target and a PNG output and it will reduce the dimensions until the file fits, with every remaining pixel reproduced exactly. Choosing the **Shrink first** strategy makes that behaviour deliberate rather than a surprise.
+
+That is an honest trade and worth understanding before you make it: you are getting a smaller, perfectly sharp image rather than a same-sized, degraded one. For a logo that is usually right. For a document scan it may not be.
+
+One thing the compressor will tell you rather than hide: if you ask for PNG output on a photograph, the result can come out *larger* than the file you put in, because PNG cannot compress photographic data the way the source format could. A warning is more useful there than a silent bad result.
+
+## The flattening trap
+
+The commonest way people lose transparency is not compression at all. It is an export step that flattens the image without saying so.
+
+- **Saving as JPEG**, deliberately or by accident, because the export dialog remembered the last format.
+- **Pasting into a document or a slide** and exporting that.
+- **Opening in a viewer that composites onto white** and re-saving from there.
+- **Uploading to a service that converts on receipt.** Plenty do, and they rarely mention it.
+
+The test is always the same: open the result on a dark background. A white box around your subject is instantly obvious and invisible on a white page, which is why it is usually discovered by someone else. If yours has already picked one up, [the four separate causes of a white box behind a transparent PNG](/blog/transparent-png-why-white-box/) look identical to the reader and have different fixes.
+
+## Strip the metadata
+
+Small, free, and worth a line. PNG files can carry text chunks, colour profiles, timestamps and software tags. On a large photographic PNG that is noise; on a 30 KB icon it can be a meaningful share of the file, and some export pipelines write a surprising amount of it. [Removing metadata](/photo/metadata/) is lossless by definition and is the only reduction in this entire article that costs nothing at all.
+
+## A quick decision rule
+
+| What the image is | Needs alpha | Best format |
+| --- | --- | --- |
+| Logo, icon, flat illustration | Yes | PNG, with a reduced palette |
+| Logo, icon, flat illustration | No | PNG, or SVG if you have the original |
+| Screenshot with text | Either | PNG — JPEG makes the text fuzzy |
+| Photograph | No | JPEG or WebP |
+| Photograph, cut out | Yes | Lossy WebP, PNG if WebP is refused |
+
+If that table sends you to a different format, the [conversion tool](/photo/convert/) handles all of them, and [the longer comparison of what each format can carry](/blog/image-file-formats-explained/) explains why the rows differ.
+
+Everything here runs in your browser: the file is decoded and re-encoded on your own machine, it is never sent anywhere, and no third-party requests are made. Open the Network tab, let the page finish loading, clear the list, then drop a file in — your image generates no requests.

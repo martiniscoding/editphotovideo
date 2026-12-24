@@ -1,0 +1,95 @@
+---
+title: "KB or KiB: Why a 100 KB File Gets Rejected"
+slug: kb-vs-kib-why-forms-reject-your-file
+description: "Your file is 99 KB and the form says it is too large. Three reasons that happens, all of them arithmetic, and the one margin that defeats all three."
+date: 2027-05-14
+author: epv-team
+category: Photo guides
+tags: [file size, kb, upload forms, troubleshooting]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+---
+
+Your file manager says 99 KB. The form says maximum 100 KB. The form rejects it.
+
+You are not imagining this and the file has not changed. "KB" is two different numbers depending on who is counting, and an upload form has at least three ways of arriving at a figure that is not the one you are looking at.
+
+## The two kilobytes
+
+A kilobyte is 1,000 bytes if you are using the SI prefix the way every other science does, and 1,024 bytes if you are using the binary convention that computing adopted because 1,024 is a power of two and 1,000 is not.
+
+The standards body's fix, published in 1998, was to give the binary one its own name:
+
+| Unit | Bytes | Who uses it |
+| --- | --- | --- |
+| kilobyte (KB) | 1,000 | SI, storage manufacturers, macOS, most of the web |
+| kibibyte (KiB) | 1,024 | The IEC standard name for the binary unit |
+| "KB" meaning 1,024 | 1,024 | Windows, a great deal of older software, many upload validators |
+
+Almost nobody writes KiB. Windows still displays 1,024-byte units and calls them KB. So the same file is 99 KB in one place and 101 KB in another, and neither is wrong.
+
+The gap is 2.4%. At the sizes these forms deal in that is one or two kilobytes — exactly the margin people cut it by when they are fighting to get under a limit.
+
+### Which direction does it bite?
+
+Only one way round, and it is the bad one.
+
+If the form's validator counts 1,024-byte kilobytes and your file manager counts 1,000-byte ones, your 99 "KB" file is 99,000 bytes, which the validator sees as 96.7 of its kilobytes. That passes.
+
+The problem is the reverse: your file manager reports 1,024-byte units (Windows does) and the validator counts raw bytes against 100,000. Your 99 KB file is really 101,376 bytes. It fails, and the number on your screen says it should not have.
+
+## The second cause: encoding overhead
+
+Some portals do not measure the file. They measure the *upload*, after it has been encoded for transport.
+
+The standard encoding for putting binary data inside a text format turns every three bytes into four characters. That is a **33% increase**. A 95 KB JPEG becomes roughly 127 KB of encoded data, and a validator checking the encoded payload against a 100 KB cap rejects it without ever looking at your file.
+
+This is more common than it should be on older forms, and in systems that store images as text in a database column. It also explains the opposite confusion — a form that accepts a file and then reports a stored size a third larger than the one you uploaded.
+
+## The third cause: the limit is not the limit
+
+Some validators apply the cap to the whole request, not the file. If the form posts your photo alongside thirty other fields and a session token, the request is a little larger than the image. Usually a few kilobytes, occasionally more if another file is attached in the same submission.
+
+And some portals quietly enforce a *minimum* as well. A file that is suspiciously small gets refused on the theory that it cannot be a legible photograph, and the message that comes back is often the same generic one about size. If you have been compressing harder and harder and the rejection has not changed, try going the other way once. It costs one attempt and it occasionally turns out to be the whole answer.
+
+## The margin that defeats all three
+
+**Aim 10–15% under the stated limit.**
+
+For a 100 KB cap, target 85 KB. That is comfortably under 100,000 bytes and under 102,400 bytes, it survives a 33% encoding overhead where the cap is around 128 KB of encoded data — and where it does not, nothing short of a much smaller file would have — and it absorbs a few kilobytes of form overhead.
+
+The visible cost of 85 KB versus 99 KB is essentially nothing. The cost of another round of trial and error at eleven at night is not nothing.
+
+This is why the [compressor](/photo/compress/) takes a target you type rather than a quality slider you guess at: you can simply enter 85 KB instead of 100 KB and the search aims there. It reports a miss as a size rather than an error, so you can see how close it got instead of being told it failed.
+
+## How to find out what your file really is
+
+Do not trust a rounded display. Get the byte count.
+
+- **Windows.** Right-click → Properties. Read the **Size** line, which gives bytes in brackets: `97,338 bytes`. Ignore the "KB" figure above it. Note that "Size on disk" is a different and larger number — that is allocation, not file size, and it is irrelevant here.
+- **macOS.** Right-click → Get Info. The Size line gives bytes in brackets too. Finder's headline figure uses 1,000-byte units.
+- **Linux.** `ls -l` or `stat -c %s file.jpg` gives bytes directly.
+- **Anywhere.** Many compressors, including this one, display the exact byte count of the result.
+
+Once you have the byte count there is no ambiguity left on your side. 95,000 bytes is 95,000 bytes whatever anyone calls it.
+
+## A worked example
+
+A form says "maximum 50 KB". You produce a file your Windows machine reports as 50 KB. It is rejected.
+
+The byte count is 51,200. Against a 50,000-byte limit it is 2.4% over. Against a 51,200-byte limit it is exactly at the boundary, and boundary comparisons are written as "less than" about as often as "less than or equal to", so even an exact match fails roughly half the time.
+
+Target 43 KB — around 44,000 bytes. Every interpretation accepts it.
+
+## What this is not
+
+If the margin does not fix it, the cause is something else, and compressing further is wasted effort. The other possibilities, roughly in order of how often they turn out to be the real problem: the file format is not one the form accepts, the pixel dimensions are outside an unstated range, the filename contains spaces or accented characters, or the image's orientation flag is confusing the server. [The diagnostic order for an upload that will not go through](/blog/why-is-my-photo-too-big-to-upload/) runs through each of them, and it is worth a minute before you throw away another generation of quality.
+
+It is also worth being certain which number the form is complaining about in the first place. A requirement that mixes kilobytes and pixels in one line is the normal case, and [reading it correctly](/blog/image-file-size-vs-dimensions/) is a separate skill from meeting it.

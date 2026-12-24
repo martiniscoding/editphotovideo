@@ -1,0 +1,103 @@
+---
+title: "How to Add Subtitles to a Video for Free"
+slug: add-subtitles-to-a-video
+description: "Burned-in or a separate .srt file? The answer depends entirely on where the video is going, and picking wrong means doing the work twice."
+date: 2027-03-02
+author: epv-team
+category: Video guides
+tags: [video, subtitles, captions, srt]
+cover:
+  path: /blog/free-video-editor-no-watermark.svg
+  alt: "A video player and a timeline with two clips, with no watermark in the corner"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/edit/
+howTo:
+  name: "Add subtitles to a video"
+  steps:
+    - name: "Decide burned-in or sidecar first"
+      text: "Going to a social feed? Burn them in. Going onto a web page, a video platform or a TV app? Produce an .srt or .vtt file as well, because that version can be turned off, translated and read by a search engine."
+    - name: "Open the editor and add your clip"
+      text: "Open the EPV video editor, drop the video in, and press U to open the captions panel."
+    - name: "Get the words in"
+      text: "Import an existing .srt or .vtt file, or paste your transcript as plain text and let the editor space the cues across the clip. There is no speech recognition — the words have to come from you."
+    - name: "Fix the timings against the audio"
+      text: "Play the clip and adjust each cue's in and out times so the line appears a beat before it is spoken. The panel flags any cue that is too fast to read, too short or too long."
+    - name: "Style them for a muted viewer"
+      text: "Set the size, the distance from the bottom edge, the maximum width, and a plate or outline behind the text so it stays legible over a bright frame."
+    - name: "Export the version you need"
+      text: "For a sidecar file, use Export .srt or Export .vtt in the captions panel. For burned-in captions, open the export dialog and switch on 'Burn the captions into the picture' before you export the video."
+faq:
+  - q: "What is the difference between subtitles and captions?"
+    a: "Conventionally, subtitles carry the dialogue for someone who can hear but does not speak the language, and captions carry the dialogue plus the sound information — a door slamming, music starting — for someone who cannot hear it. The file formats are identical, so the distinction is about what you write, not how you ship it."
+  - q: "Can the editor transcribe the speech for me?"
+    a: "No. There is no speech recognition in it, and claiming otherwise would be the sort of promise this site exists not to make. You paste or import the words; the editor handles the timing, the line breaking, the styling and the burn-in."
+  - q: "Should I burn captions in or use a separate file?"
+    a: "Burn them in for social feeds, where most playback is muted and autoplaying and there is no caption toggle to speak of. Use a sidecar file for anything on your own site or a video platform, because it can be switched off, translated, indexed and read by a screen reader. If you need both, make the sidecar file first and burn in from the same cues."
+  - q: "Why do my captions look fine on my laptop and unreadable on a phone?"
+    a: "Because you sized them against a large preview. Caption size is a fraction of the frame height, so what matters is how the frame looks at phone size. Shrink the preview until it is about the size of a phone in your hand and judge it there."
+---
+
+There are two completely different things called "adding subtitles", and almost every guide starts doing one of them without telling you the other exists. Choosing wrong means producing a file that does the opposite of what you needed.
+
+**Burned-in captions** are painted into the pixels. They play everywhere, on every player, with no settings and no support required. They also cannot be turned off, cannot be translated, cannot be read by a search engine or a screen reader, and will be stretched or cropped along with the picture.
+
+**Sidecar captions** live in a separate `.srt` or `.vtt` file sitting next to the video. They can be toggled, restyled by the viewer, translated, indexed, and read aloud. They also require a player that supports them, and if the file goes missing the captions simply are not there.
+
+The rule that resolves it: **burn in for social feeds, ship a sidecar file for anything you control.** Social platforms autoplay muted and their caption support varies by platform, by upload route and by month. A page on your own site, a video platform, a learning system or a TV app all handle sidecar files properly, and there the sidecar is strictly better.
+
+If the video is going to both places, do the cues once and produce both. That is one job, not two.
+
+## Getting the words in
+
+Open the [video editor](/video/edit/), drop the clip in, and press `U` for the captions panel. Three ways to fill it:
+
+**Import an existing file.** If something else produced an `.srt` or `.vtt` — a transcription service, a colleague, a previous export — import it and every cue arrives with its timing intact. Either format is accepted and the editor works out which it is from the content rather than the extension.
+
+**Paste a transcript.** Paste the plain text of what is said and the editor splits it into cues and spaces them across the clip, at about sixteen characters a second, with each cue on screen for at least 1.2 seconds. This gets you roughly right in one step and then you fix the drift against the audio. For a scripted piece where you already have the script, it is by far the fastest route.
+
+**Type them at the playhead.** Fine for a handful of lines, slow for anything longer.
+
+What the editor will not do is listen to the audio and write the words down. There is no speech recognition in it. If you need a transcript made for you, that is a different tool and you bring the result here.
+
+## Timing and line length, which is where captions are actually won
+
+Most bad captions are not badly written. They are badly timed and too long, and the viewer gives up without knowing why.
+
+Four numbers the editor holds you to, and flags when you break:
+
+- **42 characters per line** at most. Longer and the eye has to travel too far to come back.
+- **21 characters per second** at most. Above that the line is gone before it has been read. This is the single most common fault and the hardest to notice, because you already know what it says.
+- **1.2 seconds minimum** on screen. Even two words need a moment to register.
+- **6 seconds maximum.** A line that sits longer reads as frozen, and the viewer starts wondering whether the video has stalled.
+
+The panel lists any cue that breaks one of these, with the measured figure — "28 characters/second — too fast to read" — so you can go and fix that cue specifically rather than re-reading the whole set.
+
+Two habits beyond the numbers. Start a cue a fraction before the words rather than exactly on them; a caption that lags its audio feels broken in a way that one arriving slightly early does not. And break lines where the sentence breaks, not where the character count runs out — "I went to the shop and" / "bought some milk" reads worse than "I went to the shop" / "and bought some milk", at identical length.
+
+## Styling for someone watching with the sound off
+
+The styling controls exist because the default never survives real footage. You can set the text size, the distance from the bottom edge, the maximum width the block wraps at, the weight, the colour, and — the important ones — a **plate** behind the text or an **outline** around it.
+
+Use one of those two. White text on a bright sky is invisible, and it will happen on at least one shot. A semi-transparent plate is the safer choice for dense text; an outline keeps more of the picture visible and works better over busy footage.
+
+Keep captions clear of the bottom sixth of the frame if the video is going to a social feed, because that is where the platform puts its own interface, and the first thing it covers is your captions. Raise the distance-from-the-bottom setting until the block sits above that zone.
+
+## Exporting: two buttons, two different outputs
+
+**For a sidecar file:** the captions panel has **Export .srt** and **Export .vtt** buttons. They write a proper file from the cues you have, which you then upload alongside the video or point a `track` element at. SRT is the more widely accepted of the two; VTT is what a browser's native video player wants.
+
+**For burned-in captions:** open the export dialog with `Cmd`/`Ctrl` + `E` and switch on **Burn the captions into the picture** before you export. The cues are composited into every frame as it is encoded, with the styling you set.
+
+You can do both from the same project in the same sitting, which is the whole reason to keep the cues in one place rather than in a text file on your desktop.
+
+## The trade-off worth stating
+
+Burning in is irreversible. The pixels are the captions now, and if you spot a typo on cue eleven you re-export the whole video rather than editing a text file — and that re-export is another generation of lossy compression over the picture. Sidecar files are editable forever and cost nothing to fix.
+
+So the sensible order is: get the cues right, export the `.srt` and keep it, and only then burn in. The sidecar file is the master copy of your captions whether or not anyone ever plays it.
+
+While you are here: if the clip is heading for a vertical feed, [crop it to 9:16 first](/blog/crop-a-video-for-reels-or-tiktok/) and then place the captions, because cropping after you have positioned them will move them. And if the captions are the reason you are looking at a new editor at all, note that they are the feature most often behind a paywall — [which is worth testing before you do the work](/blog/best-free-video-editor-no-watermark/), not after.

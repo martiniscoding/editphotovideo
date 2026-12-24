@@ -1,0 +1,108 @@
+---
+title: "Image File Formats Explained: JPG, PNG, WebP"
+slug: image-file-formats-explained
+description: "What JPG, PNG, WebP and AVIF can and cannot carry — transparency, colour depth, animation, metadata — and one rule that settles most choices."
+date: 2027-01-26
+author: epv-team
+category: File formats
+tags: [file formats, jpg, png, webp]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/convert/
+  - /photo/compress/
+faq:
+  - q: "Which image format should I use?"
+    a: "Photographs: JPEG. Anything with flat colour, text, screenshots or transparency: PNG. If you control everything that will open the file and you want it smaller, WebP does both jobs at a smaller size. AVIF is smaller again but fewer programs write it."
+  - q: "Does converting between formats lose quality?"
+    a: "It depends which way. Anything into JPEG, WebP or AVIF re-compresses the picture and loses a little. Anything into PNG loses nothing from this point on, but it cannot recover what an earlier lossy save already discarded, and the file usually gets much bigger."
+  - q: "Which formats support transparency?"
+    a: "PNG, WebP and AVIF do. JPEG does not have an alpha channel at all, and GIF has only a single fully transparent palette entry rather than soft edges. Saving a cutout as JPEG replaces the see-through area with a solid colour."
+  - q: "Why do websites keep giving me WebP files?"
+    a: "Because WebP images are typically 25–34% smaller than a JPEG of the same visual quality, so sites serve them to make pages load faster. Browsers read them without complaint; some desktop and phone apps still do not."
+---
+
+Most of this question is settled by one sentence. Photographs belong in JPEG. Anything with flat colour, sharp text, screenshots, logos or transparency belongs in PNG. WebP and AVIF do both jobs in a smaller file, and are the right answer whenever you control everything that will open it. If that is all you came for, [the converter](/photo/convert/) will do it in your browser and you can stop reading here.
+
+The rest of this page is for the cases where that rule is not enough: when something refuses your file, when a transparent background turns white, when a 2 MB photo becomes a 9 MB one on the way out. All of those come from a format carrying something the next format cannot.
+
+## What each format can actually hold
+
+Formats differ in capability long before they differ in size. The table below is the short version of [MDN's image file type guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types), which is the reference worth keeping open.
+
+| Format | Compression | Transparency | Colour depth | Animation |
+| --- | --- | --- | --- | --- |
+| JPEG | Lossy only | None | 8 bits per channel | No |
+| PNG | Lossless | Full alpha | Up to 16 bits per channel | No (APNG is a separate thing) |
+| WebP | Lossy or lossless | Yes | 8 bits per channel | Yes |
+| AVIF | Lossy or lossless | Yes | 8, 10 or 12 bits, plus HDR and wide gamut | Yes |
+| GIF | Lossless, but 256 colours | One fully transparent palette entry | 8-bit indexed | Yes |
+| BMP | Usually none at all | In theory, rarely in practice | 8 or 16 bits per channel | No |
+
+Three rows of that table explain most real problems. JPEG has no alpha channel, so transparency cannot survive a trip through it. GIF has 256 colours, so a photograph saved as GIF goes blotchy. BMP stores pixels raw, so the file is enormous for no benefit.
+
+### JPEG
+
+Lossy, from 1992, and still the default for photographs because the thing it throws away is the thing eyes are worst at noticing. It is built around smooth gradients, which is why skies and skin survive it and why screenshots of text do not: hard edges pick up a faint halo that gets worse with every save.
+
+Every JPEG save is a fresh loss. Open a JPEG, make a small edit, save it again, and you have compressed an already-compressed picture. Three or four rounds of that is visible on faces. Work from the original where you can — the same reasoning that drives [compressing to a target size](/photo/compress/) in one pass instead of five.
+
+### PNG
+
+Lossless, with a real alpha channel, so every pixel comes back exactly as it went in and see-through areas stay see-through. That makes it correct for screenshots, diagrams, logos, signatures and cutouts, and wasteful for photographs: a PNG of a holiday photo is routinely four to ten times the size of the JPEG, because photographic noise is incompressible when you are not allowed to discard any of it.
+
+PNG does not store a quality setting, so there is no slider when you convert to it. The only levers are the pixel dimensions and the number of distinct colours.
+
+### WebP
+
+Google's format, and the reason your downloads folder is full of files nothing will open. It does lossy and lossless in one container and supports transparency in both. Google's own figures put lossy WebP at [25–34% smaller than a comparable JPEG](https://developers.google.com/speed/webp) at an equivalent SSIM quality index, and lossless WebP at 26% smaller than PNG.
+
+Browsers read it everywhere that matters. The gap is in desktop and phone software, which is why [converting WebP to JPG](/blog/webp-to-jpg/) is a common and slightly absurd chore, and why [what a WebP file even is](/blog/what-is-a-webp-file/) is a question people only ask after one lands on their disk.
+
+### AVIF
+
+Built from the AV1 video codec. Smaller again than WebP at the same quality, with 10- and 12-bit colour, HDR and wide gamut — the only format on this list that can carry a photograph brighter than the sRGB box. The trade-offs are that it has no progressive rendering, so it appears all at once rather than sharpening up, and that writing it is still less universal than reading it. Browser support moves; [caniuse.com](https://caniuse.com/avif) is the place to check rather than any number printed in an article.
+
+### HEIC
+
+What your iPhone shoots. It is the same family idea as AVIF — a still image squeezed by a video codec — and it is the reason [HEIC photos will not open on Windows](/blog/iphone-heic-wont-open-on-windows/). It is worth understanding as an input format you convert away from rather than a format you choose: almost nothing outside Apple's ecosystem writes it, and [what a HEIC file is](/blog/what-is-a-heic-file/) is a question that only ever arrives as a complaint.
+
+### GIF and BMP
+
+GIF survives for animation and nostalgia. Its 256-colour palette makes it wrong for photographs, and its transparency is a single on-or-off palette index, so edges are jagged rather than soft. BMP stores pixels uncompressed: a one-megapixel image lands around 3 MB whatever it started as. Pick PNG if you want lossless and sane.
+
+## What a conversion actually costs
+
+Four things change when a file changes format, and only the first is obvious.
+
+**Detail, if the destination is lossy.** JPEG, WebP and AVIF all re-encode. Going PNG → JPEG → PNG does not return you to where you started; the JPEG step is permanent. Convert from the original rather than from last week's conversion.
+
+**Transparency, if the destination has none.** Convert a cutout to JPEG and the transparent area has to become some colour. Our converter notices the alpha channel and asks which colour, defaulting to white, because the browser's own answer is black and nobody has ever wanted that. The full story of why a transparent PNG shows up with [a white box behind it](/blog/transparent-png-why-white-box/) has four causes and this is only one of them.
+
+**Metadata.** The converted file is redrawn from pixels and re-encoded, so the EXIF block — camera, date, GPS coordinates — does not come along. That is a privacy win and an archival loss, depending on which you were counting on. If you need to know what was in there first, read it with the [metadata viewer](/photo/metadata/) before you convert.
+
+**File size, in whichever direction the physics says.** JPEG → PNG makes the file bigger and recovers nothing, which is the single most common pointless conversion. JPEG → WebP makes it smaller. PNG → JPEG makes it much smaller and costs you alpha.
+
+## Picking the conversion you actually need
+
+| You have | You want | Read |
+| --- | --- | --- |
+| A PNG that is too big to email | A smaller file | [PNG to JPG: what you lose](/blog/png-to-jpg-what-you-lose/) |
+| A JPEG and someone asked for a PNG | To know whether it helps | [JPG to PNG: when it helps](/blog/jpg-to-png-when-it-helps/) |
+| A WebP download nothing will open | A JPG | [Convert WebP to JPG](/blog/webp-to-jpg/) |
+| A website full of JPEGs | Faster pages | [Convert JPG to WebP](/blog/jpg-to-webp/) |
+| iPhone photos on a Windows PC | Files that open | [HEIC will not open on Windows](/blog/iphone-heic-wont-open-on-windows/) |
+| A folder of scans | One document | [Turn photos into one PDF](/blog/photos-to-one-pdf/) |
+| A choice to make right now | A rule | [JPEG or PNG in ten seconds](/blog/jpeg-or-png-which-to-use/) |
+| A site-wide default to set | A policy | [WebP vs AVIF vs JPEG](/blog/webp-vs-avif-vs-jpeg/) |
+
+## Where the conversion happens
+
+Our [converter](/photo/convert/) writes JPG, PNG, WebP, AVIF, BMP and ICO, takes as many files at once as you care to drop on it, and hands back a ZIP when there is more than one. It checks what your browser can encode and greys out anything it cannot — AVIF is written by Chrome and Edge; Safari and Firefox display AVIF but will not create it, so the chip is off there rather than failing halfway through.
+
+All of it runs on your device. The photo is decoded, redrawn and re-encoded in the tab, so it is never sent anywhere and no third party is contacted. You can watch that rather than trust it: open your browser's Network tab, let the page finish loading, clear the list, then drop a file in and convert it — the conversion itself generates no requests. The one exception is honest and worth naming: if you hand a HEIC to a browser that cannot decode HEIC, the page fetches an open-source decoder from this site to do the job. That is program code coming down, not your photograph going up.

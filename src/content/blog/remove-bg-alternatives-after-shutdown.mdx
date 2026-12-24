@@ -1,0 +1,90 @@
+---
+title: "remove.bg Shut Down: What to Use Instead"
+slug: remove-bg-alternatives-after-shutdown
+description: "remove.bg closed on 1 December 2026 and the domain now redirects to Canva. What the official replacement costs, and which alternatives are genuinely free."
+date: 2027-01-28
+author: epv-team
+category: Photo guides
+tags: [remove.bg alternative, background removal, comparison, cutout]
+cover:
+  path: /blog/remove-background-free.svg
+  alt: "A portrait beside the same subject cut out against an empty dashed frame"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/remove-background/
+  - /photo/background/
+faq:
+  - q: "Is remove.bg really gone?"
+    a: "Yes. As of 1 December 2026 the standalone service is no longer available and the domain redirects to Canva, where the background-removal functionality now lives. Canva announced the migration in September 2026."
+  - q: "Did my remove.bg credits transfer?"
+    a: "Unused pay-as-you-go credits expire, according to Canva's migration notice. Images you exported before the shutdown remain usable under the terms that applied when you exported them. Check Canva's current help page for the detail, because the terms around a migration like this get revised."
+  - q: "What happened to the remove.bg API?"
+    a: "It moved to the Leonardo.Ai API, which is also Canva-owned. If you had a script calling remove.bg, that is the migration path Canva points at — it is not a drop-in swap, and you will be rewriting the request."
+  - q: "Is there a free replacement with no account?"
+    a: "Yes, several, and they work differently from each other. The practical split is between tools that run a matting model in your browser and tools that key out a flat colour. Which one is right depends entirely on what is behind your subject."
+---
+
+remove.bg stopped being a website on 1 December 2026. If you typed the address and landed somewhere else, that is why: the domain now redirects to Canva, and Canva's help centre states that remove.bg's background-removal functionality migrated there on that date. The change was announced in September 2026, with the cutoff reported at 09:00 CET.
+
+This page is the short, factual version of what that means and what to do about it, because most of the "remove.bg alternatives" lists on the web were written before the shutdown and are recommending a site that no longer exists.
+
+## What the official replacement is, and what it costs
+
+Canva's Background Remover is the designated successor. It is a real tool and it is good. It is also inside Canva, which is a different proposition from the thing you were using: the remover requires a paid Canva plan, so it is not a like-for-like swap for someone who used remove.bg's free tier for an occasional one-off cutout. Canva sets that pricing and changes it, so check their current plan terms rather than trusting a figure quoted in an article.
+
+Three other migration details are worth knowing if you were a paying user:
+
+- **Unused pay-as-you-go credits expire.** They do not convert into Canva credit.
+- **The API moved to Leonardo.Ai**, also Canva-owned. If you had code calling the remove.bg endpoint, this is a rewrite, not a base-URL change.
+- **Images you already exported stay usable** under the terms that applied when you exported them.
+
+None of that makes Canva's version bad. It makes it a different kind of product — an account, a plan, and a design suite around the one function you came for.
+
+## The question that actually decides which alternative you want
+
+Every list of alternatives sorts them by price. That is the wrong first axis. The thing that determines whether a tool will work on *your* photo is what is behind your subject, because there are two completely different techniques in this category and they fail in opposite situations.
+
+**Colour keying** picks the backdrop colour and removes every pixel close to it. It is arithmetic. It is instant, it is exact, and it needs no model and no download. On a green screen, an even studio backdrop, or a product on white, it beats everything else and gives a sharper edge than a model will. On a person standing in a room, it is useless.
+
+**Matting** runs a trained model that decides, per pixel, how much of that pixel is subject. It copes with a real photograph of a real person in a real place, which is what keying cannot do. It costs a model download, it is approximate at the edges, and it has opinions — it was trained mostly on people, so it will hand back something confidently wrong for a chair or a logo.
+
+remove.bg was a matting service. If what you removed backgrounds from was photographs of people, you want the matting option. If it was product shots on a white sweep, you have been using the expensive tool for the easy job, and the keying option is both faster and better.
+
+## The options, honestly
+
+**Canva**, via the redirect. The official path. Sensible if you already pay for Canva and the cutout is going into a Canva design anyway. Not a free route.
+
+**Photopea**, a browser-based editor with a Photoshop-shaped interface, which its homepage offers free and says runs on your device — "all files open instantly, and never leave your device". If what you want is manual control — a pen tool, layers, a refine-edge brush — Photopea is a much closer replacement for Photoshop than any single-purpose tool is, including ours. It is also a whole editor, which is a lot of interface to walk through if you want one cutout and then to get on with your day.
+
+**GIMP or Photoshop**, if they are already installed. Slower, and still the right answer for the genuinely hard cases: glass, veils, smoke, a subject that shares a colour with the wall behind it.
+
+**[EPV's background remover](/photo/remove-background/)** for photographs of people. It runs MODNet — an Apache-2.0 portrait matting model — in your browser. Free, unlimited, full resolution, no account, no watermark. The honest cost is a one-time download: the button says what it is before you press it, reading *Remove the background (26.46 MB download)*, and nothing is fetched until you do. The weights are served from this site, cached on your device afterwards, and there is a button to delete them again.
+
+**[EPV's green screen and backdrop keyer](/photo/background/)** for anything on a flat colour. No model, no download, instant, and a sharper edge than a model will give you on that kind of photo. If you are [putting a product on pure white](/blog/white-background-product-photo/) or [keying out a green screen](/blog/key-out-a-green-screen-photo/), this is the one to use.
+
+The reason those last two are separate pages rather than one clever page that guesses is that guessing wrong is expensive. A tool that silently routes a product shot through a portrait model gives you a mangled cutout and no explanation.
+
+## What our tools will not do
+
+This matters more than the feature list, because it is where a free browser tool and a paid service genuinely differ.
+
+The keyer cannot do hair, fur, smoke, veils or glass, and it cannot separate a person from a street, a sofa or a patterned wall. It says so on the page, before you load a photo, rather than after.
+
+The matting model was trained on humans. Give it a dog, a bottle or a logo and it returns a plausible-looking matte that is wrong. And no matting model is perfect on fine flyaway hair against a busy background — which is why there is a brush on the page to add back or erase by hand. Expect to spend ten or fifteen seconds correcting a difficult cutout rather than none.
+
+## If you were using the API
+
+There is no free browser tool that replaces a server-side API, and it is worth being clear about that rather than pretending otherwise. A tool that runs in a browser tab runs when a person opens the tab. If you were processing a queue of images on a schedule, your options are Canva's Leonardo.Ai route, a self-hosted model, or a different vendor — not a client-side page.
+
+MODNet itself is published under Apache-2.0, so self-hosting the same model the browser tool uses is a legitimate path if you have somewhere to run it.
+
+## One thing that changed for the better
+
+An upload-first service has to receive your photo before it can do anything with it. That is not sinister, and it does mean a copy of your image — often of a person, often of a child — sits on hardware you do not control, under a policy you did not read, for a period you were not told.
+
+A browser tool inverts that. The model travels to the photo instead of the photo travelling to the model. You do not have to take that on faith either: open your browser's developer tools, go to the Network tab, let the page finish loading, clear the list, and then drop a photo in. Your photo produces no requests, because it never leaves the tab. The model download, when you ask for it, is served from this domain and nowhere else.
+
+That is a smaller claim than "we respect your privacy", and it is the only kind worth making, because you can check it in ten seconds. The longer version of the whole workflow — edge repair, decontamination, what to save it as — is in the guide to [removing a background from a photo](/blog/how-to-remove-a-background-from-a-photo-free/).

@@ -1,0 +1,104 @@
+---
+title: "How to Convert JPG to WebP and Save 25–34%"
+slug: jpg-to-webp
+description: "WebP is 25–34% smaller than JPEG at the same quality. How to convert your site's images, whether you still need a fallback, and what not to convert."
+date: 2027-05-20
+author: epv-team
+category: File formats
+tags: [webp, jpg, conversion, web performance]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/convert/
+  - /photo/compress/
+faq:
+  - q: "How much smaller is WebP than JPEG really?"
+    a: "Google's published figures are 25–34% smaller than a comparable JPEG at an equivalent SSIM quality index, and 26% smaller than PNG for lossless images. Your own results depend on the pictures — convert a representative dozen and compare the folder sizes before converting two thousand."
+  - q: "Do I still need a JPEG fallback for old browsers?"
+    a: "Far less than you did. WebP is supported in every current browser, and the picture element makes a fallback cheap if your audience includes very old software. Check caniuse.com against your own analytics rather than following advice written in 2019."
+  - q: "Should I convert my existing images or only new ones?"
+    a: "Convert the heavy ones — the hero images, the gallery, the product photos. Converting a 4 KB icon saves a kilobyte and costs you a second format to manage. Weight, not count, is what the page loads."
+---
+
+The saving is real and worth having: Google's own figures put lossy WebP at [25–34% smaller than a comparable JPEG](https://developers.google.com/speed/webp) at an equivalent SSIM quality index, and lossless WebP at 26% smaller than PNG. On an image-heavy page that is the difference between a fast site and a slow one, with no visible change for the reader.
+
+Collecting it takes a minute: [the converter](/photo/convert/) takes a batch of JPEGs, writes WebP at a quality you choose, and hands back a ZIP.
+
+Then the real work starts, because this is an infrastructure decision wearing the clothes of a file conversion, and the parts that bite all come after the download.
+
+## Decide what you are converting, and why
+
+Weight is what matters, not file count. A page's load time is dominated by its three heaviest images, and converting the other forty saves you nothing you can measure.
+
+So: sort the image directory by size, take everything above a few hundred kilobytes, and start there. Hero images, product photography, galleries, background images, anything full-bleed. Icons, logos, sprites and anything already under about 20 KB can stay as they are — the saving is a rounding error and every extra format is something to maintain.
+
+Two categories to leave alone deliberately:
+
+**Images users download and reuse.** Press kits, printable assets, product shots that resellers will put in their own catalogues. Hand those over as JPEG, which everything on earth opens — the reason [converting WebP back to JPG](/blog/webp-to-jpg/) is such a common chore is that somebody skipped this consideration.
+
+**Images that are already too compressed.** Converting a JPEG that has been through two rounds of aggressive compression re-encodes the artefacts along with the picture. The saving is real and so is the second generation of loss. Go back to the master where one exists.
+
+## Quality numbers do not transfer between formats
+
+The most common mistake is converting at "the same quality". There is no such thing: quality 82 in a JPEG encoder and quality 82 in a WebP encoder are two unrelated numbers that happen to share a scale from 0 to 100.
+
+Convert a representative handful at two or three settings, look at them side by side at full size, and pick by eye. Faces, hair, sky gradients and anything with text in it are where the differences show. Our converter shows the before and after size for each file, so you can see what a setting costs as well as what it saves.
+
+Once you have a number that looks right across a dozen images, apply it to the batch.
+
+## Fallbacks: much less of a problem than the advice suggests
+
+Most WebP advice on the internet was written when fallbacks were mandatory, and it has aged badly. WebP is supported in every current browser; the question is only whether your particular audience includes software old enough to matter. Check [caniuse.com](https://caniuse.com/webp) against your own analytics and decide from that, not from an article.
+
+If you do want a fallback, the HTML is small. The `picture` element offers sources in order and the browser takes the first type it understands, falling back to the `img` inside it:
+
+```html
+<picture>
+  <source srcset="/img/hero.webp" type="image/webp">
+  <img src="/img/hero.jpg" alt="Description of the picture">
+</picture>
+```
+
+That pattern costs you two files per image and one piece of template work. The alternative — content negotiation at the CDN or server, serving WebP to browsers that send the right `Accept` header — costs no markup and more configuration. Both are legitimate; pick the one your stack already does well.
+
+## If the site is WordPress
+
+Core handles this without a plugin. WordPress [added WebP support in 5.8](https://wordpress.org/documentation/wordpress-version/version-5-8/) and [AVIF support in 6.5](https://make.wordpress.org/core/2024/02/23/wordpress-6-5-adds-avif-support/), so you can upload either directly into the media library.
+
+Two things to check before you commit:
+
+- AVIF support depends on your host's image library. Tools → Site Health → Info → Media Handling lists what the server can actually process.
+- Uploading a WebP does not convert the images already in the library. Plugins exist that convert on upload or in bulk and keep the originals alongside; whether you want one depends on how many existing images you have.
+
+Converting a handful of key images by hand and uploading them is often faster than installing and configuring anything.
+
+## This tool is right for tens of images, not for a pipeline
+
+Worth saying plainly: [the converter](/photo/convert/) is a browser page. It handles a batch at a time happily, does the encoding on your own machine rather than on a server, and asks nothing of you. It is not a build step.
+
+If you are converting an entire media library on every deploy, that belongs in your build tooling or your CDN, where it runs automatically and nobody forgets. Use a page like this for the images you are hand-picking: the hero, the top ten product shots, the ones the performance report named.
+
+## Keep the JPEGs
+
+Converting is one-way in the sense that matters: the WebP is a fresh lossy encode, and converting it back to JPEG later would be a third generation of loss, not a recovery of the original.
+
+So treat the WebP as a derivative, not a replacement. Keep the JPEG masters — in the repository, in the media library, in the asset store, wherever your originals live — and regenerate the WebP whenever the pipeline or the quality setting changes. A year from now, AVIF or something after it will be the format worth generating, and you want to be converting from the masters rather than from last year's WebP.
+
+This also answers the question of what to do when someone asks for a copy of an image. Send them the JPEG. It opens everywhere, it has no generation of loss on top of it, and it saves them the trip through [converting WebP to JPG](/blog/webp-to-jpg/) that they will otherwise make.
+
+## Measuring whether it worked
+
+Three numbers, before and after:
+
+1. **Total page weight**, from your browser's Network tab with the cache disabled.
+2. **Largest Contentful Paint**, which is usually an image on an image-heavy page and is the metric that moves when you fix one.
+3. **The size of the single heaviest image**, which is the thing you actually changed.
+
+If the page weight dropped and LCP did not, the bottleneck was never the image bytes — it was probably render-blocking scripts or a slow server response, and no format change will touch that.
+
+For the broader decision of which format to standardise on rather than how to convert a file, [WebP vs AVIF vs JPEG](/blog/webp-vs-avif-vs-jpeg/) covers the site-wide version of this question, and [the formats guide](/blog/image-file-formats-explained/) has what each one can carry.

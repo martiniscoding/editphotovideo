@@ -1,0 +1,116 @@
+---
+title: "How to Crop to an Exact Aspect Ratio, Reliably"
+slug: crop-to-an-exact-aspect-ratio
+description: "Ratios, not pixels: how to turn any required shape into a crop you can trust, why the order of crop and resize matters, and how to check you hit it."
+date: 2027-05-04
+author: epv-team
+category: Photo guides
+tags: [crop, aspect ratio, dimensions, pixels, instagram]
+cover:
+  path: /blog/passport-photo-at-home.svg
+  alt: "A head-and-shoulders photo with dashed guides marking the required head height"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+  - /photo/resize/
+howTo:
+  name: "Crop a photo to an exact aspect ratio"
+  steps:
+    - name: "Turn the requirement into a width-to-height pair"
+      text: "If you were given pixels, divide both numbers by their highest common factor. 1584 by 396 reduces to 4:1. 1080 by 1350 reduces to 4:5."
+    - name: "Set that ratio in the cropper"
+      text: "Use a preset if one matches, or type the two numbers into the custom ratio fields. The selection locks to that shape and stays locked while you drag."
+    - name: "Place the box at full resolution"
+      text: "Drag and nudge the selection over the part of the photo you are keeping. Doing this before any resize means you are composing with every pixel the camera recorded."
+    - name: "Scale to the final pixel size in the same pass"
+      text: "Switch on the exact output size and type the target width and height. The tool crops and resamples once rather than twice."
+    - name: "Verify the delivered ratio"
+      text: "Divide the output width by the output height and compare it with your target. Whole-pixel rounding can move it by a fraction of a percent, which is harmless; a whole percent means something went wrong."
+---
+
+An aspect ratio is a shape, not a size. Get the shape right and the size is arithmetic; get the shape wrong and no amount of resizing will fix it, because the only ways to change a picture's shape are to cut something off, add something on, or squash it.
+
+That is the whole idea, and the practical consequence is that you should think in ratios first and pixels second — the opposite of how almost every requirement is written.
+
+## Turn whatever you were given into a ratio
+
+Requirements arrive in three forms.
+
+**Already a ratio.** "16:9", "4:5", "square". Nothing to do.
+
+**A pixel pair.** Divide both numbers by their highest common factor and you have the ratio underneath.
+
+| Pixel pair | Divide by | Ratio |
+| --- | --- | --- |
+| 1920 × 1080 | 120 | 16:9 |
+| 1080 × 1350 | 270 | 4:5 |
+| 1584 × 396 | 396 | 4:1 |
+| 1200 × 627 | 3 | 400:209, i.e. about 1.91:1 |
+| 600 × 600 | 600 | 1:1 |
+
+That last row is the useful case to notice: 1200 × 627 does not reduce to anything tidy, and the ratio people quote for it — 1.91:1 — is a decimal approximation. You do not need a tidy fraction. Type 1200 and 627 straight into the custom ratio fields and the shape will be exact.
+
+**A physical size.** Millimetres or inches behave exactly like pixels for this purpose: 35 × 45 mm is 7:9, and A4's 210 × 297 mm is very nearly 1:1.414. Physical sizes only become pixel sizes once a print resolution is chosen, which is the subject of [what 300 DPI actually means](/blog/what-300-dpi-actually-means/).
+
+## Why ratio first, pixels second
+
+Two reasons, and the second one is the one nobody mentions.
+
+**A locked ratio turns a four-variable problem into a two-variable one.** Dragging a free selection, you are choosing left, right, top and bottom, and keeping them in proportion by eye is impossible. Lock the ratio and you are choosing position and scale only. The box in the [cropper](/photo/crop/) stays in proportion however you pull it, and the eight handles all respect the lock.
+
+**Order matters: crop, then resize.** If you resize first, you have spent a resampling pass on pixels you are about to discard, and you have fixed the output resolution before deciding the composition, so the crop now has to be placed in a smaller image where every pixel of slop is permanent. Crop first and you compose at full resolution, then make exactly one trip through a resampling filter.
+
+Every pass through a filter softens the image a little — that is what reconstruction filters do — so one pass beats two. The cropper can do both at once: switch on the exact output size, type the final pixel numbers, and it crops and rescales in a single operation. If you prefer to do the scaling separately, the [resizer](/photo/resize/) will take the cropped file, and because it is already the right shape there is no stretch to worry about. [Resizing to exact pixel dimensions](/blog/resize-an-image-to-exact-pixels/) covers that half in detail.
+
+## The ratios worth knowing, and where they come from
+
+The presets in the cropper are 1:1, 4:5, 16:9, 9:16, 3:2, 2:3, 4:3 and 3:4, plus a custom pair. That list is not arbitrary:
+
+- **3:2** is the 35 mm film frame, inherited by most interchangeable-lens cameras, and the shape of a 6 × 4 inch print.
+- **4:3** is the old computer display and most phone cameras' default sensor crop.
+- **16:9** is the video and television standard, and 9:16 is the same thing turned for a phone.
+- **4:5** is a portrait shape that social feeds accept and that is noticeably more generous than a square.
+- **1:1** is a convention, not a format — grids and avatars want it because a uniform shape tiles.
+
+Anything else goes in the custom fields. A 4:1 banner, a 1.91:1 link card, a 7:9 passport frame: two numbers, no preset needed.
+
+## Composing inside a fixed shape
+
+Locking the ratio removes a problem and creates one. You can no longer adjust the shape to suit the picture, so you have to adjust the picture to suit the shape.
+
+**Very wide shapes (3:1 and beyond) are not photographs.** A 4:1 banner crop of an ordinary photo keeps about a quarter of it, in a letterbox strip. Most photographs have nothing useful in a strip that thin. These shapes want images composed for them — a texture, a landscape horizon, a pattern — rather than a crop of a snapshot.
+
+**Tall shapes eat sideways context and spare vertical context.** 4:5 and 9:16 are generous to standing people and cruel to groups and rooms.
+
+**Square is the lossiest ordinary crop.** It takes your photo's short side and discards the rest; on a 3:2 original that is a third of the frame. [Cropping to a perfect square](/blog/crop-a-photo-to-a-square/) deals with the composition consequences specifically, because they are different from every other ratio.
+
+**Check the edges.** Whatever the shape, the errors live at the boundary: a hand half out of frame, a horizon tilting, the crown of a head clipped. Nudge the box with the arrow keys — one pixel at a time, ten with shift held — until the edges are where you meant them.
+
+## Doing it for a set rather than one image
+
+A single crop is a judgement call. A set of crops is a consistency problem, and the difference matters whenever the images will be seen together — a carousel, a product grid, a row of team photos, a before-and-after pair.
+
+Three rules that keep a set coherent:
+
+**One ratio for the whole set, chosen once.** Mixing 1:1 and 4:5 in a grid reads as carelessness even to someone who could not name the problem. Pick the ratio that suits the most awkward image in the set, not the easiest one.
+
+**Match the scale of the subject, not just the shape.** Four headshots cropped to 1:1 still look wrong together if one person's head fills the frame and another's occupies a third of it. Crop each so the subject occupies a comparable share.
+
+**Crop each one individually, then resize them together.** The crop needs a human; the resize does not. Crop each image to the shared ratio at full resolution, then put the whole set through the [resizer](/photo/resize/) at once — it takes several files and returns them as a zip, all at the same dimensions. That order gives you deliberate composition and mechanical consistency, which is the combination that makes a set look designed.
+
+For a before-and-after pair specifically, matching matters more than it does anywhere else: if one half is cropped tighter or scaled larger than the other, the comparison is making an argument rather than showing a difference.
+
+## Verifying that you hit it
+
+Divide the output width by the output height and compare with the target. Two things to expect:
+
+**Rounding.** A canvas cannot be 1414.2 pixels wide, so the delivered ratio is whatever the whole-pixel version works out to. For a 2048 px long edge at 1:1.414 the error is a few hundredths of a percent — invisible and harmless.
+
+**Silent re-cropping at the destination.** Hitting the ratio exactly does not guarantee the platform leaves it alone. Several will crop again to fit their own slot, which is why the platform guides on this site — [Instagram image sizes](/blog/instagram-image-sizes/) among them — are about what happens *after* upload as much as before. Getting the ratio right means the platform has no reason to crop; it does not mean it will not.
+
+If the ratio you are working towards came out of a form that also quoted kilobytes, keep the two requirements separate in your head. The shape is a crop, the byte count is an encoding decision, and conflating them is the commonest way to end up with a correctly sized photo that looks terrible — see [image file size versus dimensions](/blog/image-file-size-vs-dimensions/) for why the two numbers are unrelated.
+
+The crop and the rescale both run in your browser. The photo is never sent anywhere and the page makes no third-party requests.

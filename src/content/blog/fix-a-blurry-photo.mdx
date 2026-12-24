@@ -1,0 +1,112 @@
+---
+title: "How to Fix a Blurry Photo (and When You Cannot)"
+slug: fix-a-blurry-photo
+description: "Most blur is unrecoverable, and knowing which kind you have saves an hour. What sharpening really does, what actually helps, and when to stop."
+date: 2027-03-02
+author: epv-team
+category: Photo guides
+tags: [sharpening, enhance, upscale, troubleshooting]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/enhance/
+  - /photo/upscale/
+faq:
+  - q: "Can AI unblur a photo?"
+    a: "It can generate a sharp-looking image that is consistent with the blurry one. That is not the same as recovering what was there: on a face, the model is producing plausible features rather than the real ones. Fine for a wallpaper, wrong for anything being used to identify a person or verify a document."
+  - q: "Why does my photo look sharp on my phone and blurry on my laptop?"
+    a: "Because the phone is showing it at a fraction of its pixel size, which hides softness. The laptop is showing more of the actual pixels. The photo has not changed; the amount of it you can see has."
+  - q: "Does sharpening add detail?"
+    a: "No. Sharpening increases contrast along edges that are already there, which makes the image read as crisper. It cannot create an edge that was not recorded, and pushed too far it produces light and dark halos that look worse than the original softness."
+  - q: "What is the single most useful thing to do with a blurry photo?"
+    a: "Display it smaller. Blur is a fixed amount of softness measured in pixels, so showing the image at half its size halves the blur as a proportion of what you see. A photo that is unusable at full screen is often perfectly good at 800 pixels wide."
+---
+
+Start with the part no other page on this subject wants to say: if a photograph is genuinely out of focus or was taken while the camera was moving, the detail is not in the file. It was never recorded. No tool recovers it, because there is nothing to recover.
+
+What *can* be done is worth knowing, and it is more than nothing. But it depends entirely on which kind of blur you have, so that is where to start.
+
+## Work out which kind of blur it is
+
+Open the photo at 100% zoom and look at a point of high contrast — the edge of a window frame, a specular highlight, the corner of a letter.
+
+**Motion blur from camera shake.** Everything in the frame is smeared in the same direction, and highlights become short streaks rather than points. Caused by a shutter speed too slow for how steadily you were holding the camera. *Partially* recoverable in narrow cases; usually not.
+
+**Subject motion blur.** The background is sharp and the moving thing is smeared. A running child, a passing car. Not recoverable — there is no single sharp version of the subject to reconstruct.
+
+**Defocus.** Points of light become small discs rather than streaks, and the smearing has no direction. The camera focused on something else. Not recoverable in any meaningful sense.
+
+**Depth-of-field miss.** Part of the frame is sharp and part is not, with a smooth transition between them. The camera focused correctly, just not on your subject. Not recoverable, and often not a fault — it may be exactly what a wide aperture is supposed to do.
+
+**Soft but not blurred.** Edges are in the right place and everything looks slightly flat and low in contrast. Causes: a dirty or smudged lens, haze, shooting through glass, heavy noise reduction, or an aggressive resize. **This one responds very well to treatment**, and it is the case that makes "fix a blurry photo" worth searching.
+
+**Compression damage mistaken for blur.** Blockiness in flat areas, halos around hard edges, a mottled look on skin. Not blur at all — it is what [over-compression](/blog/compress-a-photo-without-losing-quality/) does. Go back to the original file if one exists; that is the entire fix, and it is a complete one.
+
+That list is ordered deliberately. The first four are mostly lost. The last two are mostly fixable.
+
+## What sharpening actually does
+
+Sharpening does not add detail. It finds edges that already exist and increases the contrast immediately either side of them, making the boundary read as crisper to your eye. The technical term for the thing it increases is acutance, and it is a perceptual property rather than a resolution one.
+
+This matters because it sets the ceiling. Sharpening an already-sharp photo makes it snap. Sharpening a soft photo makes it a little better. Sharpening a genuinely out-of-focus photo makes a blurry photo with halos around everything, which looks worse than the blur did.
+
+In the [photo enhancer](/photo/enhance/), **Sharpen** runs from 0 to 100 and should be used far below the top. There is also a **Clarity** control, which is a different thing worth understanding: clarity adds contrast at a larger scale — mid-sized structures rather than fine edges — and on a hazy or flat photograph it often does more good than sharpening does, without the halos.
+
+A working order:
+
+1. **Levels first.** Set the black point and white point before touching anything else. A flat photograph reads as blurry largely because nothing in it is properly black or properly white. The enhancer's **Levels only** mode does exactly this and nothing else, and on a hazy image it is frequently the whole fix.
+2. **Clarity next**, gently. This is where haze and veiling flare lift.
+3. **Sharpen last**, and less than you want to. Stop at the point where you can first see a light halo on a dark edge, then back off.
+4. **Check skin and sky.** Both show over-sharpening before anything else does: skin becomes crunchy, sky picks up visible noise that sharpening has amplified along with the edges.
+
+Apply these once, from the original. Each save-and-reopen cycle on a JPEG costs a generation.
+
+## The move that always works
+
+**Make it smaller.**
+
+Blur is a fixed quantity measured in pixels — a shake that smeared detail across eight pixels is eight pixels wide regardless of how you display it. Halve the image's dimensions and that smear is four pixels. The blur has not gone, but the *proportion* of the visible image it occupies has halved, and the photo reads as sharp.
+
+This is why a photo that is unusable at full screen is often completely fine as a 1,000-pixel-wide image in a document, and perfectly good as a thumbnail. If the photo's destination allows a smaller size, this costs nothing and is more effective than any filter.
+
+It is also the reason that enlarging goes the other way, which brings us to the thing people try next.
+
+## Upscaling is not a fix for blur
+
+The hope is that making a photo bigger will somehow make it clearer. It is the opposite: enlarging a blurry photo enlarges the blur.
+
+It is worth being precise about what upscaling does here, because the category is full of implication. The [upscaler](/photo/upscale/) uses Lanczos3 resampling — a correct reconstruction filter, applied mathematically to the pixels you have. It does not download a model and there is no neural network involved. Its own source says so plainly: it cannot invent detail that the sensor never recorded.
+
+That is a real benefit over the naive scaling most software does, which produces soft, stair-stepped edges. A proper filter gives you a clean enlargement. What it does not give you, and cannot, is information that was never in the file.
+
+Tools that *do* use a generative model will produce a sharper-looking result, and it is important to understand what they are producing. The model has learned what faces, text and textures usually look like, and it is drawing a plausible version. On a landscape that is often a fine trade. On a face, the eyelashes and skin texture are invented. On a number plate or a document, the characters may be confidently wrong. For anything that will be used to identify a person or verify a number, that is not a sharper photo — it is a different photo.
+
+## When the honest answer is to reshoot
+
+If the photo is of something that still exists — a document, a product, a page, a signature — take it again. Four minutes of doing it properly beats an hour of recovery that cannot work:
+
+- **Light.** Most phone blur is camera shake caused by a slow shutter in dim conditions. Move to a window. More light is the whole fix.
+- **Brace.** Elbows in, or rest the phone on something. Use the volume button or a timer so the tap does not shake the frame.
+- **Tap to focus.** Phone autofocus frequently locks onto the background, which is the depth-of-field case above and is entirely preventable.
+- **Clean the lens.** A fingerprint produces exactly the hazy, low-contrast softness that looks like a camera fault. It is a two-second fix and a startling share of the problem.
+- **Do not zoom.** Digital zoom on most phones is a crop and an enlargement — the same enlargement discussed above, applied before you even have the file.
+
+If the subject is a document or a form photo, this is the whole game, and the specifics of [taking a usable photo with a phone](/blog/exam-form-photo-on-a-phone/) are worth five minutes before you submit something that comes back.
+
+## The short version
+
+| Blur type | Recoverable? | Best action |
+| --- | --- | --- |
+| Camera shake | Rarely | Display smaller; reshoot |
+| Subject motion | No | Reshoot |
+| Out of focus | No | Reshoot |
+| Wrong focus point | No | Reshoot |
+| Hazy, flat, soft | Largely yes | Levels, then clarity, then light sharpening |
+| Over-compressed | Yes | Go back to the original file |
+
+Everything in the enhancer runs in your browser on your own machine. Your photo is never sent anywhere and no third-party requests are made — open the Network tab, let the page load, clear the list, then edit. Your photo generates no requests.

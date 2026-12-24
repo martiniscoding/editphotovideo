@@ -1,0 +1,109 @@
+---
+title: "How to Make a Logo Into a Transparent PNG"
+slug: make-a-logo-a-transparent-png
+description: "A logo is flat-colour art, so use a colour keyer rather than an AI cutout. How to get clean alpha, and how to stop the white fringe on dark backgrounds."
+date: 2027-02-19
+author: epv-team
+category: Photo guides
+tags: [logo, transparency, png, background]
+cover:
+  path: /blog/remove-background-free.svg
+  alt: "A portrait beside the same subject cut out against an empty dashed frame"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/background/
+  - /photo/remove-background/
+  - /photo/convert/
+howTo:
+  name: "Make a logo into a transparent PNG"
+  steps:
+    - name: "Start from the largest copy you have"
+      text: "Find the biggest version of the logo you can — an original export, a press kit, a PDF page. Alpha cut from a 200 px copy cannot be improved later."
+    - name: "Open the colour keyer, not the matting model"
+      text: "Open the green screen and backdrop remover. A logo is flat-colour art on a flat background, which is exactly what a colour key is for."
+    - name: "Pick the background colour"
+      text: "Let the automatic guess run, or click the background with the picker. If the logo sits on an off-white scan rather than pure white, pick the off-white."
+    - name: "Keep tolerance low and softness low"
+      text: "Flat art needs far less tolerance than a photograph. Raise it only until the background is gone. Keep softness near zero so the edges stay crisp rather than fuzzy."
+    - name: "Export as PNG and check it on black"
+      text: "Save as PNG — JPEG has no alpha channel and will fill the transparency with white. Then preview the file against a dark background to find any pale fringe left behind."
+faq:
+  - q: "Why does my transparent logo have a white edge on a dark background?"
+    a: "Because the edge pixels of the original were a blend of logo and white page. Remove the white and those pixels keep their pale tint, which is invisible on white and obvious on black. Despill pulls the background colour out of them, and shrinking the matte by a pixel removes them entirely."
+  - q: "Can I make a JPEG logo transparent?"
+    a: "You can key the background out of it, but JPEG compression has already softened and speckled the edges, so the result will never be as clean as working from a PNG or a vector. Ask whoever owns the logo for an SVG or a transparent PNG before you spend time on this."
+  - q: "Should the final file be PNG or WebP?"
+    a: "PNG if it is going anywhere you do not control — an email signature, someone else's slide deck, a print supplier. WebP is smaller and also supports alpha, so it is the better choice on a web page where you know what will read it."
+  - q: "Why does the AI background remover mangle my logo?"
+    a: "It runs a portrait matting model trained on photographs of people. A logo is not a person, so the model produces a plausible-looking matte of something that is not there. The colour keyer is the correct tool for flat art."
+---
+
+A logo on a white rectangle is the single most common thing anyone needs an alpha channel for, and it is also the case where the popular advice is wrong. The tool to reach for is not an AI background remover. It is a colour keyer, and the reason is in what a logo is made of.
+
+## Flat art is not a photograph
+
+A photograph of a person is continuous tone: millions of slightly different colours, edges that blend over several pixels, a subject the software has to recognise. That is what a matting model is for.
+
+A logo is the opposite. It is usually a handful of flat colours with hard boundaries, sitting on one uniform background. There is nothing to recognise and nothing to predict — the background is literally a single value, and removing it is arithmetic. The [green screen and backdrop keyer](/photo/background/) does exactly that: it works out the one colour behind the artwork and drops every pixel within a tolerance of it. It is the same mechanism described in [keying out a green screen](/blog/key-out-a-green-screen-photo/), applied to a white page instead of a green one.
+
+Running a logo through the [portrait matting model](/blog/how-to-remove-a-background-from-a-photo-free/) instead gives you a confidently wrong answer. That model was trained on humans; it will return *something* for a wordmark, and that something will have soft, invented edges in places a logo does not have edges. This is the inverse of the advice for a photograph of a person, where the model is the only option and keying is useless.
+
+## Get the biggest original you can first
+
+Five minutes of looking beats an hour of cleanup.
+
+Before keying anything, check whether a transparent version already exists. Most organisations publish a press kit or brand page with PNG and SVG files in it. An SVG is better than anything you can produce here, because it is resolution-independent — and if you are rebuilding a logo at all, a vector is what you want.
+
+If you must work from a raster, work from the largest one. The alpha channel you cut is as detailed as the pixels you cut it from, and enlarging a cutout afterwards gives you a soft mask stretched over a soft logo. A screenshot of a logo from a web page at 180 px wide is not a source file, however convenient it is.
+
+## Settings for flat art
+
+The keyer's defaults are tuned for photographs. Flat art wants different numbers.
+
+**Tolerance low.** A photograph's backdrop has sensor noise and compression speckle in it, so it needs room. A clean export of a logo has a background that is one exact value, so a small tolerance removes all of it. Start low and raise it only if speckles survive. High tolerance on flat art eats pale parts of the logo itself.
+
+**Softness near zero.** Softness controls how wide the ramp is between kept and dropped. On a photograph a little softness looks natural. On a hard-edged wordmark it looks like the letters are out of focus. Keep it minimal and let the anti-aliasing that is already in the artwork do the work.
+
+**Contiguous on, usually.** By default only background that connects to the border of the image is removed, which protects a white shape *inside* the logo — the counter of an O, a white letter on a coloured block. If you genuinely want those holes punched through as well, turn it off, but understand that you are then removing every white pixel in the file.
+
+**Despill on, even here.** More on this next, because it is the thing that separates a usable logo from one that looks broken in dark mode.
+
+## The white fringe, and why it only shows up later
+
+This is the failure that gets a logo rejected after it has already been sent.
+
+Take a logo that was anti-aliased against a white page. The pixels along every curve are not pure logo colour and not pure white — they are a blend, because that is what anti-aliasing is. A dark blue letter on white has a ring of pale blue-greys around it.
+
+Remove the white and those blend pixels stay. Place the result on a white page and nothing looks wrong, because the pale ring matches. Place it on a dark slide, a black header or a photograph, and every letter has a glowing pale outline. The logo looks cheap and nobody can say why.
+
+Two fixes, used together:
+
+1. **Despill.** Pull the background colour out of the boundary pixels so they become a true blend of logo colour and transparency rather than logo colour and white.
+2. **Shrink by one pixel.** Pull the whole matte inward. This is blunt — it costs you a pixel of real logo everywhere — but on a hard-edged mark at a reasonable size it is almost always an improvement.
+
+Then **check on black**. Export the PNG, open it, and put it on a dark background. Every surviving fringe pixel becomes visible immediately. Checking a cutout against a background the same tone as the one you removed tells you nothing.
+
+## What a key cannot do
+
+Be realistic about three cases:
+
+**Logos with gradients or soft shadows.** A drop shadow is a gradual blend into the background, so there is no boundary to find. You can key the solid background and keep the shadow, or key aggressively and lose it; you cannot have a clean alpha edge that also preserves a shadow fading into white. Rebuild the shadow afterwards if you need it.
+
+**Logos printed on a textured surface.** A photo of a sign or a letterhead has a background that is many values, not one. Keying will leave a mottled halo. This is a case for manual selection in an editor.
+
+**Heavily compressed JPEGs.** JPEG works in 8×8 blocks and leaves ringing around high-contrast edges — exactly where a logo's edges are. Those artefacts are now part of the image and the key will either keep them or eat into the letters. Get a better source.
+
+## Save it as the right thing
+
+PNG is the default answer and it is usually correct. It has a real alpha channel, it is lossless, and everything opens it.
+
+WebP also supports alpha, is meaningfully smaller, and is the better choice on a web page where you know what will read the file. If you need to move between them, the [image converter](/photo/convert/) handles PNG and WebP both ways.
+
+JPEG is not an option and this is the single most common mistake in this whole job. JPEG has no alpha channel at all. Save a cutout as JPEG and the transparent area is silently filled — usually with black, sometimes with white — and you will not notice until it is on a page. If your logo arrives with a black box around it, this is why.
+
+One more consideration if the logo is going onto photographs you own: a flat PNG dropped in a corner is exactly what the [watermark tool](/photo/watermark/) places, and it will scale and position it across a whole batch rather than one file at a time.
+
+The same keying technique works on anything that is dark marks on a pale, even background — which is why it is also the right answer for [making a scanned signature transparent](/blog/make-a-scanned-signature-transparent/), a job that defeats matting models entirely.

@@ -1,0 +1,119 @@
+---
+title: "How to Fix a Photo With the Wrong Colour Cast"
+slug: fix-a-colour-cast
+description: "Orange indoors, green under strip lights, blue in shade. Identify the light source, correct in the right direction, and know when auto white balance lies."
+date: 2027-05-18
+author: epv-team
+category: Photo guides
+tags: [white balance, colour cast, enhance, lighting]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/enhance/
+howTo:
+  name: "Fix a colour cast in a photo"
+  steps:
+    - name: "Name the light source"
+      text: "Work out what lit the scene — tungsten bulbs, strip lights, open shade, mixed daylight and lamp. The light source tells you which direction the cast runs and therefore which way to correct."
+    - name: "Find something in the frame you know is neutral"
+      text: "A white wall, paper, a grey pavement, the white of an eye, a plain shirt. A known-neutral surface is the reference that turns guessing into measuring."
+    - name: "Run the automatic white balance and judge it on skin"
+      text: "Let the enhancer estimate the cast. It samples near-neutral pixels rather than averaging the whole frame, which avoids the classic failure where a blue sky drags the correction orange."
+    - name: "Correct with warmth first, then tint"
+      text: "Warmth moves the photo along the orange-to-blue axis and tint along the green-to-magenta one. Most casts are mainly a warmth problem with a smaller tint component."
+    - name: "Check skin and neutrals, not the overall mood"
+      text: "A correction that makes the walls neutral and the faces grey has gone too far. Judge the result on the surfaces you know, then decide how much of the original atmosphere to keep."
+faq:
+  - q: "Why do my indoor photos look orange?"
+    a: "Ordinary household bulbs emit far more red and far less blue than daylight. Your eye adapts and sees the room as normally lit; the camera records the light as it actually is, and the file comes out orange."
+  - q: "What is the difference between warmth and tint?"
+    a: "They are two perpendicular axes. Warmth runs from blue to orange and corrects for the colour temperature of the light. Tint runs from green to magenta and corrects for the kind of cast fluorescent and LED lighting produces. Most photos need mainly warmth and a little tint."
+  - q: "Why does auto white balance get it wrong sometimes?"
+    a: "Most automatic correction assumes the average of the scene should be grey. A photo dominated by one strong colour — a blue sky, a red jumper, a green field — drags that average, so the correction pushes the opposite way and bakes a cast into a photo that was correct."
+  - q: "Can I fix a photo shot under mixed lighting?"
+    a: "Only partly. If one half of the room is lit by a tungsten lamp and the other by a window, there is no single correction that suits both, because there are two different light sources. Correct for whichever part matters — usually the face — and accept the other."
+---
+
+A colour cast is a photograph taken under light that was not white, by a camera that recorded the light as it actually was rather than as your eye adapted to it. Fixing it means pushing the colour back the opposite way, and the only hard part is knowing which way that is.
+
+The answer comes from the light source. Name the light and the direction follows.
+
+## Diagnosis by light source
+
+**Tungsten and halogen — orange.** Ordinary filament bulbs emit far more red than blue. Your eye adapts within seconds and the room looks normally lit; the file comes out warm, often strongly so. Correct toward blue.
+
+**Warm-white LED — orange, usually less.** Most domestic LEDs imitate tungsten deliberately. Same direction, smaller amount, and often with an extra green or magenta component because LED spectra are spiky rather than smooth.
+
+**Fluorescent strip lighting — green.** The classic office and basement cast. It runs along the green-magenta axis rather than the blue-orange one, which is why warmth alone never fixes it and people conclude the photo is unsalvageable. Correct toward magenta.
+
+**Open shade and overcast — blue.** A subject out of direct sun is lit by the sky, which is blue, so the photo is cool. Faces in shade go waxy and slightly lifeless. Correct toward orange, gently.
+
+**Golden hour — orange, and probably correct.** Early and late sunlight is genuinely warm, and that warmth is the reason the photo is good. This is the case where "correcting" the cast destroys the picture. Leave it.
+
+**Mixed lighting — two casts at once.** A room with a window on one side and a lamp on the other has no single correct white balance, because there are two different lights. No slider resolves this. Correct for the part that matters, usually the face, and accept that the rest will be off.
+
+**Snow, sand and water — a cast that is not a cast.** A large expanse of one colour reflecting onto your subject does tint it, and that tint is part of the scene rather than an error in the light.
+
+## Find a reference you can trust
+
+Correction by eye works until the photo has a strong overall colour, at which point your eye adapts to the photo the way it adapted to the room and you lose the reference.
+
+So anchor it on something you know should be neutral:
+
+- A white or grey wall, a ceiling, paper, a page
+- Pavement, concrete, unpainted metal
+- The white of an eye, or teeth
+- A plain white shirt or a bedsheet
+
+Pick a surface that is lit by the same light as your subject. A wall in shade next to a subject in sunlight is a different light source and will send you the wrong way.
+
+If you want to read the actual values, the [colour picker](/photo/palette/) reports the RGB of any pixel you point at. On a truly neutral surface the three numbers should be close together. If red is consistently above blue, the photo is warm; if green is above both, it is fluorescent-green. That turns the whole exercise from an opinion into a measurement.
+
+## Let the automatic pass make the first guess
+
+Open the photo in the [enhancer](/photo/enhance/) and run white balance. There is a mode that does colour only, which is the one to use when the exposure is already fine — brightness and hue are different problems and there is no reason to let a tool change both when only one is wrong.
+
+Two things about how it estimates the cast are worth knowing, because they explain when to trust it.
+
+**It does not average the whole frame.** The naive approach — assume the average of every pixel should be grey — fails on any photo with a large saturated region. A blue sky drags the average blue, so the "fix" bakes an orange cast into a picture that was correct. A red jumper does the reverse. Instead, the average is taken only over pixels that are already near-neutral: their channel values are close together relative to their brightness. Sky and jumper drop out; walls, pavement, skin, cloud and paper stay in, and those are the surfaces whose true colour can actually be guessed at.
+
+**The threshold adapts.** A strong orange cast makes genuinely neutral surfaces measurably coloured — a grey card under tungsten light is not grey in the file — so a fixed, tight definition of "near-neutral" would reject exactly the pixels carrying the evidence and report no cast at all on the worst photos. The cut is loosened until enough of the image qualifies to be worth trusting.
+
+Clipped pixels are excluded at both ends: a blown highlight is white whatever light it was shot under, and crushed shadows are mostly noise.
+
+Where it will still be wrong: a photo that is genuinely almost all one colour, a photo with no neutral surface in it at all, and a photo shot under mixed light. In those cases, correct by hand against something you know.
+
+## Correcting by hand
+
+**Warmth** runs blue to orange. This is the colour temperature axis and it is what most casts need.
+
+**Tint** runs green to magenta. This is the one people forget, and it is why fluorescent photos resist correction: pushing warmth on a green cast makes the photo orange *and* green.
+
+Work in that order — warmth to get the broad temperature right, then tint to clean up what is left — and judge each on your reference surface.
+
+Two things to watch:
+
+**Do not over-correct skin.** Skin is not neutral. Pushing a photo until faces are perfectly grey-balanced makes people look ill. When the walls are neutral and the faces look dead, back off; faces carry a little warmth in almost every pleasing photograph.
+
+**Decide how much atmosphere to keep.** A candlelit dinner corrected to daylight neutrality is technically right and emotionally wrong. A restaurant photo should probably stay a bit warm, a snow scene a bit cool. The cast is information about where you were. Correct most of the way and stop.
+
+## Casts that are not white balance
+
+Three cases that look like a colour cast and are not, so you do not waste time on the wrong slider.
+
+**Colour reflected from a surface.** Someone standing next to a red wall picks up red light on one side. That is a real property of the scene and a global correction cannot fix it, because the rest of the frame is correctly balanced.
+
+**A tinted lens or filter.** Fingerprints, a cheap screen protector over a phone lens, a UV filter with a coating. Consistent across every photo from that device, which is the diagnostic.
+
+**A colour profile problem.** If a photo looks correct in one application and wrong in another, the file's colour profile is being ignored or misread somewhere. That is a display issue rather than an image issue, and editing the pixels to compensate makes the file wrong everywhere else.
+
+## Finish by checking the brightness again
+
+Correcting a strong cast changes the perceived brightness, because you have altered the balance between channels. A photo that looked correctly exposed with an orange cast can look flat once it is neutral.
+
+Re-check the tone after the colour. If it needs work — and indoor photos usually need both, because the same dim bulb that made it orange also made it dark — [fixing a photo that came out too dark](/blog/fix-a-dark-photo/) covers exposure, shadows and the noise that lifting them reveals. Doing colour first and tone second is the right order, because tone decisions are easier to judge once the colour is not lying to you.

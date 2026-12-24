@@ -1,0 +1,116 @@
+---
+title: "Why Is My Photo Too Big to Upload?"
+slug: why-is-my-photo-too-big-to-upload
+description: "A diagnosis-first guide to upload failures: work out whether the problem is bytes, pixels, format or orientation before you start compressing anything."
+date: 2027-02-09
+author: epv-team
+category: Photo guides
+tags: [file size, upload forms, troubleshooting, compression]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+  - /photo/resize/
+howTo:
+  name: "Diagnose and fix a photo that will not upload"
+  steps:
+    - name: "Read the error for a unit"
+      text: "KB and MB mean the file is too many bytes. Pixels, cm or DPI mean the picture is the wrong size or shape. No unit at all usually means the format is wrong."
+    - name: "Check the file's real size and dimensions"
+      text: "Right-click the file and open Properties or Get Info. Compare both numbers against what the form asked for, rather than assuming which one is failing."
+    - name: "Check the file extension"
+      text: "Many forms accept only JPG. An iPhone photo is usually HEIC, and a screenshot is usually PNG, and both are commonly rejected with a misleading size error."
+    - name: "Reduce the pixel dimensions first"
+      text: "Resize the long edge to 1200 or 1600 pixels unless the form specifies something exact. This is the largest single lever on file size and it costs the least visible quality."
+    - name: "Compress to the stated limit"
+      text: "Give a compressor the exact number the form demands and let it search for the highest quality that fits, rather than guessing at a quality slider."
+    - name: "Re-upload and read the new message"
+      text: "If the error changes, you have fixed one problem and found another. If it is identical, the cause is not the one you treated."
+faq:
+  - q: "My photo is under the limit and the form still rejects it. Why?"
+    a: "Three common causes: the form counts kibibytes rather than kilobytes, the form measures the base64-encoded upload rather than the file, or the real failure is the pixel dimensions and the error text is wrong. Aim 10–15% under the stated limit and the first two stop mattering."
+  - q: "Does renaming a .heic file to .jpg work?"
+    a: "No. The extension is a label; the bytes inside are still HEIC. Some forms accept it, then fail silently later when a server cannot decode it, which is worse than an honest rejection. Convert the file properly."
+  - q: "Why is a screenshot of my photo bigger than the photo?"
+    a: "Screenshots are usually saved as PNG, which is lossless and therefore large for photographic content. A screenshot of a 300 KB JPEG can easily be a 2 MB PNG. Screenshotting never shrinks anything."
+  - q: "The upload bar fills to 100% and then nothing happens. Is that a size problem?"
+    a: "Usually a server-side rejection after transfer, which means the file reached them and failed a check. Look for a message elsewhere on the page, and check the dimension and format rules rather than the size cap."
+---
+
+Before you compress anything, work out what is actually wrong. "Too big" is the default error text for at least four unrelated failures, and compressing a photo that was rejected for its pixel dimensions will make the rejection permanent rather than fix it.
+
+This page is ordered by diagnosis, not by procedure. Find your symptom, then act.
+
+## Start with the unit in the error message
+
+The unit is the diagnosis, and it is usually right there.
+
+- **"Maximum file size 100 KB" / "File exceeds 2 MB."** A byte problem. Go to the compression section below.
+- **"Minimum resolution 200 × 230" / "Image must be 3.5 cm × 4.5 cm."** A picture problem. Your photo is the wrong shape or the wrong number of dots, and its file size is irrelevant.
+- **"Invalid file" / "Please upload a valid image" / no unit at all.** Almost always a format problem.
+- **"Upload failed. Please try again."** Often not about the file at all — a session timeout, a dropped connection or a server that gave up.
+
+If the two numbers in the requirement mean nothing to you, [the difference between file size and dimensions](/blog/image-file-size-vs-dimensions/) is worth five minutes before you go further. Mixing them up is the single most common reason people spend an hour on a ten-second problem.
+
+## Cause 1: the file genuinely has too many bytes
+
+The usual case, and the easy one.
+
+A modern phone produces 3–8 MB per photograph. A form written against 2010 infrastructure asks for 100 KB. That is a reduction of roughly 97%, and no amount of clever lossless optimisation gets there — stripping metadata and re-packing the file typically saves 5–15%, which is a rounding error against the gap you need to close.
+
+The fix has two levers and you should pull them in order:
+
+**Reduce the pixel dimensions.** Unless the form specified exact dimensions, this is nearly free. A 1600-pixel-wide photo is indistinguishable from a 4000-pixel one in any context where it is being looked at on a screen, and it carries about a sixth of the data. Use the [resize tool](/photo/resize/) and set the long edge.
+
+**Then compress to the number.** Give the [compressor](/photo/compress/) the exact figure the form demanded and let it find the highest JPEG quality that lands under it. Guessing at a quality slider takes five rounds and overshoots; a search takes one pass and lands at the top of the range that fits.
+
+Do not do these in the other order. Compressing hard and then resizing bakes compression damage into a smaller image, which looks far worse than resizing first and compressing gently.
+
+## Cause 2: the format is wrong, and the error blamed the size
+
+This is the cause that wastes the most time, because the error message points at the wrong thing.
+
+**iPhone photos are HEIC by default.** They are roughly half the size of the equivalent JPEG, which is the whole point of the format, but a great many upload forms do not accept them — and some reject them with a generic size or validity error. If your file ends in `.heic` or `.HEIC`, [convert it to JPG](/photo/heic-to-jpg/) before doing anything else. If you would rather the problem never came back, you can also [change what your iPhone shoots](/blog/stop-your-iphone-shooting-heic/).
+
+**Screenshots are PNG.** PNG is lossless, which is correct for text and diagrams and badly wrong for photographs — a photograph saved as PNG is often several times larger than the same image as a JPEG. If you screenshotted a photo to "make it smaller", you made it bigger. Convert it, or better, go back to the original.
+
+**Transparency.** If the file is a PNG with a transparent background and the form wants JPG, the conversion will fill the transparent area with black or white, usually black, usually at the worst moment. Decide what colour it should be before you convert. If the file is a PNG that is simply too large, [PNG compression works differently](/blog/compress-a-png-without-losing-transparency/) and the quality slider you are reaching for does not exist.
+
+## Cause 3: the dimensions are wrong, in either direction
+
+Two opposite failures share one error message.
+
+**Too few pixels.** Some forms set a minimum. A photo cropped from a WhatsApp forward or saved from a web page can easily be under it. Compressing makes this worse, and resizing upwards does not create detail that was never captured — though a correct reconstruction filter does beat the browser's naive stretch, which is what [the upscaler](/photo/upscale/) is for.
+
+**Wrong aspect ratio.** A form that wants a portrait-shaped photo will reject a square one even if every other number is correct, and some will accept it and then display your face cropped to the chin. Crop to the required ratio with the [crop tool](/photo/crop/) before you worry about bytes.
+
+## Cause 4: the orientation flag
+
+A specific and genuinely confusing one. Your photo looks upright on your phone, uploads successfully, and appears sideways in the form's preview.
+
+Nothing is wrong with the pixels. The camera recorded the image in its sensor's native orientation and added an EXIF tag saying "rotate this 90°". Your phone's gallery honours the tag; plenty of server-side image libraries do not. The fix is to bake the rotation into the pixels so no tag is needed, which [the rotate tool](/photo/rotate/) does — there is more on [why photos turn sideways after upload](/blog/why-your-photo-turns-sideways/) if it keeps happening.
+
+## Cause 5: you are under the limit and it still fails
+
+Infuriating, and usually one of three things.
+
+**Kilobytes versus kibibytes.** A form that says 100 KB may be checking against 100,000 bytes or 102,400 bytes. A file of 101 KB passes one and fails the other. [The full explanation is short](/blog/kb-vs-kib-why-forms-reject-your-file/), and the practical answer is to aim 10–15% under whatever number you were given.
+
+**Base64 encoding.** Some older portals encode the file before measuring it, which inflates it by about a third. A 95 KB file is measured as roughly 127 KB and rejected against a 100 KB cap. The same 10–15% margin absorbs this too.
+
+**A second, unstated rule.** Minimum file sizes exist. Colour-depth rules exist. Filename rules exist — spaces, accented characters and very long names all break some portals. Rename the file to something short, plain and lower-case with no spaces before concluding the image is at fault.
+
+## When nothing works
+
+Try a different browser, and try it on a laptop rather than a phone. A surprising share of "the upload fails" reports are a mobile browser's file picker handing over a HEIC when the user selected what looked like a JPEG, or a page that needs a file input the mobile layout has hidden.
+
+Then check whether the portal has a stated maintenance window or a known issue. Government and exam portals run their heaviest load on the last two days before a deadline, and a failure at 11pm on the closing date is frequently theirs rather than yours. Which is also the argument for not uploading at 11pm on the closing date.
+
+## A note on where this happens
+
+Every step above — the resize, the crop, the conversion, the compression — runs in your browser on this site. The photo is decoded and re-encoded on your own machine, it is never sent anywhere, and no third-party requests are made. You can verify that in ten seconds: open the Network tab in developer tools, let the page finish loading, clear the list, then drop a photo in. Your photo generates no requests.

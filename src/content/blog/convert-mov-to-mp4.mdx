@@ -1,0 +1,111 @@
+---
+title: "How to Convert MOV to MP4 Without Uploading It"
+slug: convert-mov-to-mp4
+description: "MOV and MP4 are nearly the same file. Usually the thing breaking playback is the codec inside, not the extension — here is how to tell, and how to fix it."
+date: 2027-02-25
+author: epv-team
+category: Video guides
+tags: [video, conversion, mov, mp4]
+cover:
+  path: /blog/free-video-editor-no-watermark.svg
+  alt: "A video player and a timeline with two clips, with no watermark in the corner"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/edit/
+howTo:
+  name: "Convert a MOV file to MP4 in the browser"
+  steps:
+    - name: "Open the editor and drop the MOV in"
+      text: "Open the EPV video editor and drag the file onto the page. It reads MOV and MP4 directly, and the file is never uploaded."
+    - name: "Check it decoded"
+      text: "If the first frame appears in the preview, your browser can decode the codec inside. If it does not, the container was never the problem — see the section on ProRes and HEVC below."
+    - name: "Open the export dialog"
+      text: "Press Cmd or Ctrl plus E."
+    - name: "Set the container to MP4 and the codec to H.264"
+      text: "Open Advanced. Container: MP4. Video codec: H.264. That combination plays on effectively everything."
+    - name: "Pick a quality that matches the source"
+      text: "Choose 'Same as source' so you are not throwing away quality you did not mean to. The export re-encodes, so the preset matters."
+    - name: "Export and check it plays"
+      text: "Save the file and open it in whatever refused the MOV. If it plays, you are done."
+faq:
+  - q: "Is MOV the same as MP4?"
+    a: "Structurally, almost. The MP4 container was standardised from Apple's QuickTime file format and both store their data in the same kind of nested boxes. Most MOV files from a phone contain exactly the sort of video an MP4 would. The extension is not what breaks playback."
+  - q: "Why will my MOV not play on Windows?"
+    a: "Usually because the video inside is HEVC, also called H.265, which Windows does not decode out of the box. Microsoft's HEVC Video Extensions package from the Store is the usual fix and is reported to be a paid item of around a dollar; sources disagree about whether a free route exists. Converting to H.264 avoids the question."
+  - q: "Can I convert MOV to MP4 without losing quality?"
+    a: "With a tool that copies the compressed stream into a new container — a remux — yes, and it takes seconds. The browser editor does not do that: it decodes and re-encodes, which costs one generation of quality and in exchange lets it fix a codec the destination cannot play. Pick based on which problem you have."
+  - q: "Will the file get smaller?"
+    a: "Not because of the container, which accounts for a fraction of a percent. It will change size because the export re-encodes at whatever bitrate you chose, which may be higher or lower than the original."
+---
+
+Start here, because it saves most people the conversion entirely: **MOV and MP4 are nearly the same file format.** The MP4 container was standardised from Apple's QuickTime file format, and both store video, audio and timing in the same nested box structure. Renaming one to the other sometimes even works, which tells you how close they are.
+
+So when something refuses to play a MOV, the container is rarely the reason. The reason is almost always the **codec inside it** — the actual compression scheme the pictures are stored with. Diagnose that first and you may not need to convert anything.
+
+## Work out what is actually inside the file
+
+A container is a box. A codec is what is in the box. A `.mov` from an iPhone most often contains one of two things:
+
+- **H.264 (AVC)**, if the phone's camera is set to "Most Compatible". This plays on essentially everything made in the last fifteen years.
+- **HEVC (H.265)**, if the camera is set to "High Efficiency", which is the default on recent iPhones. About half the file size for the same quality, and a decade of licensing disputes behind it, which is why support is patchy outside Apple's own software.
+
+Three symptoms worth telling apart:
+
+**It plays but there is no picture, only sound.** The audio codec is supported and the video codec is not. That is HEVC on a machine without HEVC support, nearly every time.
+
+**Nothing happens at all, or an unsupported-format error.** Either the codec is unsupported, or the file is a professional format such as ProRes, which is also stored in a `.mov` and is an entirely different animal.
+
+**It plays in one app and not another.** Codec support is per-application, not per-operating-system. A browser, a media player and an editor can each decode a different set.
+
+If the problem is HEVC on Windows, Microsoft's HEVC Video Extensions package from the Store is the usual answer; it is widely reported as a paid item of about a dollar, and the reporting genuinely disagrees about whether a free route covers it. Converting to H.264 sidesteps the whole question, which is why most people end up converting.
+
+## What the browser editor does, and what it does not
+
+Open the [video editor](/video/edit/) and drop the MOV in. It demuxes MOV and MP4 directly, so there is no upload and no waiting on a queue, and it asks your browser — with a real capability check rather than a guess — which codecs it can decode. H.264, HEVC, VP9 and AV1 are all probed; what you actually get depends on the browser and the machine.
+
+Export with **Container: MP4** and **Video codec: H.264** under Advanced, and you have an MP4 that plays everywhere.
+
+Now the honest part, because it decides whether this tool is the right one for you.
+
+**The editor re-encodes. It does not remux.** A remux — a stream copy — takes the compressed video data out of one container and writes it, byte for byte, into another. It is lossless, it takes seconds regardless of how long the video is, and it is the mathematically correct way to turn a MOV containing H.264 into an MP4 containing H.264. Command-line tools do it; the browser editor does not. Every export here decodes every frame, composites it and encodes it again.
+
+That costs you one generation of lossy compression. It also means the editor can do things a remux fundamentally cannot: change the codec when the destination cannot play the original, change the resolution, crop, add captions, fix the colour. A remux cannot change a single pixel, which is the point of it.
+
+So:
+
+- **Your MOV contains H.264 and you only need the extension changed.** A remux is the right tool and this is not it. You lose nothing by using a stream-copy tool, and you lose a generation by using this one.
+- **Your MOV contains HEVC and the destination will not play it.** A re-encode is the only option that exists. Use this.
+- **You need to trim, crop or caption anyway.** You are re-encoding regardless, so convert in the same pass and pay for one generation rather than two.
+
+## ProRes, and other things a browser will not open
+
+If the `.mov` came off a professional camera or out of a finishing suite, it may be ProRes, DNxHD or another intermediate codec. These are designed for editing rather than delivery: lightly compressed, enormous, and decoded by very little outside professional software. A browser cannot decode them, and the editor will tell you the frame could not be decoded rather than pretending.
+
+There is no workaround in a browser for this. Convert it with a desktop tool first, or ask whoever sent it for a delivery copy.
+
+The same applies to anything exotic in the audio track. The editor decodes AAC and Opus for export; a MOV carrying uncompressed PCM or a studio format may open with no sound.
+
+## The rotation trap, which converting usually fixes
+
+Here is a conversion problem that has nothing to do with codecs and catches people constantly.
+
+A phone recording you on its side does not rotate the pixels. It records them the way the sensor saw them and writes a **display matrix** into the file's track header saying "turn this 90 degrees when you play it". Every well-behaved player reads that and shows the video the right way up.
+
+Players that ignore it show your video sideways or upside down. So do some editors, and so do a number of web upload pipelines — which is why a clip that looks fine in your phone's gallery arrives rotated on someone else's screen.
+
+The editor reads the display matrix when it inspects the file and handles the four cases players actually use — 0, 90, 180 and 270 degrees — so the clip's dimensions on the timeline are the displayed ones rather than the coded ones. The preview is therefore the thing to trust: if the picture is the right way up in the editor, that is the orientation you are working with, and if it is not, rotate the clip before you export rather than hoping the receiving end reads the matrix.
+
+This is worth a deliberate glance precisely because it is invisible until it is not. A remux cannot help you here at all — it copies the frames and the matrix through unchanged, so a clip that some players show sideways keeps showing sideways. Re-encoding at least gives you the chance to see the problem and fix it before the file leaves your machine.
+
+## Choosing what to convert *to*
+
+The usual answer is H.264 in an MP4 and you should take it unless you have a reason not to. It is the most widely decodable combination in existence and it is hardware-accelerated on nearly every device shipped this decade.
+
+Two rules the editor enforces, because the alternative is a file nothing plays: **H.264 goes in an MP4 container** and **VP9 goes in a WebM container**. Pick an impossible pair in the Advanced panel and the option greys out with the reason attached rather than silently producing something broken.
+
+Choose otherwise only when you know what will play the result. HEVC and AV1 are 30–50% smaller at matched quality, which is a real saving for something you are hosting yourself, and a real problem for a file you are emailing to someone whose laptop you have never seen. The full picture of containers, codecs and why a file that works on your machine fails on someone else's is in [video formats explained](/blog/video-formats-explained/).
+
+If the conversion is really about getting the file small enough to send, the bitrate matters far more than the codec choice, and [that arithmetic is here](/blog/compress-a-video-for-whatsapp/). And if you are weighing up browser editors generally, start with [what happens at export](/blog/best-free-video-editor-no-watermark/) — the conversion is the easy part, and the watermark at the end is what wastes your afternoon.

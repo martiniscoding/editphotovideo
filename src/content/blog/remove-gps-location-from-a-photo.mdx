@@ -1,0 +1,120 @@
+---
+title: "How to Remove GPS Location Data From a Photo"
+slug: remove-gps-location-from-a-photo
+description: "Strip the coordinates out of a photo before you send it — on Windows, macOS, iPhone, Android or in a browser tab — and verify it actually worked."
+date: 2027-03-02
+author: epv-team
+category: Privacy
+tags: [gps, exif, metadata, privacy]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/metadata/
+  - /photo/compress/
+howTo:
+  name: "Remove GPS location data from a photo"
+  steps:
+    - name: "Work on a copy, or decide not to"
+      text: "Every method either edits the original or produces a cleaned copy. Decide which you want before you start — a cleaned original cannot be undone, and a cleaned copy means two files to keep track of."
+    - name: "Open the photo in a metadata cleaner"
+      text: "Drop the photo into the EXIF viewer and cleaner. It reads the file in the browser tab and lists what is in it, including the coordinates if there are any."
+    - name: "Rotate first if the photo relies on the orientation tag"
+      text: "If the tool warns that the photo is being rotated by its Exif Orientation tag, rotate it in the editor first so the turn is baked into the pixels. Otherwise the cleaned copy may appear sideways."
+    - name: "Remove the metadata"
+      text: "Press remove. For a JPEG or PNG the file is rebuilt around the same compressed pixels, so nothing is re-encoded and no quality is lost."
+    - name: "Verify by reading the cleaned file back"
+      text: "Load the cleaned copy into the reader again. A tool that says it worked is not the same as a file that is clean — check the one you are about to send."
+faq:
+  - q: "Does removing GPS data reduce the photo's quality?"
+    a: "Not for a JPEG or a PNG. Those containers can be rebuilt around their existing compressed pixel data, so nothing is re-encoded. A HEIC is the exception — it cannot be rewritten in place, so cleaning one means converting it to a JPEG, which is a re-compression."
+  - q: "Will cropping or resizing a photo remove its location?"
+    a: "Sometimes, as a side effect, and you cannot rely on it. Some editors carry the metadata across to the new file deliberately. Strip it explicitly and check, rather than assuming an edit did it for you."
+  - q: "Does sending a photo over WhatsApp or email remove the GPS?"
+    a: "Messaging apps that recompress images often drop metadata as a by-product, but sending the same photo as a document rather than as an image typically preserves the original file intact. Email attachments generally arrive exactly as they left. Do not rely on the transport."
+  - q: "How do I stop photos recording location in the first place?"
+    a: "Turn off location access for the camera app in your phone's settings. On iOS that is Settings, Privacy and Security, Location Services, Camera; on Android it is a toggle inside the camera app's own settings on most devices. This prevents the problem rather than cleaning up after it."
+  - q: "Can the location be recovered after it is removed?"
+    a: "Not from the cleaned file — the bytes are gone. But the original still has it, and so does any copy you already sent. Removing metadata protects future recipients, not past ones."
+---
+
+The coordinates in a photo are a small block of bytes near the start of the file. Removing them takes a few seconds, does not touch the picture, and is the single most worthwhile privacy habit anyone with a smartphone can pick up.
+
+The quickest route: open the [EXIF viewer and cleaner](/photo/metadata/), drop the photo in, press remove, and read the cleaned file back to confirm. That whole loop happens in the browser tab — the photo is never uploaded anywhere. The rest of this page is the detail that matters: the copy-versus-original decision every method forces on you, the OS-level routes, and why verifying is not optional.
+
+If you are not yet sure whether your photos have coordinates in them at all, [checking first](/blog/check-if-a-photo-has-your-location/) is the smaller job and a sensible place to start. For what else is in the file besides location, see [what your photos reveal about you](/blog/what-your-photos-reveal-about-you/).
+
+## Decide first: clean the original, or make a clean copy
+
+Every method does one or the other, and most of them do not ask you clearly.
+
+**Cleaning the original** leaves you one file and no ambiguity about which one is safe. It is also irreversible: the capture date, the camera settings and the coordinates are gone from your only copy. If you ever want to know where a holiday photo was taken, you will not be able to.
+
+**Making a cleaned copy** keeps the record and gives you two files with the same picture in them, one of which is safe to send. The risk moves from losing data to sending the wrong file, which in practice is the more common mistake — the clean copy has a different name, and under pressure people attach the one they recognise.
+
+Pick deliberately. For photos of documents, ID or anything going to a stranger, a copy named so that it is obviously the sendable one is the safer pattern. For a library you intend to keep, clean copies on the way out and leave the originals alone.
+
+## The browser route, and what it does to the file
+
+Drop the photo into the [metadata cleaner](/photo/metadata/) and it lists what the file carries: Exif, XMP, IPTC captions, JPEG comments, embedded thumbnails and the colour profile. If there are coordinates, they are shown as numbers with a link to the spot on a map, because a latitude is abstract and a pin on your own street is not.
+
+Three things about how the removal works are worth knowing:
+
+**JPEG and PNG are rebuilt, not re-encoded.** The compressed pixel data is copied across untouched and the metadata blocks are simply not written into the new file. There is no quality loss at all — not a little, none. This is why stripping metadata is the one "edit" you can apply repeatedly to a JPEG without degrading it.
+
+**HEIC has to be converted.** An iPhone's HEIC container records where every block of the file sits by absolute byte offset, so removing a block moves the picture out from under its own pointers. The cleaner therefore decodes the photo and writes a new JPEG, which is a second generation of lossy compression on top of the HEIC's own. That is a real cost and the page says so before you press the button rather than after. Your original HEIC is untouched.
+
+**WebP, AVIF, GIF and TIFF are not supported.** Rather than hand back an unchanged file with a green tick, the tool says plainly that it did not rewrite the container and that the metadata — including any GPS — is still in it. A false all-clear is worse than no tool, because you stop worrying. To clean one of those, export it as a JPEG first and bring the JPEG back.
+
+The result is checked by reading the output file again, so "no metadata left" is a measurement rather than a promise.
+
+## The orientation trap
+
+Phones frequently store an image in the sensor's native orientation and add an **Exif Orientation** tag telling software how to rotate it for display. That tag is metadata. Strip the metadata and the instruction goes with it, and a photo that looked upright on your phone arrives sideways.
+
+This catches people out and then gets blamed on the cleaner. The fix is to rotate the photo first so the turn is baked into the pixels — the [rotate tool](/photo/rotate/) does quarter turns without re-encoding anything — and then remove the metadata. Our cleaner warns you when the photo you have loaded is depending on that tag, which is the moment to go and do that.
+
+## Doing it at the operating system level
+
+Useful when you are already in the file manager, or working through a folder of them.
+
+**Windows.** Right-click the file, Properties, Details tab, then *Remove Properties and Personal Information* at the bottom. Windows offers a choice there: create a copy with all possible properties removed, or remove selected properties from the original file. That dialogue is the copy-versus-original decision made explicit, which is more than most routes manage.
+
+**macOS.** Preview's Tools menu, Show Inspector, GPS tab, has a *Remove Location Info* button. It does exactly what it says and no more — the camera, the timestamp and the rest stay. For those you need a different tool.
+
+**iOS and macOS Photos.** When sharing, the share sheet lets you turn location off for that share, which sends a copy without coordinates while the original keeps them. This is a good default to learn, because it is on the path you already take.
+
+**Android.** The behaviour differs by manufacturer and gallery app, which is the honest answer. Many galleries have a *Remove location* option in the share flow or in the photo's details. Where yours does not, the browser route is the reliable one.
+
+## Verify, every time
+
+A metadata cleaner that silently failed would leave you more exposed than no cleaner at all, because you would have stopped checking. So check.
+
+Load the cleaned file back into the reader. If it says there is nothing in it, there is nothing in it. If it still finds coordinates, you cleaned the wrong file — which happens more often than tools failing.
+
+Do this especially when:
+
+- the photo came from a camera or app you have not tested before,
+- you used an OS-level route, several of which remove location only,
+- the file is not a JPEG or PNG,
+- or the photo is going to someone you do not know.
+
+## Stop it happening in the first place
+
+Cleaning files one at a time is a repair. Turning the recording off is a fix.
+
+On iOS: Settings, Privacy and Security, Location Services, Camera, set to Never. On most Android phones there is a location or geotagging toggle in the camera app's own settings. You lose the map view in your photo library, which some people will miss and most will not notice.
+
+A middle path that works well: leave geotagging on, and make stripping part of the routine for anything leaving the phone. Photos going to a marketplace listing, a landlord, a repair quote or a public post all go through the cleaner. Photos staying in your library keep their coordinates.
+
+## What removing GPS does not do
+
+Two limits, both worth stating plainly.
+
+**It does not clean copies you have already sent.** The bytes are gone from this file and from nowhere else.
+
+**It does not hide a location that is visible in the picture.** A street sign through the window, a house number across the road, a distinctive view, a school crest on a jumper, a parcel label with your address on it. All of that survives every metadata cleaner ever written, because it is in the pixels. That is a different job: [hiding something in the frame](/blog/blur-a-face-in-a-photo/) means changing the pixels, and the method you choose determines whether it actually worked.

@@ -1,0 +1,109 @@
+---
+title: "How to Put a Product on a Pure White Background"
+slug: white-background-product-photo
+description: "Pure white means exactly 255, 255, 255. Here is how to get a product photo there, why near-white fails automated checks, and which tool to use."
+date: 2027-02-09
+author: epv-team
+category: Photo guides
+tags: [product photography, background, ecommerce, white]
+cover:
+  path: /blog/remove-background-free.svg
+  alt: "A portrait beside the same subject cut out against an empty dashed frame"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/background/
+  - /photo/remove-background/
+howTo:
+  name: "Put a product photo on a pure white background"
+  steps:
+    - name: "Shoot on white, not on nothing"
+      text: "Place the product on a white sweep — a sheet of A2 card curved up a wall works — and light it so the card reads light grey to white in camera. A grey backdrop you brighten later is easier to key than a blown-out one."
+    - name: "Open the keyer rather than the matting model"
+      text: "Open the green screen and backdrop remover. It keys the backdrop out by colour, which on a flat sweep is exact and instant. The portrait matting model is the wrong tool for a product and will guess."
+    - name: "Check the automatic key, then repair by hand"
+      text: "Look at the contact point where the product meets the surface, and at any part of the product that is itself near-white. Use the restore brush to paint back anything the key ate."
+    - name: "Replace the backdrop with white rather than leaving it transparent"
+      text: "Choose the white backing preset. This composites the cutout onto #FFFFFF so every background pixel is exactly 255, 255, 255 rather than almost."
+    - name: "Export as JPEG and verify the corner pixel"
+      text: "Save as JPEG, reopen the file, and sample a background pixel with a colour picker. It should read 255, 255, 255. If it reads 254 or 253, the backdrop was not replaced — it was only brightened."
+faq:
+  - q: "What counts as a pure white background?"
+    a: "RGB 255, 255, 255 — the maximum value in all three channels, written #FFFFFF in hex. Anything less is a very light grey, and a human eye cannot tell the difference while an automated check can."
+  - q: "Why does my white background look white but fail a check?"
+    a: "Because 'looks white' and 'is 255' are different things. A well-lit sweep photographed in camera typically lands somewhere around 240–250, which reads as white on screen next to a darker photo and is not white to anything measuring it."
+  - q: "Should I export the product as a transparent PNG instead?"
+    a: "Only if you control what it lands on. A transparent PNG sitting on a white page looks identical and is several times the file size. Flatten onto white and save a JPEG unless you need the alpha."
+  - q: "My product is white. How do I keep it?"
+    a: "Use the repair brush. A colour key cannot distinguish a white product from a white backdrop, because there is no colour difference to find — that is a limit of the technique, not a setting you have missed. Shooting on light grey instead of white avoids the problem entirely."
+---
+
+Pure white is a number, not an impression. It is RGB 255, 255, 255 — `#FFFFFF` — the top of the scale in all three channels. A background that looks white on your screen is usually somewhere around 240 to 250, which is a light grey, and the difference matters because software measures and eyes do not.
+
+That is the whole article in one paragraph. The rest is how to get there reliably, and which of the two obvious tools is the right one, because most people reach for the wrong one.
+
+## Why "nearly white" is a real problem
+
+A product photo on a 248-grey background looks perfectly white in isolation. Put it in a grid next to nine photos that are genuinely on 255 and it reads as a dirty rectangle, because the page behind it is white and the photo is not. The eye is bad at absolute brightness and very good at edges, so the boundary of the image becomes visible — a faint box around your product that none of the others have.
+
+Automated checks are worse. A script that samples the corner pixels and tests for 255 does not care that 248 looked fine to you. This is why the fix is not "brighten it until it looks right" but "replace it with the exact value".
+
+One caveat before you go hunting for rules: individual marketplaces publish their own image requirements and they change. This guide is about hitting the colour value, which is the part that is true everywhere. Read whatever your destination publishes for the rest — dimensions, margins, how much of the frame the product has to fill — rather than trusting a third-party summary, this one included.
+
+## Brightening is not the same as replacing
+
+There are two ways to get a white background and they produce different files.
+
+**Raising the exposure or the white point** pushes everything brighter, including your product. Push far enough to clip the background to 255 and you have also clipped the highlights on the product — the specular hit on a bottle, the top of a white box, the light edge of a label — into flat white with no detail. The background is now correct and the product is damaged.
+
+**Cutting the product out and compositing it onto white** leaves the product exactly as photographed and makes every other pixel 255 by definition. This is the right method, and it is also faster.
+
+## Use the keyer, not the matting model
+
+This is the part people get wrong, and it costs them both time and quality.
+
+A product on a plain sweep has a **flat backdrop**, which means the backdrop can be removed by colour arithmetic: work out the one colour behind the subject and drop every pixel close to it. That is what the [green screen and backdrop keyer](/photo/background/) does. It is instant, it needs no model download at all, and on a clean sweep it gives a harder, more accurate edge than any model will, because it is not predicting anything.
+
+The [portrait matting tool](/photo/remove-background/) runs MODNet, which was trained on photographs of people. Hand it a shoe and it will return *something* — a plausible-looking matte of a thing that is not a person — and that something is frequently wrong in ways you will not spot until the cutout is on a page. It is the right tool for [a photograph of a person in a room](/blog/how-to-remove-a-background-from-a-photo-free/) and the wrong tool here.
+
+The keyer works in Oklab rather than RGB, which matters more than it sounds: a tolerance that behaves sensibly on a white sweep behaves sensibly on a blue one too, instead of needing a different number for every backdrop colour.
+
+## Shooting so the key is easy
+
+Fifteen seconds of setup removes most of the editing.
+
+**Use a sweep, not a sheet.** A single piece of white card curved from the table up a wall gives you no corner line. A flat sheet behind the product gives you a horizon running across the frame, and that line is another thing to clean up.
+
+**Light the background separately if you can.** The backdrop wants even light. Unevenly lit white is the one case where a key goes wrong while reporting full confidence, because every part of the border is still pale — it just is not the *same* pale. Our keyer measures how much the four border strips disagree with each other before it keys, and warns you when they do, precisely because a gradient reads as a clean backdrop to a naive check.
+
+**Leave a gap.** Move the product forward, away from the backdrop. This cuts the shadow the product throws onto the sweep and reduces the colour the backdrop bounces back onto the product's edges.
+
+**Consider shooting on light grey.** Counter-intuitive, but if the product itself is white or pale, a grey sweep gives the key something to find. You are going to replace the backdrop with 255 anyway, so there is no reason for it to start there.
+
+## The contact shadow decision
+
+Remove the background and the shadow under the product goes with it. The product then floats, which looks subtly wrong — not obviously broken, just unanchored.
+
+Three options, in order of effort:
+
+1. **Accept it.** Many product grids are all floating objects and it reads as a house style.
+2. **Keep a strip.** Restore a small area of the original directly under the product with the repair brush, so the contact shadow survives while the rest of the backdrop goes.
+3. **Draw one.** A soft, low-opacity ellipse under the product in any editor. Quick, and fake-looking if you overdo the opacity.
+
+The one to avoid is keeping the *cast* shadow — the long one thrown onto the sweep. It belongs to a surface that is no longer in the picture.
+
+## Finishing and checking
+
+Replace the backdrop with the white preset rather than exporting transparent and hoping. The tool composites the cutout onto the colour you choose, so every background pixel is written as exactly that value.
+
+Then **export as JPEG, not PNG**. A cutout on a solid white background has no transparency left to preserve, and a JPEG of the same image is a fraction of the size. PNG is for when you genuinely do not know what colour the page behind it will be.
+
+Finally, check the file rather than the preview:
+
+- Reopen the exported image and sample a corner pixel with any colour picker — our [palette and colour picker](/photo/palette/) reads out the hex and RGB of any pixel you point at. It should say 255, 255, 255.
+- Zoom to 100% along the product's edge and look for a pale fringe. If the backdrop bounced onto the edges, the despill control pulls that tint out.
+- Look at the product's own white areas. If they vanished, the key was too loose — tighten the tolerance and repair the rest by hand.
+
+If what you actually need is a coloured backdrop rather than white — light grey or ID blue for a document photo, say — the same tool does it, and [changing a background to a flat colour](/blog/change-a-background-to-a-flat-colour/) covers the choices.

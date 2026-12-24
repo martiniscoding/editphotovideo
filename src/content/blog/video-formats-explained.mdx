@@ -1,0 +1,97 @@
+---
+title: "Video Formats Explained: MP4, MOV, WebM, Codecs"
+slug: video-formats-explained
+description: "The confusion under almost every video format question is that a container and a codec are different things. Separate them and the rest falls into place."
+date: 2027-06-08
+author: epv-team
+category: Video guides
+tags: [video, file formats, codecs, mp4]
+cover:
+  path: /blog/free-video-editor-no-watermark.svg
+  alt: "A video player and a timeline with two clips, with no watermark in the corner"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/edit/
+  - /photo/convert/
+faq:
+  - q: "Is MP4 better than MOV?"
+    a: "Neither is better; they are both containers, and they are close relatives — MP4 was standardised from Apple's QuickTime file format. What matters is the codec inside. An MP4 and a MOV holding the same H.264 video are the same video in two very similar boxes."
+  - q: "Should I use H.264 or H.265?"
+    a: "H.264 if anyone else has to play it. H.265, also called HEVC, is roughly 30–50% smaller at matched quality, but support outside Apple's ecosystem is patchy because of its licensing history. Use it when you control the playback and size matters; use H.264 when you do not."
+  - q: "Why will my video not play on my TV?"
+    a: "Usually the codec or the level. A TV's decoder is a fixed piece of hardware with a hard ceiling on resolution and frame rate, expressed as a codec level. A file encoded above that ceiling will not play even though the format is nominally supported, and the TV will rarely tell you which of the two is the problem."
+  - q: "What is the difference between a container and a codec?"
+    a: "The container is the box: it holds the video track, the audio track, the timing information and the index that makes seeking possible. The codec is how the pictures inside were compressed. The file extension tells you the container and says nothing reliable about the codec."
+  - q: "Is WebM worth using?"
+    a: "On a page you control, yes — VP9 or AV1 in a WebM container is meaningfully smaller than H.264 at the same quality, and every current browser plays it. For a file you are sending to someone, no. Hand over an MP4."
+---
+
+Almost every confusing thing about video formats comes from one conflation, and it is worth fixing before anything else.
+
+**A container is not a codec.** `.mp4`, `.mov`, `.webm`, `.mkv` and `.avi` are containers: boxes that hold a video track, an audio track, subtitle tracks, timing and an index. H.264, HEVC, VP9 and AV1 are codecs: the schemes the pictures inside were actually compressed with.
+
+The file extension tells you about the box. It tells you nothing reliable about what is in it. This is why a `.mov` plays on one machine and not another, why "convert to MP4" sometimes fixes a problem and sometimes does nothing, and why two files with the same extension can behave completely differently.
+
+## The containers, briefly
+
+**MP4** is the default answer to almost every question. It was standardised from Apple's QuickTime file format, it plays essentially everywhere, and it is what you should produce unless you have a reason not to.
+
+**MOV** is QuickTime's own container and a near-twin of MP4 structurally. Apple devices and professional cameras produce it. The thing that makes a MOV awkward is rarely the container — it is that MOVs are also where you find professional codecs like ProRes, which most software cannot decode. [Converting MOV to MP4](/blog/convert-mov-to-mp4/) is usually a question about the codec wearing a container's clothes.
+
+**WebM** is the web's open container, holding VP9 or AV1 video with Opus audio. Every current browser plays it; a lot of desktop software and most televisions do not.
+
+**MKV** holds anything at all, which is its appeal and its problem: an MKV might contain codecs your player has never heard of, and "it is an MKV" tells you nothing about whether it will work.
+
+**AVI** is from 1992 and you will meet it only in old archives. If you have one, convert it and move on.
+
+## The codecs, and what they cost
+
+**H.264, also called AVC.** The universal one. Hardware decoding in every phone, laptop, TV and browser made this side of about 2012. Patent-encumbered, licensed through a pool, and the licensing is mostly somebody else's problem because it was paid for in the hardware you already own. Choose this when you do not know what will play the file.
+
+**HEVC, also called H.265.** Roughly 30–50% smaller at matched quality. Its licensing was fragmented across competing patent pools, which slowed adoption badly outside Apple's ecosystem — which is precisely why your iPhone's "High Efficiency" footage will not play on a colleague's Windows laptop without an extra download. Technically excellent, practically awkward.
+
+**VP9.** Google's royalty-free answer to HEVC, comparable in efficiency, supported in every current browser, and the reason large video sites could serve better compression without a licence negotiation. Lives in WebM.
+
+**AV1.** The current royalty-free codec, better than VP9 and HEVC, with hardware decoding only in relatively recent devices. Encoding it is slow — noticeably slower than H.264 for the same footage — which matters a lot when the encoding is happening on your laptop rather than someone's render farm.
+
+On the audio side: **AAC** is the companion to H.264 in MP4 and is as universally supported. **Opus** is the royalty-free equivalent, better at low bitrates, and the one to use in WebM.
+
+## Codec strings, and why your phone refuses a file
+
+This is the part almost nothing explains, and it answers the "but it is an MP4, why will it not play" question directly.
+
+A codec is not one thing. H.264 has **profiles** — Baseline, Main, High — that define which compression tools are allowed, and **levels** that cap how much work the decoder has to do, expressed as a limit on macroblocks per second. Together they are written as a codec string. Two real examples:
+
+- `avc1.42E01E` is Baseline, level 3.0. A browser will refuse it for 1080p content, because 1080p exceeds what level 3.0 permits.
+- `avc1.640034` is High, level 5.2. Capable of 4K at high frame rates, and old hardware will refuse *that*, because its decoder cannot go that far.
+
+This is the mechanism behind a file that plays on your laptop and not on your television. The TV's decoder is a fixed piece of silicon with a hard ceiling. Hand it something above the ceiling and it declines — and it declines with a generic error, because the firmware has no vocabulary for "level 5.2 exceeds my capability".
+
+A well-behaved encoder picks the lowest level that actually covers your resolution and frame rate, rather than stamping the highest one on everything. That is what the editor does: it works out the level from the real numbers and checks the resulting string against the browser before using it. It is invisible when it works, and it is the difference between a file that plays on a cheap Android phone and one that does not.
+
+## Pairings that are not optional
+
+Some container and codec combinations are not merely unusual, they are wrong, and a tool that lets you make one is doing you no favours.
+
+**H.264 goes in MP4. VP9 goes in WebM.** These are the pairings that playback software expects, and the [video editor](/video/edit/) enforces them — pick an impossible combination in the Advanced panel and the option greys out with the reason attached, rather than silently producing a file nothing opens.
+
+The same applies to audio: AAC with MP4, Opus with WebM. Mixing them is technically expressible and practically a support ticket.
+
+## What to actually choose
+
+**Sending it to a person, or uploading it anywhere.** H.264 in MP4, AAC audio. This is not a compromise, it is the correct answer, and the handful of megabytes you would save with something cleverer is not worth the chance the recipient cannot open it.
+
+**Hosting it on your own page.** VP9 or AV1 in WebM, with an H.264 MP4 as a fallback source if you care about older devices. You control the player, so you get the smaller file.
+
+**Archiving a master.** The highest quality you can afford, which in a browser editor means the Maximum quality preset — near-lossless, keyframes every second, and very large files. An archive you will re-edit should never be the small version.
+
+**Something short and silly that needs to play anywhere.** Not a GIF. A GIF is 8-bit, has no modern compression and is frequently larger than a video of the same clip. A small, low-frame-rate MP4 with no audio does the same job at a fraction of the size and looks far better.
+
+## The one thing to take away
+
+When something will not play, ask which layer the problem is on. Rename the file and nothing changes — that is the container, and the container is almost never the issue. Convert the codec and it plays — that was the codec, as it usually is.
+
+And when you convert, remember that the conversion itself costs something: a re-encode throws away detail the original had, so convert once, from the original, rather than passing the same video through three tools. If the conversion is really about file size rather than compatibility, [the bitrate arithmetic](/blog/compress-a-video-for-whatsapp/) is a more direct route, and the [overview of what a browser editor can and cannot do](/blog/best-free-video-editor-no-watermark/) is worth a read before you hand a large file to anything.

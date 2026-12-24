@@ -1,0 +1,104 @@
+---
+title: "How to Stop Your iPhone Shooting HEIC Photos"
+slug: stop-your-iphone-shooting-heic
+description: "Two taps switch the camera to JPEG for good. Here is the exact path, what it changes for video, and the storage cost you are agreeing to pay."
+date: 2027-05-11
+author: epv-team
+category: File formats
+tags: [iphone, heic, jpg, settings]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/heic-to-jpg/
+howTo:
+  name: "Switch an iPhone camera from HEIC to JPEG"
+  steps:
+    - name: "Open Settings and tap Camera"
+      text: "This is the system Settings app, not a setting inside the Camera app itself."
+    - name: "Tap Formats"
+      text: "It is the first item on the Camera screen."
+    - name: "Choose Most Compatible"
+      text: "Apple's wording for JPEG. All new photos and videos will now use JPEG or H.264 format."
+    - name: "Take one photo and check it"
+      text: "Shoot anything, then open it in the Files app or AirDrop it to a computer. The extension should read .JPG."
+    - name: "Decide what to do with the photos you already have"
+      text: "The setting is not retroactive. Everything shot before today is still HEIC and still needs converting if you want it to open elsewhere."
+faq:
+  - q: "Does Most Compatible reduce my photo quality?"
+    a: "Not visibly. It is a different compression format at a similar quality level, not a lower quality setting. What changes is the file size: the same picture takes more space as a JPEG than as a HEIC."
+  - q: "Does this convert the photos already on my phone?"
+    a: "No. The setting applies to new captures only. Existing HEIC files stay HEIC, and converting them is a separate job you can do in a browser."
+  - q: "Will I lose Live Photos if I switch?"
+    a: "No. Live Photos still work in Most Compatible — the still frame is stored as JPEG and the motion as H.264. What you lose is the single-file tidiness of HEIC, not the feature."
+  - q: "Should I switch back later?"
+    a: "You can, at any time, and it only affects what you shoot after that. People who move photos to a PC weekly tend to leave it on Most Compatible; people filling a 64 GB phone tend to switch back."
+---
+
+Settings → Camera → Formats → **Most Compatible**. That is the whole change, it takes about five seconds, and from that moment your iPhone writes JPEGs that every computer, printer and upload form on earth will accept. [Apple documents the same path](https://support.apple.com/en-us/116944) and describes the result plainly: all new photos and videos will use JPEG or H.264.
+
+What follows is the part the two-tap answer leaves out — what else moves when you flip that switch, and whether you should.
+
+## What the setting actually controls
+
+The Formats screen offers two options and they change more than the photo format.
+
+**High Efficiency** writes photos as HEIC and video as HEVC. It is the default on every iPhone from the 7 onwards running iOS 11 or later.
+
+**Most Compatible** writes photos as JPEG and video as H.264. Both are older, both are universally supported, and both produce larger files for a comparable picture.
+
+Note that video comes along for the ride. If you record much video, this is the larger half of the decision: H.264 files are bigger than HEVC files of the same footage, and video is where phone storage actually goes. If you shoot 4K or slow motion, look at the Record Video and Record Slo-mo screens after you switch — the available resolution and frame-rate combinations are not identical in the two formats, and Apple's own note is that lower resolutions and frame rates are the more broadly compatible ones.
+
+Also unchanged by this setting: screenshots were always PNG and stay PNG, ProRAW and ProRes have their own separate switches, and anything you have already shot is untouched.
+
+## The cost, and how to measure it rather than guess
+
+HEIC exists because it stores a given picture in less space than JPEG. Switch the format and you give that back.
+
+Apple does not publish a percentage, and neither will we. The honest figure depends entirely on what you photograph: a detailed scene and a flat one do not compress alike. The number repeated across the internet is "about double", which is a fair rule of thumb from 2017-era testing rather than a measured constant.
+
+Measuring it on your own phone takes two minutes and gives you a number that is actually true for your photography:
+
+1. With High Efficiency on, photograph something typical of what you shoot.
+2. Switch to Most Compatible and photograph the same scene again from the same spot.
+3. Open both in the Files app, or AirDrop them to a computer, and compare the file sizes.
+
+Multiply the difference by how many photos you take in a year and you have the real decision in front of you, rather than a rumour.
+
+## Who should switch, and who should not
+
+**Switch if** you move photos to a Windows PC regularly, upload to forms and portals that reject HEIC, send photos to people whose software you cannot predict, or have ever lost twenty minutes to a file that would not open. The storage you give up is worth the friction you stop paying.
+
+**Do not switch if** your phone is nearly full, your photos stay inside Apple's ecosystem, or you shoot a lot of video. In that case, keep High Efficiency and convert on the way out — which is the exact job [the HEIC to JPG page](/photo/heic-to-jpg/) does, in your browser, without uploading anything.
+
+There is a third position, and for most people it is the right one: switch the camera **and** convert the backlog. The setting fixes the future; it does nothing at all about the four years of photos already on the phone.
+
+## The other setting people confuse with this one
+
+There is a second place iOS decides between HEIC and JPEG, and it is not in Camera.
+
+Settings → Apps → Photos has a transfer option that governs what happens when photos are imported to a Mac or PC. Apple's guidance is that imported HEIF or HEVC media "might be converted to JPEG or H.264", and that tapping **Keep Originals** prevents that conversion.
+
+That means two phones with identical camera settings can put different formats on your laptop, depending on this second setting and on how the files travelled — cable, AirDrop, iCloud or a messaging app that re-compresses everything on principle. If you are trying to work out why some of your imports are HEIC and some are not, this is usually the answer, and it is also why "I thought I already changed this" is such a common complaint.
+
+## If the option is not there, or you are not on an iPhone
+
+**No Formats item under Camera.** The setting only appears on devices that can capture HEIF or HEVC in the first place — Apple lists the iPhone 7 and later, along with several iPad models and Apple Vision Pro. An older device is already shooting JPEG and there is nothing to change.
+
+**Android phones.** Most manufacturers have an equivalent, and none of them call it the same thing. Look in the Camera app's own settings rather than system Settings, under a heading like Advanced, Picture format, or Storage — the choice is usually between "JPEG" and something named HEIF or "high efficiency". The trade-off is identical: smaller files that some software will not open.
+
+**Third-party camera apps.** These have their own format settings and ignore the system one entirely. If you shoot in a dedicated camera app, change it there too, or you will fix the problem for half your photos.
+
+## Dealing with what you already have
+
+The camera setting is not retroactive, so the backlog is a separate task:
+
+- A handful of files: convert them when you next need them. Drop them on [the converter](/photo/heic-to-jpg/) and take JPGs.
+- A whole library: do it deliberately, a few hundred at a time — [converting a folder of HEIC files](/blog/heic-to-jpg-in-bulk/) covers the parts that only bite at volume, like download prompts and duplicate names.
+- A PC that you want to read HEIC directly: that is a codec question rather than a conversion one, and [why HEIC will not open on Windows](/blog/iphone-heic-wont-open-on-windows/) explains which Microsoft package is free and which is not.
+
+If you want the background on what you are switching away from — why Apple chose HEIC, and what the container can do that JPEG cannot — [what a HEIC file is](/blog/what-is-a-heic-file/) covers it, and [the formats guide](/blog/image-file-formats-explained/) places it next to PNG, WebP and AVIF.

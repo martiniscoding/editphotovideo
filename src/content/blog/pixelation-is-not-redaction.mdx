@@ -1,0 +1,95 @@
+---
+title: "Pixelation Is Not Redaction: Use a Black Box"
+slug: pixelation-is-not-redaction
+description: "Blurring and pixelating text leaves a reduced copy of it behind, and short strings can be recovered by brute force. Why a solid block is the only safe option."
+date: 2027-03-16
+author: epv-team
+category: Privacy
+tags: [redaction, pixelation, privacy, security]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/blur-face/
+  - /photo/annotate/
+---
+
+Pixelation and blur do not delete information. They reduce it. Against a face in a crowd that reduction is usually enough, because there is no list of candidate faces to test it against. Against anything drawn from a small, known set — digits, a number plate, a postcode, a short word, a date — it is not enough, because the list can be tested exhaustively.
+
+This article is the *why*. If you want the procedure, [redacting a screenshot so it stays redacted](/blog/redact-a-screenshot-safely/) is the companion piece.
+
+## The attack, in four sentences
+
+Pixelation replaces each block of pixels with the average colour of that block. Blur replaces each pixel with a weighted average of its neighbours. Both are deterministic functions: the same input always produces the same output.
+
+So if you can guess what the input might have been, you can check. Render a candidate — say, the string `AB12 CDE` in the right typeface at the right size — apply exactly the same pixelation at exactly the same block size and alignment, and compare the result to the redacted region. Wrong guesses produce visibly different patterns of averages. The right guess produces a match.
+
+Nothing exotic is required. This is a loop over a candidate list and an image-difference function, and it has been publicly demonstrated against pixelated text for years. It has been used to recover redacted identifiers from published documents and from screenshots posted online.
+
+## Why the candidate list is the whole story
+
+The strength of a redaction is not the amount of distortion. It is the number of possibilities that survive it.
+
+**A six-digit code**: one million candidates. A desktop computer renders and compares a million small images without noticing.
+
+**A UK-format registration**: tens of millions of combinations before any filtering, and far fewer once you use what is visible in the photograph. The car's make and colour, the plate's country band, the age identifier — each one prunes the list.
+
+**A sixteen-digit card number**: astronomically large as a raw count, and not remotely that large in practice. The first six digits identify the issuer and are determined by the visible card brand. The last digit is a checksum. Add a partially visible character and the real search space can collapse to something a laptop clears in minutes.
+
+**A postcode or a surname**: small lists, both publicly available in full.
+
+**A human face, unknown, in a crowd**: no enumerable candidate list. This is the one case where blur genuinely holds up, and it is why the advice differs for faces.
+
+It follows that the question to ask of any redaction is not "does this look hidden" but "could someone write down the possible answers". If they could, blur is decoration.
+
+## Context makes the list shorter than you think
+
+People defend pixelation by pointing at the size of the search space. In practice, the rest of the image shrinks it dramatically.
+
+A redacted field in a form is bounded by the form: a date field contains a date, a postcode field contains a postcode. A redacted name in an email thread is probably one of the names elsewhere in the thread. A redacted figure in a table has to be consistent with the total at the bottom. A redacted word has a length, which you can read off the width of the redaction itself, and a typeface, which you can read off the rest of the page.
+
+Variable-width fonts leak more: the pixel width of a pixelated word is a strong constraint on which words it could be. So is the position of the baseline, the presence of ascenders and descenders, and the alignment of the block grid against the text.
+
+## What a solid block does differently
+
+A solid fill writes one flat colour over every pixel in the region. There is no function to invert, because the output does not depend on the input at all. Every possible original maps to the same block.
+
+That is a categorical difference, not a stronger version of the same thing. No amount of blur radius reaches it, and no amount of computation gets past it.
+
+This is why the [redaction tool](/photo/blur-face/) offers solid fill as the default rather than as an option at the bottom of the list, and labels the other two honestly where you choose them: solid fill replaces every pixel with one colour and nothing survives; blur and pixelation leave a reduced copy behind, which for a face in a snapshot is usually fine and for text is not.
+
+## Three ways a black box still fails
+
+Choosing the right method is necessary and not sufficient.
+
+**The box is a layer, not pixels.** A rectangle drawn in a PDF viewer, a markup app, a presentation tool or an unflattened editor sits *on top of* the content. The original is still in the file and can be moved, deleted or extracted. This is the single most common redaction failure in published documents, and it is not a subtle one — the recovery is usually a right-click.
+
+A redaction has to be destructive: the covered pixels overwritten before the file is encoded. Ours overwrites the image data in place and encodes from that, so there is no layer to peel off and no original kept anywhere.
+
+**The text is still in the file as text.** Covering a word in a PDF with any shape leaves the word in the document's text layer, where a copy-paste or a text extractor finds it immediately. Converting a page to an image first is the blunt fix; a proper PDF redaction tool that removes the underlying content is the correct one.
+
+**The edges are soft.** A feathered or anti-aliased edge on a redaction block blends covered pixels with uncovered ones, which puts a little of the original back along the boundary. Masks should be hard-edged, and ours are thresholded deliberately so that a pixel is either overwritten or untouched, never a mixture.
+
+## Compression noise is not a leak, but it looks like one
+
+One honest complication. Save a redacted image as JPEG or WebP and the solid block will not come back as one colour. Lossy compression rings around hard edges, so a flat block decodes as several hundred near-identical tones.
+
+That is compression noise around the boundary, not the original showing through — the information was destroyed before encoding and the encoder cannot reinvent it. But it means "the block is one colour" stops being checkable, and heavy compression makes the artefact ring trace the shape of what you covered.
+
+PNG is the safe default for a redacted image. Our tool measures the saved file and reports what it finds inside each region, and it distinguishes these two cases rather than reporting a scary number without explanation.
+
+## The practical rule
+
+**If it could be guessed from a list, black it out. If it could not, blur is acceptable.**
+
+Black box: account numbers, card numbers, registrations, postcodes, dates of birth, names, email addresses, URLs, codes, any text at all, anything in a form field, anything with a known format.
+
+Blur or pixelation, acceptable: faces of strangers in public, a view through a window, a brand you do not want to advertise, anything where the aim is to de-emphasise rather than to protect.
+
+And when you are not sure, use the box. The cost of over-redacting is that a document looks slightly more censored. The cost of under-redacting is that the thing you were hiding is published.
+
+The things a file gives away are not only the ones you can see, either — the coordinates and camera identity travel in the metadata, which [what your photos reveal about you](/blog/what-your-photos-reveal-about-you/) covers in full, and which any redaction worth the name should drop on export.

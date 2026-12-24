@@ -1,0 +1,113 @@
+---
+title: "Blur a Number Plate Before You List Your Car"
+slug: blur-a-number-plate-before-selling-a-car
+description: "A registration in a listing photo is a lookup key to your car and sometimes to you. How to cover it properly — and why to check the rules before you do."
+date: 2027-03-11
+author: epv-team
+category: Privacy
+tags: [number plate, blur, privacy, car listing]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/blur-face/
+howTo:
+  name: "Blur a number plate in a listing photo"
+  steps:
+    - name: "Check the platform's rules first"
+      text: "Some marketplaces and auction sites require a visible registration so buyers can run a history check, and will reject or down-rank a listing without one. Read the listing rules before you cover anything."
+    - name: "Open the photo in a destructive redaction tool"
+      text: "Drop the photo into the face and plate blur tool. It overwrites the pixels rather than drawing a shape over them, so there is nothing to peel off later."
+    - name: "Draw a rectangle over the whole plate"
+      text: "Cover the full plate including the border and any country band, not just the characters. A partly covered plate plus the make and colour of the car narrows it down fast."
+    - name: "Use solid fill, not blur"
+      text: "A registration is a short string from a known format. Blur and pixelation can be attacked by rendering candidates and comparing, so a solid block is the only method that actually removes it."
+    - name: "Cover every photo and every reflection"
+      text: "Front and rear shots, the plate reflected in a shop window or another car, a tax disc, a VIN plate at the base of the windscreen, and any paperwork in the interior shots."
+faq:
+  - q: "Do I have to blur my number plate when selling a car?"
+    a: "There is no universal requirement, and some platforms ask for the opposite. Several marketplaces and auction sites want the registration visible so buyers can run a vehicle history check. Check your platform's own rules before deciding."
+  - q: "What can someone do with my registration number?"
+    a: "In many countries it is a lookup key to publicly available vehicle details — make, model, year, engine, tax and inspection status. It is also what is needed to clone a plate or to place a vehicle at a location, which is the part worth avoiding in a public listing."
+  - q: "Is blurring a plate enough, or do I need a solid block?"
+    a: "A solid block. A registration is a short string in a known format, so the number of candidates is small enough for software to render each one, apply the same blur, and find the match. Blur reduces information; it does not remove it."
+  - q: "What else should I remove from car listing photos?"
+    a: "The location metadata, which pins the photos to your driveway. Anything readable inside the car — paperwork, a parking permit, an address on a delivery note. House numbers and street signs in the background. Reflections of you in the paintwork."
+---
+
+Before you cover anything: check what your platform wants. Several vehicle marketplaces and auction sites ask sellers to show the registration, because buyers use it to run a history check — outstanding finance, write-off records, mileage, tax status. A listing with the plate hidden can look evasive to a buyer and can fall foul of the site's own rules.
+
+So this is a genuine decision rather than an automatic privacy win, and almost nobody writing about it says so. Read your platform's listing requirements first. If a visible plate is required, the sensible response is to accept it and remove the *other* things in those photos that you were not thinking about — which is most of this article.
+
+If it is optional, here is how to cover it so that it stays covered.
+
+## What a registration actually gives away
+
+A plate is not a secret, exactly. It is on public display every time the car is parked. What changes in a listing is scale and durability: the number becomes searchable, attached to your name indirectly through the listing, and pinned to a set of photographs taken where the car normally sits.
+
+In many countries the registration is a lookup key into publicly available vehicle data — make, model, year, engine size, tax and inspection status. Separately, a photograph of a plate is the raw material for cloning one, and a sequence of listing photos establishes that this vehicle lives at this address.
+
+None of that is catastrophic on its own. It is the sort of small, free exposure that is easy to decline.
+
+## Use a solid block, not a blur
+
+This is the part that matters technically, and it is the reason a plate is treated differently from a face.
+
+Blur and pixelation **reduce** information rather than removing it. Pixelation replaces each block with its average; blur mixes each pixel with its neighbours. In both cases, a reduced copy of the original is still sitting there.
+
+For a face that is usually fine, because there is no list of candidate faces to test. For a registration it is not, because the format is known and the candidate set is small. The attack is simple: render every plausible registration in the correct typeface, apply the same pixelation or blur at the same block size, and compare against the target. One of them matches. The same approach works on card numbers, postcodes and short words, and it has been publicly demonstrated for years.
+
+So use **solid fill**. One flat colour over the whole plate region, with nothing of the original left. The [plate and face blur tool](/photo/blur-face/) offers all three methods and labels which is which — the panel says plainly that blur and pixelation leave a reduced copy behind and that solid fill does not. The longer argument is in [pixelation is not redaction](/blog/pixelation-is-not-redaction/).
+
+## Make sure it is in the file, not on top of it
+
+The second trap is the one that catches people who did use a solid block.
+
+A black rectangle drawn in a viewer, a markup app or a presentation is a **shape over the image**. The pixels underneath are still in the file. Anyone who opens it in the right application can move or delete the shape. A photo exported from a layered editor without flattening behaves the same way.
+
+The redaction has to be destructive: the covered pixels overwritten *before* the file is encoded. That is what our tool does — the region is written over inside the image data and the file is produced from that, so there is no layer to peel back.
+
+The way to confirm it is to reopen the saved file in something else and look. Our tool goes further and re-decodes its own export, counting how many distinct tones survive inside each region. A solid fill saved as PNG comes back as one single colour; that is the number you want.
+
+## Cover every instance, not just the obvious one
+
+Listings have eight or twelve photos, and the plate appears in more of them than you remember.
+
+Work through this list:
+
+- **Front and rear shots.** Both plates.
+- **Three-quarter angles.** The plate is foreshortened but still legible.
+- **Reflections.** In a shop window behind the car, in another car's paintwork, in a puddle. This is the one that is missed most often.
+- **Interior shots.** The V5C or equivalent registration document on the passenger seat. A service book. An insurance certificate. A parking permit on the windscreen, which usually carries both the registration and a residential zone.
+- **The VIN.** Visible at the base of the windscreen on many cars and etched into windows on others. It identifies the vehicle as precisely as the plate does.
+- **The dashboard.** Some cars display the registration on the infotainment screen.
+
+## The things that are not the plate
+
+If your platform requires the registration to stay visible, these are what to deal with instead — and they are worth dealing with either way.
+
+**Location metadata.** The photos were taken where the car is kept, which is usually your home, and the coordinates are in the files. Strip them. [Removing GPS location data](/blog/remove-gps-location-from-a-photo/) covers the routine, and the redaction tool drops all metadata automatically on export, so any photo you put through it comes out clean.
+
+**Your address in the frame.** A house number on the door, a street sign, a wheelie bin with a number painted on it, a distinctive gate. Park somewhere neutral for the photos if you can; it takes ten minutes and solves the whole category.
+
+**Readable paperwork.** Anything with your name or address on it, inside or outside the car.
+
+**People.** You in the reflection, a neighbour in the background, a child in a car seat in an interior shot.
+
+Each of these is the same operation: draw over it, use solid fill for anything written, and export. The general version is in [blurring a face in a photo permanently](/blog/blur-a-face-in-a-photo/), and the whole question of [what a photo file gives away](/blog/what-your-photos-reveal-about-you/) sits behind all of it.
+
+## Save it in a format that does not advertise the edit
+
+Export as PNG if the platform accepts it. Lossy compression rings around the hard edge of a redaction block, and those ripples trace the shape of what you covered. The content is not recoverable from them, but a conspicuously artefacted rectangle in the middle of an otherwise clean photo looks worse in a listing than a tidy block.
+
+If the platform requires JPEG, keep the quality high and accept a little noise around the edge.
+
+## One practical sequence
+
+For a typical listing: photograph the car somewhere neutral, put every photo through the redaction tool in one session, use solid fill on plates and any readable paperwork, export as PNG or high-quality JPEG, and check two or three of the saved files at full size before uploading. Ten minutes for the set.
+
+And do it before the first upload, not after. A photo that has already been live for an hour has already been scraped.

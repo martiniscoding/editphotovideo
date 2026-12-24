@@ -1,0 +1,100 @@
+---
+title: "How to Resize a Photo Without Making It Mushy"
+slug: resize-without-losing-quality
+description: "Shrinking a photo and enlarging one are opposite problems with opposite physics. What each direction costs, and how to spend as little as possible."
+date: 2027-03-11
+author: epv-team
+category: Photo guides
+tags: [resize, quality, upscale, sharpening]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/resize/
+  - /photo/upscale/
+faq:
+  - q: "Does resizing a photo always lose quality?"
+    a: "Shrinking loses detail you were not going to see anyway, so in practice it looks fine — often better, because the remaining detail is denser. Enlarging loses nothing but gains nothing either: the same information is spread over more pixels, which is what softness is."
+  - q: "Why does my resized photo look blurry?"
+    a: "Three usual causes, in order. You enlarged it, and there was nothing to enlarge. You shrank it and did not sharpen afterwards, so the filter's inevitable softening is still there. Or you saved it as a JPEG at a low quality setting after resizing, and you are looking at compression damage rather than scaling damage."
+  - q: "Is it better to resize once or in several steps?"
+    a: "Once. The old advice to shrink in 10% increments dates from software with a poor resampler, where repeated small steps averaged out the artefacts. With a proper filter, each extra pass is one more low-pass filter applied to your photo, and the result is softer than a single jump."
+  - q: "Should I sharpen before or after resizing?"
+    a: "After, always. Sharpening before means the resampler averages your sharpening halos together with everything else, and you get the cost without the benefit. Resize, look at the result at 100%, then sharpen if it needs it."
+---
+
+The two things people mean by "resize" are not the same operation and do not have the same answer, so the honest version of this guide has to start by splitting them.
+
+**Making a photo smaller** throws away information you were never going to look at. Done with a decent filter it is close to free, and the result frequently looks *better* than the original at the new size because the detail is denser per pixel.
+
+**Making a photo bigger** cannot add information. There is no filter, no setting and no amount of cleverness that recovers detail the sensor did not record. What a good enlargement does is distribute the detail you have as smoothly and crisply as the mathematics allows, which is worth doing and is not the same as recovering anything.
+
+Almost every page on this subject blurs those two together under one headline, which is why so much of the advice is useless. Here they are separately.
+
+## Shrinking: what it costs and how to pay less
+
+### The filter does most of the work
+
+Every output pixel in a scaled image falls between input pixels, so its value has to be reconstructed from its neighbours. How many neighbours, and with what weights, is the resampling filter, and it is the single biggest quality variable in the whole operation.
+
+The cheap route is one `drawImage` call in a browser, which is what a surprising number of free resizers do. On a smooth subject you will never notice. On fine repeating detail — brickwork, a tweed jacket, distant foliage, printed text, a crowd — you get aliasing: the texture breaks into shimmering false patterns that were not in the photograph. Once it is there it cannot be removed, because it is a real pattern in the new pixels.
+
+The [resizer](/photo/resize/) runs Lanczos3 with the kernel widened for minification, which is the standard correct answer: it averages over a wide enough area that the detail being discarded is folded into what remains rather than sampled at random. It costs about a second on a 24-megapixel photo. That second is the entire difference between a clean reduction and a shimmering one.
+
+### Everything comes out slightly soft, and that is expected
+
+A reconstruction filter is a low-pass filter. Removing high frequencies is literally its job, and the side effect is that the result is marginally softer than the original was at its own scale. This is not a bug and it is not a sign the tool is bad.
+
+The fix is an unsharp mask afterwards — a light one. There is a *Sharpen afterwards* tick box in the resizer for exactly this. It is off by default because:
+
+- On a noisy photo, sharpening amplifies the noise more than the detail.
+- On a photo that was already crisp and is only going down a little, it looks crunchy.
+- On an image with hard edges — a screenshot, a logo, a diagram — it produces visible halos.
+
+Shrink, look at the result at 100%, then decide. Sharpening you can see from across the room is too much.
+
+### Do it in one step
+
+There is a widely repeated piece of advice that you should reduce in increments of 10% rather than all at once. It comes from an era of software with a poor resampler, where many small steps happened to average out the artefacts of a bad filter.
+
+With a good filter it is actively wrong. Each pass is one more low-pass filter applied to your image, and five passes are five times as much softening as one. Go straight from 6000 px to 1200 px in a single operation.
+
+### Shrinking usually fixes the file size as well
+
+Halving both dimensions quarters the pixel count, and the encoded file typically falls to somewhere between a quarter and a third of its original bytes. If you are up against a kilobyte limit, reducing the dimensions is the lever with the most leverage — more than the quality slider, and far more than stripping metadata. The [resizer](/photo/resize/) shows the real encoded byte count before you download, so you can see the trade rather than guess at it. For the arithmetic behind the two different numbers a form can ask for, see [image file size versus dimensions](/blog/image-file-size-vs-dimensions/).
+
+## Enlarging: what is actually possible
+
+Here is the part that most pages on this query will not tell you plainly.
+
+A 400 × 300 photo contains 120,000 pixels of information. Ask for 1600 × 1200 and you are asking for 1,920,000 pixels. The extra 1.8 million have to come from somewhere, and the only honest source is interpolation between the ones you have. Interpolation does not create detail. It creates a smooth, plausible surface between known points, which is a different thing and looks like it from close up.
+
+So the question is not "how do I enlarge without losing quality" — nothing is lost — but "how do I enlarge so the result is as good as the available information allows".
+
+Three things genuinely help:
+
+**A real reconstruction filter.** [Our upscaler](/photo/upscale/) uses Lanczos3 — a windowed sinc with six taps per axis — rather than the bilinear interpolation a plain browser resize falls back on. Bilinear averages the nearest neighbours and produces a soft, waxy enlargement. Lanczos3 reconstructs edges much more sharply. There is no model involved, nothing is downloaded, and nothing is invented; it is classical signal processing applied correctly, which is a meaningful improvement and is not magic.
+
+**Sharpening, carefully.** Because the enlargement is smooth, a modest unsharp mask restores a convincing amount of apparent crispness. Too much and you get white rims around every edge, which reads as "enlarged" more clearly than softness does.
+
+**Knowing when to stop.** Doubling the long edge is usually fine. Tripling is visibly soft on a photograph and often fine on a flat graphic or a logo, where there was never much high-frequency detail to miss. Beyond that you are enlarging an impression of the subject. [Upscaling a small photo](/blog/upscale-a-small-photo/) covers the cases where it works and the ceiling in each.
+
+### The trade-off nobody states
+
+A sharper filter rings. Lanczos3 and bicubic both have negative lobes, which means that near a hard edge the arithmetic asks for values below black and above white. Clamping those to the legal range is what produces the faint light-and-dark rim you sometimes see along a high-contrast boundary.
+
+That rim is the price of the sharpness. Bilinear never rings, because it has no negative lobe — and it has no bite either. Choosing a filter is choosing where on that line you want to sit, which is why the upscaler exposes all three rather than picking for you.
+
+## A short decision list
+
+- **Going down, and you just want it smaller:** longest-edge mode, one step, sharpen only if it looks soft at 100%.
+- **Going down to exact numbers:** check whether the target shape matches your photo's first — see [resizing to exact pixel dimensions](/blog/resize-an-image-to-exact-pixels/), because a shape mismatch is a cropping decision rather than a resizing one.
+- **Going up by less than 2×:** the [upscaler](/photo/upscale/) with Lanczos3 and gentle sharpening.
+- **Going up by more than 3×:** ask whether you need to. A smaller image displayed at its own size beats a large soft one, and if something is being printed, the physical size and the viewing distance matter more than the pixel count.
+- **Going up because an upload form demands a minimum:** meet the minimum exactly, no more, and do it before you compress rather than after.
+
+The whole operation runs in your browser either way: the photo is decoded, resampled and re-encoded on your own machine, is never sent anywhere, and the page makes no third-party requests. The practical upside of that for this particular job is speed — a 50-megapixel file does not have to travel anywhere before anything happens to it.

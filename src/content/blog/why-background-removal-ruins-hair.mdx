@@ -1,0 +1,95 @@
+---
+title: "Why Background Removal Ruins Hair, and the Fix"
+slug: why-background-removal-ruins-hair
+description: "A strand of hair is thinner than a pixel, so a cutout mask cannot represent it. What alpha matting is, why edges fail, and the two things that actually help."
+date: 2027-02-24
+author: epv-team
+category: Photo guides
+tags: [background removal, hair, matting, edges]
+cover:
+  path: /blog/remove-background-free.svg
+  alt: "A portrait beside the same subject cut out against an empty dashed frame"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/remove-background/
+  - /photo/background/
+faq:
+  - q: "Why does my cutout have a halo around the hair?"
+    a: "The pixels at the edge of the hair are blends of hair and background. If the tool keeps them at full opacity, it keeps the background colour mixed into them, and that shows as a rim of the old background against a new one."
+  - q: "Is there a background remover that handles hair perfectly?"
+    a: "No. Every tool in this category struggles with fine flyaway hair against a busy background, because the information needed to separate them is genuinely not in the photograph. Tools differ in how gracefully they fail and whether they let you repair the result."
+  - q: "Does a bigger photo give better hair edges?"
+    a: "It helps, but less than you would hope, because matting models run at a fixed internal resolution and resample their output back up. A larger source gives the upsampled matte more pixels to land on; it does not give the model more detail to work from."
+  - q: "What is the difference between segmentation and matting?"
+    a: "Segmentation decides whether each pixel is subject or background — a yes or no. Matting estimates how much of each pixel is subject, as a value between the two. Hair needs matting, because most hair pixels are genuinely part both."
+---
+
+Hair is the hardest thing in background removal, and the reason is not that the models are bad. It is that a strand of hair is often thinner than a pixel, which means the correct answer for that pixel is "partly hair, partly background" — and most of the pipeline from capture to export is built to say yes or no.
+
+This article explains what is going wrong so that you can tell, before you start, which photos will cut out cleanly and which will not. The practical fixes are at the end, and the most effective one happens before you take the photo.
+
+## What a pixel of hair actually contains
+
+A camera sensor integrates light over the area of each photosite. When a hair 0.07 mm wide crosses a pixel that covers 0.2 mm of the scene, that pixel receives light from the hair and from whatever is behind the hair, added together. The value stored is a mixture.
+
+So there is no "hair pixel" to find. There is a pixel that is, say, 40% hair and 60% wall. The true description of the image at that point needs two numbers — the hair's colour and the fraction of the pixel it covers — and the file only stores one.
+
+Recovering that fraction from a single photograph is a mathematically underdetermined problem. You are solving for the foreground colour, the background colour and the coverage from one observed value per channel. There are infinitely many combinations that produce the same pixel. Every matting technique is a way of constraining that with assumptions, and assumptions are where results differ.
+
+## Segmentation, matting and the halo
+
+**Segmentation** classifies each pixel: subject or background. The output is a hard mask. Applied to hair, it has to round each blended pixel to one or the other, and both choices are visibly wrong. Round up and you keep 60% of the old wall in every edge pixel, which is the halo. Round down and the hair vanishes, which is the haircut.
+
+**Matting** estimates coverage as a continuous value — 0 to 255 in an 8-bit alpha channel — so a pixel can honestly be 40% opaque. That is what you want. The [background remover](/blog/how-to-remove-a-background-from-a-photo-free/) on this site runs MODNet, which is a matting model rather than a segmentation one, and the alpha it produces is a real coverage map rather than a yes-or-no mask.
+
+Being able to represent the right answer and computing the right answer are different things, though, which brings us to the real limit.
+
+## The resolution ceiling nobody mentions
+
+MODNet runs at roughly 512 pixels on the short edge. That is what it was trained at, and feeding it something else is possible and measurably worse. The alpha it returns is then resampled back up to your photo's real size, so a 12-megapixel photo exports as a 12-megapixel cutout rather than a stretched thumbnail.
+
+Follow that through for hair. On a 4000 × 3000 photo, the model is looking at a version roughly 683 × 512. A strand of hair that occupied one pixel in your original occupies about one sixth of a pixel in what the model sees. It is not thin in the model's input — it is absent, averaged into its neighbours before inference even starts.
+
+What the model returns, therefore, is a soft, approximately-correct boundary at low resolution, scaled up. That is why hair edges in an automatic cutout look *smudged* rather than *wrong*: you are looking at a correct matte for a much smaller image.
+
+Every browser-based and most server-based tools do the same thing, for the same reason — matting at full resolution is enormously more compute. It is worth knowing because it tells you what to expect and stops you hunting for a setting that will fix it.
+
+## When it works well and when it does not
+
+**Good conditions, in rough order of importance:**
+
+- High contrast between hair and background. Dark hair against a pale, plain wall is the easy case and automatic results are often genuinely good.
+- A plain background. A single colour behind the hair means the colour contaminating each edge pixel is predictable, so decontamination can remove it cleanly.
+- Hair that reads as a mass rather than as individual strands — tied back, or simply not backlit.
+
+**Bad conditions:**
+
+- Backlighting. A rim light through loose hair creates thousands of individually visible strands, each one sub-pixel. This is the photograph that looks most beautiful and cuts out worst.
+- Busy backgrounds. Foliage, a bookshelf, a crowd. The background colour varies from pixel to pixel, so there is no single contaminant to remove.
+- Low contrast. Brown hair against a brown door gives the model nothing. No tool recovers information the photo does not contain, and claims otherwise are marketing.
+- Heavy JPEG compression. Compression works in blocks and smears fine detail across them. The hair detail was discarded when the file was saved.
+
+## The fixes, in order of how much they help
+
+**1. Change the photograph.** This is not a cop-out — it is by far the largest effect available. Moving the subject half a metre further from the wall, or turning them so the light is not directly behind them, produces a cutout that needs no repair at all. If you are shooting specifically to cut out, shoot against a plain, evenly lit backdrop in a colour nothing in the subject shares.
+
+**2. Key the colour instead of running a model.** If the background is flat — a studio sweep, a painted wall, a green screen — stop using a matting model. [Keying out a flat backdrop](/blog/key-out-a-green-screen-photo/) is arithmetic rather than prediction, works at full resolution rather than 512 px, and gives genuinely better hair edges in that situation because the edge ramp is computed from real pixel values. The [keyer](/photo/background/) is a separate tool for exactly this reason. It is worth checking whether your photo qualifies before you download 26 MB of model weights.
+
+**3. Decontaminate the edge.** Edge pixels keep a tint of the background they came from — a subject cut from a green lawn carries a faint green rim onto a white page. Pulling that colour back out of the boundary pixels is the single most effective edge adjustment and the one most quick online tools omit.
+
+**4. Contract the matte by a pixel.** Blunt but effective against a halo on a light background. It costs you a pixel of subject everywhere, including where there was no halo, so it is a trade rather than a fix.
+
+**5. Feather by one pixel, no more.** Removes the cut-with-scissors look. Two or three pixels and the subject starts to look like it is behind frosted glass.
+
+**6. Paint it.** Ten or fifteen seconds with a brush, adding back the clumps the model dropped and erasing the background it kept, beats any amount of slider adjustment. The brush exists on the page because the model is not the last word and a cutout that is 90% right is useless without a way to fix the rest.
+
+## How to tell whether you are done
+
+Put the cutout on the opposite tone to the original. Shot on white, preview on black. Every halo, every missed strand and every soft edge becomes visible immediately, and on a matching background all of them are invisible until somebody else opens the file.
+
+Then look at it at 100%, not fitted to the window, and at the size it will actually be used. A ragged two-pixel fringe disappears in a thumbnail and arrives in print.
+
+And know when to stop. There are photographs where the honest outcome is a slightly soft edge, and the time is better spent reshooting than pushing sliders. Tools in this category that promise otherwise are describing a problem they have not solved either.

@@ -1,0 +1,120 @@
+---
+title: "How to Annotate a Screenshot With Arrows and Boxes"
+slug: annotate-a-screenshot-with-arrows
+description: "Mark up a screenshot so the markup is actually visible. Which colour to use, how thick to draw, and the mistake that makes annotations disappear."
+date: 2027-04-06
+author: epv-team
+category: Photo guides
+tags: [annotation, screenshot, arrows, markup]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/annotate/
+  - /photo/add-text/
+howTo:
+  name: "Annotate a screenshot with arrows and boxes"
+  steps:
+    - name: "Capture at full resolution and paste it in"
+      text: "Take the screenshot at the display's own resolution and paste it straight from the clipboard into the annotation tool. Resizing it down first makes the text in the screenshot unreadable, which is usually the thing you were trying to show."
+    - name: "Pick a colour the screenshot does not contain"
+      text: "Look at the image first. A red arrow on an interface full of red error states is invisible. Choose a hue that appears nowhere in the screenshot — magenta and orange survive most interfaces."
+    - name: "Draw the arrow or box"
+      text: "Drag to draw. Point arrows at the thing rather than labelling it from across the image, and box a region rather than circling it when the region has edges."
+    - name: "Set the stroke width relative to the image"
+      text: "A 2 px stroke on a 3840 px capture is a hairline. Scale the stroke so the mark reads at the size the image will be viewed, not at the size you are editing it."
+    - name: "Export as PNG"
+      text: "Screenshots are flat colour and text, which PNG stores losslessly and compresses well. JPEG blurs text edges and rings around the hard lines of your annotations."
+faq:
+  - q: "What colour should screenshot annotations be?"
+    a: "Whichever one is not already in the screenshot. Red is the default everywhere and is also the colour of error states, required-field markers and destructive buttons, so it disappears into exactly the interfaces people screenshot most. Check the image, then choose."
+  - q: "Should I use PNG or JPEG for an annotated screenshot?"
+    a: "PNG. A screenshot is mostly flat colour and text, which PNG handles losslessly and compresses efficiently. JPEG softens text and leaves ringing along the hard edges of arrows and boxes."
+  - q: "Can I annotate a screenshot without uploading it?"
+    a: "Yes. The annotation tool here runs in the browser tab and the image is never uploaded, which matters for screenshots more than for most images — a picture of your screen routinely contains a name, an inbox or an internal URL you were not thinking about."
+  - q: "Is drawing a box over a password enough to hide it?"
+    a: "No. An annotation sits on top of the image and the pixels underneath are still in the file. Hiding something needs a destructive redaction that overwrites those pixels before the file is written."
+---
+
+The point of annotating a screenshot is that someone else looks at the right thing immediately. Most annotated screenshots fail at that, and almost always for the same reason: the mark was drawn in a colour or at a weight that the screenshot already contains, so the eye does not separate it from the interface underneath.
+
+Everything else — which shape, how many, where the text goes — is secondary to that one problem.
+
+## Choose a colour the screenshot does not contain
+
+Red is the default in every annotation tool and it is the worst available choice for the screenshots people most often take.
+
+Think about what is red in a typical interface: error messages, required-field asterisks, unread badges, destructive buttons, the recording indicator, a failing test, a diff's deletions. Draw a red arrow on any of those and you have added one more red thing to a screenshot full of red things. The reader's eye has to search for your mark rather than being led to it.
+
+So look at the image before you pick. The practical approach:
+
+- **Scan for the dominant hues.** Most product interfaces are blue-and-grey, which leaves orange, magenta and green available.
+- **Avoid anything in the brand palette** of whatever you screenshotted.
+- **Magenta and bright orange survive almost everything.** Neither is common in interface chrome and both read clearly on light and dark backgrounds.
+- **Pure white and near-black are for outlines**, not for the mark itself — a white arrow on a dark app is invisible on a light one, and most people view screenshots in both.
+
+The [annotation tool](/photo/annotate/) ships a row of swatches chosen to be distinguishable from each other and from common interface colours, and a full colour picker when none of them fit. Pick once at the start and use the same colour for every mark in the set; alternating colours implies a meaning the reader will go looking for.
+
+## Weight matters as much as colour
+
+A 2-pixel stroke is a hairline on a 3840-pixel capture and a heavy line on an 800-pixel one. Tools that default to a fixed pixel width get this wrong constantly.
+
+The rule: **scale the stroke to the image, then check it at the size it will be viewed.** An annotated screenshot pasted into a chat thread is displayed at perhaps 500 pixels wide. If your arrow is invisible at that size, it does not matter how clear it was while you were drawing it.
+
+The stroke slider here has its maximum tied to the image's own dimensions for that reason, so the same slider position means roughly the same visual weight on a small capture and a large one.
+
+## Arrows, boxes and circles each do a different job
+
+They are not interchangeable, and using the wrong one adds a step to the reader's work.
+
+**An arrow points at one thing.** Use it when the target is a single small element — a button, a checkbox, a particular word. Start the arrow in empty space and end it at the element. Arrows that start on top of other content are hard to follow.
+
+**A box encloses a region.** Use it when the thing has edges of its own: a panel, a table, a form section, a block of text. A box around something with a clear boundary reads instantly; an arrow pointing at the same thing makes the reader work out where the region ends.
+
+**An ellipse is for things without edges.** A cluster of items, an area of a chart, a general part of the screen. It is softer and vaguer than a box, which is occasionally what you want.
+
+**A line is for underlining or connecting.** Less common and useful when you want to associate two things without implying direction.
+
+**A pen stroke is for the awkward case.** An irregular region, a handwritten circle around a graph peak.
+
+One box or one arrow per screenshot is usually right. Three is sometimes right. Seven means the screenshot should have been three screenshots.
+
+## Fill, opacity and the "box everything" trap
+
+Shapes can be filled as well as outlined. A filled box at low opacity tints a region, which is useful for saying "this whole area is what I mean" without obscuring it. A filled box at full opacity covers the content, which is a different intention entirely and usually a mistake unless you meant to hide something — and if you did, see below, because an annotation is not a redaction.
+
+Opacity is also the fix for an arrow that has to cross busy content. Dropping it to about 80% lets a little of the interface through at the crossing points, which keeps the layout readable while the arrow still reads as a single object.
+
+## Annotating is not hiding
+
+This is worth stating plainly because the mistake is common and the consequences are real.
+
+Drawing a filled black rectangle over a password, an email address or a customer name **does not remove it**. The annotation is an object on top of the image; the original pixels are still in the file. Depending on where it is saved and opened, that rectangle can be moved or deleted, and the content underneath read.
+
+Hiding something requires a destructive redaction — the pixels overwritten before the file is encoded. That is a different tool on this site for exactly that reason: the [redaction tool](/photo/blur-face/) overwrites the region inside the image data and strips the metadata on export, while the annotation tool deliberately does not pretend to. If a screenshot needs both markup and redaction, do the redaction first, export, and then annotate the clean file.
+
+## Capture and export settings that keep text readable
+
+**Capture at native resolution.** Do not resize a screenshot down before annotating. The whole value of a screenshot is usually that some text in it is legible, and downscaling interface text is the fastest way to destroy that.
+
+**Paste from the clipboard** rather than saving and re-opening. It is fewer steps and it avoids whatever your screenshot utility does to files on the way to disk.
+
+**Export as PNG.** Screenshots are large flat areas and sharp text, which is the case PNG is good at — lossless, and often smaller than a JPEG of the same image. JPEG softens text edges and rings along the hard lines of your annotations, which is exactly where you do not want artefacts.
+
+**Keep the output at capture resolution.** If the destination has a size limit, reduce the pixel dimensions deliberately and check the text is still readable, rather than letting something else downscale it for you.
+
+## When text is a better annotation than a shape
+
+A box says "look here". It does not say why. If the reader needs a sentence, a sentence is what you should add — and legibility over a screenshot is a real problem with real solutions, covered in [adding text to a photo that stays readable](/blog/add-text-to-a-photo/).
+
+For a short label on an interface, the [add-text tool](/photo/add-text/) gives you an outline, a shadow and a background plate, and the plate is usually the right answer on a screenshot: a solid rectangle behind the words guarantees contrast whatever is underneath.
+
+And when you are documenting a sequence rather than pointing at one thing, numbered markers are a better structure than a scatter of arrows. That is a different shape of job with its own conventions, covered in [putting numbered steps on a screenshot](/blog/numbered-steps-on-a-screenshot/).
+
+## A last practical note
+
+Screenshots are the files people are least careful with and the files most likely to contain something they did not intend to share — an inbox in a background tab, a name in a corner, an internal hostname in the address bar. Annotating one in a browser tab that never uploads it is a small thing, but it is the right default for this particular kind of image. You can confirm it: open developer tools at the Network tab, let the page finish loading, clear the list, then paste your screenshot in and mark it up.

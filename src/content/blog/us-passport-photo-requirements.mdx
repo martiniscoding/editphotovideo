@@ -1,0 +1,114 @@
+---
+title: "US Passport Photo Requirements, Measured Properly"
+slug: us-passport-photo-requirements
+description: "The 2x2 inch frame, the 25-35 mm head range, and how to measure both before you submit — plus what the State Department does not publish for digital uploads."
+date: 2027-01-26
+author: epv-team
+category: Photo guides
+tags: [passport photo, usa, printing, head height]
+cover:
+  path: /blog/passport-photo-at-home.svg
+  alt: "A head-and-shoulders photo with dashed guides marking the required head height"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/passport/
+  - /photo/crop/
+howTo:
+  name: "Measure a US passport photo to specification"
+  steps:
+    - name: "Shoot at a distance, not at arm's length"
+      text: "Have someone photograph you from about two metres away with the rear camera, at your eye level, against a plain light wall in daylight."
+    - name: "Set the frame to a 51 x 51 mm square"
+      text: "A US passport photo is square. Crop to a 1:1 ratio first, before you think about the head at all — nothing else is correct until the shape is."
+    - name: "Find the crown, not the top of your hair"
+      text: "The crown is the top of the skull. Put a finger flat on the top of your head and look at where it sits in the photo; that is the line you measure to."
+    - name: "Check the head against the 25-35 mm range"
+      text: "Chin to the top of the head must sit between 25 mm and 35 mm inside a 51 mm square, which is 49% to 69% of the frame height. Mark both lines before you commit to the crop."
+    - name: "Print at 2 x 2 inches with scaling turned off"
+      text: "Print at actual size on photo paper, then measure the result with a ruler. If the square is not 51 mm on both sides, the printer scaled it and the print is unusable."
+faq:
+  - q: "What size is a US passport photo?"
+    a: "2 x 2 inches, which is 51 x 51 mm — a square, which is unusual; most of the world uses a 35 x 45 mm rectangle. The State Department states the correct printed size as 2 x 2 inches and the head as 1 to 1 3/8 inches, or 25 to 35 mm, from the bottom of the chin to the top of the head."
+  - q: "What pixel size should a US passport photo be?"
+    a: "There is no published pixel requirement for a passport application photo. The 600 x 600 pixel and 240 KB figures you will find quoted belong to the visa and Diversity Visa photo upload, not to a passport application. If someone quotes you a pixel count for a passport photo, ask them where it comes from."
+  - q: "Can my hair be cut off at the edge of the photo?"
+    a: "Yes. The State Department allows hair to extend beyond the photo's edges provided the entire head is shown at the correct size. Big hair is not a reason to shrink yourself in the frame — the measurement is to the top of the head, not the top of the hair."
+  - q: "Why does the head range look so wide?"
+    a: "Ten millimetres sounds generous until you notice it is 20% of the frame. The practical effect is that a photo shot too close fails, and a photo cropped by eye from a full-length picture usually fails the other way. It is a tolerance, not a licence to guess."
+---
+
+A US passport photo is a 2 x 2 inch square with your head somewhere between 25 and 35 millimetres tall inside it. Everything else about the specification is shared with every other country's — plain background, neutral expression, even light — and the thing that actually gets American photos bounced is the geometry, because the square frame and the head range are both unusual and neither is easy to eyeball.
+
+This page is about measuring it. For the general rules that apply everywhere, start with [how to make a passport photo at home](/blog/how-to-make-a-passport-photo-at-home/).
+
+## The figures, and where they come from
+
+The US State Department publishes these on travel.state.gov. Its servers refuse automated requests, so we are quoting what its pages say as indexed rather than what we read directly — **confirm them on the live page at [travel.state.gov](https://travel.state.gov/content/travel/en/passports/how-apply/photos.html) before you submit.** As quoted:
+
+- "The correct printed size of a passport photo is 2 x 2 inches (51 x 51 mm)"
+- "The size of your head in the printed photo must be between 1 -1 3/8 inches (25 - 35 mm) from the bottom of the chin to the top of the head"
+- Hair may extend past the photo's edges, provided the entire head is shown at the correct size
+
+That is the whole geometry. Two numbers.
+
+## Why a ten-millimetre range is tighter than it sounds
+
+Convert the head range into a fraction of the frame and it stops looking generous. Inside a 51 mm square:
+
+- 25 mm is **49%** of the height
+- 35 mm is **69%** of the height
+
+So your head has to occupy roughly half to two-thirds of a square photograph. That is a specific-looking portrait. It is further back than a selfie and much closer than a snapshot, and there is no common photographic situation that produces it by accident.
+
+Two failure modes follow directly from the arithmetic:
+
+**Shot too close.** A phone held at arm's length puts your head at 80% or more of the frame, and no crop can fix it — cropping outward requires image you do not have. You have to reshoot from further away.
+
+**Cropped from a group photo.** Here the head lands far below 49%, and enlarging the crop to fix it leaves you with too few pixels to print at 2 x 2 inches. A 51 mm square at 300 dpi is 602 x 602 pixels, and anything softer than that shows at the size these photographs are examined.
+
+## The crown is the top of your skull
+
+This is the single most common measuring error, and it is worth being precise about because the US wording differs from other countries'.
+
+The State Department wording is "to the top of the head". The UK, which specifies the same measurement, defines it explicitly as the crown — the top of the head, **not** the top of the hair. The two are the same point. Hair volume is not part of your head height.
+
+In practice: put your palm flat on top of your head and feel where the skull curves away. In the photo, that line is usually a centimetre or more below where the outline of the hair ends. Measure to the skull and a 30 mm head stays a 30 mm head whether you have a buzz cut or a bun. Measure to the hair and the same person fails in the morning and passes after a haircut. There is more on this, with every country's published range side by side, in [how to measure head height in a passport photo](/blog/head-height-in-a-passport-photo/).
+
+## Measuring it before you print
+
+On a print you use a ruler. Before printing, you are measuring in pixels, and the arithmetic is simple: the head's pixel height divided by the image's pixel height has to land between 0.49 and 0.69.
+
+The reason to do this in a tool rather than in your head is that you also have to hold the square frame exactly, and nudging the crop to fix the head changes the shape unless something is holding the ratio for you. In the [passport photo tool](/photo/passport/) you pick the US preset, drag a box from your chin to your crown — the box is labelled chin-to-crown for exactly the reason above — and the crop is built around it at the right ratio and the right pixel count. There is no face detector making the decision for you, which matters here: a detector's rectangle is not chin-to-crown, and one quietly substituted for the other shifts every measurement that follows.
+
+If you only need to fix the shape and will measure the head yourself, [a crop with a locked 1:1 ratio](/photo/crop/) does that part.
+
+## There is no official pixel size for a passport photo
+
+Search for "US passport photo size pixels" and you will be told 600 x 600 pixels, maximum 240 KB. Those are real numbers. They are the **visa and Diversity Visa** photo upload requirements, not passport application requirements.
+
+We could find no pixel count published by the State Department for passport photo uploads at all, and we are not going to invent one. If you are filing a DS-160, a DV entry or a green card application, the digital figures do apply and are covered in [the US visa photo guide](/blog/us-visa-photo-600x600-under-240kb/). If you are applying for or renewing a passport, your deliverable is a printed 2 x 2 inch photograph, and the pixel count only matters insofar as it is enough to print that sharply.
+
+## What this page deliberately does not cover
+
+The State Department also sets rules for background, expression, glasses, head coverings, uniforms and how recently the photo was taken. We have not reproduced those here, because we could not read them off the page directly and a passport photo guide that paraphrases a rule it has not verified is worse than one that sends you to the source. Read them on [travel.state.gov](https://travel.state.gov/content/travel/en/passports/how-apply/photos.html), which takes two minutes.
+
+The general versions of those rules — plain light background, neutral expression, mouth closed, no shadow on the wall behind you, no filters — are near-universal and are covered in the [passport photo guide](/blog/how-to-make-a-passport-photo-at-home/).
+
+## Printing a 2 x 2
+
+Two things ruin otherwise-correct US passport photos at the printing stage.
+
+**Printer scaling.** Any option described as "fit to page", "scale to fit" or "borderless" will resize your photo by a few per cent, and a 51 mm square that prints at 49 mm is out of specification. Print at actual size, 100%, no scaling, and then measure the result with a ruler before you cut.
+
+**The 4 x 6 trap.** Two inches divides into four and six exactly, which sounds convenient and is the opposite. Three 2-inch photos stacked is exactly six inches, so on 4 x 6 paper you cannot fit three rows with any margin at all, and two columns leave no gutter to cut along. You get two usable photos per 4 x 6 sheet. A 5 x 7 gives you six, and an A4 sheet gives you fifteen. The arithmetic for all of those is set out in [how to print passport photos at home](/blog/print-passport-photos-at-home/).
+
+## Before you send it
+
+Check the head measurement, check the frame is square, check the print measures 51 mm on both edges, and check the background has no shadow on it. Those four account for most of what comes back. If one already has come back, [why passport photos get rejected](/blog/why-passport-photos-get-rejected/) goes through the rejection reasons in order of how often they occur.
+
+The honest trade-off with doing this at home: a photo booth's geometry is fixed and ours is not, so you are trading a few minutes of measuring against the cost and the trip. The measuring is the part you cannot skip. Everything else about an American passport photo is forgiving; the square and the head height are not.
+
+Both the cropping and the sizing happen in your browser — your photo is never sent anywhere, and the page makes no third-party requests. If you want to see that rather than take it on faith, open the Network tab in your browser's developer tools, let the page finish loading, clear the list, and then do the work.

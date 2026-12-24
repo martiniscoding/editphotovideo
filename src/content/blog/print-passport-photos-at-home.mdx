@@ -1,0 +1,141 @@
+---
+title: "How to Print Passport Photos at Home on 4x6"
+slug: print-passport-photos-at-home
+description: "How many frames fit a 4x6, a 5x7 and an A4, with the arithmetic shown — and the printer setting that silently makes every photo on the sheet the wrong size."
+date: 2027-03-25
+author: epv-team
+category: Photo guides
+tags: [passport photo, printing, collage, dpi]
+cover:
+  path: /blog/passport-photo-at-home.svg
+  alt: "A head-and-shoulders photo with dashed guides marking the required head height"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/collage/
+  - /photo/passport/
+howTo:
+  name: "Lay out and print a sheet of passport photos"
+  steps:
+    - name: "Crop one photo to the exact specification"
+      text: "Get one frame right before you multiply it. At 300 dpi a 35 x 45 mm photo is 413 x 531 pixels and a 51 x 51 mm photo is 602 x 602."
+    - name: "Choose the sheet that wastes the least paper"
+      text: "A 35 x 45 mm photo fits eight to a landscape 4x6, nine to a 5x7 and thirty to an A4. A 51 x 51 mm photo only fits two to a 4x6, because two inches divides exactly into four and six and leaves nothing for a margin."
+    - name: "Export the sheet at 300 dpi with cut guides"
+      text: "A 6x4 inch sheet at 300 dpi is 1800 x 1200 pixels. Guides in the gaps give a guillotine something to line up on."
+    - name: "Turn off every scaling option before you print"
+      text: "Set the print dialog to actual size, 100%, no scaling and no borderless. Borderless mode on an inkjet enlarges the image slightly to guarantee coverage to the paper edge, which is exactly what you cannot have."
+    - name: "Measure the print before you cut it"
+      text: "Put a steel rule across one frame. If a 45 mm edge measures 43 mm, the whole sheet was scaled and it is unusable. Reprint rather than cut."
+faq:
+  - q: "How many passport photos fit on a 4x6?"
+    a: "Eight 35 x 45 mm photos on a landscape 4x6, with a 3 mm margin and a 2 mm cutting gap. Only two if your photo is the American 51 x 51 mm square, because two inches divides exactly into four and six and leaves no room for any margin at all. A 5x7 takes nine 35 x 45 mm photos and an A4 takes thirty."
+  - q: "What dpi should passport photos be printed at?"
+    a: "300 dpi or better. At 300 dpi a 35 x 45 mm photo is 413 x 531 pixels, and a 51 x 51 mm photo is 602 x 602. Below that the print shows structure at the size these photographs are examined."
+  - q: "Why did my printed passport photo come out the wrong size?"
+    a: "Almost always a scaling option in the print dialog. Fit to page, scale to fit, shrink oversized pages and borderless printing all resize the image by a few per cent. Print at actual size with scaling off, and measure the result with a ruler before you cut."
+  - q: "Can I print passport photos on ordinary paper?"
+    a: "No. Plain office paper has the wrong surface and the wrong colour, and most authorities reject it on sight. Use photographic paper, or have the sheet printed at a kiosk."
+  - q: "Should I make a PDF of the sheet to send to a print shop?"
+    a: "No. Most image-to-PDF converters, including ours, either scale the image to fit the page or place it at 72 dpi, and either silently changes the physical size. Send the JPEG and order it as a 6x4 print, which maps the file to the paper at the right size."
+---
+
+Printing is where correct passport photos go wrong. The crop was right, the head measured right, the background was even — and then a setting in the print dialog shrank the whole sheet by three per cent and nobody noticed until the counter.
+
+This page is the geometry and the settings. One frame at a time.
+
+## How many fit on a sheet
+
+A 4 x 6 inch print is 101.6 x 152.4 mm. The usable area depends on two things you choose: a margin at the edges, because no printer places ink perfectly to the paper edge, and a gap between photos so you have something to cut along without eating into a frame.
+
+With a **3 mm margin and a 2 mm gap** — the defaults our sheet layout uses — the arithmetic is:
+
+> columns = floor( (usable width + gap) ÷ (photo width + gap) )
+
+and the same for rows. Try the paper both ways round and keep whichever gives more.
+
+| Photo | 4 x 6 | 5 x 7 | A4 |
+| --- | --- | --- | --- |
+| 35 x 45 mm (UK, Schengen, most of the world) | **8** (landscape) | **9** | **30** |
+| 51 x 51 mm (US 2 x 2) | **2** | **6** | **15** |
+| 50 x 70 mm (Canada) | **2** | **4** | **12** |
+| 33 x 48 mm (China visa) | **4** | **6** | **24** |
+
+Two of those numbers are worth explaining, because they look wrong.
+
+**Eight 35 x 45 mm photos on a 4 x 6, but only six if you hold the paper portrait.** Landscape: the 152.4 mm side takes four columns of 35 mm, the 101.6 mm side takes two rows of 45 mm. Portrait: two columns and three rows. Same paper, same photo, two extra prints for free — which is why it is worth letting something check both orientations rather than assuming portrait.
+
+**Only two American photos on a 4 x 6.** This one is a genuinely annoying piece of arithmetic. A 2 x 2 inch photo divides exactly into a 4 x 6 inch sheet: two across, three down, six photos, *with zero margin and zero gap*. The moment you want any margin at all — and you do, because printers do not reach the edge and you need somewhere to cut — you lose a whole column and a whole row. Three 51 mm photos stacked is 153 mm against 152.4 mm of paper, so three rows never fit even edge to edge. If you need more than two US photos, print on 5 x 7 or A4 instead; both are far more efficient.
+
+## The pixel arithmetic
+
+Physical size at a given resolution:
+
+> pixels = millimetres ÷ 25.4 × dpi
+
+At 300 dpi, which is the floor for anything that will be examined closely:
+
+- 35 x 45 mm → **413 x 531 px**
+- 51 x 51 mm → **602 x 602 px**
+- 50 x 70 mm → **591 x 827 px**
+- 33 x 48 mm → **390 x 567 px**
+
+And a whole sheet: a 6 x 4 inch sheet at 300 dpi is **1800 x 1200 pixels**.
+
+If your cropped photo has fewer pixels than the figures above, it is too small to print at specification, and enlarging it will not help — a resize cannot recover detail the camera never recorded. Go back to the original file rather than to an upscaler.
+
+## The printer setting that ruins everything
+
+Here is the failure, in order of how often it happens:
+
+**"Fit to page" or "Scale to fit".** The driver resizes the image so it fills the paper. Your 45 mm frame becomes 46.8 mm, or 43.1 mm, depending on the paper. Turn it off.
+
+**Borderless printing.** Worse, because it sounds like the right choice for a photo. Inkjet borderless mode typically enlarges the image slightly so that ink definitely reaches every edge even if the paper feeds a millimetre out of line. That enlargement is deliberate, it is not reported anywhere, and it is applied to your whole sheet. Turn it off.
+
+**"Shrink oversized pages".** A PDF-reader setting that does the same thing quietly.
+
+**The wrong paper size selected.** Sending a 6 x 4 layout to a driver set to A4 produces either a tiny photo in the corner or a scaled one, depending on the other settings.
+
+Set the dialog to **actual size, 100%, no scaling, borderless off, correct paper size**. Then print one sheet and measure it before you print ten.
+
+## Measure before you cut
+
+Put a steel rule across one frame on the printed sheet. A 35 x 45 mm photo should measure 35 mm and 45 mm. If it reads 43 mm, the sheet was scaled by about four per cent and every photo on it is out of specification.
+
+This takes ten seconds and it is the only check that catches scaling, because a scaled sheet looks completely normal. Do it before you cut, because an uncut sheet can be reprinted and a cut one cannot.
+
+For the cutting itself: a steel rule and a scalpel on a cutting mat, or a guillotine. Cut down the middle of the gap rather than along the edge of a photo — that is what the 2 mm gap is for, so that a millimetre of wobble takes paper rather than frame.
+
+## Paper, and whether to print at home at all
+
+**Never plain office paper.** Wrong surface, wrong colour, wrong weight, and most authorities reject it on sight. Photographic paper, matt or low gloss.
+
+And then the honest part, because the title of this page says "at home" and for several countries that is not the right answer:
+
+- **The UK** says home-printed photos are "not usually clear enough" and asks for medium or low gloss, or matt, photographic paper.
+- **Canada** asks for two identical photos "professionally printed on plain, high-quality photographic paper".
+- **Australia** asks for prints produced using dye sublimation rather than an inkjet printer.
+
+Three of the six specifications on this site either discourage home printing or rule out the printer you own. Dye sublimation, in particular, is the process in photo kiosks and small dedicated photo printers; it lays continuous tone rather than dots, and an inkjet cannot imitate it.
+
+So the route that actually works for most people is: **lay the sheet out at home, print it at a kiosk.** Export a 1800 x 1200 pixel JPEG, take it to any photo counter or upload it to a print service, and order it as an ordinary 6 x 4 print. The lab maps the file to the paper, so the physical size comes out exact, the paper is right, and it costs less than a cup of coffee.
+
+## Do not route it through a PDF
+
+This is worth saying plainly because it is a tempting shortcut and it breaks the one thing you are trying to protect.
+
+Image-to-PDF converters — ours at [photos to PDF](/photo/pdf/) included — either scale the image to fit a page size you chose, or place it at 72 dpi and make the page whatever size that works out to. Both silently change the physical dimensions. A PDF is the right container for an application's paperwork; it is the wrong container for a sheet that has to come out of a printer at an exact size.
+
+Send the JPEG.
+
+## Making the sheet
+
+The [passport photo tool](/photo/passport/) does this directly: crop one photo to specification, choose 4 x 6, 5 x 7 or A4, and it tiles as many copies as fit, picking the better orientation for you. It draws pale cut guides that run the full width and height of the sheet, with the photos printed over them, so what survives is a set of marks in the margins and gaps for a guillotine to line up on.
+
+If you want an unusual layout — mixed sizes, a photo and a signature on one sheet, a different margin — [the collage maker](/photo/collage/) lays several images out on one canvas at a size you choose.
+
+Before any of that, make sure the one photo you are about to multiply is right. [Measuring head height](/blog/head-height-in-a-passport-photo/) covers the measurement that fails most often, and [why passport photos get rejected](/blog/why-passport-photos-get-rejected/) covers the rest. The shooting technique is in [how to make a passport photo at home](/blog/how-to-make-a-passport-photo-at-home/).
+
+The layout and the export run in your browser. Your photo is never sent anywhere and the page makes no third-party requests — open the Network tab, let the page load, clear the list, and watch.

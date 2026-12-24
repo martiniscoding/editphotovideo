@@ -1,0 +1,108 @@
+---
+title: "What Your Photos Reveal About You"
+slug: what-your-photos-reveal-about-you
+description: "A photo carries a hidden record: the camera, the moment, and often the exact spot you stood. Here is every field, what it enables, and what to do about it."
+date: 2027-01-26
+author: epv-team
+category: Privacy
+tags: [exif, metadata, privacy, gps]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/metadata/
+  - /photo/blur-face/
+faq:
+  - q: "What is EXIF data?"
+    a: "Exchangeable Image File Format data: a block of structured fields that a camera writes into the image file alongside the pixels. It can include the capture date and time, the camera model and settings, and on most phones the exact GPS coordinates where the shutter fired."
+  - q: "Do photos from my phone really contain my location?"
+    a: "If location services are enabled for the camera, yes — latitude and longitude to six decimal places, which is accurate to roughly a tenth of a metre. Open any recent photo in a metadata viewer and you can see the coordinates and put them on a map."
+  - q: "Does posting to social media remove the metadata?"
+    a: "Some platforms strip some of it. This is widely reported but it is not a guarantee, it differs per platform, and it changes without notice. Strip it yourself before you upload and the question stops mattering."
+  - q: "Is metadata always bad?"
+    a: "No. Capture dates keep a photo library in order, camera settings are how photographers learn, and a colour profile tells software how to display the image. The point is to know what is in a file before you hand it to someone, not to delete everything reflexively."
+  - q: "Does removing metadata damage the photo?"
+    a: "Not for a JPEG or a PNG. The file is rebuilt around the same untouched compressed pixels, so there is no quality loss at all. A HEIC is different: its structure cannot be rewritten that way, so cleaning one means converting it to a JPEG, which does re-compress it."
+---
+
+Open any photo your phone took this week in a metadata viewer and you will usually find, in order of how much it matters: the exact latitude and longitude where you were standing, the date and time to the second, the make and model of the phone, and a dozen technical settings. None of it is visible in the picture. All of it travels with the file.
+
+This article walks through what is actually in there, field by field, and what each one lets somebody do. It is the groundwork for everything else in this section, so it deals in what the data *is* rather than in how to get rid of it — [removing GPS location data](/blog/remove-gps-location-from-a-photo/) covers that part.
+
+## Where the hidden record lives
+
+Three separate blocks can sit inside one image file, and they are often confused with each other.
+
+**EXIF** — Exchangeable Image File Format. Written by the camera at the moment of capture. This is where the camera model, the exposure settings, the timestamp and the GPS coordinates live.
+
+**XMP** — a block editing software writes. Adobe products, photo managers and asset systems use it for ratings, keywords, copyright statements, edit histories and sometimes the name of the person who processed the file.
+
+**IPTC** — a press and publishing standard, mostly captions, credits, bylines and location names typed by a human.
+
+A single JPEG from a phone that has been through a photo app can carry all three. There are also **JPEG comment** segments, **embedded thumbnails** — a small copy of the image, which has occasionally survived edits to the main picture and shown what was cropped out — and an **ICC colour profile**, which says how the colours should be interpreted and says nothing about you.
+
+The [metadata viewer and cleaner](/photo/metadata/) reads all of these out of a JPEG, a PNG or the HEIC an iPhone shoots, and shows you the fields rather than a summary. It is the fastest way to answer "what does this particular file say" for a file you actually care about.
+
+## GPS: the field that matters most
+
+A phone with location services enabled for the camera writes latitude and longitude into every photo. The precision is typically six decimal places, which is finer than a metre. Many photos also carry altitude, and some carry a compass bearing — the direction the camera was pointing.
+
+What that enables is not abstract:
+
+- **Your home address**, from any photo taken indoors. People photograph things to sell, pets, a new sofa, a leak they need a plumber to look at. Each of those is a pin on a map.
+- **A pattern**, from a set. One photo is a place. Forty photos posted over six months are a map of where you live, where you work, where your children go to school and when you are not at home.
+- **Verification of a guess.** Someone who already suspects roughly where you are can confirm it from one file.
+
+The coordinates are not hard to read. Any metadata viewer shows them, and ours links them straight to a map so there is no ambiguity about what the numbers mean. That directness is deliberate: "this photo contains location data" is easy to shrug off, and a pin on a map of your own street is not.
+
+## Timestamps: a diary you did not write
+
+The capture date and time is written to the second, and on most devices with a timezone offset. A set of photos is therefore a timeline.
+
+This is usually benign and occasionally not. A timestamp contradicts a claim about when something happened. A sequence of timestamps shows how long you spent somewhere. A photo taken at 03:14 says something about your night that the picture itself might not.
+
+Timestamps are also the field people most often want to *keep*, because they are what holds a photo library together. This is worth being honest about: the goal is not to strip everything from everything. It is to know what a file carries before you hand it to a stranger.
+
+## Camera identity: the field people underrate
+
+EXIF records the make and model of the camera. Many cameras also record a **body serial number**, and some record a **lens serial number**.
+
+A model on its own is weak identification — there are tens of millions of any given phone. A serial number is not weak at all: it links every photo taken with that device to every other photo taken with it, across accounts, across platforms, across years. Two anonymous postings from the same camera body are two postings by the same person, and if any one photo from that device has ever been attached to your name, the link runs both ways.
+
+Software fields have the same shape. The exact version string of the editor you used, written into XMP, is a small, persistent fingerprint.
+
+## Settings, orientation and the rest
+
+The technical block — shutter speed, aperture, ISO, focal length, white balance, flash — reveals little about you and quite a lot about the photograph. It is also how most photographers learn, which is a reasonable argument for keeping it on work you publish deliberately.
+
+**Orientation** is worth a separate note because it causes a practical problem. Phones often record the image in the sensor's native orientation and add an Orientation tag saying how to rotate it for display. Strip the metadata and that instruction goes with it, so a photo that looked upright can appear sideways in software that was relying on the tag. The fix is to rotate the photo first so the turn is baked into the pixels, then clean the file. Our cleaner warns you when the file you have loaded is relying on that tag.
+
+## The part no cleaner can remove
+
+Stripping EXIF removes the coordinates. It does not remove the location, because a great deal of the location is in the picture.
+
+Visible in an ordinary indoor photo, routinely: a street name through a window, a house number on a door across the road, a distinctive skyline, a school or club crest on a jacket, a hospital wristband, a delivery label with your address on a box in the corner, a train ticket, the reflection of a room in a kettle or a pair of glasses, and a view that any search engine will match to a neighbourhood.
+
+So the honest framing is a two-part check. Remove what is in the file, then look at what is in the frame. If something in the frame needs to go, that is a [blur or a black box](/blog/blur-a-face-in-a-photo/) rather than a metadata operation — and [which of those you choose matters more than most people realise](/blog/pixelation-is-not-redaction/).
+
+## What actually happens when you upload
+
+The widely repeated claim is that social networks strip EXIF on upload. It is partly true, it differs per platform, and it changes without notice. Treat it as something that might happen rather than something you can rely on, especially for files sent through messaging apps, email, cloud links and marketplace listings, where there is far less reason to expect any processing at all.
+
+The simpler rule: strip it yourself before it leaves your machine, and the question of what the other end does stops mattering.
+
+## Checking a file of your own
+
+The fastest version of this whole article is to look at a real photo.
+
+1. Open the [metadata reader](/photo/metadata/) and drop in a photo your phone took recently — not a screenshot, which has none of this.
+2. Read what comes back. If there is GPS, follow the map link.
+3. Decide, field by field, what you would be comfortable sending to a stranger.
+
+Two notes on how that page behaves, because they are checkable rather than reassuring. The photo is read inside the browser tab and is never uploaded — no copy of it exists on any server, ours included. And when it tells you a file is clean, it has re-read the output file to confirm it, rather than assuming the removal worked. Formats it cannot rewrite — WebP, AVIF, GIF and TIFF — are reported as unsupported with the original handed straight back, rather than given a green tick they have not earned.
+
+If you want to verify the no-upload part rather than take it on trust, open your browser's developer tools at the Network tab, let the page finish loading, clear the list, and then drop a photo in. The tool issues no network requests while you work. The broader version of that test, and what it does and does not prove about any tool, is in [do online photo tools upload your files](/blog/do-online-photo-tools-upload-your-files/).

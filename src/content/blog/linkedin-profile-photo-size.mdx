@@ -1,0 +1,117 @@
+---
+title: "LinkedIn Profile Photo Size and Circle Crop"
+slug: linkedin-profile-photo-size
+description: "400 by 400 is the minimum, not the recommendation. What LinkedIn actually accepts, and why a circular mask eats a fifth of every square headshot."
+date: 2027-05-18
+author: epv-team
+category: Photo guides
+tags: [linkedin, headshot, crop, social media]
+cover:
+  path: /blog/passport-photo-at-home.svg
+  alt: "A head-and-shoulders photo with dashed guides marking the required head height"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+  - /photo/resize/
+  - /photo/background/
+howTo:
+  name: "Prepare a LinkedIn profile photo"
+  steps:
+    - name: "Crop to a square, not to a circle"
+      text: "Lock the cropper to 1:1. The file you upload is square; the circle is a mask applied on top of it, so everything outside the inscribed circle is decoration at best."
+    - name: "Place the head towards the centre, not towards an edge"
+      text: "Imagine the largest circle that fits inside your square. Anything outside it will be hidden, so keep the head and shoulders well inside."
+    - name: "Leave a margin above the hair"
+      text: "A head cropped tight to the top of the square is clipped twice — once by the square and again by the circle's curve."
+    - name: "Resize well above the minimum"
+      text: "400 by 400 is the floor LinkedIn accepts. Upload something comfortably larger so the image is scaled down rather than up."
+    - name: "Export as JPG or PNG under the file size limit"
+      text: "GIFs are not accepted. Check the byte count before uploading rather than after a failed attempt."
+faq:
+  - q: "What size should a LinkedIn profile photo be?"
+    a: "LinkedIn's photo-upload page says the pixel size must be between 400 by 400 and 7680 by 4320 pixels, with a maximum file size of 8MB, and the file must be PNG or JPG. Read on 24 December 2026. Note that 400 by 400 is the minimum the system accepts, not a recommended size — the figure is widely republished as though it were the target."
+  - q: "Does LinkedIn accept a rectangular profile photo?"
+    a: "The stated limits are a pixel range rather than a required shape, and the page recommends adding a photo that will not require much cropping. In practice the photo is displayed as a circle, so a square source with the subject centred gives you the most predictable result."
+  - q: "Why are the corners of my headshot missing?"
+    a: "Because the photo is masked to a circle at display time. A circle inscribed in a square covers about 78.5% of its area, so roughly a fifth of every square you upload is never shown. Anything in the corners is gone."
+  - q: "Can I upload a GIF or an animated avatar?"
+    a: "No. LinkedIn's upload page states the file type must be PNG or JPG and that GIFs are not supported."
+  - q: "Should I remove the background from my headshot?"
+    a: "Only if it is distracting at thumbnail size, which is where the photo spends most of its life. A plain wall is fine. A kitchen is not, because at the size of a comment avatar the background is a smear of colour competing with your face."
+---
+
+Two facts, both from LinkedIn's own [photo upload page](https://www.linkedin.com/help/linkedin/answer/a549049), read on 24 December 2026:
+
+> - Maximum file size is 8MB.
+> - Profile photo: Pixel size is between 400 (w) x 400 (h) pixels and 7680 (w) x 4320 (h) pixels. We recommend adding a photo that won't require much cropping.
+> - File type must be PNG or JPG. Note: We don't support GIFs.
+
+The first thing to notice is what is *not* there. "400 × 400" is republished across the internet as **the** LinkedIn profile photo size. LinkedIn's page describes it as the bottom of an accepted range. Uploading a 400 × 400 image means handing over the smallest file the system will take, which is then displayed at various sizes and sometimes enlarged — and enlargement cannot add detail that was never captured.
+
+The second thing is that the upper bound, 7680 × 4320, is a 16:9 rectangle. It is a bounding box, not a shape requirement. What actually governs the result is not in the specification at all.
+
+## The circle is the specification
+
+LinkedIn displays your profile photo as a circle. You upload a rectangle; a round mask is applied on top of it at display time, everywhere — your profile, the feed, comments, search results, messaging.
+
+That mask is not a small adjustment. A circle inscribed in a square covers π/4 of its area, which is about **78.5%**. Slightly more than a fifth of every square photo you upload is never seen by anyone.
+
+The practical consequences:
+
+- **The corners are dead space.** A logo, a border, a slogan, a carefully included bookshelf corner — all gone.
+- **The clipping is worst on the diagonals.** The mask removes most near the corners and nothing at the midpoints of the edges, so a head placed off towards a corner loses more than the same head placed off towards an edge.
+- **A tight crop gets clipped twice.** Crop hard against the top of the square and the circle's curve takes another bite out of the top of the head. Leave a visible margin above the hair.
+
+The fix is to compose for the circle while cropping a square: picture the largest circle that fits inside the crop box and keep everything that matters inside it. The [cropper](/photo/crop/) locks to 1:1 as a preset and the arrow keys nudge the box a pixel at a time, which is enough control to get the eyes where you want them without guesswork.
+
+## Where to put the face
+
+A profile photo is looked at for a fraction of a second, usually at the size of a comment avatar. That changes the composition rules relative to an ordinary portrait.
+
+**Fill the circle.** The commonest mistake is a full-body or half-body shot used as an avatar. Shrink it to the size of a feed avatar and the face is a dozen pixels across. Head and shoulders, with the head occupying a substantial share of the circle.
+
+**Eyes slightly above centre.** Dead centre reads as a passport photo. A little above centre reads as a portrait and leaves the shoulders to anchor the bottom of the circle.
+
+**Face the camera, or nearly.** A sharp profile view loses an eye, and an eye is most of what makes a thumbnail recognisable.
+
+**Check it small.** Drop a copy into the [resizer](/photo/resize/), set the longest side to 48 pixels, and look at it. That is roughly the size it will be in a feed. If you cannot tell who it is, re-crop tighter.
+
+## Backgrounds
+
+At full size a background is context. At avatar size it is a coloured smear behind your head, and its only real job is not to compete.
+
+A plain wall, an out-of-focus room, or an even outdoor tone all work. A busy interior does not. If the background needs to go:
+
+- If you were photographed against a flat, even backdrop — a plain wall, a studio sheet, a green screen — the [colour keyer](/photo/background/) is the right tool. It removes a colour rather than guessing at a subject, which gives a sharper edge and needs no model download.
+- If you were photographed in an ordinary room, colour keying has nothing to key, and the [automatic background remover](/photo/remove-background/) is the one to use. It handles hair and busy scenes, which is exactly where keying fails.
+
+Either way, flatten the result onto a plain colour and export a JPG rather than uploading a transparent PNG — transparency on a profile photo is unpredictable, and a solid light background is both safer and smaller.
+
+## Frames take another bite
+
+LinkedIn's photo controls include a Frames option that places a ring around your profile photo — the "open to work" and "hiring" rings are the ones most people have seen.
+
+A frame is drawn on the outside of the circle, over the outermost band of your image. The effect is that the usable area shrinks again: a composition that worked right up to the edge of the circle now has its edge overlaid. In practice this means hair, the tops of shoulders and anything you had placed deliberately near the boundary.
+
+If you are likely to turn a frame on and off, compose with that in mind: keep the head and shoulders comfortably inside the circle rather than touching its edge, and check the result with the frame enabled before you decide it works. A photo that only works without the ring is a photo you will have to re-crop at the least convenient moment.
+
+## Sizes and the upload itself
+
+Work in this order:
+
+1. **Crop to 1:1** at full resolution, composing for the inscribed circle.
+2. **Resize once** to a square comfortably above the 400 px minimum. Somewhere in the high hundreds to low thousands is sensible: large enough that the photo is always being scaled down rather than up, small enough that the file is a fraction of the 8 MB ceiling.
+3. **Export as JPG or PNG.** JPG for a photograph. Not a GIF, which LinkedIn does not accept.
+
+Crop before you resize. Scaling first and cropping afterwards spends a resampling pass on pixels you are about to throw away and fixes the composition in a smaller image. [Resizing to exact pixel dimensions](/blog/resize-an-image-to-exact-pixels/) goes into that order properly, and [cropping to a perfect square](/blog/crop-a-photo-to-a-square/) deals with the composition problem a square crop creates in general, which is the same problem here with a circle on top of it.
+
+The banner behind the photo is a separate object with a separate specification and a completely different failure mode — see [LinkedIn banner size and the safe area](/blog/linkedin-banner-size/) rather than assuming one set of numbers covers both. And if the pixel figure and the megabyte figure are starting to blur together, [image file size versus dimensions](/blog/image-file-size-vs-dimensions/) separates them in a page.
+
+## The limitation worth stating
+
+The pixel range and file size above come from a LinkedIn help page that was last updated two years before the date it was read, and the circular display is a design decision that could change in a redesign. The geometry will not: a circle inscribed in a square will always cover 78.5% of it, and composing for the circle will always be the thing that makes an avatar work.
+
+Everything here runs in your browser — the photo is never sent anywhere and the page makes no third-party requests, which is a reasonable thing to want from a headshot you have not published yet.

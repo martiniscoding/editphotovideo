@@ -1,0 +1,121 @@
+---
+title: "Print Sizes in Pixels: 4×6, A4 and A5 at 300 DPI"
+slug: print-sizes-in-pixels
+description: "The pixel dimensions for common print sizes at 300 and 150 DPI, with the arithmetic shown so you can work out any size that is not in the table."
+date: 2027-06-08
+author: epv-team
+category: Photo guides
+tags: [printing, dpi, dimensions, resize, pixels]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/resize/
+  - /photo/collage/
+  - /photo/pdf/
+faq:
+  - q: "How many pixels is A4 at 300 DPI?"
+    a: "2480 × 3508 pixels, portrait. A4 is 210 × 297 mm, which is 8.268 × 11.693 inches; multiplied by 300 and rounded to whole pixels that gives 2480 × 3508. That is about 8.7 megapixels, which almost any modern camera exceeds."
+  - q: "How many pixels do I need for a 4 by 6 inch print?"
+    a: "1200 × 1800 at 300 DPI, or 600 × 900 at 150 DPI. A 4 × 6 print is the easiest case on this page — 2.16 megapixels is less than any phone has taken in the last fifteen years."
+  - q: "Does my photo have to match these numbers exactly?"
+    a: "No. These are minimums for a given density, not targets. More pixels than the table says is fine; the printer simply uses what it needs. Fewer means either a lower density or a smaller print."
+  - q: "What if my photo is the wrong shape for the paper?"
+    a: "That is a cropping problem, not a resizing one, and it is the thing that spoils most home prints. A 3:2 photo does not fit a 4:5 frame or an A4 page without either losing a strip or gaining a border. Decide which before you print, not after."
+  - q: "Why did my print come out the wrong size?"
+    a: "Almost always the print dialogue's scaling. Fit to page, Shrink oversized pages and borderless printing all resize your image silently. Set scaling to 100% or Actual size when the physical dimensions matter — for a passport photo or an ID sheet it matters a great deal."
+---
+
+Everything on this page comes out of one line of arithmetic:
+
+> **pixels = printed size in inches × dots per inch**
+
+and, for paper measured in millimetres, one conversion: **inches = mm ÷ 25.4**.
+
+That is genuinely all of it. The tables below are that calculation already done for the sizes people ask about, and the working is shown so you can do it for a size that is not listed. If the concept behind the number is the unclear part rather than the number itself, [what 300 DPI actually means](/blog/what-300-dpi-actually-means/) deals with that first — in short, DPI is meaningless until you name a physical size.
+
+## Photo print sizes, in inches
+
+| Print | Inches | At 300 DPI | At 150 DPI | Megapixels at 300 |
+| --- | --- | --- | --- | --- |
+| Wallet | 2.5 × 3.5 | 750 × 1050 | 375 × 525 | 0.8 |
+| 4 × 6 | 4 × 6 | 1200 × 1800 | 600 × 900 | 2.2 |
+| 5 × 7 | 5 × 7 | 1500 × 2100 | 750 × 1050 | 3.2 |
+| 6 × 8 | 6 × 8 | 1800 × 2400 | 900 × 1200 | 4.3 |
+| 8 × 10 | 8 × 10 | 2400 × 3000 | 1200 × 1500 | 7.2 |
+| 11 × 14 | 11 × 14 | 3300 × 4200 | 1650 × 2100 | 13.9 |
+| 16 × 20 | 16 × 20 | 4800 × 6000 | 2400 × 3000 | 28.8 |
+| US Letter | 8.5 × 11 | 2550 × 3300 | 1275 × 1650 | 8.4 |
+
+## ISO paper sizes, in millimetres
+
+A-series paper halves along its long edge each step down, and every size has the same shape: 1 : √2, or about 1 : 1.414.
+
+| Paper | Millimetres | Inches | At 300 DPI | At 150 DPI |
+| --- | --- | --- | --- | --- |
+| A3 | 297 × 420 | 11.69 × 16.54 | 3508 × 4961 | 1754 × 2480 |
+| A4 | 210 × 297 | 8.27 × 11.69 | 2480 × 3508 | 1240 × 1754 |
+| A5 | 148 × 210 | 5.83 × 8.27 | 1748 × 2480 | 874 × 1240 |
+| A6 | 105 × 148 | 4.13 × 5.83 | 1240 × 1748 | 620 × 874 |
+
+Worked example, so the table is checkable rather than trusted: A4 is 210 mm wide. 210 ÷ 25.4 = 8.2677 inches. 8.2677 × 300 = 2480.3, which rounds to **2480** pixels. The height: 297 ÷ 25.4 = 11.6929 inches, × 300 = 3507.9, which rounds to **3508**. Those are the numbers in the row, and they are the numbers in the [resizer's](/photo/resize/) A4 preset.
+
+## Reading the tables correctly
+
+**These are minimums, not targets.** If your photo has more pixels than the table asks for, nothing is wrong — the printer uses what it needs and discards the rest. You only have a problem when you have fewer.
+
+**150 DPI is a real option, not a compromise.** The right density depends on viewing distance. A 16 × 20 print hung on a wall and looked at from two metres is perfectly good at 150 DPI, and the file is a quarter of the size. Reserve 300 for things that will be held.
+
+**Megapixels are reassuring.** The right-hand column exists because the numbers look intimidating and are not. A 12-megapixel phone photo has enough pixels for a 300 DPI print well past A4.
+
+## Shape is the part the tables cannot help with
+
+This is where most home printing goes wrong, and no pixel table addresses it.
+
+A 3:2 photo from a camera does not fit a 4 × 5 inch frame. A 4:3 photo from a phone does not fit A4, which is 1:1.414. Something has to give, and there are only three possibilities:
+
+- **Crop.** Cut the photo to the paper's shape and lose a strip from two sides.
+- **Border.** Fit the whole photo inside the page and leave uneven white margins.
+- **Stretch.** Never do this; faces go narrow and nobody can say why the print looks wrong.
+
+Decide before you print. Set the ratio in the cropper, place the box deliberately, and only then resize to the pixel figure from the table. Crop first and resize second — cropping at full resolution and resampling once gives a sharper result than scaling first and cropping a smaller image. [Cropping to an exact aspect ratio](/blog/crop-to-an-exact-aspect-ratio/) covers turning a paper size into a ratio, and [resizing to exact pixel dimensions](/blog/resize-an-image-to-exact-pixels/) covers the second step.
+
+## The reverse question: how big can I print this?
+
+Most people arrive here with a photo rather than a target, so the table is more useful read backwards. Divide the pixel dimensions by the density you want and you get the printable size in inches.
+
+| Your photo | Megapixels | Largest at 300 DPI | Largest at 150 DPI |
+| --- | --- | --- | --- |
+| 1600 × 1200 | 1.9 | 5.3 × 4 in | 10.7 × 8 in |
+| 2048 × 1536 | 3.1 | 6.8 × 5.1 in | 13.7 × 10.2 in |
+| 3000 × 2000 | 6.0 | 10 × 6.7 in | 20 × 13.3 in |
+| 4032 × 3024 | 12.2 | 13.4 × 10.1 in | 26.9 × 20.2 in |
+| 6000 × 4000 | 24.0 | 20 × 13.3 in | 40 × 26.7 in |
+
+Worked example: 4032 ÷ 300 = 13.44 inches, and 3024 ÷ 300 = 10.08 inches. So an ordinary 12-megapixel phone photo prints at a touch over A4 before it drops below 300 DPI, and at roughly A2 before it drops below 150.
+
+That is worth knowing because it quietly settles most "do I need to upscale this?" questions. Usually the answer is no — you need to print it at the size it supports.
+
+## Fitting several images on one sheet
+
+If the job is several photos on one page — ID photos, a contact sheet, a set of prints to cut up — the sheet itself is the thing being sized.
+
+The [collage maker](/photo/collage/) lays several images on one canvas at a shape and a longest edge you choose, including an A4 shape and a custom ratio for anything else. The longest edge is picked from a list rather than typed, so for a precise print the practical route is: lay the sheet out, export it, then put that file through the [resizer](/photo/resize/) to land on the exact pixel figure from the table above.
+
+If the output needs to be a document rather than an image — several pages, or something to email to a print shop — [photos to PDF](/photo/pdf/) bundles images at a chosen page size, which also removes the question of what a printer driver will do with a loose JPEG.
+
+## The thing that ruins correctly sized prints
+
+You can get every number on this page right and still get a print at the wrong physical size, because the print dialogue scaled it.
+
+**Fit to page**, **Shrink oversized pages**, **Scale to fit** and borderless printing all resize the image on its way to the paper. For a photograph that is usually harmless. For anything where the physical dimensions are the point — a passport photo, an ID sheet, a template that has to line up with something — it silently destroys the work.
+
+Set scaling to **100%** or **Actual size**, turn off any automatic fitting, and if the printer insists on a borderless mode that enlarges slightly to bleed off the edges, turn that off too and accept the white margin.
+
+Then measure the result with a ruler. It takes ten seconds and it is the only way to know. For the same reason, if a print comes back a few millimetres small, suspect the dialogue before you suspect your arithmetic — the numbers above are fixed, and the printer driver is not.
+
+For the related confusion about an upload form asking for pixels in one box and kilobytes in another, [image file size versus dimensions](/blog/image-file-size-vs-dimensions/) sorts the two apart.

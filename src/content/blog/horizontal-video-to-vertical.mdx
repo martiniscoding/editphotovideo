@@ -1,0 +1,82 @@
+---
+title: "Turn a Horizontal Video Vertical Without Bars"
+slug: horizontal-video-to-vertical
+description: "Crop, blurred fill or honest letterbox — three ways to put a landscape clip in a vertical frame, and what each one actually costs you."
+date: 2027-05-04
+author: epv-team
+category: Video guides
+tags: [video, vertical, crop, blur background]
+cover:
+  path: /blog/free-video-editor-no-watermark.svg
+  alt: "A video player and a timeline with two clips, with no watermark in the corner"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/edit/
+faq:
+  - q: "Why does my landscape video have black bars in a vertical frame?"
+    a: "Because the shapes do not match. A 16:9 clip placed in a 9:16 frame at full width occupies only about 32% of the frame's height, and something has to be in the other 68%. Black is the default because it is the honest answer; the alternatives are to fill that space or to cut the picture down."
+  - q: "Does the blurred background make the file bigger?"
+    a: "Barely. A heavily blurred image has very little fine detail, and fine detail is what costs a video codec bits — the blurred area compresses cheaply. The bitrate you set is still the bitrate you get, so the file size is set by your export settings, not by the backdrop."
+  - q: "Is a blurred background better than black bars?"
+    a: "On a social feed, usually yes, because a solid black block reads as a broken upload and some platforms darken it further. On a site you control, bars are fine and arguably more honest. The one place blur clearly loses is footage that is already soft or noisy, where the bed looks like a smear rather than a design choice."
+  - q: "Can I just stretch the video to fit?"
+    a: "You can, and you should not. Stretching a 16:9 picture into a 9:16 frame makes everything about three times taller than it is wide. Faces become unrecognisable. Every tool that offers it buries it for a reason."
+---
+
+A 16:9 clip does not fit a 9:16 frame, and no setting makes it fit. The shapes are inverses of each other — the widescreen frame is 1.78 times wider than it is tall, the vertical one is 1.78 times taller than it is wide — so something has to give.
+
+Work out what the gap actually is before choosing how to handle it. Place a 16:9 clip full-width in a 1080 × 1920 frame and the picture is 1080 × 607.5 pixels. That is **32% of the frame's height**. The other 68% is empty, and your three options are different answers to the question of what goes in it.
+
+## Option one: crop, and lose the sides
+
+Cut the picture down to a 9:16 strip so it fills the frame completely. No gap, no bars, full use of the screen.
+
+The cost is the sides, and it is a large cost — you keep about a third of the frame's width and discard the rest. If the shot is a single person talking to camera, that is usually fine. If it is two people, a landscape, a whiteboard or anything where the composition is the point, it is not.
+
+This is the default advice everywhere and it is the right call often enough that [it has its own article](/blog/crop-a-video-for-reels-or-tiktok/), including how to choose the strip when the subject moves. Come here instead when you have decided the sides have to stay.
+
+## Option two: the blurred bed
+
+Keep the whole picture at full width and fill the gap with the same footage, blown up to cover the frame and heavily blurred. The sharp shot floats in the middle on a soft field of its own colours.
+
+It is the convention on every phone editor for a reason: it reads as deliberate, it keeps the colour of the scene running edge to edge, and no platform mistakes it for a failed upload.
+
+In the [video editor](/video/edit/), select the clip and set the backdrop mode to **Blur**. Four controls:
+
+- **Blur**, 0 to 100, defaulting to 60. Low values look like a mistake — the eye sees two copies of the same picture and tries to read both. Err high.
+- **Darken**, which pulls the exposure and saturation of the bed down so it recedes behind the shot instead of competing with it. A little goes a long way; the default of around 18 is a reasonable floor rather than a maximum.
+- **Zoom**, a multiplier over the scale needed to cover the frame. The default of 1.08 exists so the blur's soft edges never show at the frame boundary. Leave it unless you want the bed noticeably tighter.
+- **Colour**, used by the third mode below.
+
+Two things worth knowing about how it works. The backdrop only exists where the shot does not already cover the frame, so it appears and disappears as you change the project shape rather than needing to be switched off. And it reuses the clip's own decoded frame rather than decoding a second copy, so it costs essentially nothing in performance — a rare case where the pretty option is also the cheap one.
+
+**Where it fails.** Soft, noisy or low-light footage makes a bad bed: blurring something that is already mushy produces a grey smear with visible noise crawling in it. Hard-cut footage with rapid scene changes makes the bed flash. And a shot that is mostly one flat colour gives you a frame that is 68% flat colour, at which point a solid fill is more honest and looks better.
+
+## Option three: bars, or a flat colour
+
+Let the gap be a gap. Black bars above and below, or a flat colour chosen to match the piece.
+
+This is the option nobody recommends and it is better than its reputation. On a page you control, where the video sits in a layout rather than competing in a feed, bars are clean and the viewer's attention goes to the picture. A flat colour drawn from the footage or from a brand palette — set the backdrop mode to **Colour** and pick it — looks composed rather than unfinished.
+
+The editor's colour mode paints the frame background rather than drawing a texture at all, so it is the cheapest of the three and the only one with no risk of looking like an artefact.
+
+Where it genuinely fails: autoplaying social feeds. A black block top and bottom looks like a video that did not load, and viewers scroll past things that look broken.
+
+## Choosing, in one paragraph
+
+If the composition survives losing the sides, crop — it uses the whole screen and it is the only option with no empty space to explain. If it does not survive and the video is going to a social feed, use the blurred bed. If it does not survive and the video is going somewhere you control the page, use bars or a flat colour and spend the effort elsewhere. If the footage is soft or noisy, do not blur it; a flat colour is kinder.
+
+And if you have the choice at all: shoot vertical. Every one of these three options is damage control for a decision made at the camera.
+
+## The trade-off nobody states
+
+All three options shrink your subject.
+
+Crop keeps the picture full-size but removes two thirds of the context. Blur and bars keep the whole picture, at a third of the frame height — which means on a phone, the actual video is a band about the size of a playing card, with everything else as decoration. A face that filled a quarter of the original frame now fills a quarter of a third of the screen.
+
+So the fourth option, the one that is not a reformat: **re-edit for the shape.** Punch in on the subject, crop where the composition allows it, and use the blurred bed only on the shots that genuinely cannot be cropped. A mixed approach across a sixty-second clip takes ten extra minutes and looks like it was made for the feed rather than squeezed into it.
+
+Whichever way you go, the export is the same: [the vertical preset](/blog/compress-a-video-for-whatsapp/) sets 1080 × 1920 and a sensible bitrate, the work happens in your browser, and nothing is uploaded. If you are still choosing an editor, [check what it does at export first](/blog/best-free-video-editor-no-watermark/) — the blurred-backdrop feature is a common thing to find behind a paywall after you have already composed the shot.

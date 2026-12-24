@@ -1,0 +1,118 @@
+---
+title: "LinkedIn Banner Size and the Safe Area"
+slug: linkedin-banner-size
+description: "What LinkedIn's own help page asks for, why a profile banner and a Page cover are different sizes, and how to map the area your avatar hides."
+date: 2027-03-25
+author: epv-team
+category: Photo guides
+tags: [linkedin, banner, dimensions, social media]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/resize/
+  - /photo/crop/
+howTo:
+  name: "Make a LinkedIn banner that is not covered by your own profile"
+  steps:
+    - name: "Crop the source image to 4:1 at full resolution"
+      text: "Open the cropper, set a custom ratio of 4 to 1, and place the box. Doing the crop before any resize means you compose with every pixel you have."
+    - name: "Scale to the recommended pixel size"
+      text: "Resize the crop to the dimensions LinkedIn's help page currently recommends. Check the output panel shows no stretch warning, which would mean the ratio is off."
+    - name: "Map the safe area with a test upload"
+      text: "Add labels in the corners and the centre of a throwaway copy, upload it, and screenshot your own profile on a desktop browser and on a phone. What survives in both is your safe area."
+    - name: "Keep the important content out of the lower left"
+      text: "On desktop that corner carries your profile photo, and the name block sits below. Move anything that must be read away from it."
+    - name: "Re-check after a redesign"
+      text: "LinkedIn's own page says how your image appears can change with the browser window and the screen. A banner that worked last year is worth re-screenshotting."
+faq:
+  - q: "What size should a LinkedIn banner be?"
+    a: "LinkedIn's help page on the profile cover image gives the specifications as a JPG or PNG file, lesser than 8MB, and 1584 by 396 pixels recommended. That was read from the page on 24 December 2026. The same figure appears on LinkedIn's photo-upload troubleshooting page as the recommended background photo size."
+  - q: "Is a LinkedIn Page cover the same size as a profile banner?"
+    a: "No, and this is where most confusion comes from. LinkedIn's image specifications for Pages and Career Pages give a Page cover image of 1512 by 256 pixels and a 3MB maximum for Page images, against 1584 by 396 and 8MB for a personal profile cover. They are different objects with different specifications."
+  - q: "Why is part of my banner hidden?"
+    a: "Your profile photo sits on top of the banner, and the name and headline block sits immediately below it, so the lower portion is partly covered or cut on desktop. LinkedIn also says how your image appears may change based on the size of your browser window and screen, so there is no single fixed safe area — you have to check it on your own profile."
+  - q: "Why does my banner look blurry?"
+    a: "LinkedIn's own advice is to choose an image with a larger file size, and it notes that photographs look clearer than images containing logos. In practice the usual cause is uploading something smaller than the recommended width and letting it be scaled up, which cannot add detail that was never there."
+  - q: "Can I use a GIF?"
+    a: "No. LinkedIn's upload troubleshooting page says the file type must be PNG or JPG and that GIFs are not supported."
+---
+
+LinkedIn publishes the figure, so there is no need to guess at it. From [Add or change the cover image on your profile](https://www.linkedin.com/help/linkedin/answer/a568217), read on 24 December 2026:
+
+> **Cover image specifications:**
+> - JPG or PNG file
+> - Lesser than 8MB
+> - 1584 (w) x 396 (h) pixels (recommended)
+
+LinkedIn's [photo upload troubleshooting page](https://www.linkedin.com/help/linkedin/answer/a549049) repeats it — "Background photo: Recommended pixel dimensions are 1584 (w) x 396 (h) pixels" — and adds that the maximum file size is 8 MB and that "File type must be PNG or JPG. Note: We don't support GIFs."
+
+1584 × 396 is exactly 4:1. That ratio is the part worth remembering, because it is what determines whether your image is cropped; the pixel pair only determines how sharp it is.
+
+## A profile banner is not a Page cover
+
+This trips up more people than the dimensions do. A personal profile's cover image and a company Page's cover image are different objects with different specifications, and most of the "LinkedIn image size" tables online quietly merge them.
+
+LinkedIn's [image specifications for Pages and Career Pages](https://www.linkedin.com/help/linkedin/answer/70781), read the same day, says that for Pages "All images must be PNG or JPEG files and have a maximum size of 3MB", and gives a Page Cover image of 1512 (w) × 256 (h) pixels for both the minimum and the recommended size, with a Page Logo at 400 × 400 recommended.
+
+So, as it stands today:
+
+| | Personal profile | Company Page |
+| --- | --- | --- |
+| Cover image | 1584 × 396 (4:1) | 1512 × 256 (about 5.9:1) |
+| Maximum file size | 8 MB | 3 MB |
+| Formats | PNG or JPG, no GIFs | PNG or JPEG |
+
+Worth noting as a caution about this whole category: a Page cover figure of 4200 × 700 is widely republished, and it is not what LinkedIn's own page says today. Platform numbers go stale faster than the articles quoting them, which is why everything above is dated and linked rather than asserted.
+
+## The safe area, and why nobody can hand you one
+
+A 4:1 strip is not what a visitor sees. Your profile photo sits on top of the banner, and your name, headline and location sit immediately under it, so a predictable chunk of the lower-left is covered or pushed out of view on desktop. On a phone the layout reflows entirely and the banner is shown as a shorter, differently cropped strip.
+
+LinkedIn says as much on the cover image page: how your image appears may change based on the size of your browser window and the screen it is on. That is an honest statement and it means any article handing you an exact safe-area rectangle in pixels is making it up, because there is no single answer across devices and window widths.
+
+What you can do is measure *your* safe area, once, in about five minutes:
+
+1. Take any image, crop it to 4:1 and resize it to the recommended pixel size.
+2. Use the [add text tool](/photo/add-text/) to write a label in each corner, in the middle of each edge, and in the centre — "TL", "TR", "BL", "BR", "C" and so on.
+3. Upload it as your banner.
+4. Screenshot your own profile on a desktop browser at full width, at a narrow window, and on your phone.
+5. Mark which labels survive in all three.
+
+What survives is your safe area. It will be narrower than you expect and it will be heavily biased to the upper right. Keep that map and compose against it.
+
+## Composition rules that hold whatever the safe area turns out to be
+
+- **Nothing load-bearing in the lower left.** That is where the avatar lands on desktop. A logo or a line of text placed there is hidden for most visitors.
+- **Nothing important within about 5% of any edge.** Edge pixels are the first casualty of any reflow.
+- **Treat it as a texture, not a photograph.** A 4:1 strip keeps roughly a quarter of an ordinary 3:2 photo, in a letterbox so thin that most compositions have nothing useful in it. Landscapes, skylines, patterns, a desk from above, a block of colour with a short line of type: these work. A cropped snapshot of a person generally does not.
+- **Make type large and heavy.** The banner is displayed at a fraction of 1584 pixels on most screens. Test by shrinking a copy to a fifth of its width in the [resizer](/photo/resize/) and looking at it at 100% — if the words are gone, they are gone on the profile too.
+- **Expect the colours to sit behind your face.** Your profile photo is a circle punched over the banner. A busy area directly behind it makes both harder to read.
+
+## JPG or PNG
+
+LinkedIn accepts both and does not insist on either for a profile cover. The choice depends on what is in the image.
+
+**A photograph** — a skyline, a workspace, a landscape — belongs in JPG. There are no hard edges for JPEG to mangle and the file is a fraction of the PNG's size.
+
+**Flat colour with large type** — a brand block, a diagram, a strapline on a solid background — is where PNG earns its place. JPEG's design assumes smooth gradients; it puts visible haloes around sharp letter edges, and a banner is mostly letter edges in that case.
+
+**A mixture** usually goes to JPG at a high quality setting. With an 8 MB ceiling there is no reason to compress hard, so push the quality up rather than chasing a small file.
+
+LinkedIn's own guidance for *Page* images leans the other way and suggests choosing a high-resolution JPEG rather than a PNG for the best image resolution — which makes sense for the photographic cover images Pages tend to use, and makes less sense for a banner that is mostly type. Judge by the content, not by the rule.
+
+## Hitting the numbers
+
+Crop first, resize second, and do both yourself rather than letting the upload crop for you.
+
+Set a custom ratio of 4 : 1 in the [cropper](/photo/crop/) and place the box at full resolution, then scale once to the recommended pixel size — or switch on the exact output size in the cropper and do both in a single pass, which means the image is resampled once instead of twice. [Cropping to an exact aspect ratio](/blog/crop-to-an-exact-aspect-ratio/) covers turning any required pixel pair into the ratio underneath it, and [resizing to exact pixel dimensions](/blog/resize-an-image-to-exact-pixels/) covers the second half.
+
+On blurriness: LinkedIn's advice is to choose an image with a larger file size, and to prefer photographs over images made of logos. The underlying cause is usually simpler than that — a banner uploaded at less than the recommended width has to be enlarged to fill the space, and enlargement cannot add detail that was never captured. Start from something at least 1584 pixels wide. With an 8 MB ceiling there is no reason to compress aggressively; see [image file size versus dimensions](/blog/image-file-size-vs-dimensions/) if the two numbers are getting tangled.
+
+While you are here: the circular photo sitting on top of the banner has its own specification and its own failure mode, covered in [LinkedIn profile photo size and the circle crop](/blog/linkedin-profile-photo-size/).
+
+Both the crop and the resize run in your browser. Your photo is never sent anywhere and the page makes no third-party requests — which, for a professional headshot and banner you have not published yet, is worth more than it is for a holiday snap.

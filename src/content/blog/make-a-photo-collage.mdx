@@ -1,0 +1,110 @@
+---
+title: "How to Make a Photo Collage at a Size You Choose"
+slug: make-a-photo-collage
+description: "Most collage makers decide the canvas for you, which is useless if you are printing or filling a fixed slot. Start from the output size instead."
+date: 2027-06-15
+author: epv-team
+category: Photo guides
+tags: [collage, grid, layout, printing, dpi]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/collage/
+  - /photo/resize/
+howTo:
+  name: "Make a photo collage at a chosen output size"
+  steps:
+    - name: "Decide the output shape before you choose photos"
+      text: "A print, a post and a banner are different shapes, and the shape determines which layout works. Starting from the photos and discovering the shape later is how collages end up cropped."
+    - name: "Add the photos and set the canvas shape"
+      text: "Drop the images into the collage maker and pick the shape — square, 4:5, 9:16, 16:9, 3:2, A4, or a custom pair of numbers for anything else."
+    - name: "Choose a layout family that suits the set"
+      text: "Grid for a uniform set, Feature for one hero image with the rest banked beside it, Mosaic when each photo should keep its own shape, Strip for a before-and-after or a sequence."
+    - name: "Decide per photo whether it fills its cell or fits inside it"
+      text: "Fill crops the overflow, which keeps the grid tidy. Whole photo shows everything and leaves background around the edges. Set the focal point on any photo where the automatic crop cuts the wrong part."
+    - name: "Set the gap, margin and background"
+      text: "A few pixels of gap reads as deliberate. A white or black background and a consistent gap do more for a collage than any layout choice."
+    - name: "Export, then resize to the exact pixel figure if you are printing"
+      text: "Pick the largest longest-edge option, export, and put the result through the resizer to land on the exact dimensions your print or slot requires."
+---
+
+Most collage tools ask you for photos and then hand you a canvas. That works if the collage is going nowhere in particular, and fails completely the moment it has a destination — a 6 × 4 print, a feed post that must not be cropped, a slot on a page that is a fixed number of pixels wide.
+
+So work the other way round. Decide the output first, and let everything else follow from it.
+
+## Start from where it is going
+
+| Destination | What fixes the shape | Where to get the numbers |
+| --- | --- | --- |
+| A photo print | The paper | [Print sizes in pixels](/blog/print-sizes-in-pixels/) |
+| An A4 sheet | ISO 216 — 1:1.414 | Same table; A4 at 300 DPI is 2480 × 3508 |
+| A social post | The platform's accepted range | The platform guide for that network |
+| A slot on a web page | Whoever built the page | Ask for the pixel dimensions, not "make it big" |
+| A phone wallpaper | The screen | Your phone's resolution, in its settings |
+
+Having that pair of numbers before you start changes every subsequent decision — how many photos fit, which layout makes sense, how large the gaps should be — and it means you never have to crop the finished collage, which is the one operation guaranteed to ruin a layout you spent time on.
+
+## Choosing a layout for the set you actually have
+
+The [collage maker](/photo/collage/) offers four layout families, and they are not interchangeable styles. Each suits a different kind of set.
+
+**Grid** gives even cells arranged as close to the canvas shape as the maths allows. Right when the photos are equals: a set of products, a team, nine shots from one afternoon. It is also the only one that stays legible as a thumbnail.
+
+**Feature** gives one large photo with the rest banked beside it. Right when one image is the point and the others are supporting evidence — a finished dish with three process shots, a building with three details.
+
+**Mosaic** justifies rows and lets every photo keep its own shape. Right when the photos are a mixture of portrait and landscape and cropping them all to a common shape would hurt. It looks less tidy and loses nothing.
+
+**Strip** is a single row or column. Right for before-and-after pairs, for a sequence, and for anything that reads left to right. Two photos side by side in a strip is a comparison rather than a collage, and matching the two crops and scales is what makes the comparison honest — if one half is tighter or brighter than the other, the strip is arguing rather than showing.
+
+## Fill or fit: the decision that costs you most
+
+Every photo in a collage has to reconcile its own shape with the shape of its cell, and there are only two answers.
+
+**Fill** scales the photo until it covers the cell and crops the overflow. The grid stays perfectly regular, and something leaves every frame. On a portrait photo in a landscape cell, what leaves is the top and bottom — which, on a photo of a person, is their head.
+
+**Whole photo** scales until the entire image fits inside the cell and leaves background around the edges. Nothing is lost and the grid looks less tidy, with uneven coloured margins.
+
+You can choose per photo, which is the useful part: fill for the ones where the subject is central and comfortably inside the frame, whole photo for the one that would lose something. And where the automatic fill crops the wrong part, set the focal point on that photo so the crop is centred on the subject instead of the geometric middle.
+
+If a particular photo keeps fighting its cell, the real fix is upstream: crop it to the cell's shape yourself first, deliberately, with [cropping to an exact aspect ratio](/blog/crop-to-an-exact-aspect-ratio/) as the method. A crop you chose always beats a crop a layout engine chose.
+
+## The settings that make it look designed
+
+Three sliders do more for a collage than any layout choice:
+
+**Gap between photos.** Zero gap reads as an accident — adjacent photos bleed into each other and the eye cannot find the boundaries. A visible, consistent gap reads as deliberate. For a collage a thousand or two pixels across, somewhere between about ten and thirty pixels is usually right.
+
+**Outer margin.** A frame of background around the whole thing. Matching it to the internal gap looks neat; making it noticeably larger looks like a mounted print. Making it smaller than the gaps looks like a mistake.
+
+**Background colour.** White for print and for anything going on a light page. Black makes colours pop and hides the join between dark photos. There is also a transparent option, which only makes sense if you are exporting PNG or WebP and placing the result on something else — a JPEG has no alpha channel and transparent areas come out filled.
+
+Corner rounding is the fourth slider and the one to use sparingly. A few pixels softens the grid; a lot turns your photographs into app icons.
+
+## Hitting an exact output size
+
+Here is where to be precise about what the tool does and does not do.
+
+You choose the canvas **shape** freely: square, 4:5, 9:16, 16:9, 3:2 and A4 are presets, and a custom pair of numbers covers anything else — type 1584 and 396 for a 4:1 banner, or 210 and 297 for A4 in millimetres, since only the ratio matters.
+
+You choose the **longest edge** from a list: 1080, 1440, 2048 or 3000 pixels. That is a list rather than a free text field, so if your destination needs a specific pixel figure the route is:
+
+1. Set the shape, pick the largest longest-edge option, and export.
+2. Put that file through the [resizer](/photo/resize/) in exact-pixels mode and type the figure.
+
+Because the collage is already the right shape, the resize is a pure scale with no stretching and no cropping — and going down from 3000 pixels to, say, 2480 is a reduction, which costs almost nothing. The resizer shows the exact output dimensions and the real byte count before you download.
+
+Do it in that order. Exporting small and enlarging afterwards cannot add detail that was never there, which is covered properly in [resizing without making a photo mushy](/blog/resize-without-losing-quality/).
+
+## A few practical limits and habits
+
+- **Twenty photos is the ceiling**, and it is higher than the ceiling of usefulness. Past about nine or twelve cells on a shareable collage, each photo is too small to read. If you have forty holiday pictures, make four collages.
+- **Order matters more than you think.** The eye enters at the top left. Put the best photo where it will be seen, not where it happened to land.
+- **Mind the thumbnail.** Anything posted will first be seen small. Squint at the finished collage — if the composition does not survive that, simplify it.
+- **For print, work out the pixels before you lay anything out.** An A4 collage at 300 DPI needs 2480 × 3508 pixels, and [what 300 DPI actually means](/blog/what-300-dpi-actually-means/) explains why that figure is arithmetic rather than a setting. For the vocabulary behind the various numbers a destination can demand, [image file size versus dimensions](/blog/image-file-size-vs-dimensions/) is the short version.
+
+Everything here happens in your browser: the photos are decoded, laid out and encoded on your own machine, they are never sent anywhere, and the page makes no third-party requests. For a collage of family pictures that is a more relevant property than it sounds, since the alternative is uploading all twenty of them to someone else's server.

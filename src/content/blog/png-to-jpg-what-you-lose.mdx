@@ -1,0 +1,102 @@
+---
+title: "PNG to JPG: What You Lose, and When to Care"
+slug: png-to-jpg-what-you-lose
+description: "Converting a PNG to JPG makes it much smaller and destroys transparency. Here is how to control what replaces it, and when to keep the PNG instead."
+date: 2027-02-16
+author: epv-team
+category: File formats
+tags: [png, jpg, conversion, transparency]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/convert/
+  - /photo/compress/
+howTo:
+  name: "Convert a PNG to JPG without surprises"
+  steps:
+    - name: "Open the converter and add the PNG"
+      text: "Drop the file on the image converter. It reads the dimensions and checks whether the image uses its alpha channel."
+    - name: "Choose JPG"
+      text: "A quality slider appears, because JPG is lossy and PNG is not. The default of 82 is a reasonable starting point for photographs."
+    - name: "Set the background colour if the file is transparent"
+      text: "If the PNG has see-through areas, a colour control appears. Whatever you pick is painted behind the image, because JPG cannot store transparency. White is the usual answer; match the page or document it is going onto if you know it."
+    - name: "Convert and compare the sizes"
+      text: "The original and converted sizes are shown side by side with the saving. If the file is still too big, lower the quality rather than converting twice."
+    - name: "Look at the result at full size before you delete the PNG"
+      text: "Check edges, text and flat colour at 100%. The PNG is the only copy that still holds everything; once it is gone, it is gone."
+faq:
+  - q: "Does converting PNG to JPG reduce quality?"
+    a: "Yes, by design. PNG is lossless and JPG is not, so the encoder discards detail to make the file smaller. On a photograph the loss is hard to see at quality 80 and above. On text, line art or a screenshot it is visible immediately as faint halos around edges."
+  - q: "What happens to a transparent background?"
+    a: "It is filled with a solid colour, because JPG has no alpha channel. If you are not asked which colour, the software picks for you — usually white, sometimes black. That is why a logo converted to JPG so often arrives with a black box around it."
+  - q: "How much smaller will the JPG be?"
+    a: "For a photograph, usually several times smaller — PNG has to store photographic noise exactly, which is expensive. For a screenshot or a flat graphic, the saving is much smaller and sometimes negative, because JPG is bad at the thing PNG is good at."
+  - q: "Can I convert the JPG back to PNG afterwards?"
+    a: "You can, and it restores nothing. The detail the JPG discarded is gone; converting back only makes a lossless copy of the damaged version, in a bigger file."
+---
+
+The conversion itself is thirty seconds: drop the file on [the converter](/photo/convert/), choose JPG, download. The part that catches people is what happens to transparency, and it is worth knowing before rather than after.
+
+JPG has no alpha channel. None — it is not a setting or a quality level, the format simply cannot represent a see-through pixel. So every transparent area in your PNG has to become some solid colour on the way out, and if nobody asks you which colour, the software decides. Browsers default to black. That is the entire explanation for the logo that came back with a black rectangle around it, five minutes before it had to go to the printer.
+
+## The one decision that matters
+
+When a PNG with transparency goes to JPG, you are choosing a background colour whether you realise it or not. Our converter notices the alpha channel and puts a colour control in front of you, defaulting to white, so the choice is yours rather than the renderer's.
+
+Pick the colour of whatever the image is going onto. White for a document or a white web page. The page's actual background colour if you can read it off the site. Black only if the destination is genuinely black, because a black fill against a light page is the most conspicuous failure of the two.
+
+If the answer is "it depends, the image goes on several different backgrounds", that is the signal to not convert at all. A logo that needs to sit on anything needs its alpha channel, and the format for that is PNG — or WebP, which has both transparency and small files, if everything downstream accepts it.
+
+## What else changes
+
+**Lossless becomes lossy.** PNG stores every pixel exactly. JPG throws away the detail it calculates you are least likely to notice, and the amount is controlled by the quality slider. From this point on, every save of that JPG discards a little more, so keep the PNG as the master if the image will be edited again.
+
+**Flat colour and text suffer first.** JPG was designed for photographs — smooth gradients, continuous tone. Hard edges are its weak spot, and a screenshot or a diagram converted to JPG picks up a faint grey fuzz around every letter. This is why the saving on a screenshot is disappointing: you lose quality *and* the file barely shrinks, because the encoder is fighting the content. For a photograph it is the opposite, and the file often drops to a fraction of the PNG.
+
+**Colour depth drops to 8 bits per channel.** PNG can store 16 bits per channel; JPG cannot. This matters for images destined for heavy editing or print work, and not at all for anything headed to a screen.
+
+**The metadata does not come with it.** The converted file is redrawn from pixels and re-encoded, so any EXIF or text chunks in the PNG are not carried over. Usually a bonus, occasionally a loss — check it with the [metadata viewer](/photo/metadata/) first if the PNG came from a camera or a scanner.
+
+## When to convert, and when not to
+
+Convert when:
+
+- The image is a photograph and the file is too big to send.
+- A form, a portal or a print shop accepts JPG and refuses PNG. This is common on older government and recruitment portals.
+- The image is going somewhere it will only ever be viewed, not edited, and it has no transparency.
+
+Keep the PNG when:
+
+- Anything in it is transparent and the destination is not a single known colour.
+- It is a screenshot, a diagram, a chart, a logo or a signature. JPG makes these both uglier and, often, no smaller.
+- It is a master copy you will edit again.
+- The file is already small. A 200 KB PNG does not need converting; you are trading quality for nothing.
+
+The inverse question — someone has asked you for a PNG and all you have is a JPEG — has a different answer, and mostly the answer is that it will not help: [JPG to PNG, and when it is pointless](/blog/jpg-to-png-when-it-helps/).
+
+## If it is size you are chasing, not format
+
+A lot of PNG-to-JPG conversions are really "this file is too big" wearing a disguise. If that is the actual problem, convert *and* aim at the number: the [compressor](/photo/compress/) searches for the highest JPEG quality that still lands under a size you type, which is a more direct route than guessing at a quality slider.
+
+And if the PNG is a screenshot that is too big, the better fix is usually to reduce its pixel dimensions rather than change its format. A 3840-pixel-wide screenshot of a spreadsheet is three times wider than anybody needs.
+
+## If the result looks wrong
+
+**A white or black box where transparency used to be.** Expected behaviour, now that you know why. If the box appeared without you choosing a colour, convert again from the original PNG and set one. The full set of causes for transparency going missing — including the ones that have nothing to do with converting — is in [why your transparent PNG has a white box](/blog/transparent-png-why-white-box/).
+
+**Halos around text and thin lines.** JPG doing what JPG does. Raise the quality, or accept that this image belongs in PNG.
+
+**Blotchy patches in flat areas.** The quality is too low. Try 85 and compare.
+
+**A bigger file than the PNG.** You converted a flat graphic. Keep the PNG.
+
+## Where it happens
+
+The conversion runs in your browser. The file is decoded, flattened onto your chosen background, re-encoded and handed back by the same download mechanism as any other file — it is never sent anywhere, and no third-party service is involved. You can watch for that: open the Network tab, let the page load, clear it, then convert; the conversion generates no requests.
+
+Drop in as many as you like, too. Formats are set once for the whole batch and everything comes back as a ZIP, which is the only sane way to handle a folder of exported PNGs. For the wider picture of what each format can and cannot carry, [the formats guide](/blog/image-file-formats-explained/) has the table.

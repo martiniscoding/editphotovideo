@@ -1,0 +1,110 @@
+---
+title: "How to Turn Photos Into One PDF, in Order"
+slug: photos-to-one-pdf
+description: "Combining images into a single PDF is easy; getting the pages in the right order at the right size is not. A4 versus Letter, rotation and ordering, solved."
+date: 2027-02-23
+author: epv-team
+category: File formats
+tags: [pdf, conversion, documents, scanning]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/pdf/
+  - /photo/compress/
+howTo:
+  name: "Combine photos into one PDF in the right order"
+  steps:
+    - name: "Add all the photos at once"
+      text: "Drop the whole selection onto the photos-to-PDF page. One page is made per photo, in the order shown on screen."
+    - name: "Fix the order before anything else"
+      text: "Drag the thumbnails, or use the move-earlier and move-later buttons. The order in the list is the order in the PDF, regardless of file names."
+    - name: "Choose a page size"
+      text: "A4 or Letter if it will be printed or submitted to a form that expects paper. Fit to image if it is going to be read on screen, which avoids bands of empty background around photos that do not match the paper shape."
+    - name: "Set the margin and the fit"
+      text: "Contain keeps the whole photo inside the page. Cover fills the page and crops whatever does not fit, which can cut a line off a document scan."
+    - name: "Add a size limit only if a form demands one"
+      text: "Tick the limit and type the number, for example 2 MB. Everything is then re-encoded smaller until the whole file fits, which costs some quality."
+    - name: "Build the PDF and check the page count"
+      text: "The file downloads from the page itself. Open it and confirm the number of pages and their order before you submit it anywhere."
+faq:
+  - q: "Will the PDF reduce my photo quality?"
+    a: "Not if your photos are JPEGs and you do not set a size limit — the JPEG bytes are copied into the PDF untouched. PNG, WebP and screenshots are re-encoded as JPEG at about 92% quality, and setting a size limit re-encodes everything."
+  - q: "Why are my pages in the wrong order?"
+    a: "Because file pickers do not return files in the order you see them in. Phone galleries sort by capture time, file managers sort by name, and names like IMG_9 and IMG_10 sort in the wrong order when they are not zero-padded. Fix the order in the list rather than fighting the picker."
+  - q: "Why is one page sideways?"
+    a: "Phones record orientation as a flag in the file rather than rotating the pixels, and a PDF page cannot store that flag. Rotate the photo properly, save it, and rebuild the PDF."
+  - q: "Can I search or copy the text in the PDF?"
+    a: "No. Every page is a picture of a document, not text. Searchable text needs OCR, which this tool does not do — if a form requires selectable text, a photo-based PDF will not satisfy it."
+---
+
+Drop the photos on [the photos-to-PDF page](/photo/pdf/), drag them into the order you want, pick a page size, and build. One page per photo, nothing uploaded, no watermark.
+
+The conversion is the easy part. Two things go wrong reliably, and they go wrong after you have already sent the file: the pages come out in the wrong order, and the paper size is wrong for whoever is printing it. Both are worth two minutes up front.
+
+## Order is not the order you think it is
+
+You selected the files in the right order. Your file manager showed them in the right order. The PDF came out shuffled anyway.
+
+This is almost never the PDF tool. It is the file picker, which returns files in an order the operating system chose:
+
+- **Phone galleries** generally sort by capture time, which is right until two photos share a second, or until you re-shot page three after everything else.
+- **File managers** sort by name, which puts `IMG_10` before `IMG_9`, because `1` sorts before `9` character by character.
+- **Download folders** sort by arrival, which has nothing to do with content.
+- **Scanner apps** sometimes number from zero and sometimes from one, and a few count backwards.
+
+Two ways to deal with it. The reliable one is to fix the order after adding: the page shows a numbered thumbnail per photo, you drag them around or nudge them with the move-earlier and move-later buttons, and what you see is what gets built.
+
+The one that scales, if you do this weekly, is to rename the files with zero-padded numbers first — `01`, `02`, … `10` — so that every piece of software on earth sorts them identically. Pad to the number of digits you will actually need.
+
+## Page size: decide who is going to open it
+
+Four fixed sizes and one adaptive option, and the choice is about the destination rather than the photos.
+
+| Choose | When |
+| --- | --- |
+| A4 (210 × 297 mm) | It will be printed or submitted anywhere outside North America |
+| Letter (215.9 × 279.4 mm) | It will be printed in the US or Canada |
+| Legal (215.9 × 355.6 mm) | A form specifically asks for it |
+| A5 (148 × 210 mm) | A small booklet or a half-page handout |
+| Fit to image | It will only ever be read on a screen |
+
+A fixed paper size forces every page into the same rectangle, so a photo of a different shape gets bands of background colour around it. That is correct for printing and ugly on screen. **Fit to image** gives each page the exact proportions of its own photo, so there are no bands and nothing is cropped — right for scans and screenshots that nobody will print, and wrong for anything going to a printer, because the pages will not match each other.
+
+If you genuinely do not know, choose A4 or Letter by geography. A document that prints with a margin is fine; a document that prints with half of it cut off is not.
+
+Two more controls shape the page. **Margin** adds millimetres of background around the image, which is what you want if a printer will trim the edges. **Fit** decides what happens when the photo and the page disagree: *contain* keeps the whole photo visible, *cover* fills the page and crops the overflow. On a document scan, cover can quietly cut off the last line — use contain for anything with words on it.
+
+## The sideways page
+
+A phone photographed in portrait and the page came out on its side. This is the EXIF orientation flag doing what it always does.
+
+Phones do not rotate the pixels when you turn the camera; they write the picture as the sensor saw it and attach a flag saying "display this rotated". Viewers honour the flag, which is why the photo looks upright everywhere else. A PDF page has nowhere to put that instruction, so the pixels go in as they are and the page is sideways.
+
+The tool reads the flag and warns you by name for each affected file rather than silently rotating anything. The fix is to rotate the photo for real — [the rotate tool](/photo/rotate/) turns the pixels themselves in quarter turns, so there is no flag left to ignore — then add the rotated file instead. Export it as JPEG at a high quality: the rotated file is written fresh, so it is a new encode rather than a copy of the original bytes.
+
+## Quality, and the one setting that costs you some
+
+The useful detail that most tools do not tell you: **a JPEG goes into a PDF byte for byte**. The PDF format embeds JPEG data directly, so the page is literally your original file, losing nothing.
+
+That has two consequences.
+
+Anything that is *not* a JPEG has to be converted on the way in — PNGs, WebP files and screenshots are re-encoded as JPEG at about 92% quality. Photographs survive that without visible change; screenshots and anything with sharp text or thin lines pick up faint halos around the edges. If the document is a screenshot of text and legibility matters, consider whether a PDF of images is the right container at all.
+
+And the size limit, if you switch it on, re-encodes everything — JPEGs included — shrinking dimensions and quality until the whole file fits the number you typed. That is exactly what you want when a portal refuses anything over 2 MB, and exactly what you do not want when you are archiving something. Leave it off unless a form is forcing your hand.
+
+## What the PDF will not be
+
+A photo of a document is a photo. The resulting PDF has no selectable text, nothing to copy, nothing to search, and nothing a screen reader can read aloud. There is no OCR step here.
+
+That matters when a form says "upload a searchable PDF" or "text must be selectable" — a photo-based PDF will be rejected, and the fix is a scanner or OCR software rather than a different image tool. For ordinary submissions, proofs of address, receipts and signed forms, a photo-based PDF is exactly what is being asked for.
+
+## Starting from paper rather than from files
+
+This page assumes you already have the photos. If you are standing in front of a document with your phone, the work that matters happens before the conversion — lighting, flatness, framing, contrast — and [scanning documents with a phone camera](/blog/scan-documents-with-a-phone-to-pdf/) covers that end of it.
+
+Everything here runs in your browser: the PDF is assembled in the tab and saved through your normal download, so the photos are never sent anywhere and no third-party service is involved. You can verify it in the Network tab — let the page load, clear the list, then build. Given how often this job involves a passport, a payslip or a signed contract, that is worth more than the convenience.

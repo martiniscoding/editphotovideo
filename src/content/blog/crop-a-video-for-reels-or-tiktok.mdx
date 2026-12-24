@@ -1,0 +1,89 @@
+---
+title: "How to Crop a Video to 9:16 for Reels or TikTok"
+slug: crop-a-video-for-reels-or-tiktok
+description: "Cropping landscape footage to vertical throws away two thirds of the frame. Here is how to choose what survives, and when your source is too small to do it."
+date: 2027-03-04
+author: epv-team
+category: Video guides
+tags: [video, crop, vertical, social media]
+cover:
+  path: /blog/free-video-editor-no-watermark.svg
+  alt: "A video player and a timeline with two clips, with no watermark in the corner"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/edit/
+howTo:
+  name: "Crop a video to 9:16 for a vertical feed"
+  steps:
+    - name: "Set the project to a vertical frame first"
+      text: "Open the EPV video editor, add your clip, and set the project frame to 9:16. Do this before cropping, so the preview shows you the real shape you are cutting to."
+    - name: "Scrub the whole clip before you touch the crop"
+      text: "Find the moment the subject is furthest left and the moment they are furthest right. Those two frames decide whether one crop window can work for the whole clip."
+    - name: "Press C and choose the 9:16 ratio"
+      text: "The crop tool locks to 9:16 from the ratio pills, so you can only drag the window, not distort it."
+    - name: "Position the window on the subject, not the centre"
+      text: "Faces belong in the upper half of a vertical frame, roughly a third of the way down. Centring the crop on the middle of a landscape shot usually puts the face too low."
+    - name: "Split the clip where one window stops working"
+      text: "If the subject moves out of the window partway through, put the playhead at that moment, press S to split, and crop the second piece separately. Two static crops beat one that misses half the action."
+    - name: "Export with the vertical preset"
+      text: "Press Cmd or Ctrl plus E and choose the 1080x1920 vertical preset, then check the result on a phone-sized preview before you upload."
+---
+
+Cropping a landscape clip to 9:16 is three drags in a crop tool. The reason people search for how to do it is not the dragging — it is that the result keeps coming out wrong, with the subject half out of frame or drifting out of it partway through.
+
+So here is the whole job: set the project to a vertical frame, scrub the clip end to end before you crop anything, place the window on the subject rather than the middle, and split the clip where one window stops working. The arithmetic below explains why your source might not be good enough, which is the other thing that goes wrong.
+
+## You are throwing away two thirds of the picture
+
+A 1920 × 1080 frame cropped to 9:16 keeps a strip whose width is the height times nine sixteenths: 1080 × 9 ÷ 16 = **607.5 pixels**.
+
+That strip is 607.5 of the original 1920 pixels across. You are keeping 32% of the width and discarding 68% of it. Every face, caption, logo and bit of action outside that strip is gone, and no setting recovers it.
+
+It gets worse at export. The vertical target is 1080 × 1920, and your crop is 607.5 × 1080 — smaller in both directions. Exporting it fills the frame by enlarging it 1.78 times, which is high-quality resampling and still not new detail. The result is softer than your source, and on a phone screen at arm's length you will probably accept it, but you should know you paid for it.
+
+Two ways out:
+
+**Shoot or source in 4K.** A 3840 × 2160 frame cropped to 9:16 gives 2160 × 9 ÷ 16 = **1215 pixels** wide by 2160 tall. That is larger than 1080 × 1920 in both directions, so the export scales *down* instead of up and the result is genuinely sharp. This is the single best reason to shoot landscape 4K when you know a vertical cut is coming.
+
+**Do not crop at all.** If the composition cannot survive losing the sides, keep the whole frame and fill the gap instead — [a blurred bed of the same footage, or honest bars](/blog/horizontal-video-to-vertical/). That is a different article because it is a different decision, and it is the right one more often than the internet admits.
+
+## Set the frame before you crop, not after
+
+Set the project's frame shape to 9:16 first. The preview then shows you the actual output, including what the crop is excluding, while you are making the decision.
+
+Doing it the other way round — cropping inside a 16:9 project and changing the frame afterwards — means every judgement you made was against the wrong shape, and any captions or titles you placed will move.
+
+With the frame set, press `C` for the crop tool and pick **9:16** from the ratio pills. The window locks to that ratio, so dragging a corner resizes it without ever distorting the picture. Drag the inside of the window to slide it across the frame.
+
+## Choosing the window when the subject moves
+
+This is the actual skill, and it is almost never discussed.
+
+A crop window is fixed for the whole clip. A person is not. So before you position anything, scrub through the entire clip and find the two extremes: the frame where your subject is furthest left, and the frame where they are furthest right. If a single 607-pixel-wide window contains both, you are fine — place it, check the middle, done.
+
+If it does not, you have three options, in order of how well they work:
+
+**Split the clip and crop each piece separately.** Put the playhead at the moment the subject crosses out of a workable window, press `S`, and crop the two halves independently. The cut reads as an edit rather than a mistake, and each half is sharp and correctly framed. This is what an editor would do.
+
+**Widen the composition by zooming out.** If the clip is 4K you have pixels to spare, so a slightly looser crop costs nothing. At 1080p it costs sharpness you cannot afford.
+
+**Accept the drift.** Sometimes the subject wandering towards the edge is fine — a wide shot, a landscape, a crowd. Judge it on the preview, not on principle.
+
+Whatever you choose, place faces in the **upper half** of a vertical frame, roughly a third of the way down. A vertical frame is tall, and a face centred vertically sits oddly low; centring the crop box on the middle of a landscape shot does exactly that, which is why auto-cropped clips so often look subtly wrong.
+
+## The bottom of the frame is not yours
+
+Every vertical feed puts its own interface over the video: a caption, a username, a row of buttons up the right-hand side, a progress bar at the bottom. The exact amount differs by platform and changes without notice, so treat the outer edges as borrowed rather than measuring to a figure that will be wrong next quarter.
+
+Practically: keep anything that must be read — text, a logo, a face you are about to [put captions under](/blog/add-subtitles-to-a-video/) — out of the bottom sixth and off the right-hand edge. Judge it by shrinking the preview to roughly the size of a phone held at arm's length, which is also the only honest way to judge caption size.
+
+## Export, and the trade-off
+
+Press `Cmd`/`Ctrl` + `E` and take the **Vertical 1080 × 1920 for social** preset. It sets the frame, the 30 fps rate and a sensible bitrate in one click. The preset's own note tells you the truth about the thing this article has been about: landscape footage is pillarboxed unless you crop the clips first.
+
+The trade-off, stated plainly: cropping to vertical is a destructive compositional decision made for a distribution channel. You are not reformatting the video, you are re-shooting it badly, with no camera operator and two thirds of the information missing. It is often the right call — a vertical feed is where the audience is — but it is worth doing deliberately, with a split where the framing demands one, rather than dragging a box to the middle and hoping.
+
+Everything here happens in your browser: the clip is read off your disk, [cropped and encoded in the tab](/video/edit/), and never uploaded. For a file the size of a 4K clip, that is also the fastest part of the workflow, as [the trimming article](/blog/trim-a-video-online/) works through in detail.

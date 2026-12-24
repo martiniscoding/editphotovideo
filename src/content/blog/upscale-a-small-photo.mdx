@@ -1,0 +1,107 @@
+---
+title: "How to Upscale a Small Photo Without the Mush"
+slug: upscale-a-small-photo
+description: "Enlarging cannot recover detail that was never recorded. What a proper reconstruction filter does instead, how far it stretches, and where it stops."
+date: 2027-03-16
+author: epv-team
+category: Photo guides
+tags: [upscale, resolution, enlarge, quality]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/upscale/
+  - /photo/resize/
+howTo:
+  name: "Enlarge a small photo as cleanly as possible"
+  steps:
+    - name: "Start from the largest copy you have"
+      text: "Find the original rather than a version that has been through a chat app or saved off a web page. Every reduction before this point is detail you are now trying to enlarge without."
+    - name: "Pick a scale rather than a dream"
+      text: "Choose 1.5x or 2x first and look at the result. Jumping straight to 4x makes it hard to tell whether the softness is the filter or the source."
+    - name: "Use Lanczos 3 unless edges are ringing"
+      text: "It is the sharpest of the three filters offered. If hard edges show a faint light and dark rim, step down to bicubic, which overshoots less."
+    - name: "Add a gentle unsharp mask"
+      text: "Any enlargement comes out slightly soft. Start with the gentle preset and increase only if the result still looks flat at 100% zoom."
+    - name: "Judge it at 100%, and at the size it will be used"
+      text: "Zoom to full size to check for artefacts, then view it at its intended size. An enlargement that fails at 100% often works perfectly well on a wall."
+faq:
+  - q: "Can an upscaler add detail that was not in the photo?"
+    a: "No. Our upscaler is classical resampling — a Lanczos3 reconstruction filter — with no model and nothing downloaded. It reconstructs the smoothest, crispest surface consistent with the pixels you already have. Detail the sensor never recorded is not in the file and cannot be retrieved from it."
+  - q: "How far can I enlarge before it looks bad?"
+    a: "For a photograph, 2x is usually comfortable and 3x is visibly soft on close inspection. For flat artwork — a logo, a diagram, a line drawing — you can go considerably further, because there was little fine detail to miss in the first place."
+  - q: "Why does my enlarged photo have light and dark rims along edges?"
+    a: "That is ringing, and it is inherent to sharp reconstruction filters. Lanczos and bicubic both have negative lobes, so near a hard edge the arithmetic asks for values beyond black and white, and clamping those produces a visible rim. Bilinear never rings — and is much softer. It is a genuine trade."
+  - q: "Is it better to upscale or to print smaller?"
+    a: "Print smaller, almost always. A smaller print at full detail beats a larger one at the same total information. Enlarge when the size is fixed by something outside your control, not when you merely want a bigger file."
+  - q: "Does upscaling help a blurry photo?"
+    a: "No. Blur from camera shake or missed focus is information that was destroyed at capture. Making the image larger makes the blur larger. Enlargement helps when a photo is sharp but small, which is a different problem."
+---
+
+Start with the sentence that most pages on this topic avoid: **enlarging an image cannot recover detail that was never recorded.**
+
+A 400 × 300 photo holds 120,000 pixels of information. Ask for 1600 × 1200 and you have asked for 1,920,000. The other 1.8 million have to be reconstructed from the ones you have, and reconstruction is not discovery. The best possible enlargement is a smooth, correctly shaped surface drawn through the real data points. It is not a higher-resolution photograph of the scene.
+
+That is the ceiling. Within it there is a surprising amount of room, because the gap between a careless enlargement and a careful one is large and visible.
+
+## What the tool actually does
+
+The [upscaler](/photo/upscale/) is classical signal processing, deliberately. There is no neural network in it and nothing is downloaded. Three choices account for most of the difference you see:
+
+**A real reconstruction filter.** Lanczos3 is a windowed sinc with six taps per axis: it passes the frequencies your image genuinely contains and cuts off sharply above them, which is why edges come out crisp instead of smeared. The naive alternative — bilinear interpolation, which is what a plain browser resize falls back on — averages the nearest neighbours and gives the soft, waxy look that people associate with "upscaled". Because the filter is separable, it runs as a horizontal pass and then a vertical one, touching six taps plus six rather than thirty-six, which is why a good filter is affordable on a phone at all.
+
+**Premultiplied alpha.** If an image has transparency, filtering the colour channels without accounting for alpha mixes the colour of fully transparent pixels — usually black — into their visible neighbours. That is the dark fringe you see around enlarged cut-out PNGs on most sites. Multiplying colour by alpha before filtering and dividing it back out afterwards is the correct answer and removes it.
+
+**Optional linear light.** sRGB values are not proportional to light; averaging them is averaging the wrong quantity, and it shows most where light and dark meet. Decoding to linear light, filtering, and re-encoding is more correct. It costs a little speed, and it is off by default only because the sRGB path is what every other tool does and therefore what you are comparing against.
+
+There is also an unsharp mask, with presets from gentle to strong, because resampling and sharpening are one operation in practice: every reconstruction filter is a low-pass filter, so everything comes out of it slightly soft, and a modest unsharp mask is how the apparent detail is put back.
+
+## The trade-off you are choosing between
+
+Sharper filters ring. Lanczos3 and bicubic both have negative lobes, which means that near a hard edge the arithmetic genuinely asks for values below black and above white. Clamping those into the legal range produces a faint light-and-dark rim along the edge.
+
+That rim is not a bug and it is not a sign of a bad implementation. It is the price of the sharpness, and it is why all three filters are offered rather than one being chosen for you:
+
+| Filter | Taps per axis | Rings? | Use it when |
+| --- | --- | --- | --- |
+| Bilinear | 2 | No | You want the baseline, or ringing is unacceptable and softness is not |
+| Bicubic | 4 | Mildly | A reasonable middle, and the standard compromise elsewhere |
+| Lanczos 3 | 6 | Yes, at hard edges | Default. The sharpest of the three, and the slowest |
+
+If an enlargement shows haloes you do not like, step down a filter before you reach for anything else.
+
+## How far it stretches
+
+There is no single number, because it depends entirely on what is in the picture.
+
+**Photographs: 2× is comfortable, 3× is visible.** A 1000 px photo to 2000 px holds up well. To 3000 px it is noticeably soft on fine texture — hair, foliage, fabric — even though edges stay clean.
+
+**Flat artwork goes much further.** A logo, a diagram, a line drawing, a chart: these contain very little high-frequency detail to begin with, so there is less to miss. 4× on a flat graphic often looks perfect, and that is not a trick — there was genuinely nothing there to lose.
+
+**Old scans are the best real-world case.** A 35 mm negative scanned at a low resolution years ago is usually sharp at its own size and merely small. Enlargement works well on sharp-but-small, which is precisely what it is for.
+
+**Blurry photographs are the worst case.** Motion blur and missed focus destroyed the information at capture. Enlarging makes the blur bigger. No filter and no setting changes that.
+
+The tool will also refuse jobs that cannot work: anything past 16,384 pixels on a side is beyond what a browser canvas accepts, and there is a ceiling of 64 megapixels on the output, because a result bigger than that needs enough memory to kill the tab on a phone. It says so with a reason rather than hanging.
+
+## A working method
+
+1. **Find the real original.** Not the copy that went through a chat app, not the one saved from a web page. Each of those is already a reduction, and you are about to enlarge whatever is left.
+2. **Enlarge by a modest factor first.** 1.5× or 2×, look at it, then decide whether to push.
+3. **Keep Lanczos 3 unless you see rims.**
+4. **Sharpen gently.** Start at the gentle preset. Sharpening you can notice from across the room is too much, and over-sharpening reads as "this was enlarged" more loudly than softness does.
+5. **Judge at two zoom levels.** At 100%, to find artefacts. At the size it will actually be used, to find out whether any of them matter. An enlargement that fails at 100% is often perfectly good on a wall.
+
+## When not to enlarge at all
+
+**When you could print smaller.** A 5 × 3 inch print at full detail beats an A4 at the same total information. See [print sizes in pixels](/blog/print-sizes-in-pixels/) for what each size actually needs, and [what 300 DPI actually means](/blog/what-300-dpi-actually-means/) for why the density number alone decides nothing.
+
+**When a form wants a minimum.** Meet the minimum exactly and no more, and do the enlargement before any compression rather than after — enlarging a compressed file enlarges its artefacts along with everything else.
+
+**When the real problem is the other direction.** Shrinking and enlarging have almost nothing in common, and conflating them is why so much advice on this subject is useless. [Resizing without making a photo mushy](/blog/resize-without-losing-quality/) splits the two apart; this page is only about going up. For the vocabulary underneath both — pixels, dimensions, bytes and which one a form is asking for — see [image file size versus dimensions](/blog/image-file-size-vs-dimensions/).
+
+One practical benefit of the approach here that is worth naming: because there is no model, there is nothing to download and no first-run wait. The resample starts the moment you drop the file in, it runs on your own machine, your photo is never sent anywhere, and the page makes no third-party requests.

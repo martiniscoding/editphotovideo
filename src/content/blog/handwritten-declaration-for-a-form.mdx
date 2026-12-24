@@ -1,0 +1,124 @@
+---
+title: "How to Photograph a Handwritten Declaration"
+slug: handwritten-declaration-for-a-form
+description: "A declaration has to stay readable after being squeezed into a small file. That pushes you to a tight crop and high contrast, not to a quality slider."
+date: 2027-06-08
+author: epv-team
+category: Photo guides
+tags: [declaration, exam forms, scanning, upload forms]
+cover:
+  path: /blog/passport-photo-at-home.svg
+  alt: "A head-and-shoulders photo with dashed guides marking the required head height"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+  - /photo/compress/
+  - /photo/enhance/
+howTo:
+  name: "Write, photograph and upload a handwritten declaration"
+  steps:
+    - name: "Copy the exact text from the notification"
+      text: "The wording is prescribed. Copy it from the official notification rather than from a guide, including any date and place the text requires."
+    - name: "Write it by hand in running handwriting"
+      text: "Black ink on unlined white paper, in your own hand, in ordinary joined-up writing. Not typed, not printed, not in block capitals unless the notification asks for capitals specifically."
+    - name: "Write large, with space between the lines"
+      text: "Fill the width of the page and leave a clear gap between lines. Compression blurs adjacent strokes together, and generous spacing is what keeps lines separable at a small file size."
+    - name: "Photograph the sheet flat, from directly above"
+      text: "Paper flat on a table near a window, phone parallel to the page, your own shadow out of the frame, no flash."
+    - name: "Crop to the text block alone"
+      text: "Trim away every margin. Blank paper consumes the pixel budget that should be spent on the writing, and a tight crop often halves the file before you compress anything."
+    - name: "Raise the contrast, then compress and read it back"
+      text: "Set the white point so the paper is clean white and the black point so the strokes are solid. Compress to the stated window, then read the result at full size — if you cannot read it, nobody can."
+---
+
+A handwritten declaration is a harder imaging problem than a signature, and for one reason: it is **several lines of small text that all have to remain readable** after being squeezed into a file size designed for a photograph of a face.
+
+That constraint drives every decision below. It is why the answer is a tight crop and high contrast rather than a lower quality setting, and why how you *write* it matters as much as how you photograph it.
+
+## Write it to be photographed
+
+Most of the legibility is decided before you pick up the phone.
+
+**Copy the exact text from the official notification.** The wording is prescribed, and a paraphrase from a guide is a reason to reject. Include the date and place if the prescribed text includes them.
+
+**Write in your own hand, in running handwriting.** Several organisations require ordinary joined-up writing rather than block capitals, and reject declarations written in capitals. Write it the way you would write a note. Unless your notification specifically asks for capitals, do not use them.
+
+**Not typed, not printed.** The point of the exercise is a specimen of your handwriting. A typed declaration defeats it and is rejected as a matter of routine.
+
+**Black ink, and a pen with a thick stroke.** This is the single most effective thing on this page. A fine ballpoint produces strokes that may be one or two pixels wide by the time the image is resized and compressed, and a one-pixel stroke is the first thing a lossy encoder discards. A gel pen or a fine marker gives you three or four times the stroke width at no cost.
+
+**Unlined white paper.** Ruled lines are competing marks that survive compression just as well as your writing and make the page harder to read.
+
+**Write large and leave space between the lines.** Fill the width of the page, and leave a clear gap between one line and the next. Compression works on small blocks of the image, and when two lines of writing are close together the descenders of one blur into the ascenders of the other. Generous line spacing is what keeps them separable.
+
+**Keep the lines straight and the margins even.** A declaration sloping down the page crops badly: to get all of it you have to include a lot of blank paper, which is the thing you are trying to avoid.
+
+## Photographing it
+
+The usual rules for a flat document, and they matter more here than usual.
+
+**Paper flat on a table near a window.** Not held, not propped. Daylight across the sheet.
+
+**Your shadow out of the frame.** If one side of the image is darker than the other, you or the phone is blocking the light. Move until the page is evenly lit corner to corner — uneven lighting is what forces you to raise the contrast so far that one end of the page goes solid black while the other stays grey.
+
+**Phone directly above, parallel to the page.** Looking straight down. A tilted phone makes the text block a trapezoid and the far lines smaller than the near ones, which costs you legibility exactly where you can least afford it.
+
+**No flash.** A hotspot in the middle and dark corners.
+
+**Fill the frame with the text block.** Get as close as the phone will focus. Tap on the writing to set the focus there rather than on the table.
+
+**Take three.** Check them at full zoom and keep the sharpest.
+
+## Crop ruthlessly
+
+[Crop to the text block itself](/photo/crop/), with a small even margin and nothing else.
+
+On this particular image the crop is not cosmetic, it is the main lever. A photograph of a sheet of A4 with a paragraph in the middle may be 60% blank paper. Those pixels cost the same as the ones with writing on them, and when the compressor has to reach a small target it damages everything equally — so blank paper is bought at the expense of legible text.
+
+Cropping the margins away frequently halves the file before any compression, and the same final file size then buys you roughly twice the detail in the writing.
+
+## Contrast, and the greyscale question
+
+Two adjustments, and then a decision.
+
+In the [photo enhancer](/photo/enhance/), **Levels only** sets the black point and the white point and leaves everything else alone — which is exactly what a document needs. By hand: raise **Whites** until the paper is clean white rather than light grey, and lower **Blacks** until the strokes are solid rather than charcoal.
+
+Go carefully at the top end. Push the white point too far and the lighter parts of thin strokes vanish, which turns a word into a fragment. Zoom in on the faintest line on the page while you adjust, not on the darkest.
+
+**Greyscale** is worth considering if your notification does not require colour. A page of black writing on white paper carries no colour information at all, and dropping two of the three channels removes roughly two-thirds of the data before compression begins — which means the writing survives a tight limit far better. Check the specification first; some forms require a colour image regardless of content.
+
+## Choosing the format
+
+For a page of handwriting the usual advice inverts, and it is worth knowing why.
+
+JPEG's failure mode on text is **ringing**: a grey halo either side of every stroke, which appears long before anything else degrades and makes the page look dirty at exactly the moment someone is trying to read it. PNG is lossless and compresses large areas of identical white extremely well, so for clean black writing on white paper a PNG is often both smaller and perfectly sharp.
+
+Whether you can use it depends on the form. Most accept JPG only, in which case keep the quality as high as the size window allows and lean on the crop and the contrast to get there. Where PNG is accepted, try both — it takes a minute, and [the rule for choosing between them](/blog/jpeg-or-png-which-to-use/) comes down to what is on the page rather than what the file is called.
+
+## Hitting the size
+
+Give [the compressor](/photo/compress/) the target the notification states, and aim for the middle of the permitted range rather than its edge. Watch the minimum as well as the maximum: a declaration squeezed as small as it will go is both refused and unreadable.
+
+Then do the only test that counts: **open the result at 100% and read it.** Not "is the writing there" — actually read the whole paragraph, including the date and your name at the bottom. If any word requires guessing, the file is not good enough, and the fix is a tighter crop or more dimensions rather than a higher quality setting.
+
+If the stated number seems impossible for a page of text, check the arithmetic before accepting it: [kilobytes are counted two different ways](/blog/kb-vs-kib-why-forms-reject-your-file/) and some portals measure the encoded upload rather than the file, and both are absorbed by aiming 10–15% under.
+
+## The rest of the set
+
+A form that wants a declaration almost always wants other images too, and the paper-and-pen stage is the same sitting:
+
+- [A signature scan](/blog/scan-a-signature-for-an-online-form/), which is the same contrast problem on a single mark.
+- [A thumb impression](/blog/thumb-impression-for-an-exam-form/), which is a technique rather than an imaging job — ink lightly, roll rather than press.
+
+Do all three in one session, in the same light, and crop the images out of one or two photographs. Keep the masters: the next application will want the same content at different dimensions, and re-deriving from a master beats re-writing the declaration.
+
+The parts that are the same for every form — reading the specification, the crop-resize-compress order, checking the preview before you pay — are in [the general method for form images](/blog/photo-and-signature-size-for-online-forms/).
+
+## Where this happens
+
+A declaration photograph carries your handwriting, your name and often your address and date of birth, in one legible image. That is not a file to hand to a free website that uploads it to a server to crop it.
+
+Everything here runs in your browser: the image is decoded, cropped, adjusted, compressed and saved on your own machine. It is never sent anywhere, and no third-party requests are made. Open the Network tab in your browser's developer tools, let the page finish loading, clear the list, then work — your file generates no requests.

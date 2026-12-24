@@ -1,0 +1,111 @@
+---
+title: "How to Check in DevTools Whether a Site Uploads"
+slug: check-in-devtools-whether-a-site-uploads
+description: "A one-minute check that settles whether a web tool sends your file to a server — plus the four ways the check misleads you if you run it carelessly."
+date: 2027-02-09
+author: epv-team
+category: Photo guides
+tags: [devtools, network, privacy, verification]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+  - /photo/metadata/
+howTo:
+  name: "Check whether a website uploads your file"
+  steps:
+    - name: "Open the site and let it finish loading"
+      text: "Go to the tool's page and wait until it has completely settled. Loading a page always makes network requests, and you do not want those confused with what you are testing."
+    - name: "Open the developer tools and go to the Network tab"
+      text: "Press F12 on Windows or Linux, or Cmd plus Option plus I on a Mac. Choose the Network tab. Chrome, Edge, Firefox and Safari all have one and they work the same way, though Safari needs Developer mode switched on in its settings first."
+    - name: "Switch on Preserve log, then clear the list"
+      text: "Preserve log keeps entries if the page navigates. Then click the clear button — the circle with a line through it — so the list is empty. Everything from here on is caused by you, not by the page loading."
+    - name: "Do the thing you came to do"
+      text: "Select your file and run the operation. Use a reasonably large file, 10 MB or more, because a large file makes a transfer obvious in both size and duration."
+    - name: "Read the list"
+      text: "An upload is a POST or PUT request whose request body is roughly the size of your file and which takes time proportional to your upload speed. Click a suspicious entry and look at the Payload or Request tab to see what was sent."
+    - name: "Check what the request actually contained"
+      text: "A same-origin request is not automatically an upload. Scripts, fonts, WebAssembly modules and model files are all downloads. What matters is whether anything went up: look at the request body, not the response size."
+    - name: "Prove it with request blocking"
+      text: "Right-click the suspicious request and choose Block request URL, then reload and try again. If the tool still works, that request was not carrying your file. If it breaks, it was."
+---
+
+You do not have to believe anybody's privacy page. Whether a web tool sends your file somewhere is an observable fact, your browser already records it, and checking takes about a minute once you know what to look at.
+
+The short version: open the tool, let it finish loading, open the Network tab, clear the log, then do the operation and watch what appears. If your file went anywhere, there is a request with your file's worth of bytes in its body and it took time to send.
+
+The rest of this is the detail that makes the check reliable, because run carelessly it produces false alarms in both directions.
+
+## Opening the panel
+
+Press `F12` on Windows or Linux, or `Cmd` + `Option` + `I` on a Mac, and choose **Network**. Chrome, Edge and Firefox all have one and they behave almost identically. Safari needs "Show features for web developers" switched on in its Advanced settings first, after which it is `Cmd` + `Option` + `I` as well.
+
+Two settings before you start:
+
+- **Preserve log.** A checkbox at the top. On, so that anything triggered by a navigation does not wipe your evidence.
+- **Clear.** The circle-with-a-slash button. Click it after the page has completely finished loading.
+
+That second step is the one people skip, and it is the one that matters. Loading a page makes a long list of requests — HTML, stylesheets, scripts, fonts, images — and your browser may also prefetch pages you have not visited yet. All of that is normal, all of it is traffic, and none of it has anything to do with your file. Clearing the log draws a line: everything after it is caused by you.
+
+## What an upload looks like
+
+Select your file and run the operation. Use something big — 10 MB or more — because scale makes the answer obvious.
+
+An upload has a recognisable shape:
+
+- **Method `POST` or `PUT`.** A `GET` has no meaningful body, so a file is almost never going out in one. Add the Method column if your browser does not show it by default.
+- **A request body roughly the size of your file.** This is the detail that trips people up: the **Size** column in the Network tab reports the *response*, which for an upload is usually tiny — a JSON acknowledgement. You have to open the request itself and look at the **Payload** or **Request** tab, or at the `Content-Length` request header, to see what went up.
+- **Duration proportional to your upload speed.** A 20 MB transfer on a typical home connection takes seconds, not milliseconds, and the waterfall shows a long bar.
+- **A `multipart/form-data` or `application/octet-stream` content type**, or a request whose payload preview is clearly binary.
+
+If you see one of these and the tool is advertised as running locally, you have your answer.
+
+## What is *not* an upload
+
+Four things that look alarming and are not, because a request to a server is not the same as a request carrying your file.
+
+**Downloads.** A page fetching a 3 MB WebAssembly module, a 2 MB font, a 25 MB machine-learning model or a chunk of JavaScript it needs is pulling data *to* you. The direction is the whole question. Check the method and the request body before you conclude anything.
+
+**Page-load traffic.** This is why you cleared the log. Anything that fires because you clicked a link or the page navigated is not evidence about your file.
+
+**Prefetches.** Modern sites speculatively load pages you might visit next. Harmless, same-origin, and noisy in the log.
+
+**Service worker and cache hits.** Entries served from a cache rather than the network, usually marked as such.
+
+The inverse error matters more, so state it clearly: **"I saw no request during the operation" does not prove "no data ever leaves this page".** It proves that *this operation* did not transmit *this file*. A tool can be perfectly local with your image and still report to an analytics service that you used the compressor, what the before-and-after sizes were, and what browser you are on. If you care about that too, look at the whole log rather than only the moment you pressed the button, and look at which domains appear.
+
+## The stronger version of the test
+
+Watching is good. Blocking is better, because it removes your judgement from the loop.
+
+Right-click any request you are suspicious of and choose **Block request URL**, or **Block request domain** to cut off a whole host. Then reload the page and try the operation again.
+
+- If the tool still works, that request was not carrying the work.
+- If the tool breaks, it was.
+
+This is the closest you get to proof from outside, and it is particularly good at catching the hybrid case — a tool that genuinely does the simple operations in your browser and quietly sends the one interesting feature to a server. Block the server and watch which features stop.
+
+You can also switch the whole panel to **Offline** in the throttling menu and see what still functions. Be careful interpreting it: a page that was already loaded may keep working while a page that needs to load afresh will not, and a site with no service worker cannot be loaded at all with the network off. That tells you about caching, not about uploading.
+
+## Run it on us
+
+This site's entire argument is that its claims are checkable, so check them.
+
+Open the [compressor](/photo/compress/) or the [metadata viewer](/photo/metadata/), let the page settle, clear the log, and then drop in a photo and do the work. The operation itself issues no request — the file is read from your disk, decoded, processed and re-encoded in the tab, and nothing carrying it goes out.
+
+What you will see if you clear the log too early, or not at all, is the page loading: HTML, scripts, fonts and stylesheets, all from this domain, plus possibly a prefetch of a page you hovered over. That is why the clearing step is in the procedure. The honest claim is "no request carries your file", not "the list stays empty", and anyone telling you the second thing has either not run the test or is describing a page that does nothing.
+
+There is one place where you will legitimately see a large download, and it is worth looking at because it is a good example of reading the direction correctly. The background remover runs a matting model, and the model has to reach your machine. Press the button — which is labelled with the size before you commit — and you will see a `GET` for a file of several megabytes from this domain. That is the model arriving. Your photo is not in it, and nothing goes back the other way.
+
+## What the check is worth
+
+It is not a security audit. It will not tell you what a server does with a file it received, whether a local tool is doing something clever with `localStorage`, or what happens in a future version of the page. A determined tool could obfuscate traffic, and nothing here defends against that.
+
+What it does is settle the ordinary case honestly and quickly, which covers almost everything you will actually encounter. Most server-side tools are not hiding: they upload openly because that is how they were built. One minute in the Network tab distinguishes them from the local ones, and it works on any site, for any claim, forever.
+
+For the wider question of why this matters and what an upload actually costs you, [start here](/blog/do-online-photo-tools-upload-your-files/).

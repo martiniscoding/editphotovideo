@@ -1,0 +1,98 @@
+---
+title: "How to Convert a Folder of HEIC Files to JPG"
+slug: heic-to-jpg-in-bulk
+description: "Converting 800 iPhone photos is a different job from converting three. What to do about memory, download prompts, naming and the files that fail."
+date: 2027-05-06
+author: epv-team
+category: File formats
+tags: [heic, batch, conversion, jpg]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/heic-to-jpg/
+  - /photo/convert/
+howTo:
+  name: "Convert a folder of HEIC photos to JPG"
+  steps:
+    - name: "Select the folder's contents, not the folder"
+      text: "Open the folder, select all, and drag the files onto the converter. A drop zone takes files; dragging the folder itself does nothing in most browsers."
+    - name: "Work in batches if the set is large"
+      text: "A few hundred at a time is comfortable. Each photo is decoded to raw pixels before it is re-encoded, and a tab that is holding too many at once gets slow before it gets unreliable."
+    - name: "Set the format and quality once"
+      text: "JPG at quality 90 for photographs. The setting applies to every file in the queue, so there is nothing to repeat per photo."
+    - name: "Convert, and leave the tab in front"
+      text: "Files are decoded one after another with the count shown as it goes. Background tabs get throttled by the browser, so switching away slows it down."
+    - name: "Download everything as one ZIP"
+      text: "With more than one file converted, take the ZIP rather than clicking through individual downloads — it avoids a browser prompt per file."
+    - name: "Check the count before deleting anything"
+      text: "Compare the number of JPGs against the number of HEICs you started with. Any failures are listed individually with a reason next to them."
+---
+
+Drop the whole selection on the [HEIC to JPG page](/photo/heic-to-jpg/), choose JPG, press Convert, and take the ZIP at the end. There is no limit on how many files you add and no account to make. For a handful of photos that is the end of the story — [the single-file version of this problem](/blog/iphone-heic-wont-open-on-windows/) covers the Windows side of it.
+
+At volume, four things change, and they are the reason this page exists separately.
+
+## Memory is the real constraint, not the file count
+
+A HEIC off a recent iPhone is a few megabytes on disk and roughly 48 MB once it has been decoded into raw pixels. That decompression ratio is the whole point of the format and also the thing that limits batch conversion everywhere, not just here: twenty photos held open at once is a gigabyte of pixels in a browser tab.
+
+So the converter queues. Files are listed as they arrive but nothing is decoded until you press Convert, and then each one is decoded, re-encoded and released before the next begins. You see the count climb rather than a frozen tab.
+
+What that means for you: a few hundred files per batch is comfortable on an ordinary laptop, and a thousand is worth splitting. Not because of a hard cap — there is none — but because a browser tab that has been asked to do too much at once is slow in ways that are hard to diagnose. Two batches of 400 finish sooner than one batch of 800 that triggers swapping.
+
+## The download step is where bulk conversion usually goes wrong
+
+Converting 600 photos is quick. Saving 600 photos is where people give up, because browsers treat downloads as individual user decisions.
+
+Take the ZIP. It appears as soon as more than one file has converted and bundles everything into one save. If you click the per-file download buttons instead, Chrome asks permission for multiple downloads, Firefox may do the same, and Safari with "ask where to save each file" turned on will stop you six hundred times.
+
+Two settings worth checking first, in your browser rather than here: turn off the prompt for a download location, and point downloads at a folder you can find again. Both live in the browser's own settings.
+
+## Names, duplicates and ordering
+
+Converted files keep their original names with a new extension, so `IMG_4021.HEIC` becomes `IMG_4021.jpg`. The order they come out in matches the order you dropped them in.
+
+The case that needs handling is duplicate names, which happens more than you expect — two folders both containing `IMG_0001.HEIC` from different phones, or a set exported twice. Names inside the ZIP are made unique rather than silently overwriting each other, so you get both files and can sort it out afterwards.
+
+If you are converting because a system needs sequential names, rename before you convert rather than after. Renaming the HEICs keeps one source of truth; renaming the JPGs leaves you with two folders that no longer correspond.
+
+## The files that will not convert
+
+In a large set, a few usually fail, and the reasons are mundane:
+
+**Not actually HEIC.** The page checks the leading bytes of each file rather than the extension, and leaves out anything that is not a HEIC with a note saying so. Screenshots are PNG, photos received through apps are often already JPEG, and transfer tools rename things. There is nothing to convert in those; they already open.
+
+**Placeholders from a cloud sync.** iCloud and OneDrive leave stub files on disk when "optimise storage" is on. They are a few kilobytes and contain no image. Download the originals first, then convert.
+
+**Live Photos, bursts and depth captures.** These convert, but only the main photograph comes through — a JPG holds one image and the container held several. The tool counts how many files were affected and says so. The originals on your phone are untouched.
+
+**Genuine corruption.** Occasional and unrecoverable. One failure in a thousand is the file; a hundred failures is a sign the whole set came off the phone badly and is worth re-exporting.
+
+Failures do not stop the run. Each is listed with its own reason and the rest of the queue carries on.
+
+## Converting on the phone, before the files ever reach a computer
+
+There is a second route that handles bulk without any tool at all, and it is worth knowing because it costs nothing: iOS can convert on the way out.
+
+Apple's guidance is that HEIF and HEVC media imported to a Mac or PC "might be converted to JPEG or H.264", and that the behaviour is governed by a setting — Settings, then Apps, then Photos, where **Keep Originals** prevents the conversion and the other option allows it. Leave conversion enabled, import over a cable, and the files land as JPEGs.
+
+Two caveats. It applies to that import path, not to AirDrop or to files already copied, so it does not help with the folder sitting on your desktop right now. And you have no control over the quality setting it uses. For an archive you care about, converting deliberately gives you a quality slider and a count of what succeeded; for a casual import, the phone's own conversion is free and fine.
+
+## Budget for the folder getting bigger
+
+Converting undoes a more efficient compression, so the JPG folder will be larger than the HEIC folder — sometimes substantially. How much depends on the photographs and the quality you choose, so convert twenty files first and compare the two folder sizes before you commit a 60 GB library.
+
+If space is the reason you are converting in the first place, you are solving the wrong problem. If compatibility is the reason, the space is the price, and the cheaper long-term fix is to [stop the phone shooting HEIC](/blog/stop-your-iphone-shooting-heic/) so there is nothing to convert next time.
+
+## Nothing is uploaded, which is why there is no limit
+
+Bulk is where server-based converters show their business model: twenty files free, then a queue, then a plan. The reason is simple — every conversion costs them CPU time and bandwidth, so they have to meter it.
+
+Here the work happens on your machine, in the tab, which is why there is no cap, no account and no watermark. The photos are never sent anywhere and no third-party service is contacted. You can check that for yourself: open the Network tab, let the page load, clear the list, then convert a batch. Browsers that cannot decode HEVC themselves — Chrome, Edge and Firefox on the desktop — fetch an open-source decoder from this site once, and that is the only request you will see. Your photographs are not part of it.
+
+For the wider picture of what you are converting between and why, [the formats guide](/blog/image-file-formats-explained/) covers JPG, PNG, WebP and AVIF alongside HEIC.

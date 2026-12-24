@@ -1,0 +1,104 @@
+---
+title: "Why WhatsApp Ruins Your Photo Quality"
+slug: why-whatsapp-ruins-photo-quality
+description: "WhatsApp re-encodes what you send, and HD only softens the blow. The document route, what it actually preserves, and what it costs the person receiving it."
+date: 2027-03-30
+author: epv-team
+category: Photo guides
+tags: [whatsapp, compression, quality, file size]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+  - /photo/convert/
+howTo:
+  name: "Send a photo through WhatsApp without the usual quality loss"
+  steps:
+    - name: "Decide whether the recipient needs the real file"
+      text: "For a snapshot, the ordinary photo picker is fine. For a document scan, a photo being printed, or anything someone will edit, the file itself matters."
+    - name: "Use the attachment menu and choose Document"
+      text: "Instead of the photo picker, open the attachment menu and pick Document, then select the image from your files. This path sends the file rather than a re-encoded copy of it."
+    - name: "Warn the recipient that there will be no preview"
+      text: "A photo sent as a document shows as a file row rather than an inline image. People miss them, so say what you have sent."
+    - name: "Convert HEIC first if the recipient is not on an iPhone"
+      text: "A HEIC file sent as a document arrives as a HEIC file. That is the point, but it also means an Android or Windows recipient may not be able to open it."
+    - name: "If you must use the photo picker, send the largest clean original you have"
+      text: "The app will re-encode whatever you give it. Giving it a file that has already been compressed twice stacks the damage."
+faq:
+  - q: "Does WhatsApp compress every photo?"
+    a: "Media sent through the ordinary photo picker is re-encoded, yes. The HD option reduces how much is thrown away but is not lossless — it is a better quality setting, not an off switch."
+  - q: "Does sending as a document really preserve the original?"
+    a: "It is the only route that sends the file rather than a processed copy of it, and it is consistently reported to work. The cost is that the message shows as a file attachment with no inline preview, and recipients often miss them."
+  - q: "Why did my photo arrive as a HEIC file nobody can open?"
+    a: "Because the document route preserves exactly what you sent. An iPhone photo is usually HEIC, and Android and Windows do not always open it. Convert it to JPG before sending if the recipient is not on an iPhone."
+  - q: "Should I compress a photo myself before sending it?"
+    a: "Only if you are trying to hit a specific size for some other reason. Pre-compressing and then letting WhatsApp compress again gives you two generations of loss instead of one."
+  - q: "Is the HD setting worth turning on?"
+    a: "Yes, for anything you care about. It costs more data and a slower send, and it still re-encodes, but it starts from a higher quality level than the standard setting."
+---
+
+Three separate things happen to a photo you send on WhatsApp, and only one of them is avoidable.
+
+**It is re-encoded.** The ordinary photo picker produces a new, smaller file rather than transmitting yours. This is deliberate: a messaging app that sent 8 MB originals to a group of forty people on a mobile network would be unusable.
+
+**It may be reduced in dimensions as well as quality.** Lowering the pixel count is the biggest lever on file size, so it is the one an app under pressure reaches for.
+
+**The damage accumulates.** Each pass through a lossy encoder discards a little more. A photo forwarded through three chats has been re-encoded three times, which is why the screenshot of a screenshot of a meme eventually dissolves.
+
+The one you can avoid is the first, and the route around it is well known and badly explained.
+
+## What the Standard and HD settings actually do
+
+WhatsApp offers a quality choice: a Standard setting and an HD setting, selectable per message from the quality control in the composer, and as a default under Settings → Storage and data → Media upload quality. The help centre's own description of the trade is that HD photos are clearer but use more data and take longer to send.
+
+What it is important to understand is what HD is *not*. It is not an "original quality" switch and it is not lossless. It raises the quality level the encoder targets, which means less is thrown away — and something is still thrown away. If you send an HD photo and compare it with the file on your own phone, the received copy is smaller and softer.
+
+There is also a gap worth knowing about: the HD option is listed as unavailable for status updates and for profile pictures. If your display picture looks worse than the photos you send in chats, that is why — see [WhatsApp DP size](/blog/whatsapp-dp-size/) for what to do about that specifically.
+
+A note on sourcing, since this matters on a page full of claims about someone else's software: WhatsApp's help centre pages for media quality are not reliably readable from outside the app, and the behaviour described here is consistently reported rather than quoted from official documentation. It matches what the app does today. Check the current help pages before you rely on any of it for something important.
+
+## The document route, properly explained
+
+Open the attachment menu, choose **Document** rather than Photos or Gallery, and pick the image from your file browser. The file is transmitted as a file: no re-encode, no resize, byte for byte what you sent.
+
+This genuinely works, and the explanations of it usually stop there, which is where the problems start. Four things nobody mentions:
+
+**There is no inline preview.** The message appears as a file row with a name and a size, not as a picture. People scroll past them. Say what you have sent.
+
+**The recipient has to open and then save it.** On some devices it will not appear in the photo gallery until they do. For a one-off this is fine; for twenty holiday photos it is genuinely annoying for the person receiving them.
+
+**The file format travels too.** An iPhone photo is usually HEIC, and a HEIC sent as a document arrives as a HEIC. That is the whole point, but it also means an Android or Windows recipient may be looking at a file their software refuses to open. If you are not sure, [convert it to JPG](/photo/heic-to-jpg/) first and send the JPG as the document.
+
+**The size limit is much higher, but it is not infinite.** Document transfers are reported to allow files up to around 2 GB, which is far beyond any photograph, but it does mean a long video sent this way will take a while on a mobile connection.
+
+Use the document route when the file matters: a scan of a form, a photo that will be printed, an image someone else will edit, anything where a second generation of compression is a real cost. Use the ordinary picker for a snapshot, where the convenience is worth more than the pixels.
+
+## What to do when you have to use the picker
+
+Sometimes the document route is not practical — a group chat, a recipient who will not find the attachment, twenty photos at once. In that case the goal shifts to giving the encoder the best possible input.
+
+**Send the original, not a copy of a copy.** The worst input is an image that has already been compressed: a screenshot of a photo, something saved out of another chat, an image downloaded from a web page. Each of those is already a generation down.
+
+**Do not pre-compress.** It is tempting to shrink the file yourself first so that WhatsApp "has less to do". It does not work that way — the app re-encodes regardless, so you have simply added your own lossy pass in front of theirs. [Compressing a photo to an exact size](/blog/how-to-compress-a-photo-to-100-kb/) is the right move when a form demands a byte count; it is the wrong move before a messaging app.
+
+**Turn HD on if the photo matters.** It costs data and time and gives you a better starting point.
+
+**Convert HEIC to JPG when the recipient's device matters.** Not for quality — for compatibility.
+
+## Why it looks worse on some photos than others
+
+The same encoder damages different images by wildly different amounts, which is why one photo survives the trip and the next one from the same camera does not.
+
+- **Flat gradients go first.** Skies, studio backdrops, walls. Compression damage in a smooth area shows up as faint rectangular blocking and soft banding, and the eye is very good at spotting it.
+- **Fine repeating texture turns to mush.** Hair, grass, fabric, distant foliage. There is too much high-frequency detail to keep at a low bitrate, so it is averaged away.
+- **Text and hard edges develop halos.** This is why a screenshot of a document sent through a chat becomes unreadable long before a photograph of a face does. Screenshots are the single worst case for a photographic encoder, and they are also the thing people most often need to arrive legible — send those as documents, or as [PNG](/photo/convert/), which handles flat colour and sharp edges far better.
+- **Already-compressed photos collapse faster.** The encoder is now working on artefacts as well as detail, and it treats them as information worth preserving.
+
+## The short version
+
+If it matters, send it as a document and tell the recipient you have. If it does not, use the picker with HD on and stop worrying about it. And do not compress it yourself first — that only adds a generation of loss to a process that already has one built in.

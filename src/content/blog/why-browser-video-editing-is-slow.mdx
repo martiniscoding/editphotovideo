@@ -1,0 +1,88 @@
+---
+title: "Why Browser Video Editing Is Slow, and When It Isn't"
+slug: why-browser-video-editing-is-slow
+description: "An honest account of where the time goes in a browser video editor — the decode, the one thread, the encoder that might not exist, and where the cliff is."
+date: 2027-06-01
+author: epv-team
+category: Video guides
+tags: [video, performance, webassembly, browser]
+cover:
+  path: /blog/free-video-editor-no-watermark.svg
+  alt: "A video player and a timeline with two clips, with no watermark in the corner"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/edit/
+---
+
+Browser video editors have a reputation for being slow, and it is half deserved. The half that is deserved is worth understanding, because it tells you exactly which jobs to give one and which to give a desktop editor — and because the difference between a browser editor that is fine and one that is unusable comes down to a single architectural choice you can check in about a minute.
+
+This is an account of our own constraints rather than a sales page. If you are about to drop an hour of 4K footage into a tab, it is better to know now.
+
+## The decode is the expensive part, and it is bigger than you think
+
+A 4K frame is 3840 × 2160 pixels, which is 8.3 megapixels. At 30 frames a second, playing it back means reconstructing 249 megapixels every second — and reconstructing, not reading, because almost every frame is stored as a description of how it differs from its neighbours rather than as a picture.
+
+Your preview window, meanwhile, is maybe 900 pixels wide. It is showing perhaps half a megapixel. So an unoptimised browser editor dragging the playhead across 4K footage is decoding about sixteen times more data than it can possibly display, for every frame you pass.
+
+That is why scrubbing feels like treacle on big footage and perfectly fine on a 1080p clip from a screen recorder. It is not the editing that is slow. It is the decoding of frames you cannot see.
+
+Every serious editor solves this the same way, and so do we: **a proxy**. When you import something substantially larger than the preview can use, a 540-pixel-tall stand-in copy is transcoded in the background and the timeline scrubs against that, while the export still reads the original. Three details about ours that explain the behaviour you see:
+
+- It is built **lazily and never blocks the import**. You are editing within a second or two of dropping the file; the proxy slides in underneath when it is ready. A tool that makes you wait before you can cut is worse than one that is briefly slow.
+- It is only built when it is **worth it** — roughly when the source is at least 1.6 times the preview size. Below that, the saving does not repay the transcode.
+- It is encoded with a keyframe every **half second**, which is a wasteful setting for a delivery file and exactly right for editing, because a short gap between keyframes is what makes scrubbing *backwards* cheap. The decoder never has to walk far to find a frame it can start from.
+
+So the first practical advice is the dull one: after dropping in a large file, give it a moment before you start dragging. The moment is bought back many times over.
+
+## The cliff: whether your browser has a real encoder
+
+This is the single biggest variable in browser video performance, it varies by browser and by machine, and almost nobody tells you about it.
+
+**WebCodecs** gives a web page direct access to the same hardware video encoders and decoders the operating system uses. With it, encoding a 1080p export runs at many times real time and is largely done by a dedicated chip.
+
+Without it, a browser editor has two fallbacks. The common one in other tools is **a codec compiled to WebAssembly** — usually a build of ffmpeg — which runs entirely in software on the CPU. It works everywhere and it is somewhere between five and fifty times slower than hardware, depending on the codec and the machine. This is the source of most "browser video editing is unusable" experiences: the tool was never using your machine's video hardware at all.
+
+Our other fallback is blunter and more honest about itself: if the browser has no usable video encoder, the export records the canvas in real time, like filming a screen. A ten-minute video then takes at least ten minutes, and the export dialog says so in those words rather than leaving you to wonder. It always produces a file; it is simply the slow road.
+
+Which path you get is not guessed from your browser's user-agent string. The editor asks the browser directly, with real configuration checks at 1920 × 1080 and 30 fps, for each of H.264, HEVC, VP9 and AV1 — because browsers routinely ship the encoder *interface* without a particular codec behind it, and the distinction decides whether your export works. Anything your browser cannot encode appears greyed out in the Advanced panel with the reason attached, rather than hidden or silently substituted.
+
+## Everything happens on the thread that also paints
+
+A browser gives a page one main thread, and in an editor that thread is doing the decode, the compositing, the encode and the drawing of the interface. If any one of them takes too long, the others stop — which is how you get a tab that freezes mid-export.
+
+Two mechanisms keep that from happening, and both are visible if you know what you are looking at.
+
+**Adaptive preview quality.** The editor measures how long each preview frame takes and quietly reduces the preview resolution when it is falling behind. The thing worth knowing is that it is deliberately asymmetric: it drops quickly after a short run of slow frames, and climbs back only after a long run of comfortable ones. A governor that reacted symmetrically would oscillate — drop to half resolution, go fast *because* it is half resolution, climb back, drop again — and a picture that visibly breathes reads as broken in a way that simply being slow does not. So if the preview looks softer during a heavy moment and sharpens up a few seconds later, that is working as intended, and it does not affect the export.
+
+**A capped encoder queue.** During an export the compositor can produce frames faster than the encoder consumes them, and an unbounded queue of GPU frames exhausts video memory and kills the tab. The pipeline holds a small number in flight and waits, which is why an export's progress can appear to pause briefly and then resume.
+
+The export's progress bar is measured rather than modelled: the estimate comes from the actual rate of the last thirty frames plus the known cost of the audio and muxing at the end. The video phase deliberately stops at 80% so that the audio stage does not have to be a lie told between 90 and 100.
+
+## Where the line actually sits
+
+Honest guidance, stated as ranges because your machine is the variable:
+
+**Comfortable in a browser.** Trimming, joining, cropping and captioning 1080p footage of ordinary length. Converting formats. Extracting audio or a still. Short 4K clips — a minute or two — for a social cut. Anything where the timeline is a handful of clips and the effects are light.
+
+**Workable but you will notice.** Longer 4K timelines. Several layers with colour work on each. Twenty-minute exports, which will take a few minutes of real time on a recent machine with hardware encoding and considerably longer without.
+
+**Give it to a desktop editor.** Hour-long multi-camera projects. Dozens of layers with heavy compositing. Colour grading against calibrated scopes. Anything where you need the project file to open identically on another machine in two years. And anything on a browser with no hardware encoder, where the real-time fallback turns a thirty-minute export into thirty minutes.
+
+Three habits that make the difference in the middle band:
+
+1. **Keep the exporting tab in the foreground.** Browsers throttle background tabs aggressively, including the timers the encoder queue depends on. An export that takes three minutes in front can take fifteen behind, or stall.
+2. **Trim before you do anything else.** Everything downstream scales with duration. Cutting a twelve-minute recording to the four minutes you need makes every subsequent operation a third of the work.
+3. **Export once.** Each pass through the encoder is both the slowest step and the one that costs quality, so do all your edits and then export a single time.
+
+## When it is not slow at all, and why that matters
+
+The part of the comparison that gets left out: a browser editor has no upload.
+
+A one-gigabyte file on a 10 Mbit/s uplink takes about thirteen minutes to reach a server, and the result has to come back. For the overwhelmingly common job — trim thirty seconds off a clip and send it — the server-side editor spends twenty-six minutes moving bytes around to save you forty seconds of encoding. The browser editor starts decoding immediately because the file never leaves the disk it is already on.
+
+That is the real shape of the trade. Browser editing is slower per frame and faster per job, on everything short. The crossover is somewhere around "a long project you were going to leave rendering overnight anyway", and below that line the tab wins on wall-clock time while also [never sending your footage anywhere](/blog/best-free-video-editor-no-watermark/).
+
+If you want to see where your own machine sits, the cheapest test is the one that answers several questions at once: [trim a short clip](/blog/trim-a-video-online/) in the [editor](/video/edit/), export it at full quality, and watch how long it takes. If a ten-second export finishes in a couple of seconds, you have hardware encoding and the rest of this article mostly does not apply to you. If it takes ten seconds, you are on the real-time fallback, and you now know to keep the jobs short — or to [compress with a preset](/blog/compress-a-video-for-whatsapp/) rather than fighting a long export.

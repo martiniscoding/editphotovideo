@@ -1,0 +1,119 @@
+---
+title: "How to Resize an Image to Exact Pixel Dimensions"
+slug: resize-an-image-to-exact-pixels
+description: "Hit an exact width and height without stretching the photo — what to do when the two numbers a form demands are not the shape of your picture."
+date: 2027-01-26
+author: epv-team
+category: Photo guides
+tags: [resize, pixels, dimensions, upload forms]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/resize/
+  - /photo/crop/
+howTo:
+  name: "Resize an image to an exact pixel size"
+  steps:
+    - name: "Find out whether both numbers are compulsory"
+      text: "Read the requirement again. A single number — a maximum width, a longest edge — is easy. Two numbers that must both be met is a different job, because they fix the shape as well as the size."
+    - name: "Compare the two ratios"
+      text: "Divide the required width by the required height, and your photo's width by its height. If the two results match to within about one percent, you can resize straight to the target."
+    - name: "Crop to the target ratio first if they do not match"
+      text: "Open the cropper, set the ratio to the one the target asks for, and place the box over what matters. Cropping decides what gets lost; resizing afterwards cannot."
+    - name: "Resize to the exact numbers"
+      text: "Open the resizer, choose Exact pixels, type the width and the height, and check the output panel shows the size you asked for with no stretch warning."
+    - name: "Check the file size as well as the pixel size"
+      text: "The output panel shows the real byte count. If the form also caps the file size, adjust the quality or the format before you download rather than after."
+faq:
+  - q: "Why does my photo look stretched after resizing?"
+    a: "Because the width and height you asked for are a different shape from the original, and the resizer did what you said. A 4000 × 3000 photo squeezed into 1000 × 1000 is compressed horizontally by a quarter — faces go narrow. The fix is to crop to a square first and then resize, which throws away the sides instead of squashing them."
+  - q: "Can I resize to an exact size without cropping anything?"
+    a: "Only if the target shape matches your photo's shape, or if you are willing to pad the difference with a border. Those are the three options and there is no fourth: match the ratio, cut something off, or add something on."
+  - q: "Does resizing reduce the file size too?"
+    a: "Almost always, and more than people expect. Halving both dimensions quarters the pixel count, and a JPEG of a quarter as many pixels is usually a third to a quarter of the bytes. If a form caps both the dimensions and the file size, meeting the dimension limit often takes care of the other one."
+  - q: "What if the form wants a minimum size and my photo is smaller?"
+    a: "Enlarging is a different operation with different physics — nothing can put back detail the camera never recorded. Meet the minimum if you must, but expect the result to look soft, and read the enlargement guide before you decide how far to push it."
+---
+
+Open the photo in the [image resizer](/photo/resize/), choose **Exact pixels**, type the width and the height, download. If the shape you asked for matches the shape of the photo you started with, that is genuinely the whole job and you can stop reading.
+
+The reason most people do not stop reading is that the two numbers they have been given are *not* the shape of their photo, and no resizer on earth can deliver both without doing something to the picture that nobody asked for. That collision is the real subject here. The mechanics take ten seconds; knowing what to sacrifice takes a little longer.
+
+## One number is easy, two numbers are a shape
+
+It helps to notice that a width and a height are carrying two separate pieces of information: how big the image is, and what shape it is. If you are only given one of them, the shape is left alone and the resizer does the arithmetic for you.
+
+- "Maximum 1600 px on the longest side" — one number. Set the longest edge to 1600 and the short side follows.
+- "No wider than 1200 px" — one number. Set the width, leave height to follow.
+- "Reduce to 50%" — one number, expressed differently.
+
+The moment a requirement says **600 × 600** or **1584 × 396**, it has fixed the shape as well, and your photo almost certainly has a different one. A phone camera shoots 4:3 or 3:4. A proper camera shoots 3:2. Neither of those is a square, and neither is 4:1.
+
+If you want the single clearest explanation of why a form can ask for pixels in one field and kilobytes in another and mean two unrelated things, the [file size versus dimensions](/blog/image-file-size-vs-dimensions/) explainer is the place to start — this page assumes you already know which of the two you are being asked for.
+
+## Work out whether you have a collision
+
+Divide. Your photo's width over its height, and the target's width over its height.
+
+| Photo | Ratio | Target | Ratio | Collision? |
+| --- | --- | --- | --- | --- |
+| 4032 × 3024 | 1.333 | 1920 × 1440 | 1.333 | No — resize straight to it |
+| 4032 × 3024 | 1.333 | 1000 × 1000 | 1.000 | Yes |
+| 6000 × 4000 | 1.500 | 1200 × 800 | 1.500 | No |
+| 6000 × 4000 | 1.500 | 1584 × 396 | 4.000 | Yes, badly |
+
+If the two numbers match to within about one percent, go straight to the resizer and type them in. Rounding to whole pixels means a ratio is rarely exact to three decimal places and that is fine — a half-pixel of difference is invisible.
+
+If they do not match, you have exactly three ways out, and it is worth being explicit about all three because software usually picks one silently.
+
+**Stretch it.** The resizer forces the photo into the box and the picture is distorted: faces go narrow or wide, circles become ovals, text leans. This is never the right answer and it is almost always the default, which is why so many LinkedIn banners look like someone sat on them. The [resizer](/photo/resize/) will warn you before it does this — if the target shape differs from the photo's, the output panel says so and offers to fit inside the box instead.
+
+**Pad it.** Keep the whole picture, scale it until it fits inside the target box, and fill the leftover strips with a colour. Nothing is lost and nothing is distorted, but you now have visible bars, and plenty of upload checkers measure the subject rather than the canvas and will fail you for it. Useful for a product shot on white, poor for a portrait.
+
+**Crop it.** Cut the picture down to the target shape, then scale. Something leaves the frame, but what is left is undistorted and fills the space. For nearly every photograph of a person or a place, this is the right answer.
+
+## Crop first, resize second
+
+The order matters more than it looks, and nobody says so.
+
+If you resize first and crop second, you have scaled pixels you are about to throw away, and you have forced the resampler to work out what every one of them should look like. Worse, you have already fixed the output size, so the crop has to be done in the shrunken image, where a pixel of slop is a pixel you cannot get back.
+
+Crop first and you are choosing composition at full resolution, with every pixel the camera gave you still available. Then one resample takes you to the final size. One resample is better than two: every pass through a resampling filter softens the image slightly, and the losses stack.
+
+In practice:
+
+1. Open the [cropper](/photo/crop/) and set the ratio to the target's — 1:1, 4:5, 16:9, 9:16, 3:2, 4:3 and their portrait versions are preset, and there is a custom field for anything else, so 1584 : 396 goes in as 4 : 1.
+2. Drag the box over what matters. The box is locked to the ratio, so you are only choosing position and how much to include.
+3. If you want, switch on the exact output size in the same tool and type the final pixel numbers there. It crops and resamples in one pass, which saves you the trip to the resizer entirely.
+
+That last point is worth knowing: a crop to a ratio followed by a scale to exact pixels is two operations conceptually but one operation on the pixels, and doing it in one place avoids an intermediate save. [Cropping to an exact aspect ratio](/blog/crop-to-an-exact-aspect-ratio/) goes into the ratio arithmetic properly, including the ratios that are not in anybody's preset list.
+
+## What the resizer is doing to the pixels
+
+Scaling an image is not "picking every other pixel". Every output pixel sits between input pixels, so its value has to be reconstructed from the ones around it, and the quality of that reconstruction is most of the difference between tools.
+
+A plain `drawImage` in a browser — what a lot of free resizers use, because it is one line — takes a small, cheap neighbourhood and aliases badly on anything with fine detail. Brick walls, hair, distant foliage and printed text are where you see it: the texture turns into a shimmering mess of false patterns.
+
+Our resizer runs a Lanczos3 filter with the kernel widened when it is shrinking, which is the textbook answer for minification: it averages over a wide enough area that the detail being discarded is properly folded into what remains, instead of being sampled at random. It costs about a second on a 24-megapixel photo, which is why the output size is measured in the background rather than recomputed on every keystroke.
+
+Two consequences worth knowing:
+
+- **Every resample is slightly soft.** A reconstruction filter is a low-pass filter; that is what it is for. A light unsharp mask puts the apparent detail back, which is why there is a *Sharpen afterwards* tick box. It is off by default because on a noisy or already-crisp photo it looks harsh.
+- **Shrinking is close to free, enlarging is not.** The two directions have almost nothing in common, and [resizing without making the photo mushy](/blog/resize-without-losing-quality/) splits them apart properly.
+
+## Check what you got, not what you asked for
+
+Three things to look at before you submit anything:
+
+**The actual dimensions.** Right-click the downloaded file and read its properties, or drop it back into the resizer, which shows the dimensions of whatever you give it. Some tools round to even numbers, some cap the long edge silently, and a form that wanted 600 × 600 will reject 600 × 599 without telling you which number was wrong.
+
+**The file size.** The resizer shows the real byte count of the encoded result before you download, not an estimate. If you are also under a kilobyte cap, change the quality or the format there rather than compressing the file again afterwards — a second lossy save costs quality for nothing.
+
+**The subject.** Zoom to 100% and look at a face, at any text, and at a flat area like sky. Those are where a bad resample and a bad crop both show up first.
+
+One last practical note: everything above happens in your browser. The photo is decoded, resampled and re-encoded on your own machine, it is never sent anywhere, and the page makes no third-party requests. If you would rather check than take that on faith, open your browser's developer tools, let the page finish loading, clear the Network tab, and then drop a photo in — resizing it generates no requests of its own.

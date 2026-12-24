@@ -1,0 +1,101 @@
+---
+title: "Head Height in a Passport Photo: How to Measure"
+slug: head-height-in-a-passport-photo
+description: "Crown means the top of your skull, not the top of your hair. What every authority's published head range actually is, and how to measure yours in millimetres or pixels."
+date: 2027-02-04
+author: epv-team
+category: Photo guides
+tags: [passport photo, head height, measurement, crop]
+cover:
+  path: /blog/passport-photo-at-home.svg
+  alt: "A head-and-shoulders photo with dashed guides marking the required head height"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/passport/
+  - /photo/crop/
+faq:
+  - q: "Does my hair count towards the head height?"
+    a: "No. The measurement is chin to crown, and the crown is the top of the skull. GOV.UK states this explicitly: the crown is the top of the head, not the top of the hair. Measuring to the outline of your hair makes a tall hairstyle fail a photo that is actually correct."
+  - q: "Is there one head size that works for every country?"
+    a: "No, and it is not close. Published ranges run from 44% of the frame height (Canada, printed) to 80-85% (India's ICAO guidance). A photo built for one country's range will usually be out of specification for several others."
+  - q: "What is the difference between face height and head height?"
+    a: "Some authorities say face and mean chin to crown; others mean chin to hairline, which is a much shorter measurement. The Netherlands removes the ambiguity by writing \"Face length, chin to crown\". If a specification just says face, find out which it means before you crop."
+  - q: "How do I measure head height on a photo I have not printed yet?"
+    a: "In pixels. Note the y-coordinate of the bottom of the chin and the y-coordinate of the crown, subtract, and divide by the image height. The result is a fraction you can compare directly against the percentages in the table on this page."
+---
+
+Head height is the measurement that fails most passport photos, and it fails them for a reason that has nothing to do with photography: almost everybody measures to the wrong place.
+
+The rule is chin to crown. The crown is the top of your skull. It is not the top of your hair, not the top of your hat, and not the top of the outline you can see in the photograph. GOV.UK says so in as many words in its guidance for photographers — the face must be "between 29mm and 34mm from the bottom of the chin to the crown", and the page defines the crown as the top of the head, not the top of the hair.
+
+That one distinction is most of this article. The rest is the arithmetic and the published numbers.
+
+## Why it matters more than it sounds like it should
+
+Hair adds between five and forty millimetres to the apparent top of a head. On a photograph that is 45 mm tall with a permitted head range five millimetres wide, that is not a rounding error — it is the whole tolerance, several times over.
+
+Measure to the hair and two things happen. You shrink yourself in the frame to compensate, so your actual head falls under the minimum and the photo is rejected for being too small. Or you cut your hair before your next attempt and the same framing suddenly passes, which teaches you the wrong lesson about what went wrong.
+
+Find the crown with your hand rather than your eye. Put a palm flat on top of your head; the point where the skull stops curving upward and starts curving back is the crown. On most people, in most photographs, it sits visibly below where the hair ends.
+
+## The published ranges, side by side
+
+Every figure below comes from the issuing authority. The right-hand column is ours — the published millimetres converted to a fraction of the frame height, so you can compare specifications that use different frames.
+
+| Authority | Frame | Chin to crown | As a share of frame height |
+| --- | --- | --- | --- |
+| UK passport, printed | 35 x 45 mm | 29-34 mm | 64-76% |
+| US passport, printed | 51 x 51 mm | 25-35 mm | 49-69% |
+| Canada passport, printed | 50 x 70 mm | 31-36 mm | 44-51% |
+| Canada passport, online renewal | 3:2 portrait | stated as a percentage | 45-50% |
+| Netherlands, ID and visa, age 11+ | 35 x 45 mm | 26-30 mm | 58-67% |
+| Netherlands, under 11 | 35 x 45 mm | 19-30 mm | 42-67% |
+| Australia passport | 35-40 x 45-50 mm | 32-36 mm | 64-80% |
+| China visa | 33 x 48 mm | 28-33 mm | 58-69% |
+| India passport, digital | 630 x 810 px | "face takes up 80-85% of the photograph" | 80-85% |
+| Czechia, Schengen visa | 35 x 45 mm | not published; eyes to chin at least 13 mm | — |
+
+**How solid each row is.** The UK, Canadian, Dutch and Czech figures were read directly off the authority's own page. The Indian figures come from an ICAO-compliance guidance PDF on a gov.in domain. The US, Chinese and Australian figures are quoted as their official sites are indexed, because those sites refuse automated requests — treat them as strong and confirm them on the live page.
+
+Two things jump out of that table.
+
+**There is no universal head size.** The range across these authorities runs from 44% to 85% of the frame. A photograph built correctly for a Canadian passport has a head less than half as tall, proportionally, as one built for an Indian passport. "Passport photo" is not one format.
+
+**Australia's range explains a persistent myth.** 32-36 mm is quoted all over the web as the Schengen head height. It is a real published figure — it is Australia's. Neither Schengen source we read publishes it. If you are applying for a Schengen visa, [the measurements actually published by member states](/blog/schengen-visa-photo-requirements/) are a different number.
+
+## Measuring on a print
+
+A steel rule with a millimetre scale, good light, and the photograph flat on a table. Measure from the lowest point of the chin — the bone, not the shadow under it — to the crown. Hold the rule vertical; a rule tilted by ten degrees reads about 1.5% long, which is within tolerance, but tilting the *head* is not, because a tilted head shortens the chin-to-crown distance in the image and you will read it as too small.
+
+If your print is right at the edge of the range, reprint it a fraction larger or smaller rather than arguing with the examiner. The ranges exist to be comfortably inside, not to be met exactly.
+
+## Measuring in pixels
+
+Before anything is printed, do it in pixels. Open the photo at 100%, read off the y-coordinate of the chin and the y-coordinate of the crown, subtract one from the other, and divide by the image's pixel height. Compare the fraction against the right-hand column of the table.
+
+Worked example: a 1200-pixel-tall image, chin at y = 940, crown at y = 160. The head is 780 pixels, which is 65% of the height. That clears the UK's 64-76%, sits inside the Netherlands' 58-67%, and is too large for Canada's printed 44-51%.
+
+The reason to let a tool do it is not the division — it is that fixing the head height changes the crop, and changing the crop breaks the frame's aspect ratio unless something is holding it. In the [passport photo tool](/photo/passport/) you drag a box from chin to crown, and the crop, the ratio and the output pixel size are derived from it. The box is labelled chin-to-crown deliberately; there is no face detector substituting its own rectangle, because a detector's box is not a chin-to-crown box and quietly swapping one for the other moves every measurement downstream.
+
+If you have already measured and only need to hold a ratio while you crop, [a crop with a fixed ratio](/photo/crop/) is the smaller tool for that job.
+
+## Head width, which almost nobody checks
+
+Two of the authorities above specify the head's width as well as its height, and width is the measurement that gets missed because it is rarely mentioned.
+
+The Netherlands gives a face width of 16 to 20 mm, excluding ears, inside a 35 mm frame. China gives a head width of 15 to 22 mm inside a 33 mm frame. Both interact with the height rule: a broad face framed at the top of the permitted height range can breach the width rule even though the height is fine. If your specification states a width, measure it — it is the one that catches people with a correct-looking photo.
+
+## The eye line, the other constraint
+
+Several specifications also fix where the eyes sit vertically. The effect is to stop you satisfying the head rule by pushing the head to the top or the bottom of the frame — you have to get the head the right size *and* put it in the right place.
+
+In practice, position the head so there is slightly more space above the crown than below the chin. Every ID portrait you have ever seen is framed that way, and it is what an eye-line rule is describing.
+
+## When the head is the wrong size
+
+If the head is too large, you need more image around it than you have, and no crop will produce it. Reshoot from further back. If it is too small, you can crop in, but check the pixel count afterwards — a 35 x 45 mm print at 300 dpi needs about 413 x 531 pixels, and cropping a small head out of a large photo often leaves you under that.
+
+Head size is the first thing to check and the first thing on the list in [why passport photos get rejected](/blog/why-passport-photos-get-rejected/). The rest of the specification — background, expression, lighting — is in the [guide to making a passport photo at home](/blog/how-to-make-a-passport-photo-at-home/).

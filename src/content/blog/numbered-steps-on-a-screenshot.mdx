@@ -1,0 +1,109 @@
+---
+title: "How to Put Numbered Steps on a Screenshot"
+slug: numbered-steps-on-a-screenshot
+description: "Numbered callouts for documentation: how to keep them consistent across a set of images, and why numbering that survives a re-crop saves hours later."
+date: 2027-04-15
+author: epv-team
+category: Photo guides
+tags: [annotation, documentation, screenshot, callouts]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/annotate/
+howTo:
+  name: "Put numbered steps on a screenshot"
+  steps:
+    - name: "Decide the numbering scheme before the first image"
+      text: "Either each screenshot restarts at 1, or the numbers run continuously across the whole set. Both work; mixing them does not. Write the choice down so the person who updates the article in a year follows it."
+    - name: "Paste the screenshot in and place the markers in order"
+      text: "Click where each step happens, in the order the reader will do them. The counter follows the order you place them rather than being typed, so there is no chance of two number threes."
+    - name: "Keep the marker size and colour identical across the set"
+      text: "Set the size and colour on the first image and do not change them. A set of screenshots where the callouts vary in size looks careless even when the content is right."
+    - name: "Place markers in margins, not over the thing they point at"
+      text: "A number sitting on top of a button hides the button. Put it just outside, in consistent positions — above-left of the target reads well in left-to-right layouts."
+    - name: "Export at capture resolution as PNG"
+      text: "Interface text has to stay readable, so do not downscale, and use a lossless format so the text and the marker edges stay crisp."
+---
+
+Numbered callouts are a documentation tool rather than a general annotation tool, and the difference shows up not in one image but across twelve. A single screenshot with three numbers on it is easy. A help article with nine screenshots, written over three days, updated in six months by someone else, is where the problems live.
+
+So this is about consistency and maintenance. For pointing at one thing in one image, [arrows and boxes](/blog/annotate-a-screenshot-with-arrows/) are the better shape and that is the article you want.
+
+## Decide the scheme before the first screenshot
+
+There are two defensible schemes and the mistake is using both.
+
+**Restart at 1 on every image.** Each screenshot is self-contained. Good for reference documentation where readers arrive mid-article, and for anything that might be reused in another context. Each image's numbers correspond to a short list directly beneath it.
+
+**Run continuously across the set.** Step 1 to 4 on the first screenshot, 5 to 7 on the second. Good for a single linear procedure the reader follows top to bottom, because the numbers match a single numbered list in the prose.
+
+Continuous numbering is more fragile. Insert a step on page two and every number after it is wrong, in every subsequent image. If the procedure is likely to change — and in software documentation it always is — per-image numbering costs you a little clarity and saves you a re-export of the whole set.
+
+Write the decision down somewhere the next person will find it. A documentation set with mixed schemes is confusing in a way readers cannot articulate; they just stop trusting the numbers.
+
+## Numbering that survives an edit
+
+The practical reason tools differ here: if a marker's number is a property you typed, then deleting step 3 leaves you with 1, 2, 4, 5 and a manual fix on every later marker. If the number is derived from the marker's position in the sequence, deleting step 3 renumbers everything after it automatically.
+
+The [annotation tool](/photo/annotate/) does the second. Numbers follow the order you place them and renumber themselves when one is deleted, which means a late change — "actually, the user does not have to click Settings any more" — costs one deletion rather than a careful pass over the whole image.
+
+What it does not do is renumber across *images*. No tool does, because the images are separate files. That is the real argument for per-image numbering in a set you expect to maintain.
+
+## Placement conventions that make a set readable
+
+Small, boring rules. Applied consistently they are the difference between documentation that looks produced and documentation that looks assembled.
+
+**Put the marker beside the target, not on it.** A number covering the button it refers to is self-defeating. Just outside — above and to the left works well in left-to-right layouts — keeps the target visible.
+
+**Use the same offset every time.** If the marker sits above-left of its target on image one, do that on all of them. The reader stops having to look for the numbers.
+
+**Place in reading order where you can.** Numbers that run roughly top-left to bottom-right feel natural. When the actual procedure zigzags, the numbers must follow the procedure — but if you find yourself drawing 1 at the bottom and 2 at the top, consider whether that is one screenshot or two.
+
+**Do not exceed five or six per image.** Beyond that, the reader is doing a puzzle. Split the screenshot.
+
+**Leave room.** If every marker ends up jammed against the frame edge, crop wider rather than overlapping them with content.
+
+## Consistency across the set
+
+This is the part that separates documentation work from one-off markup.
+
+**One colour for the whole set.** Pick a hue the product's interface does not use — most interfaces are blue and grey, which leaves orange and magenta available — and use only that. Varying colour implies a distinction the reader will try to decode.
+
+**One marker size.** The tool sizes markers in the image's own pixels, so a 32-pixel marker on a 1200-pixel capture and the same marker on a 2400-pixel capture are visually different. Either capture everything at the same size, or set the size per image so the markers *look* the same, which is what the reader perceives.
+
+**One capture size, ideally.** Screenshots of the same application at the same window size make a set that reads as a sequence. Mixed window sizes make it read as a scrapbook.
+
+**One crop convention.** Decide whether you are showing the whole window, the content area, or just the relevant panel, and stick to it.
+
+## Surviving a re-crop
+
+Here is the scenario that costs people an afternoon. The screenshots are done, the numbers are placed, and then the design changes: the sidebar moves, or someone decides the images are too wide and should be cropped tighter.
+
+Two habits reduce the damage:
+
+**Keep the unannotated originals.** Always. Re-cropping a flattened annotated image means the markers get cropped or squashed with it, and you cannot move them. Keeping the clean capture means you re-crop that and re-place a handful of markers, which takes two minutes.
+
+**Place markers relative to content, not to the frame.** A number pinned to the top-right corner of the image is in a different relationship to the content after a crop. A number sitting beside the button it refers to survives, because the button survives.
+
+The annotation tool keeps every mark editable until you save, so within one session you can re-place freely. Across sessions, the clean original is what saves you.
+
+## Export settings
+
+**PNG, at capture resolution.** Screenshots are flat colour and text — the case PNG handles losslessly and compresses well. Lossy formats soften interface text, which is usually the thing the screenshot exists to show, and ring around the hard circular edge of a numbered marker.
+
+**Do not downscale on export.** Let the page or the documentation platform do the scaling, so the original stays available at full size for readers who zoom.
+
+**Name the files in order.** `step-01.png`, `step-02.png`. Obvious, and it is the thing that makes a set maintainable six months later when someone has to replace image four.
+
+## One thing to check before publishing
+
+Screenshots taken from a real working application contain real data. A name in a list, an address in a form, an email in a sidebar, a tab title naming a customer, an internal hostname in the address bar.
+
+A numbered marker drawn over something sensitive does not remove it — the marker is an object on top of the image and the pixels are still underneath. Anything that genuinely needs to go needs a destructive redaction that overwrites those pixels, which the [redaction tool](/photo/blur-face/) does and an annotation tool deliberately does not. Do that first, export, then annotate the clean file.
+
+Using a dummy account with invented data for every screenshot avoids the whole category, and is worth the setup time for any documentation set that will be public.

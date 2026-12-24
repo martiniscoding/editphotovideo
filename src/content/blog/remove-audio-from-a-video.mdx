@@ -1,0 +1,97 @@
+---
+title: "How to Remove or Mute the Audio in a Video"
+slug: remove-audio-from-a-video
+description: "Silencing a track and deleting it are different operations with different results. One leaves an empty track in the file, the other leaves nothing."
+date: 2027-05-11
+author: epv-team
+category: Video guides
+tags: [video, audio, mute, export]
+cover:
+  path: /blog/free-video-editor-no-watermark.svg
+  alt: "A video player and a timeline with two clips, with no watermark in the corner"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/edit/
+howTo:
+  name: "Remove the audio from a video"
+  steps:
+    - name: "Open the editor and add the clip"
+      text: "Open the EPV video editor and drop the video in. It is read from your disk and decoded in the tab, so nothing is uploaded."
+    - name: "Decide whether you want silence or no track at all"
+      text: "Silence means the file still carries an audio track that plays nothing. No track means the file has no audio in it whatsoever and is smaller."
+    - name: "For silence, mute the clip"
+      text: "Select the clip and switch on Mute in the audio panel. The exported audio track will contain silence for the length of that clip, which is what you want if other clips in the timeline still have sound."
+    - name: "For no track at all, turn off Include audio at export"
+      text: "Press Cmd or Ctrl plus E, open Advanced, and switch off Include audio. No audio encoder runs and no audio track is written."
+    - name: "Save the soundtrack first if you might want it"
+      text: "Before exporting a silent version, use the Audio only button in the export dialog to save the mixed soundtrack as a WAV file. Once the video is exported without it, it is only in your original."
+    - name: "Export and check"
+      text: "Export, then open the file and look at its properties. A file with no audio track reports no audio codec at all, which is how you confirm it worked."
+---
+
+There are two things people mean by "remove the audio", and they produce different files.
+
+**Muting** renders the sound as silence. The exported file still has an audio track; the track just contains nothing. Players show a volume control that does nothing, and the track still costs you bytes and still has to be opened and decoded.
+
+**Stripping** removes the audio track from the file. There is no track, no audio codec, no volume control. The file is smaller and simpler.
+
+For a whole video with no sound at all — a screen recording, a timelapse, a silent demo, a clip whose soundtrack you are replacing later — stripping is what you want. Muting is for when some clips in a timeline keep their sound and others do not.
+
+## Doing both in the editor
+
+Open the [video editor](/video/edit/) and drop the clip in.
+
+**To mute a clip:** select it and switch on **Mute** in the audio panel. The volume slider greys out, the clip's waveform flattens, and that clip contributes silence to the mixed soundtrack. Everything else in the timeline still plays. This is a per-clip setting and it is reversible at any time, because nothing is written until you export.
+
+**To strip the track entirely:** press `Cmd`/`Ctrl` + `E`, open **Advanced**, and switch off **Include audio**. No audio encoder is created and no audio track is written to the file. The audio bitrate, sample rate and channel controls disappear along with it, because there is nothing left for them to describe.
+
+One detail that saves people a re-export: if the project has no audio at all, Include audio is already off. If it has audio, it is on, and muting every clip does **not** turn it off — you get a file with a silent track, which is exactly the thing you were trying to avoid.
+
+**To split the sound off and keep it:** there is a **Detach audio** button in the audio panel, which lifts the clip's sound onto its own track where you can trim it, move it or delete it independently. Useful when you want the audio from the first three seconds and nothing after.
+
+## What stripping actually saves you
+
+Audio is a small fraction of a video file, but it is not nothing, and the arithmetic is simple.
+
+At 192 kbit/s — a normal AAC stereo rate, and the editor's default at good quality — ten minutes of audio is 192,000 × 600 = 115 million bits, which is about **14 MB**. On a 1080p clip at a healthy bitrate, that might be 3% of the file. On the 480p, 15 fps "GIF-ish" preset, where the whole file is a few hundred kilobytes, the audio would be most of it — which is why that preset turns audio off by default.
+
+So: strip the audio when you are fighting for every megabyte, and when the video genuinely has no sound worth carrying. Do not strip it expecting a dramatic saving on a normal export.
+
+## Replacing the audio rather than removing it
+
+A good share of "remove the audio" searches are really the first half of "put different audio on it" — music over a montage, a clean voiceover instead of the wind noise the camera recorded, a narration track over a screen recording.
+
+The timeline handles both tracks at once. Mute or detach the original, then drag an audio file onto the timeline and it lands on an audio track of its own. Decoding is done by the browser, so MP3, M4A, AAC and WAV are the safe bets anywhere; FLAC and Ogg depend on which browser you are in. From there it behaves like any other clip: trim it, slide it to line up with a moment in the picture, split it, and set its volume and fades in the audio panel.
+
+Two things that save a re-export:
+
+**Duck, do not choose.** If you are putting music under speech, the usual mistake is to pick one or the other. Keep the original at a low volume under the music; a trace of room tone makes the result sound recorded rather than assembled, and silence under music sounds like a mistake.
+
+**Match the ends.** Music that stops abruptly at the last frame is the most common amateur tell in a short video. Trim the music clip a little short of the picture and apply a fade, or let it run to the end and fade it over the last second. Either reads as deliberate; a hard stop does not.
+
+## The copyright question, carefully
+
+A lot of people arrive at this looking for a way to stop a platform's content-matching system recognising music in a clip. Two honest things to say about that.
+
+First, the mechanics. When this editor mutes a clip, the exported audio really is silence — the original waveform is not hidden in the file somewhere, it was never mixed in. That is different from muting in a *player*, or from an editor that stores a volume flag and renders the original anyway, where the audio does survive in the file and anything that reads the file can hear it. If your goal is for the sound not to be in the file, render it out rather than turning a volume down at playback.
+
+Second, the honest part. Removing a soundtrack because you do not have the rights to it does not give you rights to the video either, and content systems match on the picture as well. This is a technical article about audio tracks, not a route around a licence.
+
+## Saving the soundtrack before you throw it away
+
+The export dialog has an **Audio only** button that mixes the timeline's audio and saves it as a WAV file. It runs in seconds regardless of how long the video is, because it never touches the picture.
+
+Worth knowing before you use it: WAV is uncompressed. At 48 kHz, 16-bit, stereo, that is 1,536,000 bits a second — about **11.5 MB per minute**, so an hour-long recording is roughly 690 MB. That is the correct format if the audio is going into another editor, and the wrong one if you wanted a podcast file to email. Convert it afterwards with whatever you use for audio.
+
+The useful habit: if you are about to export a silent version of something, save the audio first. The original file still has it, but the original file is the thing you are most likely to tidy away.
+
+## The trade-off
+
+Stripping audio is one of the few operations here with no quality cost at all — you are removing data, not re-compressing it. The picture still gets re-encoded, as every export in a browser editor does, so if the *only* thing you want is to delete the audio track from an otherwise untouched file, a command-line tool doing a stream copy will do it losslessly in about a second and this will not.
+
+Use the editor when you are doing something to the picture anyway: [trimming](/blog/trim-a-video-online/), [cropping for a vertical feed](/blog/crop-a-video-for-reels-or-tiktok/), or [getting the file small enough to send](/blog/compress-a-video-for-whatsapp/). Then the audio decision is free, because you were re-encoding regardless.
+
+And as always with a browser editor, the file is read from your disk and never uploaded — which for a recording with voices in it is the part that matters most. The [wider case for that](/blog/best-free-video-editor-no-watermark/) is worth reading before you hand a meeting recording to a web service that wants you to sign in first.

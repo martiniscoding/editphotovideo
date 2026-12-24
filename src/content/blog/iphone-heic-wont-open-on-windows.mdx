@@ -1,0 +1,100 @@
+---
+title: "iPhone HEIC Photos Won't Open on Windows: Fix It"
+slug: iphone-heic-wont-open-on-windows
+description: "Your iPhone photos arrive on a PC as .HEIC and nothing opens them. Convert them to JPG in the browser, or untangle which Windows codec you are missing."
+date: 2027-01-28
+author: epv-team
+category: File formats
+tags: [heic, windows, iphone, troubleshooting]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/heic-to-jpg/
+  - /photo/convert/
+howTo:
+  name: "Convert iPhone HEIC photos to JPG on Windows"
+  steps:
+    - name: "Open the converter"
+      text: "Open the HEIC to JPG page in any browser on the PC. Nothing is installed and nothing is uploaded — the decoding happens in the tab."
+    - name: "Drop in the HEIC files"
+      text: "Drag the whole selection in at once. The page checks the first bytes of each file rather than trusting the extension, so files renamed to .jpg by a transfer tool are still recognised."
+    - name: "Choose JPG and a quality"
+      text: "JPG at quality 90 is the sensible default: visually the same photo at a fraction of the size. Choose PNG instead only if the picture is a screenshot or flat graphic."
+    - name: "Convert and download"
+      text: "Press Convert. Each file is decoded and re-encoded in turn, and anything over one file can be downloaded together as a ZIP."
+    - name: "Check a converted file opens"
+      text: "Double-click one of the JPGs in File Explorer. If it opens in Photos, the whole batch will."
+faq:
+  - q: "Can Windows open HEIC without paying anything?"
+    a: "Sometimes. Microsoft ships a free HEIF Image Extensions package, but its own Store listing says HEIC files also require the HEVC Video Extensions package, which is not free — it is widely reported at $0.99. Install the free one first and see whether your photos open; converting costs nothing either way."
+  - q: "Will converting to JPG make my photos look worse?"
+    a: "Slightly, and usually invisibly. HEIC is already lossy, so a JPG made from one is a second compression. At quality 90 the difference is hard to see on a photograph; the file will typically be larger than the HEIC was."
+  - q: "What happens to a Live Photo when I convert it?"
+    a: "The still frame converts and the rest does not. A Live Photo, a burst or a depth capture holds several images in one container, and a JPG can hold exactly one. The original HEIC on your phone keeps everything."
+  - q: "Why do some of my iPhone photos open fine and others do not?"
+    a: "Because they are not all HEIC. Screenshots are PNG, photos shared through some apps arrive as JPEG, and anything you received rather than shot may already have been converted. Only the camera originals are HEIC."
+---
+
+Convert them. Drop the files on the [HEIC to JPG page](/photo/heic-to-jpg/), pick JPG, and you get ordinary photos back that every program on the machine will open — no installation, no account, and nothing uploaded. If you have a thousand of them, [converting a whole folder](/blog/heic-to-jpg-in-bulk/) works the same way.
+
+That is the fix. The rest of this is why the problem exists at all, because the explanation decides whether you should also change something on the phone.
+
+## Why Windows refuses the file
+
+A HEIC file is two separate pieces of engineering stacked on each other, and Windows can be missing either one.
+
+The outside is HEIF, a container format: boxes holding an image, a thumbnail, sometimes several frames, and metadata. The inside is HEVC, also called H.265, a video codec doing the actual compression. Your iPhone stores a still photograph as what is essentially a single frame of video.
+
+HEVC is where the money is. It is a patented codec with licence fees attached, which is why Microsoft splits the support into two Store packages and why guides contradict each other about them:
+
+- **HEIF Image Extensions** — free. This teaches Windows the container.
+- **HEVC Video Extensions** — paid. This is the codec that decodes what is inside the container. It is widely reported at $0.99.
+
+Microsoft's own listing for the free HEIF package states that HEIC files require the HEVC Video Extensions package to be installed as well. In practice, reports differ: some machines open HEIC after the free package alone, because a device manufacturer has already licensed HEVC and shipped it, and some do not. There is no way to tell from the outside which kind of PC you have.
+
+So the sequence that wastes the least money is: install the free HEIF Image Extensions, restart Photos, and try a file. If it opens, you are done. If it does not, you are choosing between a dollar and a conversion — and the conversion also solves the other half of the problem, which is that the people you send the files to have the same gap.
+
+## Three ways out, and what each one costs
+
+**Convert the files.** You get JPGs that work everywhere, forever, including on the machines of everyone you send them to. You pay a second round of lossy compression and a larger file. This is the right answer for photos you are sending, uploading to a form, or putting in a document.
+
+**Install the codecs.** You keep the original files at their original size and quality, and Windows can display them. You pay about a dollar, and the problem comes back on every other PC that touches these files. This is the right answer for an archive you intend to keep on that machine.
+
+**Change the camera setting.** Everything you shoot from now on is JPEG and this never happens again. You pay in storage: JPEG files are noticeably larger for the same picture. The setting is in Settings → Camera → Formats → Most Compatible, which [Apple documents directly](https://support.apple.com/en-us/116944), and we go through the trade-off in [stopping your iPhone shooting HEIC](/blog/stop-your-iphone-shooting-heic/). It does nothing for the photos already on your PC.
+
+Most people want the first and the third together: convert what you have, change what you shoot.
+
+## What the conversion actually changes
+
+Four things, and it is better to know them before than to discover them on a photo that mattered.
+
+**A second compression.** HEIC is lossy. The JPG is made from the decoded pixels, so it is a lossy encode of an already-lossy image. At quality 90 that is invisible on an ordinary photograph. Pushing past 95 mostly buys file size rather than detail.
+
+**A bigger file.** This surprises people who expect converting to make things smaller. HEIC is a more efficient format than JPEG at the same visual quality, so undoing it costs space. If the result then needs to fit an upload limit, that is a separate job — [compress to the number the form asks for](/photo/compress/) afterwards rather than fighting the quality slider here.
+
+**Extra frames are left behind.** A Live Photo or a burst holds more than one image in the container. The main photograph converts; the others cannot, because a JPG holds one picture. The tool says so when it sees one, and your phone still has the original.
+
+**The EXIF block does not come across.** The converted file is redrawn from pixels and re-encoded, so camera settings, capture date and GPS coordinates are not carried into the JPG. That is usually what you want before sending a photo to a stranger, and occasionally not what you want for an archive. If you need to see what the original holds, the [metadata viewer](/photo/metadata/) reads HEIC directly.
+
+## If the file will not convert either
+
+A few failures look the same in File Explorer and have different causes.
+
+**It is named .heic but is not one.** Transfer utilities and chat apps rename files more often than you would believe. The converter reads the first bytes rather than the extension, so it can tell you that a file named like a HEIC does not contain one — at which point it is probably already a JPEG and needs nothing.
+
+**It came through a cloud sync that converted it halfway.** Partial downloads and placeholder files are common with iCloud and OneDrive. Check the file size: a few kilobytes means you have a placeholder, not a photo.
+
+**It is genuinely damaged.** Rare, and nothing recovers it. If one file in a hundred fails and the rest convert, that is the file, not the method.
+
+## Nothing leaves the PC
+
+Most HEIC converters online are an upload form. Your photos go to a server, get converted there, and sit in someone's storage under a retention policy you did not read — for pictures that often carry the coordinates of your house in their metadata.
+
+This one decodes in the browser. The photo is never sent anywhere and no third-party service is contacted. You can confirm it: open the Network tab in your browser's developer tools, let the page finish loading, clear the list, then convert. One request may appear on a browser that cannot decode HEIC natively — Chrome, Edge and Firefox on the desktop cannot — and it is this site sending down libheif, an open-source decoder, so the work can happen locally. That is code arriving, not your photograph leaving. Safari decodes HEIC itself and fetches nothing at all.
+
+If the format itself is what you are curious about rather than the error message, [what a HEIC file is](/blog/what-is-a-heic-file/) covers why Apple moved to it, and [the formats guide](/blog/image-file-formats-explained/) puts it next to JPEG, PNG, WebP and AVIF.

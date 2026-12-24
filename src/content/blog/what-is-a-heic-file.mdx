@@ -1,0 +1,90 @@
+---
+title: "What Is a HEIC File, and Why Your PC Hates It"
+slug: what-is-a-heic-file
+description: "HEIC is a still photograph compressed by a video codec. That is why it saves space on your iPhone, and exactly why half your software refuses to open it."
+date: 2027-05-04
+author: epv-team
+category: File formats
+tags: [heic, file formats, iphone, compression]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/heic-to-jpg/
+  - /photo/convert/
+faq:
+  - q: "Is HEIC the same as HEIF?"
+    a: "Nearly. HEIF is the container standard; HEIC is the name used when the pictures inside it are compressed with HEVC, which is what Apple devices do. In day-to-day use the words are interchangeable, and you will also see the .hif extension from some cameras."
+  - q: "Is HEIC better quality than JPEG?"
+    a: "At the same file size, generally yes — it is a newer compression design and holds more detail per byte. At the same quality setting it is mainly smaller rather than better. Apple's own wording is that HEIF and HEVC offer better compression while preserving the same visual quality."
+  - q: "Can I just rename a .heic file to .jpg?"
+    a: "No. The extension is a label; the bytes inside are still HEVC and no JPEG reader can decode them. Renaming usually makes things worse, because programs then fail in confusing ways instead of saying the format is unsupported."
+  - q: "Will HEIC ever replace JPEG the way JPEG replaced everything?"
+    a: "On the web, unlikely. The patent licensing that made HEVC awkward for browser vendors is exactly what AVIF and WebP were designed to avoid, and those are already supported everywhere. HEIC's territory is camera storage, not publishing."
+---
+
+A HEIC file is a photograph stored as if it were one frame of a video. That is the whole explanation — for why it is small, why your iPhone uses it, and why Windows, half of your desktop software and most upload forms stare at it blankly.
+
+This page is about what the format is. If you have files in front of you that will not open, the practical route is [converting them to JPG](/blog/iphone-heic-wont-open-on-windows/), which takes about a minute and costs nothing.
+
+## Two standards wearing one extension
+
+HEIC is built from two separate pieces.
+
+**HEIF** is the container: a box structure, derived from the same ISO base media file format that MP4 uses, that can hold one image, several images, a thumbnail, a depth map and metadata in a single file. It is a filing cabinet, not a compressor.
+
+**HEVC**, also known as H.265, is the video codec that does the compressing. A HEIC photo is an intra-frame — a single frame coded without reference to any neighbours — produced by machinery designed for 4K video.
+
+That is why the file is efficient. JPEG's design is from 1992 and compresses each 8 × 8 block of pixels largely on its own. HEVC predicts blocks from their neighbours using dozens of directional modes before it encodes anything, so the thing it stores is mostly the difference between a good guess and the truth. Thirty years of research sits between the two.
+
+## What it buys you
+
+Apple adopted it as the camera default with iOS 11, on the iPhone 7 and later. [Apple's own support page](https://support.apple.com/en-us/116944) says only that HEIF and HEVC "offer better compression than JPEG and H.264" and use less storage "while preserving the same visual quality". It publishes no percentage.
+
+The figure you will see everywhere is "about half the size of a JPEG". It is a reasonable rule of thumb from 2017-era coverage rather than a measured constant, and the real answer depends on the picture: a photograph of foliage and a photograph of a white wall do not compress alike in either format. Treat it as "meaningfully smaller", not as a number you can plan storage around.
+
+The container earns its keep too. Because it can hold more than one image, a Live Photo, a burst and a portrait-mode depth capture all travel as one file instead of a folder of loose pieces. No JPEG can do that, which is why converting one gives you the main photograph and leaves the rest behind.
+
+## What it costs you
+
+HEVC is patented, and the licensing is administered by patent pools that charge for decoders. That single fact explains the entire support situation:
+
+- Apple licensed it, so everything Apple makes reads HEIC natively.
+- Microsoft split Windows support into a free package for the container and a paid one for the codec, which is why PCs disagree with each other about whether HEIC opens.
+- Browser vendors largely declined. Chrome, Edge and Firefox on the desktop will not decode HEIC, and this is also why you never see a HEIC image on a web page.
+- Older versions of professional editors, print shop upload portals, government forms and content management systems simply reject the extension.
+
+Compare that with AVIF, which is the same idea — still image, video codec, container — built on the deliberately royalty-free AV1 codec. AVIF is readable in every current browser. The engineering is comparable; the licence is the difference. [The formats guide](/blog/image-file-formats-explained/) puts both next to JPEG and WebP if you want the whole landscape on one page.
+
+## Why some of your iPhone photos arrive as JPEG anyway
+
+A confusing detail, and the reason people conclude their phone is shooting two formats at random: iOS converts on the way out, sometimes.
+
+Apple's support page states that HEIF or HEVC media imported into Photos, Image Capture or a PC "might be converted to JPEG or H.264". Whether it does depends on a setting — Settings, then Apps, then Photos, then **Keep Originals** — and on the route the file took. AirDrop to a Mac behaves differently from a USB import, which behaves differently again from a messaging app that re-compresses everything it touches on principle.
+
+So a folder copied off an iPhone can easily hold JPEGs from one transfer, HEICs from another, and PNG screenshots mixed in. The extension is the only honest guide, and even that gets rewritten by some transfer tools. If a file is named like a HEIC but nothing recognises it as one, it has probably already been converted and needs nothing done to it.
+
+## HEIC against JPEG, line by line
+
+| | HEIC | JPEG |
+| --- | --- | --- |
+| Compression | HEVC intra-frame, lossy | DCT, lossy, from 1992 |
+| File size for a given look | Meaningfully smaller | The baseline |
+| Images per file | Several — Live Photo, burst, depth | Exactly one |
+| Transparency | Supported by the container | None at all |
+| Opens on a stock Windows PC | Often not | Always |
+| Opens in a browser | No | Yes |
+| Accepted by upload forms | Frequently not | Effectively always |
+| Editing support | Patchy outside Apple | Universal |
+
+Read that table as a split between storage and exchange. HEIC wins on the phone, where Apple controls the software and the storage is finite. JPEG wins everywhere a file has to be handed to somebody else.
+
+## The practical consequence
+
+Keep shooting HEIC if your photos live on Apple devices and you care about space; convert on the way out. Switch the camera to JPEG if you routinely move files to a PC, upload them to forms, or send them to people whose software you cannot predict — [the setting and its storage cost](/blog/stop-your-iphone-shooting-heic/) take two taps.
+
+When you do convert, our [HEIC to JPG page](/photo/heic-to-jpg/) does it in the browser: the photos are decoded and re-encoded on your own device, never sent anywhere, with no account and no cap on how many you drop in. On a browser that cannot decode HEVC itself, the page fetches an open-source decoder from this site so the work can still happen locally — code arriving, not your photographs leaving. If there are hundreds of them, [doing a whole folder at once](/blog/heic-to-jpg-in-bulk/) is the same job with a ZIP at the end.

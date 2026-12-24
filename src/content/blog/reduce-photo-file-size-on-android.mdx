@@ -1,0 +1,105 @@
+---
+title: "How to Reduce Photo File Size on Android"
+slug: reduce-photo-file-size-on-android
+description: "Android has no single Settings path for this, which changes the answer. What to check on Samsung, Pixel and everything else, and the route that works everywhere."
+date: 2027-05-04
+author: epv-team
+category: Photo guides
+tags: [android, file size, compression, mobile]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+  - /photo/resize/
+howTo:
+  name: "Reduce an Android photo's file size"
+  steps:
+    - name: "Find the file and its real size"
+      text: "Open Files or My Files, go to DCIM then Camera, and long-press the photo for details. The gallery app often shows a compressed preview rather than the real file, so check the file itself."
+    - name: "Open a browser-based compressor"
+      text: "In Chrome, open the compressor, tap the upload area and pick the photo through the system file picker rather than through a gallery share sheet."
+    - name: "Enter the exact limit the form asked for"
+      text: "Give the tool the number rather than guessing at a quality slider. It searches for the highest quality that still fits."
+    - name: "Cut the long edge if the result looks poor"
+      text: "Resize the long edge to 1600 or 1200 pixels and compress again. Reducing pixels recovers far more quality than any slider setting."
+    - name: "Save to Downloads, not to the gallery"
+      text: "Saving to Downloads gives you a plain file you can pick reliably from any upload form. Gallery entries sometimes hand the form the original instead of your compressed copy."
+faq:
+  - q: "Where is the setting to make my Android camera take smaller photos?"
+    a: "There is no single place. On most phones it is in the camera app's own settings, under a resolution, aspect ratio or picture-quality option, and the wording differs by manufacturer. Some phones also offer a high-efficiency HEIF capture mode, which roughly halves the file and is rejected by some upload forms."
+  - q: "Does Google Photos' Storage saver reduce the file on my phone?"
+    a: "No. Storage saver governs the resolution of the copy stored in your Google account. The file on the phone is unchanged, and so is the one an upload form reads."
+  - q: "Why is the photo bigger than my gallery app says?"
+    a: "Gallery apps frequently display the dimensions of a cached preview, or round the size. Check the actual file through a file manager in DCIM/Camera before you decide how much you need to remove."
+  - q: "Is a compressor app safer than a website?"
+    a: "Usually the reverse. A compressor app typically asks for access to all media on the device and many upload the image to a server to process it. A browser tool that works client-side sees one file and sends nothing."
+---
+
+The honest difference between this and the same job on an iPhone: Android has no single Settings path that reduces photo size, because Android is not one thing. The camera app, the gallery and the file manager are all made by your phone's manufacturer, and the menu that controls capture size is in a different place on a Samsung, a Pixel, a Xiaomi and a Motorola.
+
+That fragmentation changes the practical answer. On an iPhone, "change it in Settings" is a real instruction. On Android, the route that works on every phone is a browser, which is why the rest of this page leads with it.
+
+## The route that works on any Android phone
+
+Open the [photo compressor](/photo/compress/) in Chrome. Tap the upload area, and when the picker appears, choose the photo through **Files** rather than through a gallery share sheet. This matters more than it sounds: some gallery apps hand over a re-encoded copy or a content URI the page resolves differently, and picking the plain file avoids a class of confusing results.
+
+Type the exact size the form demanded. The tool encodes the file repeatedly, narrowing in on the highest quality setting that lands under the limit, and tells you what it achieved. Everything happens in the page on your own phone.
+
+If the result looks mushy, you have hit the quality floor and need fewer pixels instead. Set the long edge to 1600 px, or 1200 px for a tight limit, and run it again. This is almost always the right move and almost always the one people resist — [the arithmetic is in the piece on size versus dimensions](/blog/image-file-size-vs-dimensions/), and it is lopsided: halving the long edge quarters the data.
+
+Save the result into **Downloads**. A plain file in Downloads is pickable from any upload form. A new gallery entry sometimes is not, or is, but the form reads the original anyway.
+
+## Finding out how big the photo really is
+
+Worth doing before you start, because gallery apps lie about this more than you would expect — some show the dimensions of a cached preview, some round the size, and some show the size of a cloud copy rather than the local one.
+
+Open **Files** or **My Files**, go to **DCIM → Camera**, long-press the photo and open its details. That is the file an upload form will read. If it does not match what your gallery told you, trust the file manager.
+
+## Making the camera produce smaller photos
+
+This is where the manufacturer differences bite, so treat the following as a map rather than a set of instructions.
+
+**Look in the camera app's own settings**, not the phone's. Nearly every Android camera app has a settings cog, and inside it a resolution or aspect-ratio control. Dropping from the maximum resolution to a standard one is the single biggest reduction available, and on phones with 50 MP or 108 MP sensors it is an enormous one.
+
+**Look for a high-efficiency or HEIF option.** Many recent Android phones can record HEIF instead of JPEG, which is roughly half the size for similar quality. The same warning applies as on iPhone: a HEIF file will be refused by plenty of upload forms, and some of them will tell you the file is too large rather than the wrong type. If a form is rejecting your photos for no apparent reason, check the extension before compressing.
+
+**Look for a RAW or Pro mode you have left on.** A RAW capture is tens of megabytes and nothing on a web form will accept it.
+
+What you will *not* find on most phones is a quality slider. Android camera apps generally decide the encoder quality for you.
+
+## The settings that look relevant and are not
+
+**Google Photos → Storage saver.** This controls what resolution Google keeps in your account. It does not touch the file on the phone, and an upload form reads the file on the phone. People change this and are then baffled that nothing improved.
+
+**"Free up space" in Google Photos.** This deletes local copies of photos already backed up. It reduces storage used, not the size of any individual photo, and if you then need the original you are downloading it again.
+
+**Data saver.** Affects network use, not files.
+
+## What other apps do to your photos
+
+**WhatsApp** recompresses hard by default. The resulting file is much smaller and visibly worse, and it is the wrong thing to upload to a form that will be examined by a human. Sending as a Document preserves the original — [the full behaviour is worth knowing](/blog/why-whatsapp-ruins-photo-quality/) if you regularly receive photos you then have to submit.
+
+**Gmail** attaches the original by default and will offer a Drive link past its attachment limit, rather than shrinking the file. If you want a smaller attachment, shrink it before attaching. The [arithmetic for email attachments](/blog/compress-a-photo-for-email/) is about the total, not the individual file, which changes the strategy.
+
+**Scanning apps** often output a PDF rather than an image, which some forms accept and many do not.
+
+## Screenshots are the trap
+
+A screenshot of a photo is not a smaller version of that photo. It is a new image at your screen's resolution, saved as PNG — a lossless format that is a poor fit for photographic content. The result is frequently several times larger than the original JPEG, and it has been through an extra generation of resampling.
+
+If your file is a screenshot and it is too large, the answer is usually to convert it rather than compress it. If it contains text or a diagram, keep it as PNG and crop it tightly instead; JPEG makes text fuzzy and ringed, and [the choice between the two formats](/blog/jpeg-or-png-which-to-use/) comes down to content rather than size.
+
+## When the problem is not the size at all
+
+If the form keeps refusing a file that is comfortably under the stated limit, stop compressing. The likely causes are a format mismatch, pixel dimensions outside an unstated range, a filename with spaces or accented characters, or a form that measures in kibibytes rather than kilobytes. Working through [the diagnosis in order](/blog/why-is-my-photo-too-big-to-upload/) is faster than another round of guessing, and you stop before you have thrown away quality you did not need to lose.
+
+## On installing a compressor app
+
+Search "image compressor" in the Play Store and you will get hundreds. Most ask for access to all photos and media on the device as a condition of running at all, and a large share upload the image to a server and download the result.
+
+A browser tool asks for neither. You hand it one file through the system picker and the work happens in the page. Your photo is never sent anywhere, and nothing goes to a third-party host. It is checkable: open the Network tab in your browser's developer tools on a laptop, let the page finish loading, clear the list, then drop a photo in and compress it. Your photo generates no requests.

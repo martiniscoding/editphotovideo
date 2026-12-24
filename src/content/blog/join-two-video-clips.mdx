@@ -1,0 +1,110 @@
+---
+title: "How to Join Two Video Clips Into One File"
+slug: join-two-video-clips
+description: "Joining clips is easy when they match and quietly destructive when they do not. Here is what has to line up, and what happens to the clips that do not."
+date: 2027-05-18
+author: epv-team
+category: Video guides
+tags: [video, merge, concatenate, export]
+cover:
+  path: /blog/free-video-editor-no-watermark.svg
+  alt: "A video player and a timeline with two clips, with no watermark in the corner"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/edit/
+howTo:
+  name: "Join two video clips into one file"
+  steps:
+    - name: "Open the editor and drop both clips in"
+      text: "Open the EPV video editor and drag both files onto the page at once. They are read from your disk, not uploaded, so the size of the files costs you nothing in waiting."
+    - name: "Put them in order on the timeline"
+      text: "Drag the second clip so it starts where the first one ends. Dropping it against the end of the first snaps it into place with no gap."
+    - name: "Check the join at full speed"
+      text: "Play across the boundary rather than scrubbing over it. A mismatch in frame rate or colour shows up in motion and is invisible in a still frame."
+    - name: "Set the project frame to the shape you want to keep"
+      text: "If the clips are different sizes, the project's frame decides the output. Pick the one that suits the footage you care about most, and decide what happens to the other — scaled, cropped or sat on a blurred bed."
+    - name: "Trim the join"
+      text: "Press S to split and Delete to remove a piece. Most joins are improved by cutting a few frames off each side so the cut lands on a movement rather than between two held poses."
+    - name: "Export once"
+      text: "Press Cmd or Ctrl plus E and choose 'Same as source' or 'High quality'. Exporting once, at the end, is the only way to avoid stacking up generations of compression."
+faq:
+  - q: "Can I join two videos without re-encoding them?"
+    a: "Only when they match exactly — same codec, same resolution, same frame rate, same pixel format — and only with a tool that does a container-level stream copy. Then it is lossless and takes seconds. A browser editor re-encodes, which costs one generation of quality and in exchange lets it join clips that do not match at all."
+  - q: "Why does my joined video go black halfway through?"
+    a: "That is the signature of a stream-copy concatenation across clips that did not match. The container says the whole file is one resolution or one codec configuration, the second half is not, and the player decodes it into nothing. Re-encoding the whole thing fixes it because every frame is then genuinely the same kind of frame."
+  - q: "What happens if the clips have different frame rates?"
+    a: "The project has one output frame rate and both clips are resampled to it. Going from 60 to 30 drops every second frame and looks clean. Going from 25 to 30 has no whole-number relationship, so some frames are shown twice and the motion judders slightly. If one clip is the important one, set the project rate to match it."
+  - q: "Do I need the clips to be the same size?"
+    a: "No, but something has to give. A clip smaller than the project frame is scaled up or sits inside it; a clip larger is scaled down or cropped. Scaling down is free in quality terms. Scaling up is not, so build the project around your smallest important clip if you can."
+---
+
+Dropping two clips on a timeline and exporting one file is a two-minute job, and the [video editor](/video/edit/) does it the way you would expect: drag both files in, drag the second against the end of the first, play across the join, export.
+
+The reason this article is longer than that paragraph is that joining is where mismatched footage goes wrong, and where the phrase "without re-encoding" does a lot of quiet damage.
+
+## What "without re-encoding" really requires
+
+A genuinely lossless join is a **stream copy**: the compressed data from both files is written into one new container, untouched. Nothing is decoded, nothing is re-compressed, and it finishes in about the time it takes to read the files off disk. When it is possible it is unquestionably the right way to do it.
+
+It is possible only when the clips agree on everything the decoder depends on:
+
+- the same codec, and the same profile and level within it;
+- the same resolution, pixel by pixel;
+- the same frame rate;
+- the same pixel format and colour range;
+- compatible audio — same codec, sample rate and channel count.
+
+Two clips straight off the same camera, shot minutes apart with no settings changed, usually qualify. Two clips from different phones, or one from a phone and one from a screen recorder, almost never do.
+
+When they do not qualify and a tool copies the streams anyway, you get the classic failure: the first clip plays, and then the picture goes black, or freezes, or breaks into coloured blocks, while the duration bar keeps running. The container declared one set of properties for the whole file and the second half does not have them.
+
+**The browser editor does not stream-copy.** Every export decodes every frame, composites it and encodes it again. That is one generation of lossy compression on footage that may not have needed it — the honest cost — and in exchange the editor does not care whether your clips match. Different codecs, resolutions, frame rates and colour spaces all end up as the same kind of frame by the time they reach the encoder, because they were all decoded to pixels first.
+
+Choose accordingly. Two identical clips that need nothing else done to them: use a stream-copy tool. Anything mismatched, or anything you also want to trim, crop or caption: re-encode once, here, and be done.
+
+## The three mismatches, and what the editor does with each
+
+**Frame rate.** The project has a single output rate, and both clips are resampled to it. The relationship between the rates is what decides whether you notice:
+
+- 60 to 30 drops every second frame. Clean, invisible.
+- 30 to 60 shows every frame twice. Clean, and no smoother than 30 was.
+- 25 to 30, or 30 to 25, has no whole-number relationship, so the resampling holds some frames longer than others. On a static shot nobody sees it. On a pan, it judders.
+
+If one clip carries the content and the other is a title card or a logo, set the project rate to match the one that matters.
+
+**Resolution.** A clip smaller than the project frame is enlarged; a clip larger is reduced. Reduction is free — you are discarding pixels you had. Enlargement is resampling, and the editor offers Lanczos, bicubic or plain scaling in the export settings, of which Lanczos is the best reconstruction and the default. It is still not new detail.
+
+The practical rule: build the project around the **smallest clip you care about**, so the important footage is never enlarged. If the mismatch is a shape mismatch rather than a size one — a landscape clip joined to a vertical one — you are in [horizontal-to-vertical territory](/blog/horizontal-video-to-vertical/) and the answer is a crop, a blurred bed or bars, chosen per clip.
+
+**Audio.** Different sample rates and channel counts are mixed to the project's output settings. A mono clip joined to a stereo one becomes stereo; 44.1 kHz and 48 kHz material both land at whatever you chose at export. This is the one mismatch that almost never causes trouble.
+
+## Making the join itself look deliberate
+
+Three habits that separate a joined file from an edited one.
+
+**Cut on movement.** A join between two held, static poses reads as a glitch. A join where something is moving on both sides — a hand, a head turn, a camera drift — reads as an edit. Nudge the cut by a few frames with the arrow keys until it lands in motion.
+
+**Trim the dead frames.** Most clips start and end with a moment of nothing: a hand reaching for the record button, a pause before someone speaks. Split with `S` and delete those before you join, rather than after. [Trimming](/blog/trim-a-video-online/) and joining are the same operation on a timeline, so do them in one sitting.
+
+**Watch the exposure across the cut.** Two clips of the same scene shot minutes apart can differ noticeably in brightness and white balance, and your eye forgives it while you are scrubbing and does not forgive it at full speed. Play across the join before you export. If they are badly off, grade the second clip towards the first rather than splitting the difference.
+
+## Should there be a transition?
+
+Usually not. A straight cut is the default in every form of edited video for a reason: it is invisible, it does not cost time, and the audience reads it as the story moving on. A transition between every pair of clips is the clearest signal that something was assembled rather than edited.
+
+Transitions earn their place in three situations: when time has passed between the clips, when the location has changed, and when you want to soften a jarring mismatch you cannot fix any other way.
+
+Right-click a clip in the timeline and the **Add transition** submenu offers a crossfade, a dip to black, a dip to white, and wipes in four directions. The transition sits at the head of the clip and overlaps the one before it, which is the detail that matters practically: **a transition eats footage.** A half-second crossfade — the default duration — consumes a quarter of a second from the end of the outgoing clip and a quarter from the start of the incoming one. If either clip ends on the exact frame you needed, the transition will eat it, so leave a little handle at each end before you add one.
+
+Which to use: a crossfade for "this continues", a dip to black for "time passed", a dip to white for a deliberate stylistic jolt, and wipes almost never outside of a specific aesthetic you have already committed to.
+
+## Export once, at the end
+
+The one mistake worth avoiding above all others: do not export, re-import, add the next clip, export again. Every pass through the encoder throws away a little more, and four clips joined in four passes means the first clip has been compressed four times and the last one once. The quality visibly drifts across the finished video.
+
+Put every clip on the timeline, get the whole thing right, and export a single time with **Same as source** or **High quality**. One generation across the whole piece is almost invisible. Four stacked generations at the front of it are not.
+
+If you are still choosing a tool for this, the thing that wastes an afternoon is not the joining — everything joins. It is [what the export dialog says after you have done the work](/blog/best-free-video-editor-no-watermark/). Test that with a five-second clip first. And if the joined file turns out too large to send, the [bitrate arithmetic](/blog/compress-a-video-for-whatsapp/) is the next thing to read, not a second trip through the encoder.

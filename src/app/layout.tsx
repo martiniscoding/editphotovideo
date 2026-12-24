@@ -137,7 +137,7 @@ const jsonLd = {
         "Trim and join video clips",
         "Captions and text overlays",
         "Export without a watermark",
-        "Runs offline, with no file uploads",
+        "Runs on your device, with no file uploads",
       ],
     },
   ],

@@ -1,0 +1,108 @@
+---
+title: "How to Convert WebP to JPG (and When You Need To)"
+slug: webp-to-jpg
+description: "You downloaded a WebP and your software refuses it, even though the browser shows it fine. Convert it in a tab — and check whether you need to first."
+date: 2027-02-18
+author: epv-team
+category: File formats
+tags: [webp, jpg, conversion, troubleshooting]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/convert/
+howTo:
+  name: "Convert a WebP file to JPG"
+  steps:
+    - name: "Open the converter"
+      text: "Open the image converter in the browser you downloaded the file with. Browsers read WebP, which is what makes this work without installing anything."
+    - name: "Drop the .webp file in"
+      text: "Several at once is fine — the format and quality you pick apply to the whole queue."
+    - name: "Choose JPG"
+      text: "A quality slider appears. 82 is a sensible default; raise it towards 90 if the image is going to be printed or edited further."
+    - name: "Set a background colour if the image has transparency"
+      text: "WebP can store transparency and JPG cannot, so a colour control appears when it is needed. White unless you know the destination."
+    - name: "Convert and download"
+      text: "One file downloads directly; several come back as a ZIP."
+faq:
+  - q: "Why can my browser open a WebP but my photo app cannot?"
+    a: "Because WebP was designed for the web and browsers adopted it first. Operating-system image viewers and desktop applications picked it up years later, and anything running an older version simply does not know the format."
+  - q: "Does converting WebP to JPG lose quality?"
+    a: "A little. The WebP was almost certainly lossy already, so the JPG is a second compression of the same picture. At quality 82 and above the difference is hard to see on a photograph."
+  - q: "Will the JPG be bigger than the WebP?"
+    a: "Usually, yes. WebP is a more efficient format — Google's figures put lossy WebP at 25–34% smaller than a comparable JPEG — so converting back gives up that saving."
+  - q: "Can I convert an animated WebP to JPG?"
+    a: "You get one still frame. JPG holds a single image, so the animation cannot survive in any still format. Keep the original WebP if the motion matters."
+---
+
+Your browser displays the file perfectly. The photo editor, the upload form, the document template or the elderly print utility says it has never heard of the format. The fix takes seconds — drop it on [the converter](/photo/convert/), choose JPG, download — and it runs in the browser, with no upload, no account, and a ZIP at the end if you have a folder of them.
+
+That mismatch is worth half a minute of your attention before you convert anything, though, because it tells you which direction the problem is actually in.
+
+## Why the browser reads it and your software does not
+
+WebP is Google's image format, built for websites. Browsers adopted it because page weight is their business: lossy WebP images are [25–34% smaller than a comparable JPEG](https://developers.google.com/speed/webp) at the same quality index, which is a serious saving for a site serving millions of images.
+
+Everything else adopted it late or not at all. Desktop image viewers, office suites, photo editors, CMS upload validators and the file-type whitelists inside HR and government portals were written against a list of formats that was settled in about 2004. WebP arrived after the list was written, and lists like that get updated when someone complains loudly enough.
+
+So the file is not broken and you did nothing wrong. You are holding a format designed for a context you are no longer in — which is also, exactly, [what a WebP file is and why you ended up with one](/blog/what-is-a-webp-file/).
+
+## Check whether you actually need to convert
+
+Software has been catching up, quietly, for years. Before you convert anything, spend ten seconds:
+
+- Double-click the file. Modern Windows and macOS image viewers generally display WebP.
+- Try the actual destination. If a form accepts it, the conversion was never needed.
+- Check whether your editor can open it directly. Recent versions of the major editors can.
+
+If all you needed was to *see* the picture, you may already be done. Convert when something downstream genuinely refuses the file — an upload validator, a print shop, a colleague on software you cannot change — rather than on principle. Each conversion is another lossy encode, and there is no sense paying it for nothing.
+
+## What the conversion costs
+
+**A second round of compression.** Most WebP files on the web are lossy. Decoding one and re-encoding as JPEG is a second generation of loss. At quality 82 this is nearly always invisible on a photograph; on a flat graphic with text, raise it or convert to PNG instead.
+
+**A larger file.** You are trading an efficient format for a less efficient one. Expect the JPG to be bigger than the WebP, usually by a noticeable margin.
+
+**Transparency, if the file had any.** WebP supports an alpha channel and JPG does not, so see-through areas must be flattened onto a colour. Our converter notices and asks which; take the decision rather than letting a renderer default it to black.
+
+**Animation, if the file had any.** Animated WebP exists and is common on image boards and sticker sites. No still format can hold it — you will get a single frame. If the motion is the point, keep the original.
+
+**The metadata.** The file is redrawn from pixels and re-encoded, so any EXIF or colour-profile data in the WebP does not travel into the JPG.
+
+## The same problem, one format newer: AVIF
+
+If you have started seeing `.avif` downloads, it is the same story with a different three-letter string. AVIF is built on the AV1 video codec, it is smaller again than WebP, and sites serve it for the same reason they serve WebP. Browsers read it; the long tail of desktop software is a step behind, because AVIF is younger.
+
+The fix is identical — drop it on the converter and choose JPG — with two differences worth knowing. AVIF can carry 10- and 12-bit colour and HDR, so converting to 8-bit JPEG genuinely discards range on an HDR image, not just detail. And writing AVIF is less widely supported than reading it: Chrome and Edge can encode it, while Safari and Firefox can display it but not create it. The converter checks your browser and switches off any format it cannot write rather than failing halfway through.
+
+Support for both formats moves around, so if you are making a decision rather than fixing a file, [caniuse.com](https://caniuse.com/avif) is the live answer and an article is not.
+
+## Convert to PNG instead when the picture is not a photograph
+
+JPG is the right target for a photograph and the wrong one for everything else, and WebP downloads are frequently not photographs — they are logos, diagrams, charts, UI screenshots and stickers, because WebP is good at those too.
+
+For that material, choose PNG in the converter rather than JPG. You keep the transparency instead of flattening it onto a colour, you keep the hard edges crisp instead of adding halos around text, and for flat graphics the file is often no larger than the JPG would have been. There is no quality slider, because PNG is lossless and there is nothing to trade.
+
+The one case where PNG is the wrong answer is a large photograph: lossless compression of photographic detail produces a very big file for no visible benefit. Photograph, JPG. Graphic, PNG. That rule holds here exactly as it does anywhere else.
+
+## If you keep downloading WebP files you do not want
+
+Three things actually help:
+
+**Stop converting one at a time.** Drop the whole folder in at once; the format and quality are set once for the batch and everything comes back as a ZIP.
+
+**Save from the source where you can.** Many sites serve WebP to browsers while the underlying asset is a JPEG. Nothing is guaranteed, but it is worth a look before a conversion.
+
+**Do not screenshot the image.** It is the tempting shortcut and it is the worst option: you get your screen's resolution rather than the image's, re-compressed, usually larger, and permanently softer.
+
+## Where the conversion happens
+
+In your browser, on your own device. The file is decoded, re-encoded and handed to your normal downloads — it is never sent anywhere, and no third-party service is contacted. You can confirm it rather than take our word: open the Network tab in developer tools, let the page finish loading, clear the list, then convert. Nothing is requested.
+
+That matters more for a downloaded image than it sounds, because "convert WebP online" is a category of site that exists to collect uploads.
+
+Going the other way — turning your own JPEGs into WebP to make a site faster — is a different job for a different reader, covered in [JPG to WebP](/blog/jpg-to-webp/). And [the formats guide](/blog/image-file-formats-explained/) has the table of what each format can and cannot carry.

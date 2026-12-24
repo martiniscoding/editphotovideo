@@ -1,0 +1,79 @@
+---
+title: "JPEG or PNG: How to Choose in Ten Seconds"
+slug: jpeg-or-png-which-to-use
+description: "One rule settles almost every JPEG-or-PNG decision: photographs go in JPEG, flat colour and text go in PNG. Here is why, and the cases that bend it."
+date: 2027-05-25
+author: epv-team
+category: File formats
+tags: [jpg, png, file formats, compression]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/convert/
+  - /photo/compress/
+---
+
+Photographs go in JPEG. Anything with flat colour, sharp text or transparency goes in PNG. That is the rule, it is right about nine times out of ten, and you can stop reading now if the file in front of you is obviously one or the other.
+
+The remaining tenth is what this page is for — plus the reasoning, because once you know *why* the rule works you can decide the odd cases yourself instead of looking them up.
+
+## The ten-second test
+
+Look at the image and ask one question: **does it contain large areas of exactly identical colour, or text with hard edges?**
+
+- **Yes** — screenshot, diagram, chart, logo, signature, UI mockup, anything with a flat background. Save as PNG.
+- **No** — photograph, scan of a photograph, render, anything made of continuous tone and gradients. Save as JPEG.
+- **It needs a see-through background** — PNG, regardless of the answer above. JPEG has no alpha channel at all.
+
+That is the decision. Everything below is support.
+
+## Why the rule works
+
+The two formats are built on opposite assumptions, and each performs terribly on the other's material.
+
+**JPEG assumes smooth variation.** It transforms each block of pixels into frequency components and discards the high-frequency ones, because eyes are poor at noticing fine detail and excellent at noticing gradients. A photograph is almost entirely smooth variation, so the discarding is nearly invisible and the saving is enormous. A hard black-on-white edge, meanwhile, is pure high frequency — exactly the thing JPEG is designed to throw away — so the encoder rounds it off and leaves a faint grey halo on both sides. That is the fuzz you see around text in a JPEG screenshot.
+
+**PNG assumes repetition.** It compresses losslessly by finding patterns and referring back to them. A thousand identical white pixels in a row cost almost nothing. Photographic noise, where no two adjacent pixels are quite the same, costs nearly full price — which is why a PNG of a photograph can be many times the size of the JPEG and look identical.
+
+So the rule is not a convention. It is each format meeting the content it was designed for.
+
+## The five mistakes
+
+**Saving a screenshot as JPEG.** You get halos around every letter and a file that is often no smaller, because the encoder struggles with the content. This is the single most common one, usually because a phone or a form defaults to JPEG.
+
+**Saving a photograph as PNG.** No visible benefit and a file several times larger. Email limits and upload forms notice. A gallery of PNG photographs is a slow website.
+
+**Believing PNG is the "high quality" option.** PNG is lossless, which is not the same as better. A lossless copy of a mediocre photograph is still a mediocre photograph, in a bigger file. Lossless matters when you will edit and re-save repeatedly, not when you are looking at a finished picture.
+
+**Converting to fix a quality problem.** Converting a JPEG to PNG recovers nothing — it preserves the existing damage perfectly. [JPG to PNG: when it helps](/blog/jpg-to-png-when-it-helps/) has the two cases where it genuinely is the right move, and they are narrower than people expect.
+
+**Re-saving a JPEG repeatedly.** Each save re-compresses what was already compressed, and the loss accumulates across sessions. If the image is a work in progress, keep a PNG master and export JPEGs from it.
+
+## The cases that bend the rule
+
+**A photograph with text on it.** Mixed content, so pick by proportion. Mostly photograph with a small caption: JPEG at a higher quality than usual, around 90. Mostly text over a photographic strip: PNG. If the text is the point — a quote card, a poster, a social graphic — treat it as a graphic.
+
+**A scanned document.** Flat, high contrast, lots of white: PNG usually wins on both size and legibility, and greyscale helps more than either format choice. A scanned *photograph* is a photograph and goes to JPEG.
+
+**A photograph that needs a transparent background.** PNG is the only one of the two that can do it, so PNG it is — and expect a large file, because you are asking lossless compression to store photographic detail. WebP is the better answer here if everything downstream accepts it: it does lossy compression *and* transparency, which neither JPEG nor PNG manages.
+
+**A logo on a white background that is going onto white.** PNG for the crisp edges. If you are tempted by JPEG to save space, note that a flat logo is where PNG is at its most efficient — there is usually nothing to save.
+
+**An image for print.** Ask the printer. Many want PDF or TIFF rather than either of these, and a few have a fixed requirement that settles the question before you start.
+
+## When the answer is neither
+
+If you control everything that will open the file, both of these formats are older than they need to be. WebP does lossy and lossless, with transparency, at smaller sizes than either. AVIF does it again with more colour depth. The catch is support outside browsers, which is why the old pair still wins whenever a file is being handed to somebody else.
+
+[WebP vs AVIF vs JPEG](/blog/webp-vs-avif-vs-jpeg/) covers that decision for a website, where it mostly matters. For a single file going to one person, the ten-second rule above is still the right answer.
+
+## Changing your mind afterwards
+
+If you picked wrong, [the converter](/photo/convert/) moves files between JPG, PNG, WebP, AVIF and BMP in your browser, in batches, without uploading anything. Two things to know before you do: going to JPEG flattens transparency onto a colour you choose, and going to PNG never recovers what a previous JPEG save discarded.
+
+The direction people need most often is PNG to JPG, usually because a file is too big to send, and [what you lose on that trip](/blog/png-to-jpg-what-you-lose/) is worth two minutes before you delete the original. If you want the full capability table across every format rather than this pair, [the formats guide](/blog/image-file-formats-explained/) has it.

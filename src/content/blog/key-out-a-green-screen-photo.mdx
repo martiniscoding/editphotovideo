@@ -1,0 +1,103 @@
+---
+title: "How to Key Out a Green Screen in a Photo"
+slug: key-out-a-green-screen-photo
+description: "Chroma keying removes a flat backdrop by colour, not by guessing. Why it beats an AI cutout on a green screen, and how to get a clean edge without spill."
+date: 2027-02-17
+author: epv-team
+category: Photo guides
+tags: [green screen, chroma key, background, keying]
+cover:
+  path: /blog/remove-background-free.svg
+  alt: "A portrait beside the same subject cut out against an empty dashed frame"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/background/
+  - /photo/remove-background/
+howTo:
+  name: "Key out a green screen in a photo"
+  steps:
+    - name: "Open the keyer"
+      text: "Open the green screen and backdrop remover and drop the photo in. It samples the border of the frame and proposes the backdrop colour automatically."
+    - name: "Confirm or pick the backdrop colour"
+      text: "If the automatic guess is wrong, use the picker and click on a representative patch of the screen — mid-tone, not the brightest or darkest part of it."
+    - name: "Set the tolerance"
+      text: "Raise the tolerance until the backdrop is gone, then stop. Too high and it starts eating green or yellow parts of your subject; too low and you keep a speckled rim."
+    - name: "Pull the spill out of the edges"
+      text: "Increase despill to remove the green tint that the screen bounced onto your subject's edges and hair. This is the single most visible improvement on most keys."
+    - name: "Repair by hand, then choose a backing"
+      text: "Brush back anything the key removed by mistake, then keep the result transparent, drop it on a flat colour, or blur the original behind it, and export."
+faq:
+  - q: "Is chroma key better than an AI background remover?"
+    a: "On a flat, evenly lit backdrop, yes. Keying is arithmetic rather than prediction, so the edge is exact and there is no model to download. On a person photographed in a real room it is useless, and a matting model is the only option."
+  - q: "Does the screen have to be green?"
+    a: "No. Green is conventional because it is far from skin tones and digital sensors capture more green detail than red or blue, but any flat colour your subject does not contain will key. Blue is common where the subject wears green."
+  - q: "Why is there a green rim around my subject?"
+    a: "That is spill — light bouncing off the screen onto your subject. It is in the photograph, not a bug in the key. Despill pulls the backdrop colour out of the edge pixels; standing further from the screen prevents it in the first place."
+  - q: "Can I key out a wrinkled or shadowed green screen?"
+    a: "Partly. Wrinkles and shadows make the backdrop several different greens rather than one, so a single tolerance will either leave patches behind or eat into your subject. Fix the lighting if you can; otherwise expect to repair by hand."
+---
+
+A green screen is a backdrop you have deliberately made easy to remove. Keying is how you remove it: pick the backdrop colour, drop every pixel close to that colour, keep the rest. There is no model, no prediction and nothing to download, and on a properly shot screen the result is sharper than anything an automatic cutout will give you.
+
+That last point is worth sitting with, because the whole internet currently assumes the AI option is the better one. For this specific class of photo it is not.
+
+## Keying versus matting, and why we keep two tools
+
+There are two ways to separate a subject from a background, and they are good at opposite things.
+
+**Keying** works out the one colour behind your subject and removes it by arithmetic. It is exact: a pixel either is within tolerance of the backdrop colour or it is not. It is instant, it runs on any device, and nothing is fetched. It requires the backdrop to actually be one colour.
+
+**Matting** runs a trained model that predicts, per pixel, how much of that pixel is subject. It copes with a real room, a street, a crowd — anything that is not a flat colour. It costs a model download, it works at a reduced internal resolution and resamples the result back up, and it is approximate at the edges.
+
+On a green screen, keying wins on every axis that matters: sharper edge, no download, no guessing, and it will not suddenly decide that part of your jacket is background. That is why the [green screen and backdrop keyer](/photo/background/) is a separate page from the [matting-based background remover](/blog/how-to-remove-a-background-from-a-photo-free/) rather than a checkbox inside it. A tool that silently picked the wrong one for you would be worse than a tool that asks.
+
+Use the keyer when the thing behind your subject is a green or blue screen, an even studio backdrop, a white product sweep, or a plain painted wall with no pattern and no gradient. Use the matting model when it is a room.
+
+## How the key actually decides
+
+The keyer measures the border of your frame, finds the dominant colour cluster there, and proposes it as the backdrop. You can override it by clicking a pixel yourself, which is worth doing if your subject touches an edge.
+
+Two things about the arithmetic are worth knowing because they explain the controls:
+
+**It works in Oklab, not RGB.** Perceptual distance and numeric RGB distance are very different things — a tolerance that behaves sensibly against white behaves completely differently against a saturated blue if you measure in RGB. Working in a perceptual space means one tolerance slider means roughly the same amount of visible difference whatever colour your screen is.
+
+**It is contiguous by default.** Only backdrop that connects to the border of the frame is removed. This is what stops a green stripe on your subject's shirt being punched out along with the screen. If you have a genuine hole in your subject — the gap inside a handle, the space between an arm and a torso — you may need to turn that off or paint it out.
+
+## The four controls, and what each one is for
+
+**Tolerance** is how far from the backdrop colour a pixel can be and still count as backdrop. The default is deliberately conservative. Raise it until the screen is gone and then stop; the next notch up is where it starts eating the green-ish parts of your subject.
+
+**Softness** is the width of the ramp between "fully background" and "fully subject". Zero gives you a hard, stair-stepped edge. A little softness looks natural. A lot makes the subject look like it is behind frosted glass.
+
+**Despill** pulls backdrop colour out of the pixels at the boundary. This is the one most people skip and the one that makes the biggest visible difference, because a green screen illuminates your subject from behind and sides — their shoulders, their hair, the rim of their ear all pick up green. Remove the screen without despilling and the subject arrives on a white page with a glowing green outline that nobody can identify but everybody notices.
+
+**Shrink** pulls the whole matte inward by a pixel or two. It is a blunt fix for a halo of leftover backdrop clinging to the edge: it eats a pixel of your subject everywhere, including where there was no halo. On a clean key you should not need it; on a soft or slightly out-of-focus edge it often rescues the result.
+
+## What goes wrong, and whether it is fixable
+
+**Wrinkles and folds.** A creased screen is not one green, it is a dozen greens separated by shadow. The key removes the lit parts and leaves the creases. Raising tolerance until the creases go usually takes your subject with it. Fixable in post only by hand; fixable properly by ironing the fabric or pulling it taut.
+
+**Uneven lighting.** This is the dangerous one, because a gradient reads as a clean backdrop to a naive check — every part of the border is still green, it is just not the same green. Our keyer measures how far the four border strips disagree with each other before it keys and warns you when the backdrop is not as flat as it looks, which is a check that confidence scores alone do not catch.
+
+**Your subject contains the backdrop colour.** Green shirt, green eyes, a green logo on a box. There is no setting that fixes this, because there is no information in the photo that distinguishes them. Restore those areas with the brush, or shoot against blue.
+
+**Fine hair.** Keying handles hair better than you might expect when the screen is evenly lit, because the edge pixels are genuine blends and the ramp can represent them. It handles hair badly when the screen is noisy or the hair is dark against dark. If the result is unusable, that is the point at which the matting model is worth its download.
+
+**Glass, smoke and veils.** Not a keying problem and not a matting problem — a genuinely hard problem. Something partly transparent in front of a green screen is tinted green all the way through, not just at the edges. Expect manual work.
+
+## After the key
+
+The tool gives you three choices for what sits behind the subject, and they are not interchangeable.
+
+**Transparent** gives you a PNG with a real alpha channel. This is what you want if the cutout is going into a layout where you do not control the background colour — a slide, a composite, a page that might be dark mode.
+
+**A flat colour** composites the subject onto a solid backdrop and lets you export a JPEG, which is dramatically smaller. White, light grey and an ID blue are presets, which covers most document and listing uses. There is more on picking one in [changing a background to a flat colour](/blog/change-a-background-to-a-flat-colour/).
+
+**A blur** keeps the original backdrop but throws it out of focus. Useful when the point was never to remove the room, only to stop it competing.
+
+Whatever you choose, check the edge against the *opposite* tone before you call it done. A cutout shot on green and previewed on white hides every remaining green pixel; preview it on black and the halo is immediately obvious.
+
+The same keying approach — pick a flat colour, remove it, keep an alpha channel — is also the correct way to handle [a logo on a white background](/blog/make-a-logo-a-transparent-png/) and [a signature scanned on paper](/blog/make-a-scanned-signature-transparent/), neither of which a portrait matting model can do at all.

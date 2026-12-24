@@ -1,0 +1,113 @@
+---
+title: "Why Your Photo Turns Sideways After You Upload It"
+slug: why-your-photo-turns-sideways
+description: "A one-byte EXIF tag decides which way up your photo is, and half the software in the world ignores it. How to bake the rotation in so nothing can argue."
+date: 2027-03-09
+author: epv-team
+category: Photo guides
+tags: [rotation, exif, orientation, troubleshooting]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/rotate/
+  - /photo/metadata/
+howTo:
+  name: "Fix a photo that uploads sideways"
+  steps:
+    - name: "Confirm it is an orientation tag rather than a genuinely sideways photo"
+      text: "Open the file in two different programs. If one shows it upright and another shows it rotated, the pixels are sideways and a tag is correcting it in only one of them."
+    - name: "Open the photo in the rotate tool"
+      text: "Drop the file in. A quarter turn here moves the pixels rather than setting a flag, so the result is upright in every program."
+    - name: "Turn it until it looks right"
+      text: "Use the quarter-turn buttons. Each one is a permutation of the pixel grid, so nothing is interpolated and no detail is lost in the turn itself."
+    - name: "Save as PNG for a completely lossless round trip, or JPG to keep the file small"
+      text: "A quarter turn costs nothing; the only loss left is the re-encode. PNG removes even that. JPG keeps the file small and costs one generation of lossy compression."
+    - name: "Re-upload the baked version"
+      text: "The new file is upright in its pixels, so the form has nothing left to misinterpret."
+faq:
+  - q: "Why does my photo look fine on my phone but sideways on a website?"
+    a: "Because your phone is reading the EXIF Orientation tag and the website is not. The pixels in the file are stored sideways and the tag says which way to turn them before display. Software that honours the tag shows it upright; software that ignores it shows what is actually stored."
+  - q: "Why did rotating it in my photo viewer not fix it?"
+    a: "Many viewers rotate by changing the Orientation tag rather than moving any pixels. That fixes the display in programs that read the tag, which is exactly the set of programs where it already looked right. Bake the rotation into the pixels instead."
+  - q: "Does rotating a JPEG lose quality?"
+    a: "The turn itself does not — a 90, 180 or 270 degree rotation maps every pixel onto another whole-pixel position, so nothing is interpolated. What costs you is saving the result as a JPEG again, which is one more generation of lossy compression. Saving as PNG avoids even that."
+  - q: "Why did my photo go sideways after I removed its metadata?"
+    a: "Because the Orientation tag is metadata. Strip all EXIF and the instruction to turn the photo goes with it, so software that had been honouring the tag now shows the stored pixels. Rotate first to bake the turn in, then remove the metadata."
+  - q: "Can I stop my phone doing this?"
+    a: "Not really. Storing the sensor's native orientation and recording how the phone was held is how almost every phone camera works, because it avoids rewriting the whole image at capture. The fix lives at the other end, in the file you upload."
+---
+
+Your photo is not sideways. It is sideways *and* upright, depending on who is looking, and that is the whole of the problem.
+
+Almost every phone camera writes its photos in the sensor's native orientation — usually landscape — regardless of how you were holding it. It then records how you were holding it in a small EXIF field called **Orientation**, which says, in effect, "turn this 90° clockwise before showing it".
+
+Software that reads the tag shows you an upright photo. Software that ignores it shows you the pixels as stored, which are on their side. Both are behaving correctly according to their own lights, which is why the bug is so maddening to diagnose: the file genuinely looks different in different programs, and nothing is corrupted.
+
+## How to confirm that is what is happening
+
+Open the same file in two different places — your phone's gallery and a desktop image viewer, or two different browsers, or a photo app and a web form's preview.
+
+- **Both show it upright:** the photo is fine and whatever rotated it did so for another reason.
+- **One upright, one sideways:** this is the orientation tag. The pixels are sideways and only one of the two is applying the correction.
+- **Both sideways:** the pixels really are sideways, with no tag or a tag saying "upright". Same fix, simpler diagnosis.
+
+A quick way to see the tag itself: drop the file into the [EXIF viewer](/photo/metadata/), which lists the Orientation value among the other fields if one is present.
+
+## Why so much software ignores the tag
+
+It is not laziness so much as history. The tag was added to EXIF in the 1990s and was widely unimplemented for years. Server-side image pipelines — the things that resize your upload into a thumbnail — frequently decode the raw pixels and never look at the metadata, partly because they are often stripping metadata anyway for privacy and size.
+
+So the pattern you see in practice:
+
+- Phone galleries and modern operating system viewers: honour it.
+- Browsers displaying an image directly: generally honour it now.
+- Upload forms that generate their own thumbnail, older content management systems, some print workflows, plenty of in-house software: do not.
+- Anything that has already stripped the metadata: cannot, because the instruction is gone.
+
+You have no control over which of those your photo is about to meet. What you can control is whether there is anything left to misinterpret.
+
+## The fix: bake the rotation into the pixels
+
+Rotating in a photo viewer often does not help, because many viewers "rotate" by rewriting the Orientation tag. That corrects the display in exactly the programs where it was already correct, and changes nothing anywhere else. It is the most common wasted fifteen minutes in this whole problem.
+
+What you want is a rotation applied to the pixels themselves, so the stored image is upright and the tag is irrelevant.
+
+Open the file in the [rotate tool](/photo/rotate/) and turn it. Two things about how it does that are worth knowing:
+
+**A quarter turn loses nothing.** A rotation of 90°, 180° or 270°, and a horizontal or vertical mirror, are permutations of the pixel grid: every output pixel is an input pixel moved to another whole-pixel position. Nothing is interpolated and no detail is lost. The tool does this by moving bytes rather than by drawing the photo through a rotated canvas transform, which would run every pixel through a resampler for no reason.
+
+**The only remaining loss is the save.** If you export as JPEG you pay one generation of lossy re-encoding, which is normally invisible but is not nothing. Exporting as PNG avoids even that, at the cost of a much larger file. Choose by what the destination will accept.
+
+## While you are here: straightening a crooked horizon
+
+A different problem that lands on the same tool. If the photo is not 90° out but two or three degrees off level — a horizon that slopes, a building that leans — that is a free-angle rotation, and the physics are entirely different.
+
+No angle except a multiple of 90° maps the pixel grid onto itself, so a 2.4° correction genuinely resamples the image: every pixel is recomputed from its neighbours and the result is very slightly softer. That is unavoidable and usually well worth it, because a sloping horizon is far more noticeable than a fractional loss of sharpness.
+
+It also leaves four empty wedges at the corners, because a rotated rectangle does not fill an unrotated one. The honest fix is to crop them off, which the tool offers and does by default — a transparent sawtooth edge is almost never what anyone wanted. The cost is that straightening always loses a little around the edges, so leave yourself room when framing a shot you suspect you will need to level.
+
+## The trap at the other end: stripping metadata
+
+There is one way to *create* this bug rather than fix it, and it catches people who are doing the right thing for a different reason.
+
+The Orientation tag is EXIF. If you remove a photo's metadata — to strip GPS coordinates before posting it, for instance — the orientation instruction goes with the rest, because it cannot survive "remove all EXIF" by definition. A photo that was being displayed upright by a tag-honouring viewer will now appear sideways in that viewer too.
+
+The [EXIF cleaner](/photo/metadata/) warns you when this is about to happen: if the photo was being rotated by its Orientation tag, it says so and tells you the value before you download the cleaned copy.
+
+The order that avoids it entirely:
+
+1. **Rotate first**, baking the turn into the pixels.
+2. **Then strip the metadata.** There is now no orientation instruction to lose, because the pixels are already correct.
+
+If removing location data is the actual reason you are here, [how to remove GPS location data from a photo](/blog/remove-gps-location-from-a-photo/) covers that side properly — this is one of the few places where a dimensions problem and a privacy problem are the same byte.
+
+## If the form is still unhappy
+
+Once the rotation is baked in, a form that still shows the photo the wrong way up is doing something else, and it is worth separating the possibilities: the wrong file was selected, the thumbnail is cached from the previous attempt, or the upload is being cropped rather than rotated. The last one is a shape problem rather than an orientation problem — see [image file size versus dimensions](/blog/image-file-size-vs-dimensions/) for untangling what a form is really asking for, and [resizing to exact pixel dimensions](/blog/resize-an-image-to-exact-pixels/) if it turns out to want specific numbers.
+
+The rotation runs in your browser: the photo is decoded, turned and re-encoded on your own machine, is never sent anywhere, and the page makes no third-party requests.

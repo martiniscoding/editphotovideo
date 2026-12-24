@@ -1,0 +1,104 @@
+---
+title: "How to Trim a Video in Your Browser, No Upload"
+slug: trim-a-video-online
+description: "Cut the dead air off the front and back of a clip without uploading it anywhere — and the one thing every trim tool quietly does to your footage."
+date: 2027-01-27
+author: epv-team
+category: Video guides
+tags: [video, video editing, trim, browser]
+cover:
+  path: /blog/free-video-editor-no-watermark.svg
+  alt: "A video player and a timeline with two clips, with no watermark in the corner"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/edit/
+howTo:
+  name: "Trim a video in the browser"
+  steps:
+    - name: "Open the editor and drop the file in"
+      text: "Open the EPV video editor and drag the clip onto the page. The file is read from disk and decoded in the tab — nothing is uploaded, so a 2 GB file is ready in about as long as your disk takes to read it."
+    - name: "Find the first frame you want to keep"
+      text: "Scrub the playhead, then step one frame at a time with the left and right arrow keys. Shift plus an arrow key moves a whole second."
+    - name: "Mark the in point"
+      text: "Press I. That sets the start of the clip at the playhead and discards everything before it."
+    - name: "Find the last frame you want and mark the out point"
+      text: "Scrub to the end of the part you are keeping and press O."
+    - name: "Cut a piece out of the middle, if you need to"
+      text: "Put the playhead where the unwanted section starts and press S to split, do the same at the end of it, then select the middle piece and press Delete. The gap closes."
+    - name: "Export"
+      text: "Press Cmd or Ctrl plus E, choose 'Same as source' so the quality matches what you put in, and save the file."
+faq:
+  - q: "Does trimming a video reduce its quality?"
+    a: "In a browser editor, yes, slightly — every frame is decoded and re-encoded, which is one generation of lossy compression. Exporting with the 'Same as source' or 'Maximum quality' preset makes the loss hard to see. A true lossless trim exists but can only cut on keyframes, which is usually not where you wanted the cut."
+  - q: "Is there a file size limit?"
+    a: "There is no limit imposed by the tool, because there is no server to impose one. The practical ceiling is your machine's memory and patience: 1080p clips of any ordinary length are comfortable, and a long 4K timeline is where a desktop editor starts to win."
+  - q: "Can I trim a video on a phone?"
+    a: "Yes, and the browser editor works on a phone, but the phone's own Photos app trims faster and is right there. Use a browser editor on a phone when you need something the Photos app will not do, such as joining clips or burning in captions."
+  - q: "Where does the trimmed file go?"
+    a: "To your downloads folder, like any other file your browser saves. The original is untouched — trimming writes a new file rather than editing the one you dropped in."
+---
+
+Trimming is the most common video edit there is, and the thing most tools get wrong about it is not the cutting. It is the ten minutes you spend uploading a file before you are allowed to cut anything.
+
+The fix is a tool that reads the file off your disk instead. Open the [video editor](/video/edit/), drag the clip in, press `I` where you want it to start and `O` where you want it to end, and export. There is no upload step because there is no server: the decoding, the cutting and the encoding all happen in the tab.
+
+## Why no upload is a speed argument before it is a privacy one
+
+Video files are large in a way that photos are not. A minute of 4K footage from a recent phone is roughly 350–450 MB; ten minutes is several gigabytes.
+
+Run the arithmetic on a typical home connection. Upload speed is the number nobody quotes in adverts, and in much of the world it sits between 10 and 40 Mbit/s. At 10 Mbit/s, one gigabyte is 8,000 megabits, which takes 800 seconds — thirteen minutes before the editor has even shown you a frame. Then the trimmed result comes back down again.
+
+A browser editor skips both legs. The file is opened with the same browser API that a file input uses, the first frames are decoded within a second or two, and you are scrubbing. For a trim — an edit that takes about forty seconds of actual work — the transfer was going to be the entire job.
+
+The privacy half matters too, and it matters more than people expect for video specifically, because video is where the sensitive material is: a client's unreleased footage, a recording of a meeting, your children. But the speed argument is the one you feel every single time.
+
+## Marking in and out, and what actually happens
+
+A trim in a timeline editor is non-destructive. Marking an in point does not delete anything from your file; it moves the clip's start offset, so the timeline begins playing from a later moment in the same source. Nothing is written until you export.
+
+That has a practical consequence worth knowing: you can keep adjusting. Drag the clip's left edge back out and the footage you "cut" is still there, because it was never gone. If you have ever trimmed in a phone app, hit save, and then wished you had kept two more seconds, this is the difference.
+
+The keyboard is faster than the mouse here:
+
+- `Space` plays and pauses.
+- `J`, `K` and `L` shuttle backwards, stop and shuttle forwards — press `L` twice to go faster.
+- Left and right arrows step one frame; `Shift` plus an arrow moves a second.
+- `I` and `O` mark in and out.
+- `S`, or `Cmd`/`Ctrl` + `K`, splits the clip at the playhead.
+
+Splitting is how you remove something from the middle. Split at the start of the bad part, split at the end, select the piece between, and delete it. The clips either side close up.
+
+## The trade-off nobody mentions: trimming re-encodes
+
+Here is the honest part, and it is the thing to understand before you trim anything you care about.
+
+Video is not stored as a sequence of pictures. It is stored as occasional complete frames — keyframes, or I-frames — followed by long runs of frames that describe only what changed since the last one. A keyframe every two seconds is typical; phone footage often goes longer.
+
+That compression scheme makes a genuinely lossless trim awkward. To cut without re-encoding, a tool has to copy the compressed data through untouched, and it can only start a copy at a keyframe, because a predicted frame is meaningless without the frames it refers back to. So a "lossless" trim does one of three things: it silently moves your cut to the nearest keyframe, up to a couple of seconds from where you asked; it re-encodes a short head section and copies the rest, which is the clever approach; or it produces a file that opens with a smear of corruption.
+
+The browser editor takes the other path. It decodes every frame, composites it, and encodes it again. That costs you one generation of lossy compression — and buys you a cut on exactly the frame you chose, plus the ability to crop, caption and colour-correct in the same pass, none of which a stream copy can do.
+
+How much does one generation cost? Export with **Same as source** and, on ordinary footage, very little that you will see — the preset keeps the project's own resolution and frame rate at a high bitrate. Export with **Web — small file** and you will see it on fast motion, because that preset is 1080p at a deliberately low bitrate. If the clip is going into another edit later, use **Maximum quality** and accept a large file; if it is going straight to a messaging app, there is no point protecting detail the app is about to throw away when you [compress it for sending](/blog/compress-a-video-for-whatsapp/) anyway.
+
+What you should not do is trim the same file five times in a row, each time from the previous export. Generation loss accumulates. Go back to the original.
+
+## Let the proxy build before you start scrubbing
+
+Drop in a 4K clip and the editor starts building a 540-pixel-tall stand-in copy in the background. It does not block you — you can edit against the original immediately — but scrubbing gets noticeably smoother once it lands.
+
+The reason is arithmetic. A 4K frame is 8.3 megapixels, and the preview area on a laptop shows maybe half a megapixel of that. Decoding sixteen times more data than you can see, for every frame you drag past, is what makes a scrub feel like treacle. The proxy is also encoded with a keyframe every half second, which is a wasteful setting for a delivery file and exactly the right one for scrubbing backwards.
+
+If you want the full account of where browser editing is fast and where it is not, [that is its own article](/blog/why-browser-video-editing-is-slow/).
+
+## When a trim is not the edit you need
+
+Three near neighbours, so you do not fight the wrong tool:
+
+- You want two clips end to end. That is [joining](/blog/join-two-video-clips/), which is the same timeline with a second clip dropped after the first.
+- You want the file smaller, not shorter. Trimming helps — file size is roughly bitrate times duration — but the bitrate is the bigger lever.
+- You want a still image out of it. That is a [frame export](/blog/save-a-frame-from-a-video/), one button in the export dialog.
+
+And if you are choosing a video editor rather than an edit, the thing to check first is not the trimming, which everything does. It is [what happens at export](/blog/best-free-video-editor-no-watermark/) — the watermark, the resolution cap, the account wall. Test that with a five-second clip before you invest forty minutes.

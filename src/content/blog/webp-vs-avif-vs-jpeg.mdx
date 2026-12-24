@@ -1,0 +1,100 @@
+---
+title: "WebP vs AVIF vs JPEG: Which One to Save In"
+slug: webp-vs-avif-vs-jpeg
+description: "Choosing a default image format for a site: what AVIF buys over WebP, what it costs, and why the right answer is usually to serve more than one."
+date: 2027-05-27
+author: epv-team
+category: File formats
+tags: [webp, avif, jpg, web performance]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/convert/
+faq:
+  - q: "Is AVIF better than WebP?"
+    a: "It compresses better at the same visual quality and carries 10- and 12-bit colour and HDR, which WebP cannot. It is also slower to encode, has no progressive rendering, and is supported by less of the non-browser software world. Better on the axis that gets quoted; not better on every axis."
+  - q: "Should I drop JPEG entirely?"
+    a: "Not for files people will download and reuse, and not as the final fallback in a picture element. As the format you serve to a modern browser, yes — something newer will be smaller at the same quality."
+  - q: "Which browsers support AVIF?"
+    a: "All the current major ones, with support having landed at different times across Chrome, Firefox, Edge, Opera and Safari. Check caniuse.com for the live picture rather than a version number printed in an article, because this is exactly the sort of fact that ages badly."
+---
+
+Do not pick one. Serve AVIF to browsers that take it, WebP to the rest, and keep JPEG as the floor — that is what a CDN with content negotiation or a `picture` element with two `source` elements does, and it is a dozen lines of configuration rather than a strategic decision.
+
+If you are genuinely constrained to a single format for a whole site, the answer is WebP. It is smaller than JPEG by a wide margin, supported everywhere a browser is, and supported by far more of the surrounding tooling than AVIF.
+
+The rest of this is the reasoning, for the case where you are making the decision rather than inheriting it.
+
+## The three on the axes that actually matter
+
+| | JPEG | WebP | AVIF |
+| --- | --- | --- | --- |
+| Typical size at matched quality | Baseline | 25–34% below JPEG | Smaller again than WebP |
+| Lossless mode | No | Yes | Yes |
+| Transparency | No | Yes | Yes |
+| Animation | No | Yes | Yes |
+| Colour depth | 8 bits per channel | 8 bits per channel | 8, 10 or 12 bits |
+| HDR and wide gamut | No | No | Yes |
+| Progressive rendering | Yes | No | No |
+| Largest image | 65,535 px square | 16,383 px square | Effectively unlimited |
+| Encoding speed | Fast | Fast | Noticeably slower |
+| Support outside browsers | Universal | Good and improving | Thinner |
+
+The WebP figures are [Google's own](https://developers.google.com/speed/webp), measured at an equivalent SSIM quality index. The capability rows come from [MDN's image type guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types), which is the reference to keep open while you argue about this.
+
+Two rows deserve more than a cell.
+
+## Progressive rendering is a real trade-off, not a footnote
+
+JPEG can be encoded progressively: the browser paints a blurry version of the whole image as the first bytes arrive and sharpens it as more come in. AVIF cannot do this — the file has to be fully downloaded before anything appears.
+
+For a thumbnail grid, nobody notices. For a full-width hero photograph on a slow mobile connection, the difference is a page that looks half-loaded for a moment versus a page with a hole in it. If your audience is largely on poor connections and your images are large, that is worth weighing against the byte saving, and it is the one axis on which the oldest format on the list still wins.
+
+## Encoding cost is where AVIF hurts
+
+AVIF compression comes from AV1, a video codec that spends a great deal of computation finding those savings. Encoding is markedly slower than JPEG or WebP, and the effort setting makes a large difference to both the time and the result.
+
+For a handful of hero images, irrelevant — it is seconds. For a build pipeline processing ten thousand product photos on every deploy, or a CMS converting on upload while a user waits, it is the dominant cost of the whole exercise. Measure it on your own content before you commit; the gap between formats varies enormously with image size and encoder settings.
+
+Decoding, by contrast, is fine on any device made this decade.
+
+## When AVIF earns its place
+
+**Large photographic images** where the byte saving is measured in hundreds of kilobytes rather than tens. The gain scales with the file.
+
+**HDR and wide-gamut photography**, where it is not an optimisation but the only one of the three that can represent the image at all.
+
+**Anywhere you are already running an automated pipeline** that can absorb the encode time without a human waiting.
+
+When it does not earn its place: small images, icons, anything under a few tens of kilobytes where format overhead and the second file to manage cost more than the saving; and sites where the build is already the slow part of your day.
+
+## What this means in practice
+
+1. **Keep a JPEG of every image.** It is the fallback, and it is what you hand to anyone who downloads an asset to reuse.
+2. **Generate WebP for everything above about 20 KB.** This is the big, cheap win, and the support question is effectively settled — [converting JPG to WebP](/blog/jpg-to-webp/) covers the mechanics and the WordPress specifics.
+3. **Add AVIF for the heavy images only.** Hero shots, gallery originals, anything a performance report has complained about.
+4. **Let negotiation do the picking.** A CDN that reads the `Accept` header, or a `picture` element listing AVIF, then WebP, then the JPEG `img`. The browser takes the first it understands and you stop thinking about it.
+5. **Re-check support against your own analytics**, not against advice. [caniuse.com](https://caniuse.com/avif) is current; any version number in an article, including this one, is a snapshot.
+
+## Where PNG and HEIC fit into this
+
+Two formats are deliberately absent from the comparison above, and it is worth saying why.
+
+**PNG** is not a competitor to these three; it is the answer for a different kind of image. Screenshots, diagrams, logos and anything with flat colour and hard edges belong in PNG or in lossless WebP, not in any lossy format, however modern. A site's image strategy usually needs both branches: lossy for photographs, lossless for interface graphics. Keeping them separate stops you applying a photographic quality setting to a screenshot of text and wondering why it looks fuzzy.
+
+**HEIC** is not a web format at all. No browser decodes it, so it never belongs in an `img` tag, whatever your analytics say about the share of iPhone visitors. It is a camera storage format, and the moment an image leaves a phone for a website it should be converted — to WebP or AVIF for serving, and to JPEG for anyone who downloads it.
+
+## Comparing them on your own images
+
+Published percentages are averages over somebody else's corpus. Yours will differ, and the only honest way to choose a quality setting is to look.
+
+Take five images that are representative of your site — one with a face, one with fine texture, one with flat colour, one dark, one with text in it — and convert each to all three formats. [The converter](/photo/convert/) does batches in the browser and shows the output size next to the input for every file, which is the comparison you need. Then open them at full size side by side and decide what the saving actually cost.
+
+One practical note: writing AVIF depends on the browser. Chrome and Edge can encode it; Safari and Firefox display AVIF but will not create it, so the tool checks and greys out what your browser cannot do rather than failing at the end. Nothing is uploaded either way — the encoding happens on your machine, which is also why your laptop's fan tells you honestly how expensive AVIF is.
+
+If you are choosing a format for one file rather than a site, the question is a different one and the answer is simpler: [JPEG or PNG in ten seconds](/blog/jpeg-or-png-which-to-use/). For the full capability table across every format including HEIC, [the formats guide](/blog/image-file-formats-explained/) has it.

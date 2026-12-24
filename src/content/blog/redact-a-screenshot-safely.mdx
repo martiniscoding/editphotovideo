@@ -1,0 +1,133 @@
+---
+title: "How to Redact a Screenshot So It Stays Redacted"
+slug: redact-a-screenshot-safely
+description: "Covering information in a screenshot is easy to do badly. The working order, the step everyone forgets, and how to check the file you are about to post."
+date: 2027-03-18
+author: epv-team
+category: Privacy
+tags: [redaction, screenshot, privacy, annotation]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/blur-face/
+  - /photo/annotate/
+  - /photo/metadata/
+howTo:
+  name: "Redact a screenshot safely"
+  steps:
+    - name: "Crop before you cover"
+      text: "Cut away everything outside the part you actually need to show. A tighter crop removes whole categories of accidental disclosure — tabs, bookmarks, notifications, the clock — without any redaction work at all."
+    - name: "List what has to go, then look again"
+      text: "Work across the image systematically rather than covering the one thing you noticed. Names, email addresses, account numbers, URLs with identifiers in them, avatars, autocomplete suggestions, and anything in a sidebar."
+    - name: "Use solid fill on anything written"
+      text: "Text is guessable from a short list, so blur and pixelation are not safe for it. Draw rectangles and use the solid fill method, which overwrites the pixels with one flat colour."
+    - name: "Flatten and re-save as a new file"
+      text: "Export the redacted image as a new PNG. A shape drawn over a screenshot in a viewer or a layered editor is not a redaction — the original pixels are still in the file underneath it."
+    - name: "Reopen the saved file and inspect it"
+      text: "Open the exported file in a different application and look at every covered area at full size. Check the metadata too: a screenshot carries little, but an edited one can pick up software fields."
+faq:
+  - q: "Can redacted text in a screenshot be recovered?"
+    a: "If it was blurred or pixelated, often yes — the candidate list for text is short enough to test exhaustively. If it was covered with a solid block that was flattened into the pixels, no. If the block was drawn as a layer or an annotation and the file was not flattened, the original is still in the file."
+  - q: "Do screenshots contain metadata?"
+    a: "Very little. A screenshot is generated from the display rather than captured by a camera, so there is no GPS and no camera information. Editing one can add software fields, and some systems add a capture timestamp. The risk in a screenshot is almost entirely in the pixels."
+  - q: "Is it safe to annotate and redact in the same tool?"
+    a: "It is safer to keep them apart. An annotation tool draws on top of an image; a redaction tool destroys what is underneath. A tool that does both can leave you unsure which one you just used."
+  - q: "What is the most commonly missed thing in a screenshot?"
+    a: "The browser chrome. Tabs name documents and accounts, the address bar carries identifiers, bookmarks reveal an employer, and a notification can arrive in the corner at exactly the wrong moment. Cropping removes all of it in one action."
+---
+
+Covering something in a screenshot is a two-minute job that goes wrong in three predictable ways: the wrong method, the wrong layer, and the thing nobody looked at. This is the working order that avoids all three.
+
+The principle underneath it — that blur and pixelation reduce information rather than removing it — is argued properly in [pixelation is not redaction](/blog/pixelation-is-not-redaction/). Here it is a rule: **anything written gets a solid block**.
+
+## 1. Crop first
+
+Before covering anything, cut the image down to the part you actually need to show.
+
+This is the highest-value step and it is almost always skipped, because people screenshot a whole window and then start drawing boxes. A tight crop eliminates entire categories of disclosure at once:
+
+- **Browser tabs**, which name every document and account you have open.
+- **The address bar**, which frequently contains a session identifier, an account ID, an internal hostname or a query you would rather not publish.
+- **Bookmarks**, which identify an employer faster than anything else on the screen.
+- **The system tray and menu bar** — your name, your organisation's VPN, the clock, the battery, the wifi network.
+- **Notifications** that arrived during the capture.
+- **A second monitor** you forgot was included.
+
+Crop, then look at what is left. Often there is nothing to redact at all.
+
+## 2. Work across the image, not at the thing you noticed
+
+Make a list before you draw. The failure mode is tunnel vision: you cover the account number you were thinking about and publish the email address two lines above it.
+
+Go left to right, top to bottom, and check for:
+
+- Names, including in avatars, initials circles, and "signed in as" footers
+- Email addresses, including partially masked ones — a masked address plus a visible name is often enough
+- Account numbers, reference numbers, order numbers, invoice numbers
+- URLs anywhere on the page, not only in the address bar
+- Dates of birth, postcodes, phone numbers
+- Internal hostnames, ticket IDs, repository names, environment names
+- Autocomplete dropdowns and recently-used lists, which leak things you did not intend to open
+- Anything in a sidebar, a breadcrumb, or a page title
+
+Then look again at the parts of the screenshot you consider background. A faint watermark across a document, a username in a scrollback, a filename in a tab title.
+
+## 3. Use solid fill for text, and mean it
+
+Open the screenshot in the [redaction tool](/photo/blur-face/), draw rectangles over everything on your list, and set the method to **solid fill**.
+
+Not blur. Not pixelation. Text is drawn from a small, known set of possibilities — and the screenshot itself tells an attacker the typeface, the size, the alignment and often the field's format. Rendering candidates and comparing them against a blurred region is a loop, not a research project.
+
+Solid fill writes one flat colour over every pixel in the region. There is nothing to invert, because every possible original produces the same block.
+
+Blur and pixelation remain reasonable for the things that are not text: a face in a photo embedded in the page, a chart whose shape you want to show without the values, a thumbnail you want to de-emphasise.
+
+## 4. Flatten, and understand what that means
+
+This is the step the whole article exists for.
+
+A rectangle drawn in a screenshot viewer, a markup tool, a presentation app or a layered editor is **an object on top of the image**. The screenshot underneath is unchanged. Depending on the format you save to, that object may travel with the file — and anyone who opens it in the right application can select the rectangle and move it.
+
+It is not a hypothetical. Published documents and posted screenshots have had their redactions lifted this way repeatedly, and the recovery is usually a right-click rather than an exploit.
+
+A real redaction overwrites the pixels **before** the file is encoded. The [tool here](/photo/blur-face/) does that by design: the covered region is written over inside the image data, the file is produced from that data, and there is no layer, no mask and no retained original anywhere.
+
+If you use a different tool, the test is simple. Export the file, close everything, reopen the export, and try to select or move the black box. If you can, it was never a redaction.
+
+This is also why annotation and redaction are separate pages on this site. The [annotation tool](/photo/annotate/) draws arrows, boxes and numbered steps *over* an image, which is exactly what you want for explaining something and exactly what you do not want for hiding it. Keeping them apart means you always know which one you just did.
+
+## 5. Save as PNG
+
+Lossy compression rings around hard edges, and a redaction block is the hardest edge in the picture. The artefacts do not reveal the content — the information was destroyed before encoding — but they trace the shape of what you covered and they make a flat block decode as hundreds of near-identical tones, which makes the result harder to verify.
+
+Screenshots are mostly flat colour and text, which PNG compresses well anyway. There is rarely a reason to use anything else.
+
+## 6. Check the file you are about to post
+
+Previews are renderings. The question is what is in the bytes.
+
+1. **Reopen the exported file** in a different application from the one that made it.
+2. **Look at every covered area at 100%.** Not fitted to the window.
+3. **Try to select the boxes.** You should not be able to.
+4. **Read the measurement if your tool provides one.** Ours re-decodes the file it just wrote and counts the distinct tones inside each region. A solid fill saved as PNG comes back as one single colour, and it says so. That is a fact about the file on your disk rather than a claim about the operation.
+
+## Metadata: a small problem here, but not zero
+
+A screenshot is generated from the display rather than captured by a camera, so there is no GPS and no camera serial. The usual metadata risk is largely absent, which is worth saying because people apply photo advice to screenshots and worry about the wrong thing.
+
+What can appear: a capture timestamp, and software fields added by whatever edited the file afterwards. If you are publishing screenshots from a work machine, a software field naming an internal tool is a small leak.
+
+Our redaction tool drops all metadata on export as a matter of course. If you want to check a screenshot that has been through other hands, the [metadata reader](/photo/metadata/) will tell you what is in it — the same reader described in [removing GPS location data](/blog/remove-gps-location-from-a-photo/), which is the bigger job for camera photos and a minor one here.
+
+## One habit worth forming
+
+Do the redaction on the file you are going to post, and post that file — not a copy, not a re-export, not the version your chat app recompressed.
+
+The commonest real-world failure is not a technical one. It is attaching the original by mistake, because the original has the name you recognise and the redacted copy is called `screenshot-2-redacted-final`. Name the safe one clearly, delete the unsafe one once you are done with it, and the problem goes away.
+
+Everything described here happens on your own machine. A screenshot being redacted is, by definition, a screenshot of something you do not want published — and the normal way these tools work is to ask you to upload that file to a server first. This one does not: the image is opened by the tab, the pixels are overwritten in your browser, and the file is written back out locally. You can verify it rather than believe it, by opening developer tools at the Network tab, letting the page finish loading, clearing the list, and then doing the work. [What your photos reveal about you](/blog/what-your-photos-reveal-about-you/) has the wider argument about why that matters.

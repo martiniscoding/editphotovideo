@@ -1,0 +1,106 @@
+---
+title: "What 300 DPI Actually Means (and When It Doesn't)"
+slug: what-300-dpi-actually-means
+description: "DPI is a label, not a property. It does nothing on a screen, it means nothing without a physical size, and changing it does not change your photo."
+date: 2027-06-01
+author: epv-team
+category: Photo guides
+tags: [dpi, printing, resolution, dimensions]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/resize/
+  - /photo/upscale/
+faq:
+  - q: "Does DPI matter for images on a screen?"
+    a: "No. A web page, an email, a phone and a television all display an image by its pixel count. The DPI number stored in the file is ignored entirely. A 1000-pixel-wide image tagged 72 DPI and the same image tagged 300 DPI are byte-for-byte identical in everything that matters on screen."
+  - q: "How do I change a photo to 300 DPI?"
+    a: "The question usually means one of two different things. If someone needs a tag changed, that is metadata and the pixels do not move. If they need enough pixels to print at a size, that is arithmetic: multiply the printed size in inches by 300 and resize to that pixel count. Only the second one changes the photo."
+  - q: "Is 72 DPI a real thing?"
+    a: "It is a historical default that got stuck in file headers and in people's heads. It came from early display conventions and has had no bearing on how screens work for a very long time. A file tagged 72 DPI is not low quality; it is a file with a tag you should ignore."
+  - q: "What DPI do I need for printing?"
+    a: "300 is the usual default for things held in the hand, and it is a convention rather than a law. Large prints viewed from further away need far less — big posters and banners are routinely produced at 150 or less, because the viewing distance does the work."
+  - q: "Can I just increase the DPI to make a photo printable?"
+    a: "Changing the number alone does nothing at all. Enlarging the pixel count so the arithmetic works is possible, but it cannot add detail the camera never recorded, so the print is bigger and softer rather than better."
+---
+
+DPI confuses people because the name describes something real — dots per inch on a printed sheet — while the number stored in your image file is just a label attached to it. The label has no power over the pixels. You can change it without touching a single one of them.
+
+Here is the whole concept in one line:
+
+**Pixels ÷ inches = DPI.** Any two of those three numbers determine the third, and on its own none of them means anything.
+
+That is why "is this photo 300 DPI?" is not a question with an answer. A 1200 × 1800 photo is 300 DPI printed at 4 × 6 inches, 150 DPI printed at 8 × 12, and 600 DPI printed on a postage stamp. It is the same file in all three cases.
+
+## On a screen, DPI does nothing
+
+A browser, an email client, a phone, a television: all of them lay out an image by its pixel count and ignore the DPI field completely.
+
+Take a 1000 × 1000 photo, set its DPI tag to 72, and it displays at exactly the same size as the identical file tagged 300. The tag is not consulted. It is metadata carried along for the benefit of software that is about to put the image on paper.
+
+So when a web developer asks for "72 DPI images for the site", what they want is an image of a sensible pixel size. When a designer says "that logo is only 72 DPI", what they have usually noticed is that it is small in pixels — which is a real problem — and attributed it to the wrong field.
+
+## On paper, DPI is the arithmetic that decides whether it works
+
+Printing is where the number earns its keep, because here the physical size is fixed by the paper and the pixel count is fixed by your file. Divide one by the other and you get the density you will actually achieve.
+
+A 3000 × 2000 photo printed at:
+
+| Printed size | Density | Verdict |
+| --- | --- | --- |
+| 4 × 6 inches | 500 DPI | More pixels than the printer can use |
+| 6 × 10 inches | 300 DPI | The standard for something held in the hand |
+| 10 × 15 inches | 200 DPI | Fine on a wall at arm's length |
+| 20 × 30 inches | 100 DPI | Fine as a poster seen from across a room |
+
+Notice that none of those rows is "bad". They are the same file at different sizes, and the question is always *how close will someone stand*.
+
+This is the part that the 300 convention hides. 300 DPI is a sensible default for a photograph someone will hold — a print, a page in a book, a leaflet — because that is roughly where ordinary eyesight at reading distance stops resolving more detail. A billboard printed at 300 DPI would be an extraordinary waste; billboards are routinely produced at a fraction of that because nobody is standing six inches away.
+
+## What "change it to 300 DPI" means in practice
+
+When someone asks you for a 300 DPI file, they mean one of two completely different things, and it is worth finding out which.
+
+**They need the tag set.** Some print workflows read the DPI field to decide a default placement size. Changing it is a metadata edit: the pixels are untouched, the file size barely moves, and nothing about the image improves. This is the easy case and it is not really an image-editing job at all.
+
+**They need enough pixels for the size they are printing.** This is the real request hiding behind the first one. It is arithmetic:
+
+> pixels = printed inches × 300
+
+A 5 × 7 inch print at 300 DPI needs 1500 × 2100 pixels. An A4 page needs 2480 × 3508, because A4 is 210 × 297 mm, which is 8.27 × 11.69 inches. [Print sizes in pixels](/blog/print-sizes-in-pixels/) is the lookup table, with the arithmetic shown so you can work out a size that is not in it.
+
+If your photo already has at least that many pixels, you are done — crop to the right shape and send it. If it has fewer, you have a decision, not a setting.
+
+## When you do not have enough pixels
+
+Three honest options, in the order worth trying them.
+
+**Print it smaller.** The most under-used answer. A 1500 × 1000 photo makes a beautiful 5 × 3.3 inch print and a disappointing A4.
+
+**Accept a lower density.** If it is going on a wall, 200 or even 150 DPI is frequently indistinguishable at the distance anyone will stand. Work out the actual viewing distance before deciding.
+
+**Enlarge, knowing what that does.** The [upscaler](/photo/upscale/) uses a proper reconstruction filter — Lanczos3 rather than the naive interpolation a plain resize falls back on — which makes an enlargement noticeably crisper than the usual mush. What it does not do, and what nothing can do, is recover detail that the sensor never recorded. The print will be bigger. It will not contain more information. [Upscaling a small photo](/blog/upscale-a-small-photo/) covers how far that can sensibly be pushed.
+
+What you should not do is change the DPI tag from 72 to 300 and send the file, which is the thing the internet most often suggests. It satisfies a validation check and produces exactly the same print.
+
+## Scanners are the one place DPI is a real setting
+
+Everything above is about a number attached to an existing image. A scanner's DPI setting is different: it genuinely controls how finely the original is sampled, and it determines how many pixels you end up with.
+
+Scanning a 6 × 4 inch photograph at 300 DPI gives you 1800 × 1200 pixels. At 600 DPI it gives you 3600 × 2400. Here the number is doing real work, and choosing it too low is a decision you cannot undo without fetching the original out of the drawer again.
+
+The same logic applies to documents: a page scanned at 150 DPI is often unreadable where one at 300 is clean, because printed text has fine detail that disappears below a threshold.
+
+## The practical summary
+
+- On screen, ignore DPI entirely and think in pixels.
+- For print, multiply the printed size in inches by the density you want, and compare that with the pixels you have.
+- Changing the DPI field does not change the image. Changing the pixel count does, and it cannot add detail.
+- 300 is a convention for things held in the hand, not a requirement for everything.
+
+When you do need to hit a pixel figure, the [resizer](/photo/resize/) takes exact dimensions and shows you the result — including an A4-at-300-DPI preset of 2480 × 3508, which is the arithmetic above done for you. For why the pixel number and the kilobyte number on an upload form are unrelated, which is a closely related confusion, see [image file size versus dimensions](/blog/image-file-size-vs-dimensions/).

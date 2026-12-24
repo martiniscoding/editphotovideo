@@ -1,0 +1,121 @@
+---
+title: "Instagram Image Sizes That Don't Get Cropped"
+slug: instagram-image-sizes
+description: "The first slide of a carousel locks the shape of every other slide. That, and what Instagram's own documentation says it does to the files you give it."
+date: 2027-03-18
+author: epv-team
+category: Photo guides
+tags: [instagram, dimensions, crop, social media, aspect ratio]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/resize/
+  - /photo/crop/
+howTo:
+  name: "Prepare a photo for Instagram so it is not cropped"
+  steps:
+    - name: "Pick the shape before the size"
+      text: "Decide whether the post is square, portrait or landscape. The shape is what decides whether Instagram crops you; the pixel count only decides how sharp it looks."
+    - name: "If it is a carousel, prepare the first slide first"
+      text: "Every later slide is cropped to match the first one. Choose the shape you want for the whole set, then crop the first image to it."
+    - name: "Crop every slide to the same ratio"
+      text: "Open the cropper, lock the ratio, and crop each image to it yourself. A crop you choose beats a crop the app chooses."
+    - name: "Resize once, at the end"
+      text: "Scale the cropped images to a common width in the resizer. One resample from the full-resolution crop is sharper than cropping a shrunken copy."
+    - name: "Check the result in the app before you post"
+      text: "Instagram shows the crop in the composer. If it is still cutting something, the ratio is wrong, not the pixel size."
+faq:
+  - q: "Why does Instagram crop my carousel photos?"
+    a: "Because the first slide sets the shape for the whole carousel. Meta's own content publishing documentation says carousel images are all cropped based on the first image, defaulting to 1:1. If slide one is square and slide four is a portrait, slide four gets a square taken out of it."
+  - q: "What is the safest shape for an Instagram post?"
+    a: "Whichever shape you intend, applied consistently and cropped by you rather than by the app. If you want one answer: a square is cropped by nothing, and a 4:5 portrait is the tallest shape Meta's publishing documentation lists for a feed image."
+  - q: "Should I upload the biggest file I have?"
+    a: "No. Meta's publishing documentation describes a maximum width above which images are scaled down, and an 8 MB file size ceiling for a feed image. Uploading a 50-megapixel original just means their resizer does the work instead of yours, with no control over the result."
+  - q: "Why do my photos look soft after posting?"
+    a: "Instagram re-encodes what you upload. You cannot prevent that, but you can avoid giving it a worse starting point: upload a correctly cropped image at a sensible width rather than a huge one or a tiny one, and avoid saving the file as a JPEG twice before it gets there."
+  - q: "Are these numbers going to stay correct?"
+    a: "The ratios are more stable than the pixel figures, and both change without announcement. Everything quoted here is dated and attributed, and the method in this article — crop to a ratio you chose, resize once, check in the composer — keeps working when the figures move."
+---
+
+Start with the fact that is worth more than any table of pixel dimensions, and that is buried three screens down on every competing page: **in a carousel, the first slide decides the shape of all of them.**
+
+Meta's own documentation for publishing to Instagram puts it plainly — "Carousel images are all cropped based on the first image in the carousel, with the default being a 1:1 aspect ratio" ([Instagram Platform content publishing](https://developers.facebook.com/docs/instagram-platform/content-publishing), read 24 December 2026). So if slide one is a square and slide four is a tall portrait, slide four does not get posted as a portrait. It gets a square taken out of the middle of it, and the middle of a portrait photo of a person is their chest.
+
+That single behaviour explains most of the "why did Instagram crop my photo" searches, and the fix costs nothing: decide the shape of the set, crop slide one to it, then crop every other slide to the same shape before you open the app.
+
+## What Instagram documents, and what it does not
+
+Here is the awkward part of writing this page honestly. Instagram's consumer help centre is not readable without signing in, and the pixel tables that circulate on marketing blogs contradict each other — some say the tallest feed shape is 4:5, some say 3:4, and the same site will publish both in different years.
+
+What Meta *does* publish openly is the specification for its content-publishing API, which is the documented pipeline for getting an image into an Instagram feed. From the [IG User Media reference](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media), read on 24 December 2026, for a feed image post:
+
+- **Format:** JPEG. The content-publishing guide adds that "JPEG is the only image format supported".
+- **File size:** "8 MB maximum."
+- **Aspect ratio:** "Must be within a 4:5 to 1.91:1 range."
+- **Minimum width:** "320 (will be scaled up to the minimum if necessary)."
+- **Maximum width:** "1440 (will be scaled down to the maximum if necessary)."
+
+For a story image, the same page gives JPEG and 8 MB, and says only "We recommended 9:16 to avoid cropping or blank space."
+
+Two caveats, stated rather than hidden. This is the API's specification, not a published promise about the phone app, and the two are not guaranteed to be identical. And specifications move: these were correct on the date above and the page is worth re-reading before you build a workflow on them.
+
+What you can take from it with confidence is the *structure* of the problem, which is stable: there is a range of shapes the feed will accept, there is a width above which your file is scaled down for you, and there is a ceiling on bytes.
+
+## The shapes, as shapes
+
+Work in ratios, not pixels. The ratio is what decides whether you get cropped; the pixel count only decides how much detail survives.
+
+| Shape | Ratio | What it is for |
+| --- | --- | --- |
+| Square | 1:1 | The default for a carousel, and the shape that tiles cleanly in a profile grid |
+| Portrait | 4:5 | The tallest shape the feed specification above lists — the most screen a feed post can occupy |
+| Landscape | 1.91:1 | The widest the same specification lists |
+| Vertical video shape | 9:16 | Stories, and the shape recommended to avoid bars |
+
+If your photograph is outside that range — a 3:1 panorama, a 9:16 screenshot destined for the feed — it will be cropped to the nearest shape that is inside it, by an algorithm that has no opinion about your subject. Crop it yourself instead: open the [cropper](/photo/crop/), set the ratio, and put the box where the picture is. [Cropping to an exact aspect ratio](/blog/crop-to-an-exact-aspect-ratio/) covers the mechanics, including how to turn any pixel pair into the ratio underneath it.
+
+## The carousel rule in practice
+
+Because slide one is the template, a carousel is a set, not a sequence of individual posts. The workflow that avoids every surprise:
+
+1. **Choose the shape for the whole set.** Portrait is usually the right call, because it occupies more of the screen; square is right if the set will be viewed in the grid as much as in the feed.
+2. **Crop slide one to that shape.** This is the one that matters.
+3. **Crop every other slide to the same shape, by hand.** Not approximately — the same ratio. A slide that is 4:5 and a slide that is 0.81:1 will both end up cropped, and only one of them will be cropped the way you expected.
+4. **Resize them all to one width in a single pass.** The [resizer](/photo/resize/) takes several files at once and gives them back as a zip, which matters when a carousel is ten images.
+
+Do the crop before the resize. Cropping at full resolution and then scaling once gives a sharper result than scaling first and cropping a smaller image, because every pass through a resampling filter softens the picture slightly.
+
+## Picking a width
+
+Given a maximum width above which the platform rescales for you, there are two sensible strategies and one bad one.
+
+**Upload at or near the documented maximum.** You control the resample, which is better than letting a server do it with an unknown filter, and the file stays well inside the byte ceiling.
+
+**Upload a little above it and accept their resize.** Defensible if you are short of time. The downside is that you have no idea what filter they use or whether it sharpens afterwards.
+
+**Upload a 50-megapixel original.** This is the bad one. The image is scaled down anyway, you have spent the upload time for nothing, and on a slow connection the app may well re-encode harder to get the transfer done.
+
+Whatever width you choose, remember that it is a separate decision from the file size. A form or platform that caps both is asking two different questions — [image file size versus dimensions](/blog/image-file-size-vs-dimensions/) is the short version of why — and hitting an exact pixel width is covered in [resizing to exact pixel dimensions](/blog/resize-an-image-to-exact-pixels/).
+
+## What happens after you press post
+
+Instagram re-encodes your image. You cannot turn that off, and any guide that claims a magic setting which prevents it is guessing.
+
+What you can do is avoid handing their encoder a bad starting point:
+
+- **Do not save the file as a JPEG twice** before uploading. Each lossy save discards a little more, and the platform's own pass is added on top.
+- **Avoid uploading something much smaller than the minimum width,** which gets scaled *up* for you — and enlargement cannot add detail that was never captured.
+- **Expect flat areas to suffer first.** Gradients, skies and single-colour backgrounds show re-encoding damage before textured areas do.
+
+## The honest limitation
+
+Platform specifications are the shortest-lived facts on this website. The ratios have been stable for years; the pixel figures have not, and Instagram has never published a consumer-facing page of them that can be read without an account.
+
+So treat the numbers above as dated and sourced rather than permanent, and lean on the part that does not expire: choose a shape, crop to it deliberately, keep a carousel consistent with its first slide, resize once, and look at the composer preview before you post. That routine survives every specification change, which is more than a table of pixel sizes can promise.
+
+Every crop and resize described here runs in your browser — your photo is never sent anywhere and the page makes no third-party requests, which is worth something when the next step is to hand the same picture to a social network.

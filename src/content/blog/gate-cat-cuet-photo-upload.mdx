@@ -1,0 +1,105 @@
+---
+title: "GATE, CAT and CUET Photo Upload Requirements"
+slug: gate-cat-cuet-photo-upload
+description: "One page for three exams, because the method is identical and the numbers are not. They specify the same two images in three different units — here is why that matters."
+date: 2027-06-01
+author: epv-team
+category: Photo guides
+tags: [gate, cat, cuet, exam forms]
+cover:
+  path: /blog/passport-photo-at-home.svg
+  alt: "A head-and-shoulders photo with dashed guides marking the required head height"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+  - /photo/resize/
+faq:
+  - q: "Can I use the same photo file for GATE, CAT and CUET?"
+    a: "Use the same photograph, not the same file. The content rules overlap enough that one good portrait satisfies all three, but the dimensions and size windows differ, so produce a separate file for each from one high-quality master."
+  - q: "Why does one exam give centimetres and another give pixels?"
+    a: "Because they were specified by different organisations at different times, and the physical units are a legacy of when the same requirement covered a photograph you posted. Neither is wrong; they are different ways of describing the same constraint, and a number from one is meaningless against another."
+  - q: "What is an aspect-ratio requirement and how do I meet it?"
+    a: "It is a rule about the shape of the image rather than its size — the width divided by the height has to fall in a stated range. Crop to a ratio inside the range first, then resize. Getting the shape right before the pixels is the order that works."
+  - q: "How much of the frame should my face fill?"
+    a: "More than people instinctively submit. These specifications state it as a percentage, and the commonest failure is a photograph taken from too far away where the face is a small region in the middle. Head and the top of the shoulders is the composition they are describing."
+---
+
+Three exams, one page, and the reason is not that their requirements are the same. It is that the **method** is the same and the **numbers** are not — and the numbers differ in a way that is genuinely instructive, because they are not even expressed in the same kind of unit.
+
+That is the single most useful thing to understand before you prepare anything: a figure you read for one of these exams tells you nothing about the others.
+
+## Three ways of specifying the same two images
+
+Look at how these specifications are actually written.
+
+The GATE organising institute publishes a [photograph and signature page](https://gate2026.iitg.ac.in/photograph-and-signature.html) that specifies the photograph partly as an **aspect-ratio range** — the width divided by the height has to fall between two values — along with a **percentage of the frame the face must cover**, a pixel range, and a file-size range. The signature gets its own ratio rule, its own percentage of the box it must fill, and a rule that it must be in black or dark blue ink only. Those details were on the page when it was checked on 24 December 2026.
+
+Published guidance for CAT, by contrast, describes the photograph and the signature in **millimetres** — physical dimensions, as though they were going to be printed and pasted — alongside a file-size cap.
+
+Published guidance for CUET describes the photograph in **pixels and DPI**, with its own size windows for the photograph and the signature, and recent cycles have added an image-capture step inside the registration process itself.
+
+Ratio ranges, millimetres, pixels. Three organisations, three mental models, for two images of the same person.
+
+This is why the guides that confidently list "exam photo sizes" in one table are doing something unhelpful even when their numbers happen to be right: they flatten three different kinds of constraint into one column of kilobytes, and the reader walks away thinking they know a number.
+
+## So what do you actually do
+
+Read your own specification, and then convert whatever you were given into pixels, because pixels are what you edit.
+
+**If you were given a ratio range**, pick a ratio comfortably inside it rather than at the boundary, since rounding during a crop can push a borderline value outside. Crop to that shape first, then resize.
+
+**If you were given millimetres**, you have been given a shape. Divide the width by the height and you have the ratio to crop to. If a DPI figure accompanies it, you have also been given the pixel count — millimetres ÷ 25.4 × DPI. If no DPI is stated, pick a sensible resolution and hit the ratio.
+
+**If you were given pixels**, you have the easy case. Crop to that ratio, resize to those exact numbers.
+
+[Why forms mix these units at all](/blog/image-file-size-vs-dimensions/) is worth reading once if the conversions feel arbitrary; they are not, and the arithmetic is two lines.
+
+## The content rules, which overlap much more than the numbers do
+
+Here the three are broadly in agreement, and this is why one photograph serves all three applications.
+
+- **Plain white background**, nothing and nobody else in the frame.
+- **Frontal view, looking directly into the camera**, head not tilted.
+- **The face filling a large proportion of the frame** — all three express this, and it is the most commonly failed rule. What is wanted is head and the top of the shoulders, not a half-length portrait.
+- **Spectacles removed if there is any glare on the lenses.**
+- **No caps or head coverings** except where worn for religious reasons, and the face must remain fully visible.
+- **No masks, no sunglasses, no shadows across the face, no red-eye, no blur.**
+
+For the signature: **black or dark blue ink**, signed by you, filling most of its box rather than sitting small in the middle of a large white field, and not written in capitals. Published reject examples for GATE include a signature written in capitals, a signature too small in its frame, initials rather than a signature, and ink in a colour other than blue or black.
+
+One photograph taken properly satisfies all of that. [The setup takes about ten minutes](/blog/exam-form-photo-on-a-phone/): a plain light wall, daylight from a window, someone else holding the phone two metres away at your eye level.
+
+## A workflow for all three
+
+Do this once and you have files for every application this year.
+
+1. **Take one good photograph**, as large and as sharp as your camera will produce. This is your master and you never edit it.
+2. **Take one good signature image.** Black ink, unlined white paper, a reasonably thick pen, photographed flat in daylight with your hand out of the frame. [Getting the contrast right](/blog/scan-a-signature-for-an-online-form/) matters more than the file size does.
+3. **For each application in turn:** [crop](/photo/crop/) a copy of the master to that exam's shape, [resize](/photo/resize/) it to that exam's dimensions, then [compress](/photo/compress/) it into that exam's size window.
+4. **Name the outputs by exam** so they cannot be mixed up.
+5. **Keep the masters.** Next cycle's requirements will differ, and producing them from a master beats re-doing the photo session.
+
+Crop, resize, compress — in that order, every time. Compressing before resizing bakes compression damage into an image you are about to shrink anyway, and the result is visibly worse for no benefit.
+
+Aim for the middle of each size window rather than its edge. Several of these specifications set a **minimum** as well as a maximum, and a file squeezed as small as it will go fails just as firmly as one that is too large — while also being the one a human has to look at. If a figure feels tight, note that [not every validator counts a kilobyte the same way](/blog/kb-vs-kib-why-forms-reject-your-file/).
+
+## Where the numbers come from
+
+Each of these three organisations publishes its own instructions page or information bulletin, on its own domain, for each cycle. That page is the only binding specification, and the organising institute for GATE changes every year, which means the URL changes every year too.
+
+That is also the reason this article names no kilobyte figure for any of the three. The figures move, the guides that quote them lag, and the only one that governs your application is the one printed next to the upload box you are looking at. [The method that survives all of that](/blog/photo-and-signature-size-for-online-forms/) is the same for every form in the country.
+
+## Before you submit
+
+Look at the stored preview, at full size, before you pay.
+
+Is the photograph upright? Is the face large enough in the frame? Is the background genuinely plain all the way to the edges? Is the signature dark, complete and inside its box? Is each file in the right field?
+
+If an upload has already been refused and the message said nothing useful, [the common rejection reasons](/blog/your-photo-was-rejected-by-a-form/) will usually identify it, and most of them are content failures rather than file failures.
+
+## Where the work happens
+
+The photograph and signature you are preparing identify you to three different organisations. Everything described here runs in your browser: the image is decoded, cropped, resized and re-encoded on your own machine, it is never sent anywhere, and no third-party requests are made. Open the Network tab in your browser's developer tools, let the page finish loading, clear the list, then work — your file generates no requests.

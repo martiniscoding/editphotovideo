@@ -1,0 +1,88 @@
+---
+title: "How to Save a Single Frame From a Video"
+slug: save-a-frame-from-a-video
+description: "Grabbing one frame as an image takes a button. Understanding why it looks softer than a photo takes a paragraph, and changes which frame you pick."
+date: 2027-05-25
+author: epv-team
+category: Video guides
+tags: [video, frame, screenshot, export]
+cover:
+  path: /blog/free-video-editor-no-watermark.svg
+  alt: "A video player and a timeline with two clips, with no watermark in the corner"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/edit/
+  - /photo/enhance/
+howTo:
+  name: "Save a single frame from a video as an image"
+  steps:
+    - name: "Open the editor and add the video"
+      text: "Open the EPV video editor and drop the clip in. The file is decoded in the browser, so nothing is uploaded and a large file costs you no waiting."
+    - name: "Get the playhead onto the frame you want"
+      text: "Scrub roughly into position, then step one frame at a time with the left and right arrow keys until the preview shows the exact frame. Shift plus an arrow moves a whole second."
+    - name: "Make sure the playhead is over a clip"
+      text: "The still is taken from whatever clip sits under the playhead. If the playhead is in a gap, the editor will tell you to move it rather than saving a blank image."
+    - name: "Open the export dialog"
+      text: "Press Cmd or Ctrl plus E."
+    - name: "Set the output size before you grab"
+      text: "The still comes out at the export resolution, not the source resolution. If you want the frame at full size, choose a preset that keeps the project's own dimensions."
+    - name: "Press Export a still"
+      text: "The frame is rendered with the clip's crop, colour and any sharpening you set, and saved as a PNG to your downloads folder."
+---
+
+The mechanics take one sentence. Put the playhead on the frame you want, press `Cmd`/`Ctrl` + `E` to open the export dialog, and click **Export a still**. You get a PNG in your downloads folder, rendered at the export resolution with the clip's crop and colour applied — so if you have cropped the clip to 9:16 or warmed it up, the still matches what you see rather than the raw source.
+
+The rest of this is about the thing people actually come away disappointed by: the frame does not look like a photo, and no setting makes it look like one.
+
+## Why a frame grab is softer than a photograph
+
+Four separate things are working against you, and they stack.
+
+**A video frame gets a tiny fraction of the data a photo gets.** Take a 1080p clip at a healthy 8 Mbit/s and 30 frames a second. Divide: each frame is allotted 8,000,000 ÷ 30 ≈ 267,000 bits, which is about **33 kilobytes**. A JPEG of the same scene out of the same phone's camera would be two to five megabytes. The video frame is working with roughly one per cent of the information. Everything else below is downstream of that number.
+
+**Most frames are not pictures.** Video stores occasional complete frames and describes the rest as differences from their neighbours. If you land on a predicted frame — and nine times in ten you will, because complete frames might be two seconds apart — what you save is a reconstruction, accurate where the codec spent bits and approximate where it did not. Fine detail in a background it decided was unimportant is simply not there.
+
+**Colour is stored at half resolution.** Consumer video is almost universally 4:2:0, which keeps full brightness detail and quarters the colour detail. You never see it in motion. You absolutely see it in a still, as soft, slightly smeared edges wherever two strong colours meet — most visibly on red.
+
+**Motion blur is baked in.** A camera shooting 30 frames a second typically exposes each frame for around a sixtieth of a second, because that is what makes motion look natural when played back. A photograph of the same moment might be a five-hundredth. Anything that was moving is smeared inside the frame, and that smear is in the pixels for good.
+
+Put together: a frame grab from good 1080p footage is roughly comparable to a small, heavily compressed photo. From a 4K clip at a high bitrate it can be genuinely usable. From a low-bitrate download it will be mush and nothing will fix that.
+
+## Picking a better frame
+
+Given all of the above, *which* frame you choose matters more than any setting.
+
+**Find the still moment.** Step through with the arrow keys and look for the frame where the subject is between movements — the top of a gesture, the pause at the end of a turn. Less motion means less blur and more bits spent on detail, both at once.
+
+**Avoid the frame right after a cut or a fast pan.** Those are where a codec is most starved: everything on screen changed at once, the bit budget could not cover it, and the next few frames are visibly rough.
+
+**Prefer the highest-bitrate copy you have.** If you have the original off the camera and a version that has been through a messaging app, use the original. The compressed copy has already thrown away the detail you are trying to save.
+
+**Grab at the source resolution.** The still is rendered at the export settings' width and height, so if you have the export set to the "Web — small file" preset you will get a small file's worth of frame. Switch to a preset that keeps the project's own dimensions first.
+
+## What helps afterwards, and what does not
+
+Once you have the PNG, a little work on it is worth doing — and it is worth being clear about what that work can and cannot be.
+
+Modest sharpening recovers apparent crispness that the codec's smoothing took away. Noise reduction helps on dark footage. The [photo enhancer](/photo/enhance/) does both, and the right amount is less than you think: over-sharpened video frames develop bright halos along every edge, which reads worse than soft.
+
+Enlarging is where expectations need managing. If you [upscale the frame](/blog/upscale-a-small-photo/), what happens is high-quality resampling — a proper reconstruction filter that produces a larger image with smoother edges than a naive resize. It does not invent detail, because the detail was never recorded; a frame that is 33 kilobytes of information at 1920 × 1080 is still 33 kilobytes of information at 3840 × 2160. Doubling the dimensions of a soft frame gives you a larger soft frame, cleanly made.
+
+Anything promising to "enhance" a video frame into a photograph is selling you plausible invention, which is a different thing from recovery and a bad thing to put on a poster, a news page or anywhere the image is meant to be evidence of something.
+
+## When the still is for a thumbnail
+
+The commonest reason to grab a frame is a poster image or a thumbnail, and that use case has a shortcut: you are allowed to cheat.
+
+A thumbnail does not have to be a frame that exists in the video. Grab the closest frame, then crop it, brighten it, and put text on it. It will be displayed at a fraction of the size of the video, where none of the four softness problems above are visible, and composition matters far more than sharpness. Pick the frame with the best expression, not the sharpest one.
+
+## The trade-off
+
+A frame grab is free, instant and private — the whole operation happens in your browser, the video is never uploaded, and you can take fifty stills in a minute to pick the best one. It is also, inescapably, a hundredth of the data a camera would have captured of the same moment.
+
+So use it for thumbnails, references, contact sheets, "which take was this" screenshots and anything going on a screen. Do not use it as a substitute for taking the photograph, and do not promise a client a print from a video still without showing them one first.
+
+If the clip came in at a size your machine struggles with, the [performance article](/blog/why-browser-video-editing-is-slow/) explains where the limits sit, and [trimming the clip down first](/blog/trim-a-video-online/) makes everything after it faster. For the general case of doing video work without handing the file to a server, [the editor overview](/blog/best-free-video-editor-no-watermark/) covers what that buys and what it costs.

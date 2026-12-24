@@ -1,0 +1,116 @@
+---
+title: "How to Make a Scanned Signature Transparent"
+slug: make-a-scanned-signature-transparent
+description: "Thin ink strokes defeat matting models. Use threshold and colour keying instead to get a signature with a real alpha channel for a PDF or a document."
+date: 2027-02-11
+author: epv-team
+category: Photo guides
+tags: [signature, transparency, png, scanning]
+cover:
+  path: /blog/remove-background-free.svg
+  alt: "A portrait beside the same subject cut out against an empty dashed frame"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/background/
+  - /photo/enhance/
+  - /photo/convert/
+howTo:
+  name: "Make a scanned signature transparent"
+  steps:
+    - name: "Capture it properly"
+      text: "Sign in black ink on unlined white paper. Scan at 300 dpi, or photograph it flat in daylight with the phone's shadow out of the frame. A grey, shadowed photo is the cause of most bad results."
+    - name: "Fix the contrast before keying"
+      text: "Open the photo in the enhancer and lift the whites until the paper is near-white and the ink is near-black. Keying a mid-grey page against mid-grey ink cannot work; raising contrast first is what makes it possible."
+    - name: "Crop tight to the signature"
+      text: "Crop out the rest of the page. Everything you leave in is more paper to key and more file to carry around."
+    - name: "Key the paper out by colour"
+      text: "Open the green screen and backdrop remover, pick the paper colour, and raise tolerance until the page disappears. Turn contiguous keying off so the enclosed loops of letters go transparent too."
+    - name: "Export as PNG and test on a dark background"
+      text: "Save as PNG — JPEG cannot hold transparency. Then place it on a dark colour to check for leftover grey paper around the strokes."
+faq:
+  - q: "Why does an AI background remover fail on a signature?"
+    a: "Those tools run a portrait matting model trained on photographs of people. A signature is thin, low-contrast marks on paper with no subject to find, so the model has nothing to recognise and returns something arbitrary."
+  - q: "Should the signature be black or does colour matter?"
+    a: "Black or dark blue ink on white paper is easiest, because the gap between ink and paper is large. A light blue ballpoint on cream paper is the hardest case and often needs the contrast pushed hard before keying."
+  - q: "Can I just use a JPEG of my signature in a PDF?"
+    a: "You can place it, but it will arrive as a white rectangle sitting on top of the document, covering whatever is underneath. JPEG has no alpha channel. For a signature to sit on a line, it needs to be a PNG with real transparency."
+  - q: "Is it safe to keep a transparent signature image on my computer?"
+    a: "Treat it like a physical signature: it is reusable by anyone who gets the file. Keep it somewhere you control, do not email it casually, and be aware that a signature image in a shared folder is a signature anyone in that folder can apply."
+---
+
+A scanned signature needs a real alpha channel, not a white box. Placed in a PDF or a document, a signature with transparency sits on the line like ink; a JPEG of the same signature arrives as an opaque white rectangle that covers the text underneath it.
+
+Getting there is a different job from cutting out a photograph, and the tools that everyone recommends for cutouts are the wrong ones here.
+
+## Why the automatic background removers fail
+
+An AI background remover runs a matting model. Ours runs MODNet, which was trained on photographs of humans. Hand it a sheet of paper with a name written on it and there is no person to find. The model returns a matte anyway — that is what models do — and the matte is arbitrary.
+
+Even a model that somehow understood the task would struggle, because a signature is the worst possible shape for matting. The strokes are one or two pixels wide in places, they are low in contrast against the paper, and they trail off into nothing at the ends. Matting models run at a reduced internal resolution and resample their result back up to full size, which is fine for the edge of a shoulder and destroys a hairline stroke.
+
+What works instead is a **threshold-and-key** approach: make the paper as close to one uniform colour as you can, then remove that colour. The [green screen and backdrop keyer](/photo/background/) does the second half; the first half is contrast work, and it is where most of the quality comes from.
+
+This is the same technique that works for [a logo on a white background](/blog/make-a-logo-a-transparent-png/) and for [a green screen](/blog/key-out-a-green-screen-photo/), and the opposite of what you would do for [a photograph of a person](/blog/how-to-remove-a-background-from-a-photo-free/).
+
+## Capture: where the problem is actually created
+
+Most unusable results are decided before any software is opened.
+
+**Ink.** Black or dark blue, and a pen that puts down a solid line — a fineliner or a gel pen rather than a dry ballpoint. A thin, broken ballpoint stroke on a textured page may not survive thresholding at all.
+
+**Paper.** Unlined, white, no watermark, no show-through from the other side. A lined page means you are keying out ruled lines as well as paper, and they are closer in tone to the ink than the paper is.
+
+**Size.** Sign larger than you normally would. A signature filling half a sheet of A4 gives you far more pixels to work with than one squeezed onto a line, and it scales down cleanly.
+
+**Light, if you are photographing rather than scanning.** This is the big one. A phone photo of a signature usually fails because the paper comes out grey and unevenly lit, not because the file is wrong. Put the page flat near a window, in daylight but not direct sun, and stand so your own shadow is out of the frame. Shoot straight down.
+
+A flatbed scanner at 300 dpi avoids all of this and is worth the walk to the office printer if there is one.
+
+## Fix the contrast before you key
+
+A key separates two colours. If the paper is 190-grey and the ink is 70-grey, there is a gap but it is narrow, and any tolerance wide enough to catch all the paper will also start eating the lighter parts of the strokes.
+
+Open the capture in the [photo enhancer](/photo/enhance/) first and push them apart:
+
+- **Raise the whites** until the paper reads as near-white. Watch the thin tails of the strokes while you do it — they are the first thing to disappear.
+- **Lower the blacks** so the ink goes genuinely dark rather than dark grey.
+- **Add contrast** if there is still a gap to close.
+
+What you are aiming for is a page that is nearly all white with nearly black marks on it, and no mid-grey anywhere except the anti-aliased edge of each stroke. A signature is one of the few subjects where pushing the tone curve this hard is correct rather than crude: you are not trying to make a nice photograph, you are trying to make two populations of pixels separable.
+
+Crop tight before you go further. The [cropper](/photo/crop/) takes ten seconds and saves you keying a page of nothing.
+
+## Keying the paper out
+
+In the keyer, pick the paper colour with the picker rather than relying on the automatic guess — the automatic guess samples the border, which on a tight crop may include ink.
+
+Then:
+
+**Raise tolerance until the paper goes.** Flat, high-contrast art needs less tolerance than a photograph, but a scan with paper texture in it needs more than a clean digital file. Watch the strokes, not the paper, as you raise it.
+
+**Turn contiguous keying off.** By default the tool removes only background that connects to the border of the frame, which protects enclosed areas. For a signature you almost always want the opposite: the enclosed loop of an *o*, an *a* or a *g* should be transparent too, and with contiguous on it stays white. This single setting is the difference between a signature that sits on a line and one with white blobs inside the letters.
+
+**Keep softness low.** Some softness keeps the stroke edges from looking jagged. Too much and a signature at small size turns into a grey smudge.
+
+**Use despill.** The edge pixels of every stroke are a blend of ink and paper. Remove the paper and they keep a pale tint, which is invisible against white and obvious the moment the signature lands on a coloured form field.
+
+## Check it the way it will be used
+
+Export as **PNG**. JPEG has no alpha channel, and saving a cutout as JPEG silently fills the transparency — usually with black. If you need a smaller file for the web, WebP also supports alpha and the [converter](/photo/convert/) moves between them.
+
+Then test it in three places, because each exposes a different fault:
+
+1. **On black.** Any leftover paper shows as a pale cloud around the strokes. This is the test that catches a tolerance set too low.
+2. **At the size it will be used.** A signature that looks solid at 100% can be a broken dotted line at the size it occupies on a document. If it falls apart, go back and redo it with less aggressive thresholding, or re-sign larger.
+3. **On the actual document.** Place it on the line it is meant to sit on. This is where you discover whether the crop left too much space above the strokes, which makes the signature float.
+
+## Two things worth saying plainly
+
+**This is not the same job as sizing a signature for an upload form.** If a form is asking for a signature image under a certain file size and at certain dimensions, the constraint is bytes and pixels, not transparency — most of those forms want a plain JPEG. That is covered in [scanning a signature for an online form](/blog/scan-a-signature-for-an-online-form/).
+
+**Treat the file like a signature.** A transparent PNG of your signature is a reusable, pasteable version of your name. It is more convenient than ink and it is convenient for other people too. Keep it somewhere you control rather than in a shared drive, do not send it to anyone who only needs a signed document rather than the signature itself, and know that the file itself carries no proof of who applied it.
+
+Everything above runs in the browser tab, which matters more than usual here: a signature is exactly the kind of file that should not be sitting in an upload queue on somebody else's server. Nothing is uploaded at any step — you can confirm that by opening the Network tab, letting the page finish loading, clearing the list, and then doing the work.

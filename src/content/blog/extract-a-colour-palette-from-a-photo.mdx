@@ -1,0 +1,106 @@
+---
+title: "How to Pull a Colour Palette Out of a Photo"
+slug: extract-a-colour-palette-from-a-photo
+description: "Dominant-colour extraction gives you the photo's colours, not a usable palette. The pruning step that turns one into the other, with contrast checked."
+date: 2027-05-25
+author: epv-team
+category: Photo guides
+tags: [palette, colour, hex, design]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/palette/
+  - /photo/filters/
+faq:
+  - q: "How many colours should a palette have?"
+    a: "For an interface, five or six that you actually use: a background, a surface, a text colour, one accent and one or two supporting tones. Extraction tools happily give you twelve, and twelve is a swatch list rather than a palette."
+  - q: "Why does a swatch not match any pixel in the photo?"
+    a: "Because each swatch is the average of a cluster of similar pixels rather than a single sample. That is usually what you want — it gives the representative colour of a region instead of whichever pixel happened to be under the cursor — but it means a swatch can be a colour no single pixel in the image has."
+  - q: "Can I use a photo's palette directly as a website colour scheme?"
+    a: "Not without checking contrast. A photograph's colours are chosen by light, not by legibility, and extracted palettes are frequently four mid-tones with no usable text colour among them. Check the ratios before you commit."
+  - q: "What format should I export a palette in?"
+    a: "CSS custom properties if it is going into a stylesheet, JSON if it is going into code or a design token pipeline, and a PNG strip if you want to hand it to someone or keep it as a reference image."
+---
+
+A dominant-colour extractor tells you what is in a photograph. A palette is a set of colours chosen to work together for a purpose. They overlap, and they are not the same thing, and the gap between them is the step every "extract colours from image" tool leaves to you.
+
+This article is about that step. Getting the colours out takes ten seconds; making them usable takes a few minutes and is where the value is.
+
+## What extraction actually does
+
+Point the [palette extractor](/photo/palette/) at a photo and it clusters the pixels by colour and reports the largest clusters, each with the share of the image it represents.
+
+Two consequences follow, and both surprise people:
+
+**A swatch may be a colour no pixel has.** Each swatch is the average of its cluster. A photograph of foliage contains hundreds of greens; the swatch is their centre, which is a plausible green that may not appear exactly anywhere in the frame. This is normally what you want — a representative colour rather than an arbitrary sample — and it is why a swatch and a pixel you picked by hand can disagree slightly.
+
+**Share is not importance.** The biggest cluster in a portrait is usually the background wall. The colour that makes the photograph is frequently a small, saturated accent occupying two per cent of the frame. Sorting by area puts the interesting colour last, or leaves it out entirely.
+
+So read the share figures as information rather than as a ranking. The tool also lets you pick individual pixels directly, which is how you capture the accent the clustering ignored — point at it, lock it, and read the hex.
+
+## Choose the number of swatches deliberately
+
+Asking for twelve colours gives you twelve colours, most of which are small variations on the same two. Asking for three gives you an averaged mush.
+
+A practical approach: start at five or six. If several swatches look like the same colour at different brightnesses, reduce the count. If the thing that makes the photo distinctive is missing, raise it, or pick that colour by hand.
+
+For an interface palette, five or six is also roughly what you need in the end — a background, a surface, a text colour, one accent, and one or two supporting tones. Anything more and you are collecting rather than designing.
+
+## The pruning step
+
+Here is the part the tool cannot do for you, because it depends on what the palette is for.
+
+**Drop the near-duplicates.** Two swatches a few per cent apart are one colour. Keep the one you prefer.
+
+**Decide which colour is the accent, and keep exactly one.** A photograph can have three competing saturated colours and still look good, because the eye reads them in a spatial composition. An interface with three competing accents looks broken, because there is no composition — just elements asking for attention at the same time.
+
+**Find or make a near-neutral.** Most photographs contain one: a wall, concrete, sky through cloud, shadow. If the extracted set has none, take the darkest swatch and desaturate it heavily. A palette with no neutral has nowhere for text and nowhere for the eye to rest.
+
+**Separate the tones.** Photographs are full of mid-tones because that is what correctly exposed scenes look like. A usable palette needs range: something genuinely dark, something genuinely light, and a couple in between. If every swatch sits in the middle, pull one down and push one up rather than hunting for a better photo.
+
+**Name them by role, not by colour.** `--surface` and `--accent` survive a redesign; `--dusty-blue` does not.
+
+## Check the contrast before you commit
+
+This is the step that separates a palette that works from one that looks good in a swatch grid and fails as soon as there is text on it.
+
+A photograph's colours were determined by light, not by legibility. There is no reason for two colours that look beautiful side by side in an image to have enough luminance difference to read as text on a background. Most extracted palettes do not.
+
+The extractor reports the contrast ratio of the locked colour against the others, with the thresholds that matter: 4.5:1 for body text and 3:1 for large text to meet AA, and 7:1 for AAA. Large text is counted as 24px, or 19px bold.
+
+Use it like this: lock your intended text colour, read the ratios against the candidates for background, and discard any that do not clear 4.5:1. If nothing clears it — which happens often with a palette of mid-tones — you need a darker or a lighter colour than the photograph contains. Darkening the darkest swatch or lightening the lightest is a legitimate move; it keeps the palette's character and makes it usable.
+
+Doing this before you build anything saves rebuilding it later, and it is far easier to adjust two hex values now than to retrofit contrast into a finished design.
+
+## Getting the colours out
+
+Three export routes, for three destinations:
+
+**CSS custom properties** for a stylesheet. Paste them into a `:root` block, rename them by role, and you have the palette wired up.
+
+**JSON** for code, a design token pipeline, or anything that will transform the values further.
+
+**A PNG strip** for handing to a person. Useful in a brief, a mood board, or a message, and it survives being pasted into tools that do not understand colour formats.
+
+The picker also reports each colour as HEX, RGB, HSL, CMYK and a nearest colour name. HSL is the one worth looking at while you are pruning: it makes it obvious when two swatches are the same hue at different lightness, which is exactly the duplicate you want to collapse.
+
+## A few things worth knowing about the source photo
+
+**Edit the photo first, then extract.** A colour cast shifts every swatch, so a palette pulled from a photo shot under strip lighting is a green palette whether you meant it or not — [fixing the colour cast](/blog/fix-a-colour-cast/) first is five minutes well spent. A photo that is too dark gives you a palette of muddy tones for the same reason.
+
+**Compression changes colours.** A heavily compressed JPEG has blocky colour artefacts, and the clustering will faithfully report them. Use the best version of the image you have.
+
+**A filtered photo gives a filtered palette.** This is sometimes exactly what you want — if the design is meant to match a treated image, extract from the treated version. The [filters](/photo/filters/) let you apply a look at a chosen strength, and a palette pulled from the result will match the final image rather than the original. [Applying a film look without overdoing it](/blog/apply-a-film-look-to-a-photo/) covers choosing that strength.
+
+**One photo is not a brand.** A palette extracted from a single image is tied to that image's lighting. If the palette has to work across many photos, extract from several and look for what they share.
+
+## When extraction is the wrong approach
+
+If you are matching an existing brand, do not extract — ask for the hex values. A palette pulled from a photo of a logo is an approximation contaminated by whatever lit the photo, and it will be subtly wrong in a way that is obvious next to the real thing.
+
+If you are building something that needs to be accessible, start from contrast requirements and work backwards. Extracting first and checking afterwards works when you are willing to discard half the palette; starting from a dark text colour and a light background and adding the photo's accents on top gets you there faster.

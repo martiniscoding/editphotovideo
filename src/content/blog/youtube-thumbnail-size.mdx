@@ -1,0 +1,104 @@
+---
+title: "YouTube Thumbnail Size and What Actually Fits"
+slug: youtube-thumbnail-size
+description: "What YouTube's own help page asks for today, why the file size limit is far larger than you think, and how to size text that survives being shrunk."
+date: 2027-03-23
+author: epv-team
+category: Photo guides
+tags: [youtube, thumbnail, dimensions, file size, social media]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/resize/
+  - /photo/add-text/
+  - /photo/compress/
+howTo:
+  name: "Make a YouTube thumbnail that reads at any size"
+  steps:
+    - name: "Start from a 16:9 crop at full resolution"
+      text: "Crop the source image to 16:9 before you scale it. Composing at full resolution and resampling once is sharper than cropping a shrunken copy."
+    - name: "Work at the size YouTube recommends"
+      text: "Build the thumbnail at the resolution the help page recommends rather than at the size it will be displayed. Text sized on a large canvas can be checked at small sizes; text sized on a small canvas cannot be rescued."
+    - name: "Add text with an outline or a backing shape"
+      text: "Place the words with a contrasting outline or a solid block behind them, so they stay legible over a busy frame."
+    - name: "Shrink a copy to a fifth of the width and look at it"
+      text: "This is the test that matters. If the words are unreadable in the shrunken copy, they will be unreadable in a feed, no matter how good the full-size version looks."
+    - name: "Export as JPG or PNG and check the file size"
+      text: "The limit is generous, so there is rarely any need to compress hard. Compress only if the export exceeds it."
+faq:
+  - q: "What size should a YouTube thumbnail be?"
+    a: "YouTube's help page recommends a resolution of 3840 x 2160 pixels for videos, with a minimum width of 640 pixels, and an aspect ratio of 16:9. For Shorts it recommends 2160 x 3840 at 9:16, and for podcast playlists a 1:1 thumbnail. Those figures were read from the page on 24 December 2026; it is worth re-reading before you build a template on them."
+  - q: "What is the maximum file size for a YouTube thumbnail?"
+    a: "The help page gives 50 MB on desktop for video, Shorts and podcast thumbnails, and on mobile 50 MB for video thumbnails or 10 MB for podcasts. That is far larger than the 2 MB figure that still circulates, which is why it is worth checking rather than remembering."
+  - q: "Why does my thumbnail look different on the home page?"
+    a: "For vertical videos, YouTube's help page says a 16:9 custom thumbnail will be replaced by an auto-generated 4:5 thumbnail on the home, explore and subscription pages, while the custom one still appears on the watch feed, watch history and non-mobile platforms. So a vertical video with a wide thumbnail is showing two different images in two different places."
+  - q: "Should I use JPG or PNG?"
+    a: "The page says thumbnails should be uploaded in image formats such as JPG or PNG. Use PNG when the thumbnail is mostly flat colour and large text, where JPEG's blocking shows around letter edges. Use JPG when it is mostly photograph. With a 50 MB ceiling, file size is not the deciding factor."
+---
+
+YouTube's own help page is the only source worth quoting here, and it has changed, which is why half the advice online is wrong. Read on 24 December 2026, the "Image size & resolution" section of [Add custom thumbnails on YouTube](https://support.google.com/youtube/answer/72431) says:
+
+> Your custom thumbnail image should be as large as possible. It will be used as the preview image in the embedded player. We recommend your custom thumbnails:
+>
+> - Have a resolution of 3840 x 2160 pixels for videos and 2160 x 3840 for Shorts, with a minimum width of 640 pixels for videos and a minimum height of 640 pixels for Shorts.
+> - Be uploaded in image formats such as JPG or PNG.
+> - Remain under MB limits. Limits depend on the device you're using to upload your thumbnail: Mobile: 50 MB for video thumbnails or 10 MB for podcasts. Desktop: 50 MB for video, Shorts, and podcast thumbnails.
+> - For videos, try to upload a thumbnail with an aspect ratio of 16:9.
+> - For Shorts, try to upload a thumbnail with an aspect ratio of 9:16.
+> - For podcast playlists, upload a thumbnail with an aspect ratio of 1:1 instead of 16:9.
+
+Two of those will surprise anyone who last looked this up a few years ago. The recommended resolution is now a 4K frame rather than 1280 × 720, and the file size ceiling is 50 MB, not the 2 MB that is still repeated everywhere. If you have a thumbnail template built on the old numbers, it is not broken — 1280 × 720 is still 16:9 and still well above the 640 px minimum — but you are leaving resolution on the table, and you have been compressing files for a limit that is twenty-five times larger than you thought.
+
+## The number that matters most is the one that is not on the page
+
+A thumbnail is authored at thousands of pixels wide and consumed at a few hundred. Every real problem with thumbnails comes out of that gap.
+
+The display size is not a fixed figure — it depends on the surface, the device and the window, and YouTube does not publish it. But you do not need a published figure, because you can measure it: open YouTube in a browser, right-click a thumbnail in the sidebar or the home grid, inspect it, and read the rendered width. Do that once and you will design differently forever.
+
+Then apply the only test that counts. Take your finished thumbnail, drop it into the [resizer](/photo/resize/), set the longest side to something near that measured width — a fifth of your canvas is a reasonable default — and look at the result at 100%. If the words are unreadable, the thumbnail does not work, however good it looks in your editor.
+
+That test catches, in order of frequency:
+
+- **Too many words.** Three or four short ones survive the shrink. A sentence does not.
+- **Type that is too fine.** A thin or condensed face loses its strokes first. Heavy weights survive.
+- **Low contrast.** Dark grey text on a mid-grey background is legible at full size and gone at a fifth of it.
+- **Detail that becomes noise.** A busy photographic background turns into mush and takes the text with it.
+
+## Sizing text so it survives
+
+Think in fractions of the frame rather than in points. A typeface set at 72 pt means nothing without knowing the canvas width; the same words occupying a fifth of the frame's height mean the same thing at every resolution.
+
+Practical starting points for a 16:9 thumbnail:
+
+- **Cap height of roughly 10–15% of the frame height** for the main word or two. On a 2160-pixel-tall canvas that is a cap height of 216–324 pixels, which feels absurdly large in the editor and is correct in the feed.
+- **Keep text inside the middle 90%.** Timestamps, progress bars and hover overlays land on the edges, particularly the bottom right.
+- **Give every letter a hard edge against its background.** An outline, a drop shadow, or a solid block behind the words. The [add text tool](/photo/add-text/) exposes outline and shadow directly, which is what makes text readable over a photograph rather than over a flat colour.
+
+One colour rule that is worth more than it sounds: do not place text in a colour that already appears a lot in the image behind it. Contrast is not only light against dark, it is also "this colour is not elsewhere in this frame".
+
+## Vertical video has a second thumbnail you did not make
+
+This is the fact most worth knowing and the one nearly every competing page omits. From the same help page:
+
+> Vertical videos with 16:9 custom thumbnails will be replaced by an auto-generated 4:5 thumbnail on the home, explore, and subscription pages. Your custom thumbnail will still appear on the watch feed, watch history, and non-mobile platforms.
+
+So if you upload a vertical video and give it a wide thumbnail, two different images represent it in two different places, and you only designed one of them. If your audience finds you through the home feed, the image doing the work there was generated from the video.
+
+The practical response: for vertical content, follow the page's own advice and give it a 9:16 thumbnail at 2160 × 3840, rather than a 16:9 one. And if a video is going to live in both worlds, compose the important part of the frame so that a 4:5 crop of it still makes sense.
+
+## Getting the shape and the size right
+
+Crop first, resize second. Crop the source to 16:9 at full resolution in the [cropper](/photo/crop/) — the ratio is a preset — and then scale once. Cropping a shrunken copy wastes resolution you already paid for, and every pass through a resampling filter softens the image a little. [Cropping to an exact aspect ratio](/blog/crop-to-an-exact-aspect-ratio/) covers the mechanics, and [resizing to exact pixel dimensions](/blog/resize-an-image-to-exact-pixels/) covers hitting the pixel figure afterwards.
+
+On file size: with a 50 MB ceiling, you almost certainly do not need to do anything. A 3840 × 2160 JPEG at a high quality setting is a few megabytes. If an export somehow lands over the limit — a PNG of a very detailed photograph can — the [compressor](/photo/compress/) will bring it down to a target, and the [pillar on file size versus dimensions](/blog/image-file-size-vs-dimensions/) explains why those two numbers move independently.
+
+## Why the numbers on this page are dated
+
+Platform specifications are the least durable facts on this site. The figures above were read directly from Google's help page on 24 December 2026 and quoted rather than paraphrased, so you can check them against the live page in a minute. The aspect ratios — 16:9, 9:16, 1:1 — have been stable for a long time and are the part worth building a template on. The resolution and the megabyte ceiling have both moved within living memory, and will move again.
+
+The habit that outlasts all of it: read the current help page, build at the recommended resolution, and judge the result at the size it will actually be seen.

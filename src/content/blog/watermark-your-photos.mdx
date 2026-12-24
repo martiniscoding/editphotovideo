@@ -1,0 +1,106 @@
+---
+title: "How to Watermark Photos Without Ruining Them"
+slug: watermark-your-photos
+description: "A corner watermark is cropped in a second and a centre one ruins the picture. What a watermark is actually for, and how to place one that earns its cost."
+date: 2027-04-13
+author: epv-team
+category: Photo guides
+tags: [watermark, branding, photography, copyright]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/watermark/
+  - /photo/add-text/
+faq:
+  - q: "Does a watermark stop people stealing my photos?"
+    a: "No. A corner watermark is removed by a crop in one second, and a central one is removed by anyone willing to spend five minutes. A watermark raises the effort required and attributes the work when it is shared honestly. It is a deterrent and a credit, not protection."
+  - q: "Where should a watermark go?"
+    a: "It depends what you want it to do. A corner mark credits you and stays out of the way, and it is trivially cropped. A mark across the subject is hard to remove and damages the image for the viewer too. Tiling at low opacity is the usual compromise for proofs."
+  - q: "What opacity should a watermark be?"
+    a: "Low enough that the photograph still reads and high enough to survive a screenshot and a recompression. Somewhere around 40 to 60 per cent over a mid-tone image is a reasonable starting range, and it depends heavily on the photo underneath."
+  - q: "Does a watermark give me copyright?"
+    a: "No. In most jurisdictions you hold copyright in a photograph from the moment you take it, with or without a mark on it. A watermark is evidence of a claim and a way for a viewer to find you — it does not create or extend the right."
+---
+
+A watermark is a deterrent and a credit. It is not protection, and a guide that implies otherwise is selling you something.
+
+The honest framing matters because it determines where you put the mark. If a watermark could stop theft, you would place it to be unremovable, which means across the subject, which ruins the photograph for the people you actually want to see it. If it is a deterrent and a credit, you place it to be noticed and attributed while staying out of the way — and you accept that someone determined will remove it.
+
+## What a watermark actually achieves
+
+Three things, all real and all modest:
+
+**It attributes.** Someone who saves your photo and reposts it carries your name with it. Most reposting is careless rather than malicious, and a visible name turns an anonymous image into a credited one.
+
+**It raises the effort.** A thief choosing between ten unmarked photos and yours takes an unmarked one. That is a genuine effect and it is the main one.
+
+**It signals.** A watermarked image says the photographer is paying attention. For client proofs that is the entire point — the mark says "this is a proof", and the clean file arrives when the invoice is paid.
+
+What it does not do: stop a crop, survive a screenshot of a crop, prevent a reverse-image search, or give you any legal right you did not already have. In most jurisdictions copyright in a photograph exists from the moment of capture; the watermark is evidence of a claim, not the claim itself.
+
+## The placement trade-off, stated plainly
+
+**A corner mark** is the default everywhere. It is out of the way, it looks professional, and it is removed by a crop — one drag, one second, and the composition usually survives because photographers leave space at the edges.
+
+**A mark across the subject** cannot be cropped out. It also means every honest viewer looks at your photograph through a logo. For a portfolio or a social post that is self-defeating: you are degrading the work for the audience you want in order to inconvenience the one you do not.
+
+**Tiling at low opacity** is the compromise most professionals land on for proofs. The mark repeats across the whole frame at an angle, at a low enough opacity that the image reads, and removing it means reconstructing the picture under dozens of overlapping stamps rather than cropping one corner. The [watermark tool](/photo/watermark/) offers it as a layout option alongside a single mark, with controls for the gap between tiles and the angle.
+
+The sensible policy for most people is two outputs: tiled proofs, and clean finals. Not one compromise file that does both jobs badly.
+
+## Size, opacity and contrast
+
+**Size as a percentage, not in pixels.** This is the detail that makes a batch work. A 40-pixel mark is reasonable on a web-sized export and a scribble on a full-resolution camera file. Sizing the mark as a percentage of the image's width means a mixed-resolution set comes back looking consistent, which is how the tool here does it.
+
+**Opacity around 40 to 60 per cent** over a typical image. Lower and it disappears into busy areas; higher and it dominates. There is no universal number because it depends entirely on what is underneath, which is why you should judge it on your own photo rather than on a default.
+
+**Contrast is the real problem, and it is the same one as [putting text on a photo](/blog/add-text-to-a-photo/).** A white mark vanishes against a sky. A black one vanishes in shadow. The fix is an outline: a contrasting stroke around the mark so it survives whatever it lands on. The tool turns the outline on by default for exactly this reason — white text with a black edge is legible over nearly anything.
+
+**Rotation** is mostly a tiling control. An angled tile pattern is harder to remove by cloning than a grid aligned to the frame, and it reads as deliberate.
+
+## Text or a logo
+
+**Text** is the simplest and often the best. Your name, a handle, a domain, a copyright line. A domain is more useful than a name — a reader who sees a name has to search for it, and a reader who sees a URL can type it. Four typefaces cover most needs; a condensed face fits a longer URL into the same width.
+
+**A logo image** is better if you have one that reads at small sizes. The test is whether it survives being 200 pixels wide: a logo with fine detail or small type inside it becomes a smudge. A transparent PNG is what you want here — if all you have is a logo on a white rectangle, the [backdrop keyer](/photo/background/) will remove the white and give you one with a real alpha channel.
+
+Either way, pick one and use it everywhere. A watermark's value comes from recognition, and recognition comes from repetition.
+
+## Do it to a batch, not to one file
+
+Watermarking one photo is a two-minute job. Watermarking a set of eighty from a shoot is where tools either help or waste your afternoon.
+
+Two properties matter: percentage-based sizing, so mixed resolutions come out consistent, and a batch export that returns everything at once. The [watermark tool](/photo/watermark/) does both — the whole set comes back as a single ZIP rather than eighty downloads.
+
+Set up on one representative image first. Pick the photo in the set with the busiest, most awkward background and tune the opacity and outline against that, not against the easiest one. If the mark works on the hardest image it works on all of them.
+
+## Keep the originals clean
+
+The one rule that matters more than any setting: **watermark on export, never in place.**
+
+Your archive should contain unmarked originals. The marked versions are derived files, generated when you need them, for a particular destination. The moment you overwrite an original with a watermarked copy, you have lost the ability to deliver a clean file, re-crop without cutting through the mark, or change your branding.
+
+This is also a practical argument for a tool that works from a folder and writes new files rather than one that edits in place.
+
+## Things that defeat watermarks, so you can decide how much to care
+
+**Cropping.** Instant, for any mark near an edge.
+
+**Content-aware fill and inpainting.** A mark over a plain area — a sky, a wall — is removable in seconds by anyone with a modern editor. A mark over detailed texture is much harder, which is a real argument for placing it somewhere complicated rather than somewhere convenient.
+
+**Recompression and resizing.** These do not remove a mark but they soften it, and a low-opacity mark can become nearly invisible after a platform has recompressed the image twice.
+
+**Screenshotting.** Defeats nothing by itself but produces a lower-resolution copy, which is often all the thief wanted.
+
+Weigh those against the cost to the viewer and pick a level deliberately. For most people publishing work online, the right answer is a small, legible corner mark with an outline, accepted as a credit rather than a lock, plus metadata that carries your name in the file.
+
+## The quieter half: metadata credit
+
+A visible mark is one layer. The other is the copyright and creator fields inside the file, which travel with it even when nobody can see them.
+
+They are easy to strip and easy to lose — many platforms remove metadata on upload — so they are not protection either. They cost nothing, they survive an honest reuse, and they are what a careful publisher checks. Setting the fields in your camera or your export preset puts your name in every file you produce without touching a single pixel.

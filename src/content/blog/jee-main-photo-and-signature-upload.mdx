@@ -1,0 +1,122 @@
+---
+title: "JEE Main Photo and Signature Upload Without Errors"
+slug: jee-main-photo-and-signature-upload
+description: "\"Photograph and signature not valid\" is the most-searched JEE upload problem, and it is usually not a size problem. The real causes, in the order to check them."
+date: 2027-03-19
+author: epv-team
+category: Photo guides
+tags: [jee, exam forms, signature, file size]
+cover:
+  path: /blog/passport-photo-at-home.svg
+  alt: "A head-and-shoulders photo with dashed guides marking the required head height"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+  - /photo/resize/
+faq:
+  - q: "My file is JPG and within the stated size. Why does it say not valid?"
+    a: "Because 'not valid' covers content checks as well as file checks. The usual causes are the face occupying too little of the frame, a background that is not plain, a file that is really a renamed HEIC or PNG, or dimensions outside a range the validator enforces but the error does not mention."
+  - q: "Does renaming a .heic or .png file to .jpg work?"
+    a: "No. The extension is a label and the bytes inside are unchanged. A validator that inspects the file will reject it, and one that does not will accept it and fail later, which is worse. Convert it properly."
+  - q: "The photo uploaded but the signature will not. Is that the same problem?"
+    a: "Usually not. A signature is a different shape and a different size window, and the common failures are different — a crop that includes the whole sheet of paper, strokes too faint to survive compression, or writing in capitals where a signature is required."
+  - q: "What if I notice the mistake after submitting?"
+    a: "Watch for a correction window. The agency has, in past cycles, identified applications with non-compliant images and opened a short window for candidates to replace them. Check the official portal and your registered email rather than relying on hearsay about dates."
+  - q: "Should I match the application photo to the one I use at the centre?"
+    a: "Yes. Reporting on recent cycles describes a live photograph taken at the centre being compared against the uploaded one. A current photograph that looks like you now is the whole requirement, and it is free."
+---
+
+The query behind most JEE Main photo searches is not "what size should my photo be". It is **"photograph and signature showing as not valid"** — a message that gives no reason, appears after the file has apparently met every published rule, and sends people into an hour of re-compressing a file whose size was never the problem.
+
+So this page is ordered by cause, with the size question last, because it is the least likely explanation for that particular message.
+
+## What "not valid" is actually checking
+
+Three separate categories of check hide behind one message.
+
+**File checks.** Format, dimensions, file size. These are the ones every guide covers.
+
+**Content checks.** Whether the image looks like a face, how much of the frame it fills, whether the background is plain. Validators that do this say "not valid" because they cannot explain themselves.
+
+**Structural checks.** Whether the bytes are really what the extension claims, whether the file is corrupt, whether the colour mode is one the decoder handles.
+
+A file can pass all three published numbers and fail on any of the others. Check them in the order below, which is roughly the order of how often each turns out to be the cause.
+
+## Cause 1: the file is not really a JPEG
+
+The single most common one, and the hardest to see.
+
+**A renamed file is still the original format.** An iPhone photograph is HEIC. A screenshot is PNG. A download from a messaging app may be either. Changing the extension to `.jpg` changes the label and nothing else, and a validator that reads the file's actual header rejects it.
+
+Open the file's properties and look at what the system reports it as, not at what the name says. If it is anything other than JPEG, [convert it properly](/photo/convert/) — or, for an iPhone file, [through the HEIC converter](/photo/heic-to-jpg/), since the format needs its own decoder.
+
+**A file that has been through a chat app** may also be a PNG with a `.jpg` name, or carry an alpha channel the decoder does not expect. Go back to the original rather than to the forwarded copy.
+
+**Colour mode.** A JPEG saved from some desktop software in CMYK rather than RGB is a valid JPEG that a great many web decoders refuse. If you exported from design software, re-export as sRGB.
+
+## Cause 2: the framing, not the file
+
+Guidance for recent cycles describes the photograph as needing the face to occupy a large majority of the frame, with the ears visible, against a plain white background, and without a mask.
+
+That rules out, in order of how often it is the problem:
+
+- **A photograph taken from too far away**, where the face is a small region in the middle. This is the big one. A validator looking for a face at a certain proportion of the image finds one at a quarter of the size it expected.
+- **A busy background** — a bookshelf, a patterned curtain, a doorway, another person's shoulder at the edge.
+- **A photograph with the head cropped.** The top of the head and the chin both need to be inside the frame.
+- **Sunglasses, a cap or a mask.** Obvious written down, routinely submitted.
+- **A heavy shadow across one side of the face**, which can defeat a face detector entirely.
+
+The fix is to re-crop from a better original, not to adjust the file. If the only photograph you have is a distant one, cropping in will get the proportion right and leave you with too few pixels — the face will be soft and may then fail a sharpness check. Take a new one; [it takes ten minutes with a wall and a window](/blog/exam-form-photo-on-a-phone/).
+
+## Cause 3: dimensions outside an unstated range
+
+Validators commonly enforce a pixel range that the error message does not mention, and sometimes an aspect-ratio range as well.
+
+If your photograph is a square crop and the form expects a portrait shape, or if it is 4,000 pixels wide when the maximum is a few hundred, "not valid" is a reasonable thing for it to say.
+
+Get the shape right with [the crop tool](/photo/crop/) and the exact dimensions with [the resize tool](/photo/resize/), in that order. If the bulletin gives centimetres and a DPI figure rather than pixels, it has told you the pixel count indirectly: centimetres ÷ 2.54 × DPI. [Why forms mix the two units](/blog/image-file-size-vs-dimensions/) is worth five minutes if that sentence was not obvious.
+
+## Cause 4: the signature, which fails for different reasons
+
+If the photograph uploads and the signature does not, stop treating them as one problem.
+
+- **The crop includes the paper.** A signature image should be the signature, tightly framed, not a photograph of a sheet of A4 with a signature somewhere in the middle.
+- **The strokes are too faint.** Pale blue ballpoint on cream paper, photographed in room light, is low-contrast grey on grey — and compression to a tight limit removes what little contrast there was. Black ink, a thicker pen, white paper, daylight.
+- **It is written in capitals**, where a signature is required. Several bodies reject this explicitly.
+- **The aspect ratio is wrong.** A signature box is wide and short, and a near-square image of a signature can fail a ratio check.
+
+[Scanning a signature so it survives](/blog/scan-a-signature-for-an-online-form/) covers the contrast problem properly, which is the one that defeats most people.
+
+## Cause 5: finally, the size
+
+Only now is it worth looking at kilobytes.
+
+Read the window — both ends of it — off the information bulletin for your own cycle. Published figures differ between guides and between cycles, including among sources covering the same year, so a number from anywhere else is a guess about your form.
+
+Then give [the compressor](/photo/compress/) the number and let it find the highest quality that fits, and aim for the middle of the permitted range rather than its edge. If you are comfortably under the maximum and still being refused, [the two different kilobytes](/blog/kb-vs-kib-why-forms-reject-your-file/) explain a 2.4% discrepancy and encoding overhead explains a larger one; both are fixed by the same 10–15% margin.
+
+Watch the minimum too. A file squeezed as small as it will go is a classic cause of a rejection that looks like a size problem and is the opposite of one.
+
+## If you have already submitted
+
+Two things worth knowing rather than guessing about.
+
+**Correction windows happen.** The agency has, in past cycles, reviewed submitted applications, identified non-compliant photographs and opened a short window for candidates to upload replacements. If your images were wrong, this may be the route — but the dates come from the official portal and your registered email, not from a forum.
+
+**The photograph is compared against you.** Reporting on recent cycles describes a live photograph being captured at the examination centre and checked against the uploaded one. That reframes the whole exercise: the point is not to pass a validator, it is to upload a current photograph that looks like the person who walks in. Changing your appearance substantially between application and examination creates a problem that no file setting fixes.
+
+## A clean run, in order
+
+1. Confirm the file is genuinely a JPEG in RGB.
+2. Crop to the required shape, face filling most of the frame, plain background.
+3. Resize to the required dimensions.
+4. Compress into the middle of the size window.
+5. Repeat separately for the signature, with its own shape and its own window.
+6. Upload, then look at the stored preview before paying.
+
+The parts that are the same for every application are in [the general method for form images](/blog/photo-and-signature-size-for-online-forms/), and if a rejection message is still unexplained, [the catalogue of rejection reasons](/blog/your-photo-was-rejected-by-a-form/) is the next place to look.
+
+Everything here runs in your browser: the file is decoded, cropped, resized and re-encoded on your own machine. It is never sent anywhere and no third-party requests are made — open the Network tab, let the page finish loading, clear the list, then work, and your file generates no requests.

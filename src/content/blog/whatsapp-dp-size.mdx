@@ -1,0 +1,100 @@
+---
+title: "WhatsApp DP Size: Why Yours Looks Cropped"
+slug: whatsapp-dp-size
+description: "A display picture is cropped square, shown as a circle and re-encoded hard. How to prepare one that survives all three, without chasing a pixel figure."
+date: 2027-05-25
+author: epv-team
+category: Photo guides
+tags: [whatsapp, profile photo, crop, dimensions]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+  - /photo/resize/
+faq:
+  - q: "What is the exact pixel size for a WhatsApp DP?"
+    a: "WhatsApp does not publish one on a page you can read, and the figures that circulate on third-party sites disagree with each other. This article deliberately does not invent a number. Give the app a square image that is comfortably larger than it needs, and let it scale down — that works whatever the current internal size happens to be."
+  - q: "Why does my DP look blurry when the original is sharp?"
+    a: "Three things stack up. The app re-encodes profile pictures, the HD quality option that applies to chat photos is not offered for profile pictures, and anything you supply below the size it wants has to be enlarged, which cannot add detail. Starting from a larger, cleanly cropped square removes two of the three."
+  - q: "Why can I only see the middle of my photo?"
+    a: "You are seeing two crops at once. The picker asks you to crop to a square, which already discards the long sides of a portrait or landscape photo, and then the app displays the square inside a circle, which hides the corners. A circle inscribed in a square covers about 78.5% of its area."
+  - q: "Can I upload a full-body photo as a DP?"
+    a: "You can, and it will be unrecognisable. A display picture is seen at the size of a chat-list row for almost its entire life. Crop to head and shoulders and check the result at about 48 pixels wide before you decide."
+  - q: "Does sending a photo as a document help with a DP?"
+    a: "No. The document trick preserves a file you are sending to someone in a chat. A profile picture goes through a different path and is processed whatever you do, so the useful lever is what you hand over, not how you hand it over."
+---
+
+Your display picture goes through three separate steps before anyone sees it, and every one of them removes something. Most of the advice on this query fixates on a pixel figure and ignores all three.
+
+**It is cropped to a square.** The picker will not accept a rectangle; you crop or it crops for you, and on a portrait photo that means the top and bottom go.
+
+**It is displayed as a circle.** A circle inscribed in a square covers π/4 of the square's area — about **78.5%**. So a fifth of what survived the first step is hidden too, and it is the corners that go.
+
+**It is re-encoded.** WhatsApp compresses media it handles, and the HD quality option that the app offers for photos sent in a chat is, by WhatsApp's own help centre, not available for profile pictures or status updates. There is no switch for this one.
+
+Three lossy steps, and the only one you control is the first. That is the useful framing, and it is why this page is about method rather than about a number.
+
+## Why there is no pixel figure here
+
+WhatsApp does not publish a profile picture specification on a page you can read without the app. The figures that circulate on third-party blogs contradict each other and change between articles from the same site in different years.
+
+Rather than add another guess to the pile, here is the rule that works regardless of what the current internal size is: **give it a square that is comfortably larger than it needs, and let it scale down.** Downscaling is close to free. Upscaling is not — nothing can put back detail that was never recorded — so the one genuinely damaging mistake is handing over something too small.
+
+Somewhere in the high hundreds to low thousands of pixels on a side is sensible. It is certainly larger than any avatar is ever displayed, it is small enough to upload instantly, and it means the app is always reducing rather than enlarging.
+
+## Composing for the circle
+
+Crop to a square, but compose for the circle inside it. Picture the largest circle that fits in the crop box; everything outside it is invisible.
+
+- **Head and shoulders, nothing more.** A display picture lives at the size of a row in a chat list. A full-length photo at that size is a coloured smudge. If you want one test to apply, this is it: drop the finished square into the [resizer](/photo/resize/), set the longest side to 48 pixels, and look at the result. If you cannot tell who it is, crop tighter.
+- **Leave a margin above the hair.** The square clips the top once and the circle's curve clips it again. A tight top crop loses the crown twice.
+- **Keep the face near the centre, not towards a corner.** The mask takes most at the diagonals and nothing at the middle of each edge, so an off-centre head towards a corner loses far more than the same offset towards an edge.
+- **Nothing important in the corners.** Logos, text, a second person on the edge of the frame: all removed by the mask and not recoverable.
+
+The [cropper](/photo/crop/) has 1:1 as a preset and nudges the box a pixel at a time with the arrow keys, which is as much precision as this needs. [Cropping to a perfect square](/blog/crop-a-photo-to-a-square/) covers the composition problem a square crop creates in general — it applies here with a circle laid over the top.
+
+## The part people blame on the wrong thing
+
+A DP that looks soft is usually blamed on the photo. More often it is one of these:
+
+**The source was too small to begin with.** A screenshot of a photo, a picture saved from a chat, an image pulled off a web page — all of these are already reduced copies. Feeding a reduced copy into a system that reduces again gives you two generations of loss.
+
+**The photo had already been through WhatsApp once.** Setting your DP from a picture a friend sent you in a chat means that image has been compressed on the way to you and will be compressed again on the way out. Go back to the original file.
+
+**It was saved as a JPEG several times along the way.** Each lossy save discards a little more and the damage accumulates. Export the crop once, from the original, and upload that.
+
+None of these are fixed by finding the right pixel dimension, which is why the number is the least useful part of the answer.
+
+## What you can and cannot control
+
+| Step | Who controls it |
+| --- | --- |
+| What is in the frame | You, entirely, via the crop |
+| The square-to-circle loss | Nobody — it is fixed geometry, so compose for it |
+| Whether the image is enlarged | You, by supplying something large enough |
+| The re-encode | WhatsApp. No HD option is offered for profile pictures |
+
+If the quality of photos you *send* is the real question rather than the quality of your avatar, that is a different mechanism with a genuine workaround — see [why WhatsApp ruins your photo quality](/blog/why-whatsapp-ruins-photo-quality/), which covers the Standard and HD settings and the document route. And if the two numbers in play — pixel dimensions and kilobytes — are getting tangled, [image file size versus dimensions](/blog/image-file-size-vs-dimensions/) separates them properly.
+
+## If your display picture is a logo rather than a face
+
+Flat artwork behaves differently from a photograph under all three steps, and usually worse.
+
+**Thin strokes disappear.** A wordmark that is legible on a letterhead is a grey smear at avatar size. If the logo has text in it, consider using just the symbol, or a single letter.
+
+**Transparency is not an option.** Export a logo onto a solid background of your choosing rather than as a transparent PNG — a messaging app will composite it onto something, and you do not get to pick what. White or the brand's own colour are both safer than hoping.
+
+**Pad it, do not fill the square.** A logo cropped tight to the edges of a square has its extremities eaten by the circular mask. Place it in the middle of a square canvas with generous margin on all sides, so the whole mark sits inside the inscribed circle. Roughly 70% of the square's width is a safe working area for the mark itself.
+
+**Flat colour suffers most from re-encoding.** Large areas of one colour are where lossy compression shows blocking and banding first. There is nothing you can do about the app's own pass, but you can avoid adding your own: export once, from the source artwork, rather than from a JPEG someone sent you.
+
+## Stated honestly
+
+Everything above about WhatsApp's own behaviour is observable rather than documented: the app offers no published specification for profile pictures, and what it does internally can change in any update. The parts that will not change are the geometry — a circle hides a fifth of a square, every time — and the direction of the quality arrow, which only ever points down. Prepare a clean, generous, well-composed square and you have given it the best input it will accept.
+
+The crop and the resize run in your browser. Your photo is never sent anywhere by this site and the page makes no third-party requests, which is a reasonable thing to want before you hand the same picture to a messaging app.

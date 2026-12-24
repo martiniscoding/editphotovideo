@@ -1,0 +1,134 @@
+---
+title: "Your Photo Was Rejected by a Form: How to Fix It"
+slug: your-photo-was-rejected-by-a-form
+description: "Organised by what the rejection actually said. Each message maps to two or three real causes — find yours, fix that, and stop re-compressing a file that was fine."
+date: 2027-03-30
+author: epv-team
+category: Photo guides
+tags: [upload forms, troubleshooting, exam forms, rejection]
+cover:
+  path: /blog/passport-photo-at-home.svg
+  alt: "A head-and-shoulders photo with dashed guides marking the required head height"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+  - /photo/compress/
+  - /photo/background/
+faq:
+  - q: "The form rejected my photo but gave no reason. Where do I start?"
+    a: "With the file type, which is the cause that most often hides behind a silent rejection. Confirm the file is genuinely a JPEG rather than a renamed HEIC or PNG, then check the shape, then the dimensions, then the size. Guessing in that order is faster than guessing at random."
+  - q: "It was accepted at upload and rejected later. What changed?"
+    a: "Nothing about the file. The upload box checks format and size; a human or a second automated pass checks content — background, framing, expression, whether the photograph looks like you. A later rejection is almost always a content rejection."
+  - q: "Can I appeal a rejection?"
+    a: "Usually there is nothing to appeal, only a correction window to use. Watch the official portal and your registered email for one, fix the actual cause, and re-upload. Guessing at the cause and re-uploading a similar file wastes the window."
+  - q: "How many times can I re-upload?"
+    a: "Before submission, usually as often as you like. After submission and payment, it depends entirely on whether the organisation opens a correction facility, which is why the preview check before paying is worth the thirty seconds it takes."
+---
+
+You have already failed once, so this page is organised by what the rejection said rather than by procedure. Find the message closest to yours, and treat the cause rather than the symptom — the commonest waste of time in this situation is re-compressing a file whose size was never the problem.
+
+## "File too large" / "Maximum size exceeded"
+
+The honest case, and usually the easy one.
+
+If the file is genuinely over the stated number, reduce the pixel dimensions first and then compress to a target. That order matters: pixel count is the largest single input to file size, and compressing hard before resizing bakes damage into an image you were about to shrink anyway.
+
+**If the file is already under the limit and you are still being told it is too large**, stop compressing. Three things cause that, all of them arithmetic:
+
+- The validator counts 1,024-byte kilobytes while your file manager counts 1,000-byte ones — a 2.4% difference that bites at exactly these sizes.
+- The portal measures the encoded upload rather than the file, which adds roughly a third.
+- The cap applies to the whole submission rather than to your image.
+
+All three are absorbed by aiming **10–15% under** the stated number. [The full explanation is short](/blog/kb-vs-kib-why-forms-reject-your-file/) and worth reading once.
+
+## "Invalid file" / "Please upload a valid image" / nothing at all
+
+Almost always the format, and almost always one of these:
+
+**It is a HEIC with a .jpg name.** iPhone photographs are HEIC by default. Renaming changes the label and not the bytes. [Convert it properly](/photo/heic-to-jpg/).
+
+**It is a PNG.** Screenshots are PNG, and plenty of forms accept JPG only.
+
+**It is a CMYK JPEG.** Valid, and refused by a great many web decoders. If it came out of design software, re-export as sRGB.
+
+**It is corrupt.** A file that was interrupted mid-download or mid-transfer. Open it in an image viewer: if it shows grey bands at the bottom, go back to the source.
+
+Check what the file actually is rather than what it is called — the system's file properties will tell you.
+
+## "Image does not meet the minimum size"
+
+This one is read backwards more often than any other message on the page. It means your photograph is **too small**, and the instinctive response — compressing it further — makes the rejection permanent.
+
+Two kinds of minimum exist: a minimum pixel dimension, and a minimum file size. For the first, you need an image with more pixels, which means a better original rather than an enlargement; [enlarging cannot recover detail that was never recorded](/blog/fix-a-blurry-photo/). For the second, increase the dimensions or the quality rather than padding the file — the portal is really asking for more detail, not more bytes.
+
+## "Incorrect dimensions" / a size given in centimetres
+
+A shape problem, and the file size is irrelevant.
+
+[Crop to the required ratio first](/photo/crop/), then resize to the exact pixel dimensions. If you were given centimetres and a DPI figure, multiply: centimetres ÷ 2.54 × DPI gives the pixel count. If you were given centimetres and no DPI, you have been given a shape — crop to that ratio at a sensible resolution.
+
+[Why forms mix the two units](/blog/image-file-size-vs-dimensions/) explains the conversions properly, and it is two lines of arithmetic.
+
+## "Face not detected" / "Photograph is not clear"
+
+Now you are failing a content check rather than a file check, and the fixes are photographic.
+
+- **The face is too small in the frame.** The most common cause. Document photographs want head and the top of the shoulders, not a half-length portrait with a small face in the middle. Re-crop from the largest original you have — and if cropping in leaves the face soft, take a new photograph instead.
+- **Low contrast or heavy shadow.** A face lit from one side, or lost against a dark background, can defeat a detector entirely.
+- **Something covering the face.** A mask, sunglasses, a cap, a hand, hair across the eyes.
+- **Blur.** A soft photograph fails a sharpness check before it fails anything else.
+- **A filter or beauty mode.** Several phones apply skin smoothing by default in portrait mode, which removes exactly the facial texture a detector is looking for. Turn it off and reshoot.
+
+## "Background is not plain" / "Background must be white"
+
+Two different problems with the same message.
+
+**An uneven background.** A white wall with a soft shadow from your own body is not plain — it is a gradient, and an automated checker sees it. The cheap fix is physical: stand half a metre to a metre away from the wall so your shadow falls behind and below you, rather than onto the wall in shot.
+
+**A wrong background.** Patterned, coloured, a door frame, a curtain, another room visible behind you.
+
+Where the rules permit it, [replacing the background with a flat approved colour](/photo/background/) is reliable and fast. Where they do not — several authorities require the photograph to be unaltered by software beyond cropping — reshoot against a plain light wall instead. Read your own notice, because the two instructions are genuinely different and both are common.
+
+## "Photograph and signature are not valid"
+
+A compound message covering both files, and the first useful step is to work out which of the two it is objecting to by replacing one at a time.
+
+Signatures fail for their own reasons, and almost none of them are size: a crop that includes the whole sheet of paper, strokes too faint to survive compression, writing in capitals where a signature is required, or a near-square image where a wide box is expected. [Getting a signature image right](/blog/scan-a-signature-for-an-online-form/) is a contrast job rather than a compression job.
+
+## "Photograph is rotated" or it simply appears sideways
+
+Nothing is wrong with the pixels. Your camera recorded the image in the sensor's native orientation and wrote an EXIF tag saying which way up it goes. Your phone's gallery honours the tag; plenty of server-side image libraries ignore it.
+
+The fix is to bake the rotation into the pixels so no tag is needed, which is what [the rotate tool](/photo/rotate/) does. [The longer version of this story](/blog/why-your-photo-turns-sideways/) is worth a read if it keeps happening to you.
+
+## It uploaded fine and was rejected days later
+
+This is a content rejection, and it comes from a different check than the upload box applies. The upload box validated format, dimensions and size. A human — or a second automated pass — then looked at the photograph.
+
+The usual reasons: the face too small in the frame, a background that is not plain, a smile or an open mouth where a neutral expression is required, spectacle glare, a head covering, a photograph that is visibly old, or an image that does not match the person it is supposed to.
+
+Watch the official portal and your registered email for a correction window. Then fix the actual cause before re-uploading, because the window is usually short and a second near-identical submission wastes it.
+
+## The order to check, when the message tells you nothing
+
+1. **Is the file really a JPEG?** Properties, not the filename.
+2. **Is the shape right?** Compare the ratio against the specification.
+3. **Are the dimensions inside the stated range** — both ends of it?
+4. **Is the size inside the stated window** — both ends of it?
+5. **Does the photograph meet the content rules?** Face large in frame, plain even background, neutral expression, no glare, recent.
+6. **Is the filename plain?** Short, lower-case, no spaces, no accented characters. Some portals break on these and say nothing useful.
+
+Most people start at step four, which is why most people spend an hour on this.
+
+## Preventing the next one
+
+The specification in the notice you downloaded is the only binding version, and the preview the portal shows you after upload is the cheapest check available. [The method that avoids this whole page](/blog/photo-and-signature-size-for-online-forms/) is three disciplines: read your own notice, hit the numbers exactly, and look at the stored image before you pay.
+
+If the photograph itself is the weak link — and it usually is — [taking one properly with a phone](/blog/exam-form-photo-on-a-phone/) takes about ten minutes and removes most of the causes on this page at once.
+
+## Where the fixing happens
+
+Everything above — the crop, the resize, the compression, the background replacement, the rotation — runs in your browser. The photograph is decoded and re-encoded on your own machine, it is never sent anywhere, and no third-party requests are made. Open the Network tab in your browser's developer tools, let the page finish loading, clear the list, then work. Your photo generates no requests.

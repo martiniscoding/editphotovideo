@@ -1,0 +1,102 @@
+---
+title: "How to Compress a Video for WhatsApp or Email"
+slug: compress-a-video-for-whatsapp
+description: "Video file size is bitrate times duration, and that one equation tells you exactly what to change. Work backwards from the limit instead of guessing."
+date: 2027-02-23
+author: epv-team
+category: Video guides
+tags: [video, compression, file size, whatsapp]
+cover:
+  path: /blog/free-video-editor-no-watermark.svg
+  alt: "A video player and a timeline with two clips, with no watermark in the corner"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/edit/
+  - /photo/compress/
+howTo:
+  name: "Compress a video to a target file size"
+  steps:
+    - name: "Work out the bitrate your target allows"
+      text: "Multiply the target size in megabytes by 8 to get megabits, then divide by the clip's length in seconds. That is your total bitrate budget in megabits per second, audio included."
+    - name: "Open the editor and add the clip"
+      text: "Open the EPV video editor and drop the file in. Nothing uploads, so the size of the source does not cost you a transfer."
+    - name: "Trim anything you do not need"
+      text: "Duration is a straight multiplier on file size. Ten seconds removed from a sixty-second clip is a sixth off the result before you touch quality."
+    - name: "Open the export dialog and try a preset first"
+      text: "Press Cmd or Ctrl plus E. Every quality preset shows an estimated file size next to it, so you can often stop here."
+    - name: "If no preset fits, set the bitrate by hand"
+      text: "Open Advanced, switch rate control from 'Quality target' to 'Fixed bitrate', and set the figure you calculated. Subtract the audio bitrate from the budget first."
+    - name: "Drop the resolution before you drop the bitrate too far"
+      text: "A 1080p clip squeezed to a bitrate meant for 720p looks blocky. Choosing 720p in the resolution menu and keeping the bitrate reasonable looks better at the same size."
+    - name: "Check the estimate, then export"
+      text: "The estimate under the preset cards updates as you change settings. Export, then check the real file size — the estimate is a model, not a measurement."
+faq:
+  - q: "Why is my video so large when the photos from the same phone are small?"
+    a: "Because a video is a few thousand photos. A one-minute 4K clip at 30 frames a second is 1,800 frames. Modern codecs store most of those as differences rather than whole pictures, which is the only reason the file is hundreds of megabytes rather than tens of gigabytes."
+  - q: "Does WhatsApp compress videos again after I send them?"
+    a: "It is widely reported that the standard picker recompresses, and that the HD option reduces the loss without eliminating it. Sending the file through the Document option instead is reported to preserve the original bytes, at the cost of losing the inline preview in the chat. None of this is documented by WhatsApp itself, so treat it as reported behaviour and test with one clip."
+  - q: "What is a safe size for an email attachment?"
+    a: "Smaller than the number your provider advertises. Attachments are base64-encoded for transport, which inflates them by about a third, and both your provider's limit and the recipient's apply. Aim well under the lower of the two, or send a link."
+  - q: "Will compressing a video twice make it worse?"
+    a: "Yes, in the same way that re-saving a JPEG does. Each encode throws away detail the next one cannot recover, so always compress from the original file rather than from an already-compressed copy."
+---
+
+A video's file size is almost entirely described by one equation:
+
+**file size ≈ (video bitrate + audio bitrate) × duration ÷ 8**
+
+Bitrate in megabits per second, duration in seconds, result in megabytes. A sixty-second clip at 8 Mbit/s video and 0.2 Mbit/s audio is 8.2 × 60 ÷ 8, which is about 61 MB. That is why a one-minute phone clip is enormous and a ten-second one is not.
+
+Everything you can do about file size is a move on one of those three terms, and the equation runs backwards just as well. If the limit is 16 MB and the clip is 45 seconds, your budget is 16 × 8 ÷ 45 = 2.8 Mbit/s for everything, audio included. Now you know what to set instead of guessing at a quality slider.
+
+## The three levers, in order of how much they give you
+
+**Duration.** A straight multiplier, and the one people skip because it feels like cheating. If eight of the sixty seconds are you walking towards the camera before anything happens, [trimming them](/blog/trim-a-video-online/) takes 13% off the file before you compromise on anything visual.
+
+**Bitrate.** The number of bits the encoder is allowed to spend per second. This is the real quality control. Halve it and the file halves; halve it twice and fast motion starts breaking into blocks while static shots stay fine, because a codec spends its budget where things are changing.
+
+**Resolution.** Fewer pixels per frame means fewer bits needed to describe them. This is the lever that saves a video which looks bad at the bitrate you need: 1920 × 1080 is just over two million pixels and 1280 × 720 is under a million, so a 720p export at a given bitrate has more than twice the bits per pixel of a 1080p one. On a phone screen, in a chat thread, nobody can tell 720p from 1080p — but everybody can see blocking.
+
+Frame rate is a fourth, smaller lever. Dropping 60 fps to 30 does not halve the file, because consecutive frames at 60 fps are nearly identical and cheap to encode, but it typically saves 20–30% and is invisible on anything that is not fast sport.
+
+## Doing it in the editor
+
+Open the [video editor](/video/edit/), drop the clip in, and press `Cmd`/`Ctrl` + `E`.
+
+The quality presets carry an estimated file size on each card, which is usually enough to finish the job:
+
+- **Same as source** keeps the project's resolution and frame rate at a generous bitrate. Use it when size is not the problem.
+- **Web — small file** is 1080p at a deliberately low bitrate, capped at 30 fps. Soft on fast motion, quickest to export, and the right starting point for a messaging app.
+- **High quality** is the default for anything you care about — roughly three to four times the web preset.
+- **GIF-ish small MP4** is 480p at 15 fps with no audio, a few hundred kilobytes for a short clip, and it plays everywhere a GIF would while looking far better. For a three-second reaction clip this is the correct answer and nobody ever reaches for it.
+
+If none of them lands where you need, open **Advanced**. Switch **Rate control** from "Quality target" to **Fixed bitrate** and you get a slider in megabits per second — set it to the figure the equation gave you, minus the audio. Set the resolution from the menu above, the frame rate below, and the audio bitrate separately. The estimate under the preset cards updates as you change things.
+
+One setting worth knowing: **Include audio**. Turning it off removes the audio track from the file completely rather than silencing it, which saves whatever the audio bitrate was spending — at 192 kbit/s, that is 1.4 MB per minute. For a screen recording with no commentary, that is free. More on [removing audio properly](/blog/remove-audio-from-a-video/), because muting and stripping are not the same thing.
+
+## WhatsApp specifically
+
+WhatsApp recompresses video sent through the normal photo-and-video picker. This is widely reported rather than documented, and the behaviour has changed more than once, so what follows is how people find it works, not a specification:
+
+- The standard picker recompresses, sometimes heavily.
+- The HD option reduces the loss but still recompresses. It is not a lossless send.
+- Sending the file through **Document** — the attachment menu, then Document, then pick the video — is reported to preserve the original file. The cost is that documents show no inline preview in the chat, so the recipient sees a filename rather than a thumbnail.
+
+The practical consequence: if you compress a clip carefully and then send it through the normal picker, WhatsApp compresses your compressed file, and generation loss compounds. Either compress lightly and let WhatsApp do the squeezing, or compress to exactly what you want and send it as a document. Doing both at full strength is the worst of the three.
+
+## Email specifically
+
+Email has a quirk that catches people out. Attachments are not sent as raw bytes; they are base64-encoded, which represents every three bytes as four characters. That is a 33% inflation, so a 20 MB video arrives at the server as roughly 27 MB of message.
+
+Add that both the sending provider's limit and the receiving provider's limit apply, and that the recipient's may be lower and is invisible to you, and the sensible target is well under whatever number you were given. Below about 10 MB, an attachment is unlikely to bounce anywhere. Above 25 MB, send a link instead — the file will be rejected somewhere along the chain and you will not be told why.
+
+This is the same arithmetic as [hitting an exact size on a photo](/blog/how-to-compress-a-photo-to-100-kb/), with one difference: a photo has a quality slider you can search against, and a video has a bitrate you can calculate. The video case is actually easier.
+
+## The honest trade-off
+
+Compressing a video in the browser means decoding every frame and encoding it again, and the second encode cannot recover anything the first one discarded. You are adding a generation of loss on purpose, to buy a smaller file. That is the deal, and it is a fine deal when the destination is a phone screen in a chat window.
+
+It is a bad deal when the file is a master. If this clip is going into another edit later, keep the original and compress a copy. And if you compress and the result looks blocky rather than soft, you have cut bitrate too far for the resolution — go back and drop to 720p instead. Blocking is the one compression artefact that reads as "broken" rather than "small".

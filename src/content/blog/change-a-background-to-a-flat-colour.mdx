@@ -1,0 +1,104 @@
+---
+title: "How to Change a Photo Background to a Flat Colour"
+slug: change-a-background-to-a-flat-colour
+description: "Replacing a background is not the same as removing one. How to put a photo on plain white, light grey or ID blue and export a JPEG rather than a PNG."
+date: 2027-02-26
+author: epv-team
+category: Photo guides
+tags: [background, colour, passport photo, replacement]
+cover:
+  path: /blog/remove-background-free.svg
+  alt: "A portrait beside the same subject cut out against an empty dashed frame"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/background/
+  - /photo/remove-background/
+  - /photo/passport/
+howTo:
+  name: "Change a photo background to a flat colour"
+  steps:
+    - name: "Decide which colour is required before you start"
+      text: "Read whatever specification you are working to. White, off-white, light grey and light blue are all common for document photos and they are not interchangeable — a photo on the wrong one gets rejected."
+    - name: "Pick the right separation tool"
+      text: "If the current background is already flat — a wall, a sweep, a screen — use the colour keyer. If the subject is in a real room, use the matting model instead."
+    - name: "Separate the subject and repair the edges"
+      text: "Run the automatic pass, then check the hairline and any gap between an arm and the body. Brush back what was wrongly removed and erase what was wrongly kept."
+    - name: "Composite onto the colour rather than brightening"
+      text: "Choose the backing colour so that every background pixel is written as exactly that value. Brightening the original instead leaves you with an approximately-right colour and clipped highlights."
+    - name: "Export as JPEG and check the result at full size"
+      text: "With a solid backing there is no transparency left to preserve, so JPEG is smaller and looks identical. Zoom to 100% and look along the edge of the subject for a rim of the old background."
+faq:
+  - q: "What is the difference between removing and replacing a background?"
+    a: "Removing gives you a transparent PNG with nothing behind the subject. Replacing composites the subject onto a solid colour and gives you an ordinary JPEG. If you know what colour the background should be, replace — the file is much smaller and nothing downstream can fill the transparency with the wrong colour."
+  - q: "Which colour do passport and ID photos need?"
+    a: "It depends on the country, and the published rules genuinely differ — some specify plain white, some light grey, some light blue. The UK's photographer guidance, for example, asks for a light grey or cream background rather than white. Read the authority's own page for the one you are applying to."
+  - q: "Why does my white background look grey after replacement?"
+    a: "Either the backing was set to an off-white preset rather than pure white, or the background was never replaced at all and you brightened the original. Sample a corner pixel of the exported file: pure white reads 255, 255, 255."
+  - q: "Can I put a photo of a person onto a flat colour if the room behind them is busy?"
+    a: "Yes, but use the matting model rather than the colour keyer for the separation step. The keyer needs the existing background to be flat; the model does not."
+---
+
+Replacing a background and removing one are different jobs with different outputs. Removal gives you a transparent PNG. Replacement gives you a JPEG of your subject sitting on a solid colour — and if you already know what that colour should be, replacement is the better answer on every count: the file is a fraction of the size, and nothing downstream can fill the transparency with a colour you did not choose.
+
+This is the article for the second case. If you want the transparent version, [removing the background](/blog/how-to-remove-a-background-from-a-photo-free/) is the one you want.
+
+## Decide the colour before you touch anything
+
+This sounds obvious and it is the step people skip, then redo the whole job.
+
+For a document or ID photo, the colour is specified by whoever is going to look at it, and the specifications genuinely differ from each other. Some authorities ask for plain white. The UK's published guidance for passport photographers asks for a plain, uniform light grey or cream background rather than white. Others accept light blue. "A pale background" is not a specification, and a photo on the wrong pale colour is a rejected application and another fortnight.
+
+So: find the page published by the body you are applying to, and read what it says. Not a summary, not a photo-booth chain's blog post, and not this one. If you are working through a passport or visa process, the [passport and ID photo tool](/photo/passport/) handles the backdrop, the head sizing and the print sheet in one place, which is less error-prone than doing them separately.
+
+For a non-document use — a staff directory, a listing, a slide — pick a colour and use the same one for every photo in the set. Consistency across the set is what makes a grid of portraits look deliberate.
+
+## Choose the separation tool by what is behind the subject now
+
+Replacement has two stages: separate the subject from what is behind it, then composite onto the new colour. Only the first stage has a decision in it.
+
+**If the existing background is already flat** — a studio sweep, a plain painted wall, a green or blue screen — use the [colour keyer](/photo/background/). It works out the one colour behind the subject and removes it by arithmetic. Instant, nothing to download, and a sharper edge than a model will give you on that kind of photo. The detail is in [keying out a green screen](/blog/key-out-a-green-screen-photo/), and it applies equally to a wall.
+
+**If the subject is in a real room** — a sofa, a window, a street, a patterned wall — the keyer cannot help, because there is no single colour to key. Use the [matting model](/photo/remove-background/), which predicts where the person is. It costs a one-time model download, stated on the button before you press it, and nothing is fetched until you do.
+
+Getting this choice wrong is the commonest cause of a bad result. A keyer pointed at a living room returns a mess; a portrait matting model pointed at a product on white returns a confident invention.
+
+## Composite, do not brighten
+
+There are two ways to end up with a white background and only one of them is correct.
+
+**Brightening** raises the exposure or white point until the existing background clips to white. It also clips your subject's highlights, and it gets you *approximately* white — a wall at 243 brightened until it reads white on your monitor is still not 255. For anything that gets measured, approximately is a fail.
+
+**Compositing** replaces every background pixel with the exact value you chose. The subject is untouched. This is what the backing control does: pick transparent, a colour, or a blur of the original, and the tool writes the cutout onto it.
+
+The keyer ships four presets, which between them cover most of what gets asked for: white, light grey, an ID blue and an ID off-white. Any other colour can be typed in as hex.
+
+## Edges are where a replacement gives itself away
+
+A background replacement that is noticed is a background replacement that has failed. Three things give it away, all along the boundary.
+
+**Colour contamination.** Edge pixels keep a tint of the background they came from. Put a subject cut from a green-painted room onto white and there is a faint green rim. Despill pulls the old colour out of those pixels, and it is the single most effective edge adjustment available.
+
+**A halo of the old background.** Where the matte is a pixel too generous, a thin line of the original survives. Shrinking the matte inward by a pixel removes it, at the cost of a pixel of subject everywhere.
+
+**A hard, pasted edge.** One pixel of feathering fixes this. More than two or three and the subject looks like it is behind glass.
+
+Check by previewing against the *opposite* tone from the one you are compositing onto. If the final background is white, look at the cutout on black first. Every fault shows up at once; on white, none of them do until somebody else opens the file.
+
+## Hair, and when to stop
+
+If your subject has loose hair and the original background was busy, there is a limit to how good this gets, and it is a property of the photograph rather than the tool. The reasons are worth understanding — [why background removal ruins hair](/blog/why-background-removal-ruins-hair/) covers them — but the short version is that a strand thinner than a pixel cannot be cleanly assigned to either side.
+
+For a document photo this matters less than you would think, because document photos are usually shot against something plain already, which puts you in the easy case. For a portrait with backlit flyaway hair against foliage, accept a slightly soft edge or reshoot.
+
+## Export settings
+
+**Format: JPEG.** With a solid backing there is no transparency left, so a PNG is several times the size for an identical-looking result. The exception is if you also want a transparent copy for other uses — then export both.
+
+**Quality: high.** A hard edge between a subject and a flat colour is exactly the kind of boundary JPEG rings around. At quality 90 or above this is invisible. Below about 75 you start to see a faint ripple tracing the outline, which is the one compression artefact that makes a replacement look fake.
+
+**Check the file, not the preview.** Reopen the export and sample a background pixel. If you asked for pure white it should read 255, 255, 255. If you asked for a hex value, it should be that value. This takes five seconds and catches the case where the backdrop was brightened rather than replaced.
+
+If the destination is a product listing rather than a document, the same workflow applies with one extra constraint on the colour value, covered in [putting a product on a pure white background](/blog/white-background-product-photo/).

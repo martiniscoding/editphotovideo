@@ -1,0 +1,112 @@
+---
+title: "How to Apply a Film Look Without Overdoing It"
+slug: apply-a-film-look-to-a-photo
+description: "A LUT at full strength is almost always wrong. Where to set the dial for each kind of photo, and which part of a film look is doing the actual work."
+date: 2027-07-06
+author: epv-team
+category: Photo guides
+tags: [filters, lut, film, grade]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/filters/
+  - /photo/enhance/
+faq:
+  - q: "What strength should I apply a film filter at?"
+    a: "Rarely 100%. Portraits usually want 30–50%, because skin shows a colour shift before anything else does. Landscapes and street photos take more, often 50–70%. Flat, low-contrast source images take the most. Judge it on the faces and the neutrals, not on the mood."
+  - q: "What is a LUT?"
+    a: "A lookup table: a file that maps every input colour to an output colour. It is a pure colour transformation, so it can shift hue, contrast and saturation in a consistent way, and it cannot add grain, vignetting or softness — those are separate effects layered on top."
+  - q: "Should I correct the photo before or after applying a look?"
+    a: "Before. A look is designed to be applied to a correctly exposed, correctly balanced image. Applied to a photo with an orange cast, it compounds the cast instead of styling the picture."
+  - q: "Why does the same filter look different on different photos?"
+    a: "Because a LUT maps colours, and two photos contain different colours. A grade that lifts shadows beautifully on a contrasty photo does almost nothing to a flat one, and a warm look on an already-warm photo pushes it over."
+---
+
+A film look applied at full strength is a filter. Applied at a third of its strength, over a photograph that was correctly exposed to begin with, it is a grade. The difference is entirely in the dial, and the dial is the skill.
+
+This article is about where to set it and why, which is a more useful thing to know than which preset to pick.
+
+## Correct the photo first
+
+A look is designed on the assumption that it is being applied to a reasonable starting image. Apply it to a photo with a problem and it compounds the problem rather than styling the picture.
+
+Specifically:
+
+- **A colour cast plus a warm look** gives you a very orange photo. The grade cannot know the warmth was an accident. Fix the balance first — [fixing a photo with the wrong colour cast](/blog/fix-a-colour-cast/) covers the diagnosis.
+- **An underexposed photo plus a shadow-lifting look** gives you lifted, noisy shadows. [Brightening it properly first](/blog/fix-a-dark-photo/) at least lets you see what you are trading.
+- **A flat photo plus a flat look** gives you something with no contrast at all. Many film emulations deliberately reduce contrast, which assumes the source had some.
+
+So: exposure and white balance in the [enhancer](/photo/enhance/), then the look. Two passes, in that order, every time.
+
+## What a LUT can and cannot do
+
+A lookup table maps every input colour to an output colour. That is the whole mechanism, and it explains both the power and the limits.
+
+**It can** shift hue, change contrast, alter saturation, tint shadows one way and highlights another, and compress the tonal range — all consistently, so the same colour always comes out the same.
+
+**It cannot** add grain, vignetting, halation, softness or light leaks, because none of those are functions of a pixel's colour alone. When a preset includes them, they are separate effects applied alongside the colour transformation.
+
+This matters when you are judging a look. If what you like about a photo is the grain, no LUT will give it to you. If what you like is the way the shadows go slightly green and the highlights stay neutral, a LUT does that exactly.
+
+The [filters](/photo/filters/) here work by interpolating from the unmodified image toward the fully-applied look, which is why every look has a strength rather than an on-off switch, and why a strength of 40% is a genuine 40% of the transformation rather than a crossfade approximation.
+
+## Starting percentages
+
+Treat these as starting points to adjust from, not as rules. They come from where the first thing breaks.
+
+**Portraits: 30–50%.** Skin is the most sensitive surface in any photograph, because everyone knows what it should look like. A grade that puts a green cast in the shadows is attractive on a street scene and makes a face look ill. Set the strength on the face and let the rest of the frame follow.
+
+**Landscape and street: 50–70%.** More tolerant, because there is no reference surface the viewer knows intimately. Watch the sky, which bands easily, and any foliage, which goes strange quickly under heavy saturation changes.
+
+**Flat, low-contrast sources: 70–100%.** A photo shot in overcast light with nothing at either end of the histogram has room to take the whole transformation. This is the only case where full strength is routinely right.
+
+**Already-contrasty or already-warm sources: 20–40%.** The photo has done half the work. Adding a full-strength warm, contrasty grade on top takes it past the point where it reads as a style.
+
+**Black-and-white conversions: full strength is fine.** There is no colour left to push too far, and the strength control is then mostly acting on contrast.
+
+## How to judge it
+
+Not by looking at the whole picture and deciding whether you like it. That judgement is unreliable because your eye adapts to the grade within a few seconds.
+
+Look at these instead:
+
+**Skin.** The first thing to go wrong. If faces have drifted green, magenta or grey, you are past the right setting regardless of how good the rest looks.
+
+**Neutrals.** A white wall, a grey road, a cloud. Most film looks tint neutrals deliberately and a little of that is the point. If the wall has become a colour you would name, it is too much.
+
+**The shadows.** Lifted, tinted shadows are the signature of most film emulations and also the first place the photo loses depth. If there is no true black left anywhere in the frame, dial back or pull the black point down afterwards.
+
+**The brightest areas.** Some looks roll highlights off gently, which is flattering, and some clip them, which is not.
+
+Then stop looking at it for a minute and come back. The strength that felt right after thirty seconds of staring is usually ten per cent too high.
+
+## Consistency across a set
+
+If you are treating more than one photo, the look is only half the job. The other half is that the photos should agree with each other.
+
+Two photos from the same session, one shot indoors and one by a window, will not match just because the same look was applied at the same strength. Balance them first — get both to a neutral, consistent starting point — and then apply the same look at the same strength. Doing it the other way round means fighting the grade on every image.
+
+A simple test: put the set side by side at thumbnail size. Inconsistency is far more visible small than large, and a set that reads as one set at thumbnail size will read as one set anywhere.
+
+## Previewing on your own photo
+
+Most filter interfaces show you a grid of looks rendered on a stock image. That tells you a filter is warm. It does not tell you whether it suits the photograph in front of you, which is the only question you have.
+
+The grid here renders every look on the picture you brought, which is slower to generate and is the only version that answers the question. The source is resampled once into a small thumbnail buffer and a medium preview buffer, so the grid is cheap to render and full resolution is only touched on export.
+
+## Your own LUTs
+
+If you have a `.cube` file — from a camera manufacturer, a grading package, or one you built yourself — it can be dropped in and used with the same strength control as the built-in looks.
+
+This is worth knowing if you are trying to match a specific camera profile or a house style, because a LUT is portable between applications in a way that a preset is not.
+
+## Two things not to do
+
+**Do not stack looks.** Applying two at 50% is not a subtle blend of both; it is a sequence of two colour transformations, and the second one is operating on colours the first invented. If you want something between two looks, pick one and adjust the ordinary controls.
+
+**Do not grade for your own screen alone.** A heavily graded image on a bright, saturated display looks tasteful and on a dimmer one looks murky. Lifted shadows in particular disappear on a phone in daylight. If the photo is going somewhere specific, look at it there before deciding you are finished.

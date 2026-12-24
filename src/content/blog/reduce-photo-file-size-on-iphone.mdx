@@ -1,0 +1,107 @@
+---
+title: "How to Reduce Photo File Size on an iPhone"
+slug: reduce-photo-file-size-on-iphone
+description: "Three routes: change what the camera records, shrink a photo you already took, or stop Mail and Messages inflating it. Plus the HEIC trap nobody warns you about."
+date: 2027-02-23
+author: epv-team
+category: Photo guides
+tags: [iphone, file size, heic, compression]
+cover:
+  path: /blog/compress-photo-100kb.svg
+  alt: "A photo file shrinking through four steps, from a full bar down to a small one"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/compress/
+  - /photo/heic-to-jpg/
+howTo:
+  name: "Reduce an iPhone photo's file size"
+  steps:
+    - name: "Check what format the photo is"
+      text: "Open the photo in Photos, swipe up or tap the info button, and look at the filename. A .HEIC file is already about half the size of the JPEG equivalent — and is also what many upload forms reject."
+    - name: "Open the photo in a browser-based compressor"
+      text: "In Safari, open the compressor and tap the upload area. Choose Photo Library and pick the image. Nothing is sent anywhere; the file is decoded on the phone."
+    - name: "Enter the size the form asked for"
+      text: "Type the exact limit rather than guessing a quality setting. The tool searches for the highest quality that lands under it."
+    - name: "Reduce the long edge if quality alone is not enough"
+      text: "Set the long edge to 1600 or 1200 pixels and compress again. Fewer pixels at good quality beats more pixels at bad quality every time."
+    - name: "Save back to Photos or Files"
+      text: "Use the share sheet to save the result. Save to Files rather than Photos if you need to pick it from a web form later, because some forms re-read the original from the library."
+    - name: "Stop it recurring"
+      text: "In Settings, Camera, Formats, choose Most Compatible if forms keep rejecting your HEIC files. The JPEGs will be larger, which is the trade."
+faq:
+  - q: "Why are my iPhone photos HEIC and not JPG?"
+    a: "iPhones default to High Efficiency capture, which stores photos as HEIC. It is roughly half the file size of JPEG at similar quality, which is genuinely useful until you meet a website that cannot read it."
+  - q: "Does switching to Most Compatible make my photos bigger?"
+    a: "Yes, noticeably — typically around twice the size for the same picture. That is the whole trade: HEIC exists to save that space. Switch if compatibility matters more to you than storage."
+  - q: "Does Mail's Small, Medium and Large option actually shrink the file?"
+    a: "Yes. Mail re-encodes the attachment at a smaller pixel size before sending. The copy in your library is untouched, and the recipient gets the shrunken version — which is fine for a quick look and wrong for anything being printed or uploaded onward."
+  - q: "Can I compress a photo on the iPhone without installing an app?"
+    a: "Yes. A browser-based compressor works in Safari and processes the file on the phone itself. That also avoids granting an app permanent access to your entire photo library, which is the real cost of most free compressor apps."
+---
+
+There are three separate problems hiding behind this search, and they need different answers:
+
+1. The photo you already have is too many bytes for a form.
+2. Every photo you take is too big, and you would like that to stop.
+3. The photo was fine until Mail, Messages or WhatsApp got hold of it.
+
+And there is a fourth thing, specific to iPhones, that disguises itself as a size problem and is not one.
+
+## The HEIC trap, first
+
+Since iOS 11, iPhones default to recording photographs as HEIC rather than JPEG. The format is genuinely better: roughly half the file size of a JPEG at comparable quality, which is why Apple shipped it.
+
+The problem is downstream. A great many upload forms — exam portals, job applications, older government sites, some print shops — accept JPG and nothing else. Some of them reject a HEIC with a clear message. Others reject it with a *size* error, or accept it and fail silently afterwards, which sends you off compressing a file whose size was never the issue.
+
+So before anything else: open the photo in Photos, swipe up on it, and look at the filename. If it ends in `.HEIC`, that may be your entire problem, and the fix is to [convert it to JPG](/photo/heic-to-jpg/) rather than to compress it. If it has become a recurring annoyance, [changing what the camera records](/blog/stop-your-iphone-shooting-heic/) is two taps and solves it permanently.
+
+Note the direction of the trade, though. Converting HEIC to JPEG typically *doubles* the file size. If you are converting for compatibility and you also have a size limit to meet, you have made the size problem worse and now need to compress as well.
+
+## Shrinking a photo you already took
+
+The reliable route on an iPhone is a browser, because it needs no install and no library permission.
+
+Open the [photo compressor](/photo/compress/) in Safari, tap the upload area, choose Photo Library, and pick the image. Type the exact size the form asked for. The tool encodes the file repeatedly, narrowing in on the highest quality that still lands under your number, and shows you the result. The photo is decoded and re-encoded on the phone — it is not uploaded anywhere.
+
+If the result looks blotchy, the quality search has bottomed out and the answer is fewer pixels rather than more compression. Set the long edge to 1600 px, or 1200 px for a really tight limit, and compress again. A 1200-pixel photo at good quality beats a 4000-pixel one at terrible quality, and it will be smaller. [Why dimensions are the bigger lever](/blog/image-file-size-vs-dimensions/) is worth reading once if this is a recurring job.
+
+Save the result through the share sheet. **Save to Files rather than Photos** if you are going to attach it to a web form afterwards: some upload fields re-read the original asset from the photo library and quietly undo your work, and picking an explicit file from Files avoids the whole question.
+
+### What not to do
+
+**Screenshotting the photo.** It feels like it should shrink things. It does the opposite: a screenshot is a fresh capture at your screen's pixel density, saved as PNG, which is a poor format for photographs. A screenshot of a 400 KB JPEG is routinely a 2 MB PNG.
+
+**Cropping to make it smaller.** Cropping removes pixels, so it does reduce the file, but only in proportion to the area you removed. Cropping 10% off the edges saves about 10%, and you have changed the picture.
+
+**Markup and re-save.** Every edit-and-save in Photos is another encode generation. Do your edits, then compress once at the end.
+
+## Making every photo smaller at source
+
+Two settings, in Settings.
+
+**Settings → Camera → Formats.** *High Efficiency* records HEIC and HEVC, and is the smaller option. *Most Compatible* records JPEG and H.264. If forms keep rejecting your photos, switch to Most Compatible and accept files roughly twice the size. This affects new photos only; everything already in your library stays as it was.
+
+**Settings → Camera → Formats → Resolution control**, on the iPhone models that offer it. Later Pro models can capture 24 MP or 48 MP stills, and a 48 MP ProRAW or HEIF Max file is enormous. If you are not printing a poster, there is no reason for a photo to be 48 megapixels, and dropping back to the standard capture is the single largest reduction available anywhere in this article.
+
+Neither of these is reversible for photos you have already taken, which is the honest limit of the "fix it at source" approach: it helps from today onward and does nothing for the 4,000 photos behind you.
+
+## When something else is inflating the file
+
+**Mail.** When you attach a photo, Mail offers Small, Medium, Large and Actual Size at the bottom of the compose window. Those genuinely re-encode the attachment at smaller pixel dimensions. Useful for sending a photo to someone to look at; wrong if the recipient has to upload it onward, because you have handed them a degraded copy and they have no way back to yours.
+
+**Messages and WhatsApp.** Both recompress by default and there is no quality setting that stops it — sending a photo through a chat app and then uploading what you received is a reliable way to arrive at a blurry file. [What WhatsApp specifically does to your photos](/blog/why-whatsapp-ruins-photo-quality/), and the Document workaround, is a longer story.
+
+**AirDrop and iCloud Photos** do not recompress. If you need an untouched original off the phone, those are the routes that preserve it.
+
+## The one case where the answer is the opposite
+
+If a form has a *minimum* file size or a minimum pixel dimension — and plenty of exam and government portals do — then an iPhone photo being HEIC is working against you twice. It is small because HEIC is efficient, and converting it to JPEG will often push it over a minimum it was failing before. Check both ends of the range before you start compressing, because fixing the wrong one is the commonest way this goes wrong. The [diagnostic order for upload failures](/blog/why-is-my-photo-too-big-to-upload/) covers the rest of the cases.
+
+## Why a browser rather than an app
+
+The App Store is full of free photo compressors. Most of them want access to your entire photo library, permanently, and most of them upload the image to a server to do the work.
+
+A browser-based tool asks for neither. You pick one file through the system picker, and the compression happens in the page. Your photo is never sent anywhere and no third-party requests are made. You can check that from the phone itself if you connect it to a Mac and use Safari's Web Inspector, or more simply on a laptop: open the Network tab, let the page finish loading, clear the list, then compress a photo. Your photo generates no requests.
