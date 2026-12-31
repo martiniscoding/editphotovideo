@@ -529,33 +529,104 @@ export class Mp4Muxer {
 
   private audioSampleEntry(t: TrackState, timing: Timing): Part {
     const rate = Math.max(1, Math.round(t.sampleRate));
-    const header: Part[] = [
+    const channels = Math.max(1, t.channels);
+
+    // 16.16 fixed, so this field tops out at 65535 Hz. Every export this
+    // app produces is 48 kHz (`quality.ts` offers 44100 and 48000 only), so
+    // the ceiling is unreachable from the UI.
+    const rate1616 = u32(Math.min(0xffff, rate) * 65536);
+
+    const common = (version: number, compressionId: Part): Part[] => [
       zeros(6),
-      u16(1),
-      zeros(8), // version, revision, vendor
-      u16(Math.max(1, t.channels)),
+      u16(1), // data_reference_index
+      u16(version),
+      u16(0), // revision
+      zeros(4), // vendor
+      u16(channels),
       u16(16), // sample size
-      u16(0),
-      u16(0),
-      // 16.16 fixed, so this field tops out at 65535 Hz. Every export this
-      // app produces is 48 kHz (`quality.ts` offers 44100 and 48000 only), so
-      // the ceiling is unreachable from the UI. Rates at or above 65536 would
-      // need a version-1 sound sample entry, which carries a 32-bit rate in
-      // four extra fields; it is deliberately not written here, because an
-      // approximate version-1 entry is worse than a correct version-0 one.
-      u32(Math.min(0xffff, rate) * 65536),
+      compressionId,
+      u16(0), // packet size
+      rate1616,
     ];
 
     if (t.codec.toLowerCase().startsWith("opus")) {
-      const dops = dOpsFromOpusHead(t.description, Math.max(1, t.channels), rate);
-      return box("Opus", header, box("dOps", dops));
+      const dops = dOpsFromOpusHead(t.description, channels, rate);
+      return box("Opus", common(0, u16(0)), box("dOps", dops));
     }
 
-    const asc = t.description ?? buildAudioSpecificConfig(rate, Math.max(1, t.channels));
+    const asc = t.description ?? buildAudioSpecificConfig(rate, channels);
     const seconds = Math.max(0.001, timing.durationSeconds);
     const avgBitrate = Math.round((t.bytes * 8) / seconds);
-    return box("mp4a", header, box("esds", buildEsdsPayload(asc, avgBitrate)));
+    const esds = box("esds", buildEsdsPayload(asc, avgBitrate));
+
+    if (this.opts.brand !== "mov") {
+      return box("mp4a", common(0, u16(0)), esds);
+    }
+
+    /*
+     * QuickTime will not accept the ISO form.
+     *
+     * A version-0 sound sample description with a bare `esds` child is exactly
+     * right in an MP4, and QuickTime reads the same file as having an audio
+     * track of zero length: CoreAudio reports `audio bytes: 0` and refuses the
+     * whole movie as damaged, even though the samples are all present and
+     * ffmpeg decodes it without complaint. Version 0 describes uncompressed
+     * audio, so nothing in it can express "this packet holds 1024 frames in a
+     * variable number of bytes", and QuickTime computes a zero-length track
+     * rather than guessing from `stsz`.
+     *
+     * So a `qt  ` file gets the QuickTime form instead: a version-1 entry
+     * carrying the four packet fields, with the decoder config wrapped in a
+     * `wave` atom behind an `frma` that names the format again. This is what
+     * ffmpeg's own mov muxer writes, and it is matched field for field here.
+     */
+    const framesPerPacket = timing.dur.find((d) => d > 0) ?? 1024;
+
+    return box(
+      "mp4a",
+      // -2 is kQTAudioCompressionID_Variable: the packet sizes live in `stsz`.
+      common(1, i16(-2)),
+      u32(framesPerPacket),
+      u32(0), // bytesPerPacket — 0, because compressed packets vary
+      u32(0), // bytesPerFrame  — likewise
+      u32(2), // bytesPerSample, uncompressed-equivalent
+      box(
+        "wave",
+        box("frma", fourcc("mp4a")),
+        // An empty `mp4a` sub-atom sits between `frma` and the config. It
+        // carries nothing; QuickTime expects the slot to be there.
+        box("mp4a", u32(0)),
+        esds,
+        // Terminator: an 8-byte box of size 8 and type zero.
+        u32(8),
+        u32(0),
+      ),
+      ...channelLayout(channels),
+    );
   }
+}
+
+/**
+ * A `chan` atom naming the speaker layout, for mono and stereo only.
+ *
+ * Without one QuickTime still opens the file but reports no channel layout.
+ * Past two channels the ordering stops being guessable from the count alone,
+ * and a wrong layout is worse than none, so nothing is written.
+ */
+function channelLayout(channels: number): Part[] {
+  const MONO = (100 << 16) | 1;
+  const STEREO = (101 << 16) | 2;
+  const tag = channels === 1 ? MONO : channels === 2 ? STEREO : null;
+  if (tag === null) return [];
+  return [
+    box(
+      "chan",
+      u32(0), // version and flags
+      u32(tag),
+      u32(0), // channel bitmap, unused with a layout tag
+      u32(0), // channel descriptions, none
+    ),
+  ];
 }
 
 /* ---------------------------------------------------------------------------
