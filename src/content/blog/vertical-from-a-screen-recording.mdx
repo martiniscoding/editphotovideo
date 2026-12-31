@@ -1,0 +1,118 @@
+---
+title: "Making a Screen Recording Fit a Vertical Frame"
+slug: vertical-from-a-screen-recording
+description: "Screen content is wide and made of text, which is the worst case for reframing. The legibility arithmetic, and why the real fix is before you record."
+date: 2027-12-12
+author: epv-team
+category: Video guides
+tags: [video, vertical, aspect ratio, screenshot, resolution]
+cover:
+  path: /blog/video-ratio.svg
+  alt: "Four video frames of different shapes, representing a wide screen recording being fitted into a tall vertical frame"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/vertical/
+  - /video/edit/
+howTo:
+  name: "Fit a screen recording into a vertical frame"
+  steps:
+    - name: "Measure the smallest text in the recording"
+      text: "Take a still from the recording and measure the height of the smallest text you need people to read, in pixels. This single figure decides which of the options below is available to you."
+    - name: "Decide whether the content fits in a strip"
+      text: "Look at whether everything that matters happens inside a tall region of the screen — one panel, one column, one dialog. If it does, cropping is available and it is the best outcome. If the action runs edge to edge, it is not."
+    - name: "If it fits a strip, crop to it"
+      text: "Open the vertical reframing tool, choose 9:16, pick Fill the frame, and use the pan slider to put the region you need in the middle. Cropping a narrow strip and enlarging it to the frame makes the text larger, not smaller."
+    - name: "If it does not, use plain bars rather than a blurred bed"
+      text: "Choose Keep everything, plain bars. A blurred copy of a user interface is visual noise rather than a backdrop, and flat colour behind flat colour reads as a deliberate layout."
+    - name: "Put the empty space to work"
+      text: "Letterboxing a widescreen recording into a vertical frame leaves roughly two thirds of the height empty. Add a title above the picture and a caption below it in the editor, so the bars become a layout instead of a gap."
+    - name: "If the text is still too small, re-record instead"
+      text: "Resize the application window to a tall shape, or increase the interface zoom, and record again. Five minutes of re-recording beats any amount of reframing a recording that was never legible at the target size."
+---
+
+Every other kind of footage gives you a choice about reframing. Screen recordings mostly do not, and the reason is arithmetic rather than taste.
+
+A screen recording is wide because screens are wide, and it is made of text and fine lines rather than faces and skies. Those two facts mean the usual advice — crop to the subject, or float the shot on a blurred bed — either destroys the content or shrinks it below the point where anyone can read it. This article is about working out which of the remaining options you actually have.
+
+The shapes involved are the standard ones; [the ratio article](/blog/video-aspect-ratios-explained/) covers 16:9 and 9:16 if the vocabulary is new.
+
+## The one number that decides everything
+
+Take a still frame from your recording and measure the height of the smallest text you need a viewer to read. Call it *T* pixels.
+
+Now apply the scale factor for each option:
+
+**Letterbox the whole recording into a vertical frame.** A 1920-wide recording placed at full width in a 1080-wide frame is drawn at 1080 ÷ 1920 = **0.5625 scale**. Your text is now 0.5625 × *T* pixels tall.
+
+**Crop a 9:16 strip and fill the frame.** A 9:16 strip taken from a 1080-tall frame is 608 pixels wide, and filling a 1080-wide output enlarges it by 1080 ÷ 608 = **1.78×**. Your text is now 1.78 × *T* pixels tall.
+
+The gap between those two is a factor of more than three. If the smallest text in your recording is 24 pixels tall, letterboxing gives you 13.5 pixels on a phone screen and cropping gives you 43. One of those is readable at arm's length and the other is a grey smudge that the viewer will assume is decorative.
+
+This is why screen recordings are the hard case and also why the usual advice is backwards for them. For a person talking to camera, cropping is the lossy option. For a screen recording, cropping is the option that *saves* the content — when it is available at all.
+
+## Is cropping available?
+
+It is available if everything that matters happens inside a tall region of the screen. Ask the question about your specific recording:
+
+- **A phone app being demonstrated in a simulator.** Already a tall region. Crop to it and you have a vertical video with no compromises at all.
+- **A single panel, sidebar or column.** A chat window, a file tree, a form, a settings pane. Crop to the panel.
+- **A dialog box in the middle of the screen.** Crop around it, and accept that the surrounding context is gone.
+- **A full-width spreadsheet, timeline, dashboard or code editor.** Not available. The information is distributed across the width and a 608-pixel strip is a third of a sentence.
+- **Anything where the mouse travels right across the screen.** Not available, and this one catches people out. A single crop window is fixed; a cursor that moves from the far left to the far right will leave it.
+
+Be honest at this step, because the alternative to an honest answer is a video nobody can follow. If the action runs edge to edge, cropping is not a choice you get to make.
+
+## If you can crop
+
+[The reframing tool](/video/vertical/) takes the recording, a 9:16 output at 1080 × 1920, and **Fill the frame** as the mode. Two sliders then let you choose which part of the picture to keep, left-to-right and top-to-bottom — centre is the middle of the shot, and for a screen recording the middle is rarely where the content is.
+
+The preview it draws is a real frame from the export pipeline rather than an impression, which matters more here than for any other kind of footage: you are judging whether text is legible, and an approximate preview cannot answer that question. Push the time slider to the busiest moment in the recording and read the smallest label before you export anything.
+
+If the region you need moves partway through — a demonstration that starts in one panel and finishes in another — one crop cannot hold both. Split the recording at the moment it moves and reframe each piece separately. [Trimming](/blog/trim-a-video-online/) handles the split; two correctly framed halves beat one window that is wrong for half the running time.
+
+## If you cannot crop, use bars and not blur
+
+The blurred-bed treatment exists because it flatters camera footage: it keeps the colour of a scene running edge to edge and reads as deliberate. Screen content is the case where it reliably fails, and the reframing tool says so in its own interface — plain bars are described there as "cleanest for text, diagrams and screen recordings, where a blurred bed is just noise".
+
+That is the right call. A blurred enlargement of a user interface is not a soft field of colour; it is recognisably a menu bar and a toolbar, smeared. The eye tries to read it, fails, and keeps trying. Flat colour behind flat colour is calm, and a screen recording is already flat colour.
+
+Choose **Keep everything, plain bars**, and the whole recording sits across the middle of the vertical frame with the rest filled.
+
+## Make the bars carry something
+
+Letterboxing a 16:9 recording into 9:16 leaves the picture occupying about 32% of the frame's height. Two thirds of a vertical video is empty, and if it stays empty you have made a widescreen video that wastes a phone screen.
+
+Filling it well turns the format from a compromise into a layout:
+
+- **A title above the picture**, large enough to read at a glance, saying what is being shown.
+- **A caption below it**, changing as the recording moves through its steps, which is also where a viewer's eye naturally goes.
+- **A progress indicator** — step 2 of 5 — if the recording is a procedure.
+
+This is a layered composition and it belongs in [the editor](/video/edit/) rather than a single-task tool. It is also the only version of a letterboxed screen recording that looks like it was designed, and it costs about ten minutes.
+
+One caution on placement: the top and bottom of a vertical frame are where every app draws its own interface, so a caption sitting right at the bottom edge will end up behind a username and a progress bar. [Where not to put text](/blog/safe-zones-in-vertical-video/) covers how to find the usable band on your destination.
+
+## The honest answer is usually to re-record
+
+Here is the refusal, and it is the most useful paragraph in this article.
+
+If the smallest text in your recording is under about 20 pixels tall and the content cannot be cropped to a strip, no reframing will make it legible on a phone. Not bars, not blur, not a clever crop. The information was recorded at a size that does not survive being shown at 56% on a four-inch display, and nothing recovers it — scaling up a 13-pixel letterform produces a larger blurry letterform.
+
+The fix is upstream and it is quick:
+
+- **Resize the window before recording.** Drag the application or browser window to roughly a 9:16 shape — a tall, narrow window — and record just that window. Now the recording is already vertical and nothing has to be reframed.
+- **Zoom the interface.** Most applications and every browser zoom to 150% or 200%. The text gets physically larger relative to the frame, which is exactly the variable you need to change.
+- **Record a region, not a screen.** Every operating-system recorder and every capture tool offers a region selection. Select the tall region you actually need.
+
+Five minutes of re-recording beats an hour of reframing something that was never going to read.
+
+## The trade-off
+
+**Legibility and context are in direct opposition here, and you cannot have both.**
+
+Crop and the text gets larger and the surrounding interface disappears, so the viewer can read what is on screen but not where it is. Letterbox and the context is intact and the text is too small to use. Re-record and you get both, at the cost of doing it again.
+
+The one thing not to do is split the difference — a mild crop that neither enlarges the text usefully nor keeps the whole interface. That produces a video with both losses and neither benefit, and it is the most common outcome because it is what happens when the decision is made by dragging a box rather than by measuring a letter. If you want the whole picture kept at full size instead, that is a different frame shape entirely and [a widescreen output](/blog/vertical-video-in-a-widescreen-frame/) may simply be the right answer.

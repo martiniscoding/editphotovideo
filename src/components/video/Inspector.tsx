@@ -10,6 +10,8 @@ import { ClipPanel, CropPanel, ProjectPanel } from "./panels";
 import { MotionPanel } from "./panels.motion";
 import { KeyPanel, TrackPanel } from "./panels.key";
 import { StabilisePanel } from "./panels.stabilise";
+import { SilencePanel } from "./panels.silence";
+import { VoicePanel } from "./panels.voice";
 import { Scopes } from "./Scopes";
 import type { EditorApi } from "./useEditor";
 import { fmtTimecode } from "./util";
@@ -160,6 +162,18 @@ export default function Inspector({ api }: { api: EditorApi }) {
             {hasSound && (
               <>
                 <SectionLabel>Sound</SectionLabel>
+                {/* The two whole-job buttons come before the mixer, because
+                    they are what someone arrives wanting — "make it sound
+                    better", "take the dead air out" — and the level, EQ and
+                    denoise controls below are how you get there by hand. Both
+                    are absent rather than collapsed on a clip with no audio:
+                    `hasSound` is the same test the mixer uses. */}
+                <VoicePanel api={api} clip={clip} />
+                {/* Keyed by the file: the scan, the proposal and the pauses
+                    the user has spared all belong to one recording, and a
+                    remount is the cheapest way to be sure none of them
+                    survives onto another. */}
+                <SilencePanel key={clip.assetId} api={api} clip={clip} />
                 <AudioPanel api={api} clip={clip} ids={ids} />
               </>
             )}

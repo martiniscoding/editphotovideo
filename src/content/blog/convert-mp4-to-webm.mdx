@@ -1,0 +1,107 @@
+---
+title: "How to Convert MP4 to WebM, and When To"
+slug: convert-mp4-to-webm
+description: "WebM is smaller than MP4 at the same quality, and far fewer things open it. This conversion is for a web page you control, and almost nothing else."
+date: 2027-09-23
+author: epv-team
+category: Video guides
+tags: [video, conversion, webm, mp4]
+cover:
+  path: /blog/video-formats.svg
+  alt: "An MP4 being rewritten as a smaller WebM for use on a web page"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/convert/
+  - /video/compress/
+faq:
+  - q: "Is WebM smaller than MP4?"
+    a: "At matched quality, usually yes — VP9 in a WebM is commonly around a third smaller than H.264 in an MP4, though the gap depends heavily on the footage. The saving is real, and it is paid for with compatibility and with longer encoding times."
+  - q: "Can I convert to WebM on any browser?"
+    a: "No, and the converter will tell you. WebM needs a VP9 or AV1 encoder on your machine; where the browser does not have one, the WebM option is greyed out with the reason attached rather than producing something broken."
+  - q: "Should I send someone a WebM?"
+    a: "No. Send an MP4. A WebM arriving in somebody's downloads folder has a reasonable chance of opening in nothing they have, and the few megabytes you saved are not worth that conversation."
+  - q: "Does a WebM work in an email, a slide deck or a text message?"
+    a: "Generally not. Those pipelines are built on operating-system media support rather than browser media support, and WebM is a web format. Convert to MP4 for any of them."
+  - q: "Is AV1 worth choosing over VP9?"
+    a: "For a file you are hosting and serving repeatedly, it is smaller again. For a file you are encoding on a laptop, AV1 encoding is markedly slower than VP9 and hardware decoding is only in relatively recent devices. The converter picks VP9 when it is available and falls back to AV1."
+---
+
+Most format conversions are about getting a file to open somewhere. This one is the opposite: you are taking a file that opens everywhere and making one that opens in fewer places, on purpose, because it is smaller.
+
+That is a good trade in exactly one situation — you are putting the video on a web page you control — and a bad trade in nearly every other. Worth being clear about which you are in before you spend the encoding time.
+
+## What you gain
+
+A WebM holds VP9 or AV1 video with Opus audio. Both of those codecs are more efficient than the H.264 that lives in a typical MP4: for the same visual quality they need fewer bits. The converter's own description puts VP9 at about a third smaller than H.264 at matched quality, and that is a fair rule of thumb, though the real gap swings a long way with the footage. Flat, clean content like a screen recording does better than grain-heavy handheld video.
+
+For a page serving the same clip to thousands of people, a third off every byte is a straightforward win: faster first frame, less bandwidth, a better score on whatever performance metric your stakeholders watch. That is why the format exists.
+
+Both VP9 and AV1 are royalty-free, which is the other half of why large video sites adopted them. That is an argument about licence negotiations rather than about your file, but it explains why browser support arrived quickly and why television support did not.
+
+## The sound comes across too
+
+A WebM written here carries **Opus** audio, which is the format's natural partner: royalty-free like the video codecs beside it, and noticeably better than AAC at low bitrates. For speech in particular — a narrated screen recording, a talking head — Opus holds together at bitrates where AAC starts sounding processed.
+
+That is another re-encode, since the MP4's AAC has to be decoded and compressed again, and it is the part of this conversion nobody notices. Audio is a small fraction of the file and the quality loss at sensible bitrates is below what matters for anything short of music you are mastering.
+
+The catch is the same as the video one: Opus in a WebM is a web format. The browsers play it; the desktop media players mostly do not.
+
+## What you give up
+
+Everything outside a browser is a question mark.
+
+Editors mostly do not import WebM. Slide software does not place it. Televisions and set-top boxes do not play it. Upload forms frequently reject the extension before looking inside. Phone galleries vary. Messaging apps will usually take the file and then fail to preview it.
+
+That is not a gap that is closing quickly, because the gap is not technical — WebM was designed for the web and the software that ignores it has no particular reason to change.
+
+The second cost is time. VP9 encoding is slower than H.264 encoding, and AV1 is slower again, by a margin that is noticeable rather than academic when the encoder is a laptop rather than a server. A clip that converts to MP4 in thirty seconds can take several minutes going the other way.
+
+## Doing it
+
+Drop the file into [the converter](/video/convert/) and switch the format chip from MP4 to WebM. Leave the size on Same size unless you have a reason not to, keep or drop the sound, and convert.
+
+Two things the page will tell you that are worth reading:
+
+**The WebM option may be unavailable.** Writing a WebM needs a VP9 or AV1 encoder on your machine, and not every browser has one. Where there is none, the chip is greyed out with the reason attached, rather than letting you pick an option that would fail at the end of a long encode. If that happens, the answer is a different browser or a desktop tool — not a workaround.
+
+**Some browsers have no frame-accurate encoder at all.** On those, the page shows a warning: the conversion runs in real time, so a two-minute video takes about two minutes, and the result comes out as a WebM whatever you chose above. Chrome, Edge and Safari 17 and later do it far faster. This is the one case where you can end up with a WebM without asking for one.
+
+As with every conversion here, the file is decoded and re-encoded on your own machine and never leaves the tab. Once the page has loaded you can disconnect the network and it still runs.
+
+## When this is the wrong move
+
+**You are sending the file to a person.** Send an MP4. Always. The recipient has an unknown machine, unknown software and no appetite for a format conversation, and the saving is a few megabytes on a file they will watch once.
+
+**You are uploading it somewhere.** Platforms re-encode everything you give them anyway. Handing a social platform a WebM instead of an MP4 does not make their copy smaller; it just adds a chance the upload is refused at the door.
+
+**The real problem is file size.** If something is rejecting the video for being too large, the codec is not the lever that matters — the bitrate and the resolution are. Use [the compressor](/video/compress/), give it the number you need to hit, and keep the MP4. Changing codec to save a third when you need to save 80% is doing the hard thing for a small part of the answer.
+
+**You want a tiny looping background clip.** Here WebM genuinely helps, but so does being ruthless with everything else: short, muted, no audio track at all, and a low resolution because the thing is behind text. The codec change is the last few per cent of that job, not the first.
+
+## Serving it properly
+
+If you are doing this for a page, do not replace the MP4 — add to it. A `video` element takes more than one source, and the browser picks the first it can play:
+
+```html
+<video controls poster="poster.jpg">
+  <source src="clip.webm" type="video/webm" />
+  <source src="clip.mp4" type="video/mp4" />
+</video>
+```
+
+Browsers that support VP9 take the smaller file. Everything else falls through to the MP4. You pay for two files on your server and the visitor downloads one of them, which is the correct shape for this optimisation.
+
+Order matters: the browser takes the **first** source it believes it can play, so the WebM goes above the MP4. Give both a `type` attribute so a browser can decide without fetching anything. And give the element a `poster` — the saving you went to this trouble for is wiped out if the page sits blank while the first frames arrive.
+
+One thing this pattern does not get you is a smaller page for everyone. A browser that cannot play VP9 downloads the MP4 at full size, so the optimisation helps the majority and does nothing at all for the rest. That is fine, and it is worth knowing before you report the saving as if it applied to every visitor.
+
+Convert both from the same original, not one from the other. Converting an MP4 to a WebM and then back again stacks two generations of loss on a file that started out fine. [Each conversion re-encodes](/blog/container-vs-codec/), and the damage does not undo itself.
+
+## The honest summary
+
+WebM is a better codec in a worse-supported box. For a page you control, that trade is worth making and the tooling is a one-click job. For a file with a destination you do not control, the right answer is the boring one: [keep the MP4](/blog/convert-webm-to-mp4/), and let the few saved megabytes go.
+
+If you want the background on what WebM actually is and why browsers ended up with their own container, [that is here](/blog/what-is-webm/).

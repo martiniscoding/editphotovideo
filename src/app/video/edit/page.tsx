@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import VideoEditor from "../../../components/video/VideoEditor";
+import ToolJsonLd from "../../../components/tools/ToolJsonLd";
 
 export const metadata: Metadata = {
   title: "Video Editor — Crop, Trim and Export With No Watermark",
   description:
-    "A full video editor in your browser: crop to any ratio, trim and join clips on a timeline, grade colour, add titles and subtitles, and export MP4 at full resolution or larger. Free, no sign-up, no watermark, and nothing is uploaded.",
+    "A full video editor in your browser: trim and join clips on a timeline, crop, grade colour, add titles and subtitles, export MP4. No watermark.",
   alternates: { canonical: "/video/edit/" },
   openGraph: {
     type: "website",
@@ -17,5 +18,10 @@ export const metadata: Metadata = {
 };
 
 export default function VideoEditPage() {
-  return <VideoEditor />;
+  return (
+    <>
+      <ToolJsonLd path="/video/edit/" />
+      <VideoEditor />
+    </>
+  );
 }

@@ -1,0 +1,107 @@
+---
+title: "Fixing a Backlit Photo"
+slug: fix-a-backlit-photo
+description: "The subject is dark and the background is correct, so raising the exposure ruins the half that was right. The control that lifts one without the other."
+date: 2028-05-25
+author: epv-team
+category: Photo guides
+tags: [exposure, lighting, enhance, troubleshooting]
+cover:
+  path: /blog/colour-light.svg
+  alt: "A dark figure in front of a bright window, with the subject and background marked as two separate exposures"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/enhance/
+  - /photo/crop/
+howTo:
+  name: "Fix a backlit photo"
+  steps:
+    - name: "Confirm it is backlighting and not underexposure"
+      text: "Look at the bright part of the frame. If the window, sky or lamp behind the subject looks correct and only the subject is dark, this is backlighting. If everything is dark together, it is underexposure and needs a different control."
+    - name: "Run the automatic pass and read what it measured"
+      text: "Open the photo in the enhancer. It compares the middle of the frame against the outer edges, and where the middle is much darker it says so and treats the photo as backlit rather than simply dark."
+    - name: "Lift the shadows, not the exposure"
+      text: "Shadows moves dark pixels far more than bright ones, so the subject opens while the window stays where it is. Exposure moves everything equally and blows the background out before the face is usable."
+    - name: "Ease the highlights down a little"
+      text: "A small reduction recovers some of the background's shoulder, where detail still exists. It will not bring back anything already at pure white, so stop as soon as the bright area stops improving."
+    - name: "Put the black point back"
+      text: "A shadow lift raises the darkest pixels off true black and the photo goes flat and grey. Pull Blacks down until a small amount of genuine black returns, then add a little contrast."
+    - name: "Zoom to 100% and inspect the subject"
+      text: "Noise and blotchy colour in the area you just opened are the limit of what the file holds. Stop one step before they become the first thing you notice."
+---
+
+A backlit photo is not a dark photo. It is two photographs in one frame: a background that the camera exposed correctly and a subject it left several stops underneath. Treating it as a dark photo is the standard mistake, and it costs you the half that was right.
+
+The distinction is worth being precise about, because every control behaves differently depending on which one you have.
+
+## Tell the two apart before touching anything
+
+Look at the brightest part of the frame.
+
+**The sky, window or lamp behind the subject looks about right, and only the subject is dark.** Backlighting. The camera metered for the whole scene, the bright region dominated the average, and the subject came in underneath.
+
+**Everything is dark together, bright areas included.** Underexposure. A different problem with a different fix, covered in [fixing a photo that came out too dark](/blog/fix-a-dark-photo/).
+
+A histogram makes it obvious: a backlit frame has a lump at the left for the subject and plenty of material at the right for the background, with a thin middle. An underexposed one has everything bunched left with nothing at the right end at all.
+
+Why this matters so much: raising overall brightness multiplies every pixel. The subject is perhaps three stops down, so by the time the face is usable the background has been pushed three stops past where it was already correct, and a correct window becomes a sheet of white. You have traded a fixable problem for an unfixable one, because [a clipped highlight holds no data](/blog/fix-an-overexposed-photo/) and cannot be brought back.
+
+## The control that opens one end only
+
+The right move is a shadow lift, and it is worth understanding the mechanism, because it explains both why it works and where it stops.
+
+The tone pass calculates, for each pixel, how dark it is, and uses that as a weight. The Shadows control adds its amount scaled by the square of the pixel's darkness, so a nearly-black pixel receives almost the full amount, a midtone receives a fraction, and a nearly-white pixel receives nearly nothing. Blacks goes further still, scaling by the fourth power, so it bites only at the very bottom of the range.
+
+The practical result is that a shadow lift opens the subject while leaving the window essentially where it was. Not because anything detected a subject — nothing did — but because the subject happens to be the dark pixels, and this control is a function of darkness.
+
+That also tells you its limit. It is a *global* adjustment with a tonal weight, not a mask. Anything else dark in the frame comes up too: a dark jacket in the bright part of the scene, shadows under furniture, a black doorway. If the thing you want to lift and the thing you want to leave are the same brightness, no amount of slider work separates them, and the honest answer is to crop or to reshoot.
+
+## What the automatic pass does with it
+
+Open the photo in the [photo enhancer](/photo/enhance/) and run the full enhance. Before adjusting anything, read the measurement panel.
+
+The analysis compares the average brightness of the middle third of the frame against the average of the outer region. When the outer region is substantially brighter and the middle is genuinely dark, the photo is classified as backlit, and the panel says so in plain words — that the middle of this frame is much darker than its surroundings, so shadows were opened instead of exposure raised.
+
+Two useful things follow from knowing how that test works:
+
+**It is a centre test.** A subject standing off to one side of the frame, or a photo you have already cropped so the face sits near an edge, will not trigger it. The photo is still backlit; the detector simply did not see it. In that case do it by hand — the controls are the same ones, and the readout still tells you what it measured.
+
+**It is conservative by design.** When the test does fire, the response is a substantial shadow lift paired with a small highlight reduction, and nothing else at the bright end. That pairing is the whole correction, and you can reproduce it manually in ten seconds.
+
+## Doing it by hand
+
+**Shadows up** until the subject reads. Go slightly further than looks right at first glance, then come back, because your eye adapts quickly to a lifted picture.
+
+**Highlights down a little.** This recovers the shoulder below white — a bit of cloud structure, a bit of window frame. It does nothing at all for areas already at pure white, so when the bright region stops changing, stop pulling.
+
+**Blacks down.** This is the step that separates a corrected photo from a lifted one. A shadow lift raises the darkest pixels off zero, and an image with no true black in it looks flat and slightly foggy no matter how well exposed the subject now is. Bring a small amount of genuine black back and the photograph reappears.
+
+**Contrast, a touch.** Opening the shadows flattens the subject's own modelling. A small amount of contrast — or a small amount of clarity, which works on mid-sized structures rather than on the whole range — restores shape. Neither is a main control here; both are finishing.
+
+**Warmth, afterwards if needed.** A subject lit by light bouncing off indoor walls, with daylight behind, is frequently lit by two different colours at once. White balance can only serve one of them. Correct for the face and let the window be what it is — the concept behind that choice is in [what white balance actually is](/blog/what-is-white-balance/), and the short version is that there is no single right answer in mixed light.
+
+## Where the file runs out
+
+The subject was recorded with very little light, which means very few photons, which means a poor ratio of signal to noise in exactly the region you are now amplifying. Everything you lift, you lift along with its noise.
+
+Signs you have reached the limit, in the order they appear:
+
+- **Blotchy colour** in the opened areas — red and green patches in skin or dark clothing. This shows before grain does, because the three channels are noisy independently.
+- **Banding** in smooth regions, where a JPEG's coarse shadow levels get stretched into visible steps.
+- **A flat, over-processed look** where the subject has been lifted so far that it no longer has any dark tones of its own and sits in front of the background rather than in the scene.
+
+A useful rule: a subject that is still slightly dark but clean looks better than one that is correctly bright and mushy. Darkness in a backlit photo reads as the light that was actually there. Noise reads as a mistake.
+
+## The version that works every time: do it in the camera
+
+Backlighting is one of the few photographic problems that is almost free to prevent and genuinely expensive to repair.
+
+- **Turn the subject.** Thirty degrees is often enough to put light on a face instead of behind it.
+- **Tap the face before shooting.** Most phone cameras will re-meter for whatever you tap and expose the subject correctly, letting the background blow out — which is the right trade, because a bright window reads as a bright window and a dark face reads as a bad photo.
+- **Use fill.** The flash is the obvious one. A white wall, a sheet of paper or a bright shop front opposite the subject does the same job more kindly.
+- **Move, or come back.** A window behind the subject is a composition decision as much as a lighting one.
+
+Each of those takes seconds and preserves data that no amount of correction can reconstruct. When the shot cannot be retaken, lift the shadows, restore the black point, and accept that the file sets a ceiling on how far you can go — knowing where to stop is covered properly in [making a photo better without overcooking it](/blog/enhance-without-overdoing-it/).

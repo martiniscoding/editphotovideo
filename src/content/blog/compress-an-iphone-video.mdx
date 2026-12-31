@@ -1,0 +1,103 @@
+---
+title: "How to Make an iPhone Video Smaller"
+slug: compress-an-iphone-video
+description: "A 4K60 phone clip writes about a gigabyte every two minutes. How to shrink the one you have, and the Camera setting that stops it happening again."
+date: 2027-09-04
+author: epv-team
+category: Video guides
+tags: [video, compression, file size, iphone]
+cover:
+  path: /blog/video-size.svg
+  alt: "A bitrate-by-duration diagram applied to a phone clip recorded at a high resolution and frame rate"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/compress/
+  - /video/trim/
+howTo:
+  name: "Make an iPhone video smaller"
+  steps:
+    - name: "Measure the clip's own bitrate"
+      text: "Divide the file size in megabytes by the length in seconds, then multiply by 8. That is the clip's bitrate in megabits per second, and it tells you how much room there is to come down."
+    - name: "Trim to the part you want"
+      text: "Phone clips almost always start early and end late. Duration is strictly proportional to file size, so this is the one cut that costs no picture quality at all."
+    - name: "Open the compressor and name your limit"
+      text: "Open the EPV video compressor, drop the clip in, and either pick a destination or type the number you were given. The file does not leave your device, so a 2 GB clip starts shrinking immediately rather than uploading first."
+    - name: "Let it drop the resolution"
+      text: "Unlike a screen recording, camera footage should lose pixels before it loses bits per pixel. A sharp 1080p clip beats a blocky 4K one at the same size, and on a phone screen nobody can tell."
+    - name: "Expect H.264 out, and expect that to cost you"
+      text: "The export is an H.264 MP4, which plays everywhere. H.264 needs roughly 50% more bits than the HEVC your phone recorded, so a same-quality re-encode is not a saving — the saving comes from the target you set."
+    - name: "Change the Camera setting so it stops recurring"
+      text: "In Settings, open Camera, then Record Video, and pick a lower combination. iOS prints an approximate size per minute beside each option on that screen. 1080p at 30 fps is a quarter of the size of 4K at 60 and is enough for almost everything."
+faq:
+  - q: "Why are iPhone videos so much bigger than iPhone photos?"
+    a: "Because a video is thousands of photos with a soundtrack. A minute at 30 frames a second is 1,800 frames, and even with a codec storing most of them as differences, the result is two or three orders of magnitude more data than a single still."
+  - q: "Should I switch my iPhone to Most Compatible?"
+    a: "Only if compatibility is the problem rather than size. Most Compatible records H.264 instead of HEVC, which makes files roughly 50% larger for the same quality, and Apple notes that Cinematic video, 4K at 60 fps or higher, and HDR all require High Efficiency anyway."
+  - q: "Does AirDrop or Messages already compress my video?"
+    a: "Apple says media shared by AirDrop, Messages or email may be converted to a more compatible format — H.264 instead of HEVC — when the receiving device does not support the newer one. That is a format change rather than a deliberate size reduction, and it can make the file larger."
+  - q: "What is the single Camera setting worth changing?"
+    a: "Record Video, from 4K at 60 fps to 1080p at 30. It cuts the data rate by roughly four, and it is the setting almost nobody chose deliberately — it was either the default or it was set once out of curiosity."
+---
+
+An iPhone recording 4K at 60 frames a second writes somewhere around 80 to 100 megabits every second. That is ten to twelve megabytes of file per second of footage, which is why a two-minute clip of a school concert arrives at well over a gigabyte and why nothing will accept it.
+
+There are two problems here and they have different solutions. The clip you already have needs compressing. The next forty clips need a Camera setting changed. Do the second one and you will mostly stop needing the first.
+
+## First, measure what you have
+
+Before changing anything, find out what the file actually is. You need two numbers from it, both of which the Photos app or Finder will tell you: **size in megabytes** and **length in seconds**.
+
+**bitrate in Mbit/s = size in MB × 8 ÷ length in seconds**
+
+A 410 MB clip that runs 38 seconds is 410 × 8 ÷ 38 = **86 Mbit/s**. That is a 4K60 capture, and it tells you immediately that there is an enormous amount of room: a perfectly good 1080p version of the same clip lives at around 8 Mbit/s, a tenth of that.
+
+Doing this once is worth more than any guide's table of typical sizes, because it is measured from your file rather than reported about somebody else's. The five terms that produced that number are covered in [why video files are so big](/blog/why-is-my-video-file-so-big/).
+
+## Shrinking the clip you have
+
+**Trim first.** Phone clips begin before the thing happened and end after it. Cutting the lead-in and the tail is the only reduction that costs nothing at all — duration multiplies every other term — and on a typical clip it is 20–30% before you have made a single quality decision. [Trim the clip](/video/trim/), then compress what is left.
+
+**Then name a target.** Open the [video compressor](/video/compress/), drop the file in, and either pick a destination or choose "A number I was given" and type the figure. It shows the predicted size, the frame it will use and whether the sound survives, all before any encoding starts.
+
+Nothing is uploaded, which on a 1.4 GB phone clip is the difference between starting now and starting in twenty minutes. If the file has already been copied to a computer, drop it there; if you are working on the phone itself, the same page works in mobile Safari.
+
+**Let it take the resolution down.** This is where camera footage differs from everything else. The compressor steps down a resolution ladder until there are enough bits per pixel to look like something, and on phone footage that is the correct instinct: a sharp 1080p picture at 3 Mbit/s beats a 4K picture at the same rate, which will break into blocks the moment anyone moves. Compare this with [compressing a screen recording](/blog/compress-a-screen-recording/), where the advice is the exact opposite — keep the pixels and cut the frame rate, because text cannot survive a resolution drop and camera footage can.
+
+## The HEVC catch, stated honestly
+
+Modern iPhones record **HEVC**, also called H.265, in a `.MOV` container. HEVC needs roughly a third to a half fewer bits than H.264 for the same picture. Your phone is already using the efficient codec.
+
+That has two consequences people are not told about.
+
+**Re-encoding to H.264 is not itself a saving.** Our exporter writes H.264 in an MP4, because that is what plays everywhere — every upload form, every TV, every editing program, every ten-year-old laptop. Converting HEVC to H.264 at matched quality makes the file *larger*, by roughly half. The saving you get comes entirely from the target you set, not from the conversion. Anyone telling you that converting a `.MOV` to an `.MP4` shrinks it has it backwards; what it buys is compatibility, which is often the thing you actually wanted. [Converting MOV to MP4](/blog/convert-mov-to-mp4/) goes into that in its own right.
+
+**The browser has to be able to decode HEVC to open the file at all.** Most current browsers on Apple hardware can; some combinations cannot, and when that happens our tools say so plainly rather than failing silently — the message tells you the codec inside the file is one this browser cannot decode and that an H.264 MP4 always works. If you hit it, the quickest route is to let the phone convert on the way out: AirDrop or Messages to a device that does not support HEVC produces an H.264 copy, which Apple documents as expected behaviour.
+
+## The setting that stops this recurring
+
+This is the part worth five minutes.
+
+**Settings → Camera → Record Video.** This is where the resolution and frame rate live. iOS prints an approximate size per minute beside each option — read it off the screen rather than trusting a figure from a web page, because it differs by model and by codec. The jump from 4K at 60 fps to 1080p at 30 is roughly a factor of four in data rate.
+
+Is 4K worth it? For footage going to a television or into an edit where you might crop, yes. For a clip going to a group chat, a form, a messaging app or a phone screen, it is four times the file for detail nobody will ever display. Most people are shooting 4K because it was the default or because they tried it once, not because anything in their life ever shows it.
+
+**Settings → Camera → Formats.** This chooses between **High Efficiency** (HEIF photos, HEVC video) and **Most Compatible** (JPEG, H.264). High Efficiency is the smaller one, by a wide margin, and Apple notes that Cinematic video, 4K at 60 fps or higher and HDR all require it. Switch to Most Compatible only if you are repeatedly hitting software that refuses HEVC, and understand that you are choosing roughly 50% larger files to get it. The same setting governs whether your photos are HEIC, which has [its own consequences on Windows](/blog/stop-your-iphone-shooting-heic/).
+
+The same instinct applies to stills, where the levers are different but the reasoning is identical — [reducing photo file size on an iPhone](/blog/reduce-photo-file-size-on-iphone/) covers that side.
+
+## Two more things worth knowing about phone clips
+
+**Slow motion and Cinematic mode are not ordinary video.** A slow-motion capture is recorded at 120 or 240 frames a second and played back at a fraction of that, so the file holds four or eight times the frames of a normal clip of the same apparent length. Cinematic mode carries depth information alongside the picture. Both are large for structural reasons, and both are worth exporting to a plain video first — share it, or save a standard copy — before you try to compress it, so that you are working on an ordinary file rather than on something with extra data attached.
+
+**Check what you actually sent.** Phone clips often arrive somewhere already altered: a messaging app may have recompressed on the way out, or the operating system may have converted HEVC to H.264 for a recipient that cannot read it. If you then compress that copy, you are stacking a second generation of loss on top of a first. Where the original is still in the camera roll, start from it. Going back to the source is the single cheapest quality decision in this whole article, and it costs nothing but the thirty seconds of finding the file.
+
+## The trade-off
+
+**Efficiency and reach pull in opposite directions, and your phone has already chosen efficiency.**
+
+HEVC at 4K60 gives you the most picture per byte that the hardware can manage. It also gives you a file that is enormous in absolute terms and that a meaningful number of websites, players and older devices will not accept. Every move from here is a choice between those two: stay efficient and large, or convert to H.264 and get a file that is bigger at matched quality but goes everywhere.
+
+The way out of that bind is not a codec at all. It is to stop recording four times more picture than anything in your life will ever show, and to cut the seconds you did not want. Those two together will do more than any compression setting, and neither of them costs you anything you will miss. If a specific limit is what brought you here, [compressing a video to 25 MB](/blog/compress-a-video-to-25-mb/) runs the arithmetic end to end.

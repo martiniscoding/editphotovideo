@@ -1,0 +1,106 @@
+---
+title: "How to Convert a PNG to ICO"
+slug: png-to-ico
+description: "Turn a square PNG into a multi-size .ico in a browser tab, with no upload. Which sizes to tick, and what to do if the PNG is the wrong shape."
+date: 2028-02-17
+author: epv-team
+category: File formats
+tags: [ico, icons, conversion, favicon]
+cover:
+  path: /blog/icons-favicons.svg
+  alt: "A PNG file being converted into an ICO file containing three icon sizes"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/convert/
+  - /photo/crop/
+howTo:
+  name: "Convert a PNG to ICO"
+  steps:
+    - name: "Open the converter"
+      text: "Open the EPV image converter and drop the PNG onto it. The file is decoded in your browser and is not uploaded anywhere."
+    - name: "Choose ICO"
+      text: "Pick the ICO chip in the format row. The quality slider disappears, because ICO is lossless and has no quality setting."
+    - name: "Tick the sizes you want inside the file"
+      text: "16, 32 and 48 are already selected. Add 64, 128 or 256 if you want large desktop-icon sizes as well."
+    - name: "Convert and download"
+      text: "Press Convert and download the result. Rename it favicon.ico if it is going at the root of a website."
+---
+
+This is the short, procedural version. If you want to know what you are making and why it has several sizes in it, [what an ICO file is](/blog/what-is-an-ico-file/) explains the container, and [how to make a favicon](/blog/how-to-make-a-favicon/) covers the design side — which matters more than the conversion does.
+
+## The procedure
+
+1. Open [the image converter](/photo/convert/) and drop your PNG onto it. The file is read in the page; nothing is sent to a server.
+2. In the format row, pick **ICO**. The quality slider vanishes — ICO is lossless, so there is nothing to set.
+3. A row of size buttons appears: **16, 32, 48, 64, 128, 256**. The first three are already on.
+4. Press **Convert**, then **Download**.
+5. If this is for a website, rename the file `favicon.ico` and put it at the site root.
+
+That is the whole thing. Everything below is the parts that go wrong.
+
+## Which sizes to tick
+
+The defaults are the defaults for a reason: 16 is a browser tab, 32 is a tab on a high-density display and most bookmark lists, 48 is a Windows desktop or taskbar shortcut. Those three cover the entire favicon case.
+
+Add **256** if the icon will also be used as a desktop shortcut that someone might view in a large-icon listing. Add 64 and 128 only if something specific has asked for them; browsers do not request those sizes.
+
+Remember what you are adding. An ICO is not compressed as a whole — it is a small directory followed by one complete image per entry. Every size you tick is another full picture appended to the file, and the 256 entry is typically larger than 16, 32 and 48 put together. Three sizes is a few kilobytes. All six is noticeably more, for sizes nothing will ask for.
+
+**The trade-off:** more entries means the system always has an exact match and never has to scale, at the cost of a bigger file on every page load. For a favicon, three is the right answer and the defaults already are three.
+
+## If your PNG is not square
+
+Icons are square. A rectangular source will be redrawn into a square, which means it gets squashed — a wide logo comes out compressed horizontally and looks wrong in a way that is hard to name but easy to see.
+
+Fix the shape first. [The crop tool](/photo/crop/) has a 1:1 ratio chip; select the part of the artwork you want and tick "give me an exact output size" with 256 in both boxes. Export that as PNG and feed it to the converter.
+
+If the logo genuinely cannot be cropped square without destroying it — a long wordmark, typically — cropping is not your answer and [fitting a wide logo into a square](/blog/make-a-logo-fit-a-square-avatar/) is.
+
+## If your PNG has transparency
+
+It survives. ICO entries carry a full alpha channel, so transparent corners stay transparent and a soft anti-aliased edge stays soft.
+
+You can confirm the tool is not quietly flattening it: when you convert to JPG or BMP, a colour picker appears asking what should go behind the transparent pixels, because those formats have nowhere to put alpha. Pick ICO and that control is absent. Nothing is being filled in.
+
+What transparency does not solve is contrast. A dark mark on a transparent ground disappears in a dark browser tab strip. Look at the result against both before you ship it.
+
+## If your PNG is small
+
+Start from the largest version you have. The converter draws each ICO entry by redrawing your image at that exact size, so a 64 px source asked for a 256 px entry gets enlarged, and enlargement does not add detail — it just makes the existing softness bigger. [Why a logo goes blurry at small sizes](/blog/why-your-logo-looks-blurry-small/) covers both directions of that problem.
+
+If 64 px is all you have, tick only 16, 32 and 48 and leave the large sizes out. An icon that is missing a size is better than an icon with a blurry one in it.
+
+## Checking the result before you ship it
+
+Three checks, each about ten seconds.
+
+**Open the `.ico` in a browser** by dragging the file onto a tab. You will see the largest entry, which confirms the file is valid and holds your drawing rather than a blank square.
+
+**Look at it in a file manager at small-icon size.** Windows Explorer and macOS Finder both use the entry nearest the size they are drawing, so this is the closest thing to a preview of the small versions. If the 16 px entry is a grey smudge, the artwork is too detailed, not the export.
+
+**Check it against a dark background as well as a light one.** This is the check nobody runs and the one that catches the most embarrassing failure — a dark mark on a transparent ground that is invisible in a dark browser tab strip.
+
+## If the new icon does not appear on your site
+
+Almost always caching, and the cache is unusually stubborn here. Browsers store favicons separately from pages and often per profile, so a normal reload does nothing.
+
+In order: load the icon's URL directly and see which drawing comes back — if it is the old one, the problem is your server or CDN and not your markup. Then hard-refresh the page with the cache bypassed. Then try a private window, which is the quickest way to see what a first-time visitor gets. Only after all three is it worth looking at your `link` tags.
+
+## Converting several at once
+
+The converter takes a whole batch. Drop in as many PNGs as you like, pick ICO, set the sizes once, convert, and take the results as a ZIP. The size selection applies to all of them, so this works when you are producing icons for several sites with the same convention — and it is faster than six round trips through a web service.
+
+## Why this one does not upload anything
+
+Most PNG-to-ICO converters are servers. There is a technical reason for that, and it is not laziness: **no browser can write an ICO file.** The canvas API offers PNG, JPEG and usually WebP; ask it for an icon and it hands back a PNG with the wrong extension. So the normal approach is to send the image somewhere a native library lives.
+
+The way around it is to write the format by hand, which is what happens here — a six-byte header, a sixteen-byte directory entry per size, and then one browser-made PNG per entry, concatenated. The format is simple enough that this is a reasonable amount of code, and the result is that your logo stays on your machine.
+
+You do not have to take that on trust. Open your browser's Network tab, load the converter page, clear the log, then convert. Nothing appears.
+
+## Going the other way
+
+To get a PNG out of an existing `.ico`, the converter's file picker accepts `.ico` input and you can convert it to PNG — subject to your browser being able to decode the icon, which not all of them do for every file. You will get a single image out, because an `.ico` is a container and a PNG is not. Whichever entry the decoder hands over is the one you get, usually the largest.

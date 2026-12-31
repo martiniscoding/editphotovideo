@@ -14,6 +14,12 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#ffffff",
     theme_color: "#ffffff",
     categories: ["photo", "video", "productivity", "utilities"],
-    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
+    /* Raster, not SVG: the mark is drawn artwork rather than geometry, and
+       both sizes sit on white because an installed icon with a transparent
+       ground is composited on whatever the launcher picks. */
+    icons: [
+      { src: "/epv-mark-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/epv-mark-512.png", sizes: "512x512", type: "image/png" },
+    ],
   };
 }

@@ -1,0 +1,107 @@
+---
+title: "Why Your Photo Looks Different on Every Screen"
+slug: why-your-photo-looks-different-everywhere
+description: "Brightness, gamut and ambient light vary more than any edit you can make. Why compensating for your own screen makes the file wrong everywhere else."
+date: 2028-06-15
+author: epv-team
+category: Photo guides
+tags: [colour, white balance, troubleshooting, quality]
+cover:
+  path: /blog/colour-light.svg
+  alt: "The same photograph shown on a phone, a laptop and a monitor, each rendering it differently"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/enhance/
+  - /photo/palette/
+faq:
+  - q: "Why does my photo look darker on my phone than on my laptop?"
+    a: "Usually screen brightness and nothing else. Phone displays dim themselves aggressively on battery and in dark rooms, and a photograph with important detail in the shadows is the first thing to suffer. Set both devices to a similar brightness before concluding the file is at fault."
+  - q: "Why does my photo look oversaturated on one monitor?"
+    a: "Because the screen covers a wider range of colours than the file assumes, and whatever is displaying it is stretching rather than mapping. The file is unchanged; the display is spreading its values across more colour than they were meant to describe."
+  - q: "Should I edit my photo so it looks right on my phone?"
+    a: "No. Editing to compensate for one device writes that device's error into the file, so it is then wrong on every other one. Edit to a neutral, measured result and check on the phone rather than correcting for it."
+  - q: "Does a colour profile fix this?"
+    a: "It helps where the software honours it, which is not everywhere. A profile tells a colour-managed application what the numbers mean so it can translate them to the screen. An application that ignores the profile shows the raw numbers and the translation never happens."
+---
+
+Here is the conclusion first, because it saves time: **you cannot fix this by editing harder.** A photograph that looks correct on your monitor and muddy on your phone is not a file with a problem. It is one file being interpreted by two devices with different brightness, different colour ranges and different software, in two different rooms.
+
+Every hour spent nudging sliders to make a photo look right on the screen in front of you is an hour spent encoding *that screen's* characteristics into the image, which makes it wrong on all the others. The useful work is in a different direction, and the first step is knowing what is actually varying.
+
+## Brightness, which dwarfs everything else
+
+Of all the differences between two screens showing the same photograph, backlight level is far and away the largest, and it is the one nobody checks before starting an argument about colour.
+
+Phones adjust their brightness continuously — to ambient light, to battery level, to heat, to whatever an adaptive algorithm decides. Laptops dim themselves on battery. Monitors sit wherever they were left, often near maximum. A photograph with important detail in the bottom fifth of its tonal range falls off the end of a dimmed display entirely.
+
+Before investigating anything else, set two devices to a similar brightness and look again. A majority of "this looks completely different" reports end here.
+
+## The room, and the eyes in it
+
+Your visual system renormalises against whatever is around it. The same photograph seen on a laptop in a warm, lamp-lit room and on the same laptop by a north-facing window genuinely looks different to you, because your adaptation state has changed — this is the same chromatic adaptation that makes [white balance](/blog/what-is-white-balance/) necessary in the first place, operating on the viewer instead of on the camera.
+
+Two practical effects:
+
+**A warm room makes you under-correct warmth.** You adapt to the ambient orange, the photo's own orange looks less pronounced, and you leave it there.
+
+**A dark room makes you over-darken.** Everything looks bright against a black surround, so edits made at night are routinely too dark the next morning.
+
+The same mechanism causes the dark-mode surprise: an image on a white page and the identical image on a near-black page do not look alike. Nothing changed but the frame around it.
+
+## Gamut and the stretching problem
+
+Files for the web are, by convention and in practice, sRGB — a colour space defined decades ago to describe what an ordinary monitor could show. The tools here produce sRGB because a browser canvas works in sRGB, so the values you export mean what sRGB says they mean.
+
+Modern screens can show a good deal more colour than that. When the software knows the file is sRGB, it maps the values correctly and a saturated red stays the red it was. When it does not — because the file has no profile and nothing assumes one, or because the application is not colour-managed — the values are shown raw, and a wide-gamut screen renders them across its own wider range. The photograph arrives oversaturated, with reds that glow and skin that looks sunburnt.
+
+This is why the same JPEG can look sane in one application and garish in another on the same machine. Nothing about the file changed.
+
+## Everything else the display is doing to your photo
+
+Screens are not passive any more. Depending on the device, between your file and your eye there may be:
+
+- **adaptive colour temperature** that warms the display according to ambient light
+- **night-time blue-light filtering**, which can be substantial and is usually forgotten
+- **automatic contrast enhancement**, common on phones and televisions
+- **tone mapping of ordinary images on HDR-capable screens**, which can lift midtones noticeably
+- **a viewing-angle shift**, severe on cheap panels: a laptop screen tilted ten degrees back shows measurably different tone
+- **glossy versus matte surfaces**, which changes how much room light is reflected back into the dark parts of the image
+
+And after all that, the platform you uploaded to has probably resized and re-encoded the file for its own purposes, which is a separate round of changes nobody asked for.
+
+## What you can actually control
+
+This is the short list, and it is enough.
+
+**Edit at a moderate brightness in a room with reasonably neutral light.** Not in the dark, not at maximum. Middling conditions mean your edits land near the middle of the range of conditions other people have.
+
+**Judge by measurement rather than by appearance.** This is the most valuable habit in the article. The [photo enhancer](/photo/enhance/) reports the numbers it measured — black point, white point, median tone, the share of the range in use, and the percentage of pixels clipped at each end — and those numbers are properties of the file rather than of your display. A photo whose black point sits at 40 is flat on every screen in the world, whether or not it looks flat on yours. A photo with four per cent of its pixels clipped at pure white has lost that detail everywhere. Fix what the numbers say is wrong, and your corrections travel.
+
+**Keep what matters away from the extreme ends.** The first casualties of a dim screen are the darkest few per cent, and of a bright one in daylight the lightest few. Detail parked at either extreme is detail most viewers will never see.
+
+**Be sparing with heavy grading.** Lifted, tinted shadows are the most screen-dependent thing you can put in a photograph: elegant on a good monitor in a dim room, invisible on a phone outdoors. A moody edit is a bet that everyone will view it in your conditions.
+
+**Give contrast a margin.** This applies with force to any text placed over an image, where the difference between comfortable and unreadable is a few points of luminance. The arithmetic is in [checking colour contrast for accessibility](/blog/colour-contrast-for-accessibility/), and the principle is the same one as above: aim well clear of the threshold, because the viewing conditions are not yours to choose.
+
+**Check, don't compensate.** Look at the finished photo on a phone, at arm's length, ideally outdoors. If it holds up, you are done. If it does not, the fix is to make the edit less extreme — not to make it the opposite of extreme on your own screen.
+
+## A test that settles the argument
+
+When two people genuinely disagree about a file, stop comparing memories and compare conditions.
+
+Open the same image on both devices, side by side, at the same brightness, in the same room. If they still differ, the difference is the display or its colour handling. If they stop differing, it was brightness or the room, which is the usual answer.
+
+A second, sharper test: include a reference in the frame or alongside it — a patch of pure white and a patch of pure black. If the white patch looks grey on one screen, that screen is dim or its contrast is being managed. You have learned something about the device, which is the only thing that was ever going to be learned.
+
+## The other thing that changes between screens
+
+Not everything that "looks different" is colour. A photograph can look sharp on a phone and soft on a laptop purely because the phone is showing it at a fraction of its pixel size, hiding softness that the larger display reveals — the photo has not changed, only how much of it you can see. That case is covered in [how to fix a blurry photo](/blog/fix-a-blurry-photo/), and it is worth ruling out before you decide a screen is misrepresenting your colours.
+
+## The trade-off, stated honestly
+
+You can optimise a photograph for one screen or make it robust across many, and the two pull in opposite directions. A robust image has a real black point, a real white point, nothing crucial in the last few per cent at either end, moderate saturation and no delicate shadow grading — and it will never be the most striking version on your calibrated monitor.
+
+That is the right trade for anything you are sending to other people, and it is the same restraint that keeps an edit from falling apart elsewhere, which [making a photo better without overcooking it](/blog/enhance-without-overdoing-it/) takes up in full.

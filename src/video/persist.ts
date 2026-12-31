@@ -370,7 +370,24 @@ export async function importProjectFile(file: Blob): Promise<Project> {
   if (raw && typeof raw === "object" && "project" in raw) {
     return migrateProject((raw as { project: unknown }).project);
   }
+  // `migrateProject` is deliberately forgiving — it has to be, to open a file
+  // written by an older version — so it turns `{}` into a valid empty project
+  // rather than refusing. That is right for a project file and wrong for
+  // arbitrary JSON, so the shape is checked before it gets there.
+  if (!looksLikeProject(raw)) throw new Error("That file is not an EPV project.");
   return migrateProject(raw);
+}
+
+/** A project has at least one of the fields only a project would carry. */
+function looksLikeProject(raw: unknown): boolean {
+  if (!raw || typeof raw !== "object") return false;
+  const o = raw as Record<string, unknown>;
+  return (
+    Array.isArray(o.tracks) ||
+    Array.isArray(o.assets) ||
+    Array.isArray(o.overlays) ||
+    (typeof o.width === "number" && typeof o.height === "number")
+  );
 }
 
 /** Convenience for the save button; the caller revokes the URL. */

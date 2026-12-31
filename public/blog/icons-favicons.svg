@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="One square source image becoming an ICO file that holds 16, 32, 48 and 256 pixel entries">
+  <rect width="1200" height="630" fill="#ffffff"/>
+
+  <!-- top rule -->
+  <rect x="80" y="86" width="1040" height="2" fill="#e6e1ee"/>
+
+  <!-- label: source -->
+  <text x="80" y="70" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#16101c" letter-spacing="0.08em">ONE SQUARE SOURCE</text>
+  <text x="700" y="70" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#16101c" letter-spacing="0.08em">ONE .ICO, MANY SIZES</text>
+
+  <!-- source artwork: 256 x 256 tile -->
+  <rect x="80" y="150" width="256" height="256" rx="22" fill="#5a46d6"/>
+  <!-- a simple mark inside it -->
+  <circle cx="176" cy="246" r="46" fill="#ffffff"/>
+  <rect x="196" y="266" width="104" height="104" rx="16" fill="#1f8a5b"/>
+  <rect x="80" y="150" width="256" height="256" rx="22" fill="none" stroke="#e6e1ee" stroke-width="2"/>
+  <text x="80" y="446" font-family="Inter, Helvetica, Arial, sans-serif" font-size="20" fill="#16101c">256 × 256 PNG</text>
+  <text x="80" y="476" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" fill="#5a46d6">drawn once, at the largest size</text>
+
+  <!-- arrow -->
+  <path d="M396 278 H556" stroke="#c75429" stroke-width="4" fill="none"/>
+  <path d="M548 266 L572 278 L548 290 Z" fill="#c75429"/>
+  <text x="400" y="252" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" fill="#c75429">convert</text>
+
+  <!-- the ico container -->
+  <rect x="620" y="128" width="500" height="436" rx="18" fill="none" stroke="#c75429" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="640" y="162" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#c75429">favicon.ico</text>
+
+  <!-- entries, drawn to relative scale, baseline aligned at y=430 -->
+  <rect x="648" y="174" width="256" height="256" rx="20" fill="#5a46d6" opacity="0.92"/>
+  <text x="648" y="458" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" fill="#16101c">256</text>
+
+  <rect x="928" y="302" width="128" height="128" rx="12" fill="#1f8a5b" opacity="0.92"/>
+  <text x="928" y="458" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" fill="#16101c">128</text>
+
+  <rect x="648" y="470" width="48" height="48" rx="6" fill="#16101c"/>
+  <text x="648" y="546" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" fill="#16101c">48</text>
+
+  <rect x="728" y="486" width="32" height="32" rx="5" fill="#16101c"/>
+  <text x="728" y="546" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" fill="#16101c">32</text>
+
+  <rect x="800" y="502" width="16" height="16" rx="3" fill="#16101c"/>
+  <text x="800" y="546" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" fill="#16101c">16</text>
+
+  <text x="864" y="516" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" fill="#1f8a5b">the browser picks the one it needs</text>
+
+  <!-- bottom rule -->
+  <rect x="80" y="578" width="1040" height="2" fill="#e6e1ee"/>
+  <text x="80" y="612" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" fill="#5a46d6">EPV — favicons, app icons and avatars</text>
+</svg>

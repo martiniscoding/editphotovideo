@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { OgMark, ogLockupSrc } from "../lib/ogMark";
 
 export const dynamic = "force-static";
 
@@ -19,45 +20,40 @@ export default function OgImage() {
           justifyContent: "space-between",
           background: "#ffffff",
           padding: "72px",
-          borderBottom: "24px solid #0a0a0a",
+          borderBottom: "24px solid #5a46d6",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 15,
-              background: "#0a0a0a",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#ffffff",
-              fontSize: 30,
-              fontWeight: 700,
-            }}
-          >
-            E
-          </div>
-          <div style={{ fontSize: 40, fontWeight: 700, color: "#0a0a0a" }}>EPV</div>
-        </div>
+        <OgMark />
 
+        {/* The logo earns its place here rather than in the corner: the frame
+            and the clapperboard either side of the cat say "photos and video"
+            faster than the sentence next to them does. */}
         <div
           style={{
             display: "flex",
-            flexDirection: "column",
-            fontSize: 72,
-            fontWeight: 700,
-            color: "#0a0a0a",
-            lineHeight: 1.08,
-            letterSpacing: "-0.03em",
-            maxWidth: 940,
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 48,
           }}
         >
-          A free photo and video editor that runs in your browser
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              fontSize: 64,
+              fontWeight: 700,
+              color: "#16101c",
+              lineHeight: 1.08,
+              letterSpacing: "-0.03em",
+              maxWidth: 580,
+            }}
+          >
+            A free photo and video editor that runs in your browser
+          </div>
+          <img src={ogLockupSrc} alt="" width={416} height={260} />
         </div>
 
-        <div style={{ display: "flex", gap: 40, fontSize: 28, color: "#0a0a0a" }}>
+        <div style={{ display: "flex", gap: 40, fontSize: 28, color: "#16101c" }}>
           <span>Free forever</span>
           <span>No sign-up</span>
           <span>No watermark</span>

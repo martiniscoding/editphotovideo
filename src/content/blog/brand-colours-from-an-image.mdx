@@ -1,0 +1,104 @@
+---
+title: "Pulling Brand Colours Out of an Image"
+slug: brand-colours-from-an-image
+description: "The dominant colour in a photo is usually the wall behind the subject. How to pick the one worth keeping, and what to decide for yourself instead."
+date: 2028-06-05
+author: epv-team
+category: Photo guides
+tags: [palette, colour, hex, design]
+cover:
+  path: /blog/colour-light.svg
+  alt: "Swatches lifted out of a photograph, with the largest one crossed out and a small accent circled"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/palette/
+  - /photo/enhance/
+faq:
+  - q: "Should I take my brand colour from a photo of my product?"
+    a: "Only as a starting point. The photo records your product under one particular light, so the hex you pull out is the product's colour mixed with that light's colour. Use it to find the hue, then decide the saturation and lightness yourself."
+  - q: "Why is the biggest swatch never the one I want?"
+    a: "Because area and importance are different things. The largest colour region in most photographs is a wall, a sky or a tabletop. The colour that gives the picture its character is often a small, saturated accent that extraction ranks last."
+  - q: "How many brand colours do I need?"
+    a: "One that people will remember, one or two neutrals to build on, and a dark and a light for text. Anything beyond that is a system rather than a palette, and systems are built from rules about tints and shades rather than by extracting more swatches."
+  - q: "Will a colour I pick from a photo print correctly?"
+    a: "Not necessarily. Screens show colours that four-colour printing cannot reproduce, and bright, saturated oranges, greens and blues are the usual casualties. The picker reports a CMYK conversion, but the authority on what will actually print is your printer's own proof."
+---
+
+Point a palette extractor at a photograph and it will give you the photograph's colours, ranked by how much of the frame each one covers. That ranking is the problem. The biggest region in a product shot is the table it was photographed on; in a portrait it is the wall; in a landscape it is the sky. None of those is a brand colour, and all of them come out on top.
+
+Getting usable colours out of an image is therefore a choosing problem rather than an extraction problem. The extraction part takes ten seconds.
+
+## What the extractor is actually telling you
+
+Open the [colour picker and palette tool](/photo/palette/) and the photo is clustered by colour, with each swatch reported as a hex code, a share of the image, and a nearest colour name. You can set the number of swatches anywhere from three to twelve, and you can point at any individual pixel to read its exact value instead.
+
+Two properties of that output shape everything you do next.
+
+**A swatch is an average, not a pixel.** Each one is the centre of a cluster of similar colours, so a photograph of foliage gives you a plausible green that may not appear exactly anywhere in the frame. That is usually what you want — the representative colour of a region rather than whichever pixel happened to be under the cursor — but it means a swatch and a picked pixel can disagree slightly, and neither is wrong.
+
+**Share is area, not importance.** It tells you how much of the image a cluster covers and nothing else. Read it as a fact about the photograph rather than as a recommendation.
+
+The general craft of turning a set of swatches into a working palette — pruning duplicates, finding a neutral, separating the tones — is covered in [pulling a colour palette out of a photo](/blog/extract-a-colour-palette-from-a-photo/). This article is the narrower question: when the output is going to be a *brand* colour, what changes?
+
+## A brand colour has jobs a photo colour does not
+
+A colour in a photograph has one job: to look right in that photograph, at that size, surrounded by those other colours.
+
+A brand colour has a list:
+
+- fill a large area without becoming oppressive
+- survive being reduced to a 1-pixel rule or a small icon
+- carry white text, or black text, legibly
+- sit behind a photograph without fighting it
+- look like itself on a phone at a quarter brightness
+- tint down to 10% and still read as the same colour
+- print, on paper, in four inks, with no screen behind it
+
+Most colours that are beautiful in a photograph fail at least three of those. Deep saturated jewel tones are the classic case: gorgeous as a small accent in an image, unreadable as a text colour, unprintable, and exhausting as a page background.
+
+So the test to apply to a candidate is not "is this pretty" but "what is this for".
+
+## Take the hue from the photo; decide the rest yourself
+
+This is the single most useful habit in the whole exercise.
+
+The thing a photograph genuinely gives you is a **hue** — the particular blue of a shopfront, the terracotta of a tile, the green of a specific plant. What it also gives you, and what you should treat as disposable, is that hue's saturation and lightness, both of which are accidents of the light at the moment the shutter opened.
+
+The picker reports every colour in HEX, RGB, HSL and CMYK at once, and HSL is the one to work in here. Take the H, then set the S and the L deliberately:
+
+- A colour that will carry white text needs to be dark enough to do it, which usually means lowering the lightness from whatever the photo had.
+- A colour used as a large background needs less saturation than a colour used as a small accent. The same hue at 80% saturation across a whole page and at 80% in a button are two completely different experiences.
+- A set of related colours built by holding the hue and varying lightness looks deliberate. A set built by extracting five swatches from a photo looks extracted.
+
+This also sidesteps the biggest hazard, which is next.
+
+## The photo is lying about the colour, slightly
+
+Every colour in a photograph is the colour of the object multiplied by the colour of the light. A product shot under warm indoor bulbs yields hexes that are warmer than the product; one taken in open shade yields cooler ones. The extractor reports exactly what is in the file, faithfully, including the cast.
+
+So correct the photo before you extract, not after. Run the white balance pass in the enhancer, confirm that something you know to be neutral — a white box, a grey background, a sheet of paper — reads with its three channels close together, and extract from the corrected version. The reasoning behind that step is in [what white balance actually is](/blog/what-is-white-balance/), and it is the difference between sampling your product and sampling your lightbulb.
+
+And the honest refusal, which the whole category tiptoes around: **if the brand already exists, do not extract anything.** Ask for the hex values. A colour sampled from a photograph of a printed logo is that ink, under that light, through that camera, compressed by that JPEG. It will be subtly wrong, and subtly wrong is the most expensive kind of wrong when the real colour turns up next to it on the same page.
+
+Extraction is for when you are deciding, not for when the decision exists somewhere in a PDF.
+
+## Building the rest of the palette
+
+A brand colour on its own is not a palette. The remaining pieces are mostly not in the photograph and should not be hunted for there:
+
+**Neutrals.** Photographs contain near-neutrals — walls, concrete, cloud — and they almost always carry a slight tint from the light. A grey built by taking your brand hue at very low saturation will look related to the brand in a way a sampled wall does not.
+
+**A dark and a light for text.** These are determined by legibility, not by taste, and the arithmetic that decides them is in [checking colour contrast for accessibility](/blog/colour-contrast-for-accessibility/). Doing this before you commit saves rebuilding: it is far easier to adjust two hex values now than to retrofit contrast into a finished design.
+
+**Exactly one accent.** A photograph can hold three competing saturated colours and still look good, because the eye reads them as a composition in space. An interface with three accents has no composition — just three elements asking for attention at once.
+
+## One image is not a brand
+
+A palette pulled from a single photograph is tied to that photograph's lighting, framing and subject. The next photo you take will not match it, and the gap will show.
+
+If the colours have to work across a body of images, extract from several and keep what they have in common. And if the images themselves need to agree with each other — the usual situation for a shop, a catalogue or a listing — that is a shooting-and-matching problem rather than a palette problem, and [making a set of product photos match](/blog/consistent-product-photos/) is where it gets solved.
+
+The trade-off worth naming: a palette taken straight from an image will always look like that image, which is wonderful for a single campaign and limiting for an identity that has to outlive the photograph. Take the hue, leave the lighting behind, and decide the rest on purpose.

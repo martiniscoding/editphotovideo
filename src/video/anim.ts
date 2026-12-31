@@ -1,56 +1,52 @@
 /**
- * Animation helpers: presets, curve sampling, and speed ramps.
+ * Animation helpers: presets, curve sampling, and speed-ramp presets.
  *
  * Pure functions only — no React, no DOM, no canvas. The UI in
  * `components/video/CurveEditor.tsx`, `KeyframeEditor.tsx` and
  * `panels.motion.tsx` is a thin shell over everything in this file, which
- * means the maths can be reasoned about (and later tested) on its own.
+ * means the maths can be reasoned about (and tested) on its own.
  *
- * Two things here deserve care:
- *
- *  1. `easeAt` **must** stay identical to the private `ease` in
- *     `timeline.keyframes.ts`. That one drives the renderer; this one draws
- *     the curve the user is editing. If they drift, the graph lies about what
- *     will be exported. They are duplicated rather than shared only because
- *     `timeline.keyframes.ts` belongs to the engine and does not export it.
- *
- *  2. The speed ramp is an *integral*, not a lookup. See `rampedMediaTime`.
+ * The easing functions and the speed-ramp integral are **not** here: they live
+ * in `curve.ts` and reach the document model through `types.ts`, because
+ * `clipDuration` needs them and this file imports `types.ts`. They are
+ * re-exported below so the UI can keep importing them from one place. There is
+ * one copy of that maths in the codebase and this is not it — do not add a
+ * second, however convenient; see the note at the top of `curve.ts`.
  */
 
 import {
   FULL_CROP,
+  MIN_RAMP_SPEED,
+  clipBaseDuration,
+  clipConsumed,
   clipDuration,
+  clipRamp,
+  clipMediaTime,
   type AnimatableKey,
   type Clip,
   type ColorAdjust,
   type Easing,
   type Keyframe,
   type KeyframeTrack,
+  type SpeedRamp,
 } from "./types";
+import { clampRampSpeed, easeAt, rampSpeedAt } from "./curve";
 
 /* ---------------------------------------------------------------------------
-   Easing
+   Easing — re-exported from the model so the curve editor has one import
 --------------------------------------------------------------------------- */
 
-/** Mirror of the renderer's easing. Keep in step with `timeline.keyframes.ts`. */
-export function easeAt(u: number, kind: Easing): number {
-  if (u <= 0) return 0;
-  if (u >= 1) return 1;
-  switch (kind) {
-    case "hold":
-      return 0;
-    case "ease":
-      return u * u * (3 - 2 * u);
-    case "easeIn":
-      return u * u * u;
-    case "easeOut": {
-      const v = 1 - u;
-      return 1 - v * v * v;
-    }
-    default:
-      return u;
-  }
-}
+export {
+  MAX_RAMP_SPEED,
+  MIN_RAMP_SPEED,
+  clampRampSpeed,
+  easeAt,
+  easeIntegral,
+  rampArea,
+  rampSpeedAt,
+  rampTimeFor,
+} from "./curve";
+export type { RampPoint, SpeedRamp } from "./curve";
 
 export const EASINGS: ReadonlyArray<{ id: Easing; label: string; hint: string }> = [
   { id: "linear", label: "Linear", hint: "Constant pace" },
@@ -59,32 +55,6 @@ export const EASINGS: ReadonlyArray<{ id: Easing; label: string; hint: string }>
   { id: "easeOut", label: "Ease out", hint: "Stops gently" },
   { id: "hold", label: "Hold", hint: "Jumps at the next key" },
 ];
-
-/**
- * ∫₀ˣ easeAt(u) du, in closed form — no numeric integration anywhere in this
- * file. Used by the speed ramp, where the area under the speed curve *is* the
- * amount of source media consumed.
- */
-export function easeIntegral(x: number, kind: Easing): number {
-  const u = Math.max(0, Math.min(1, x));
-  switch (kind) {
-    case "hold":
-      return 0; // the value is held at the left key, so it contributes nothing
-    case "ease": {
-      // ∫ 3u² - 2u³ = u³ - u⁴/2
-      return u * u * u - (u * u * u * u) / 2;
-    }
-    case "easeIn":
-      return (u * u * u * u) / 4; // ∫ u³ = u⁴/4
-    case "easeOut": {
-      // ∫ 1 - (1-u)³ = u - (1 - (1-u)⁴)/4
-      const v = 1 - u;
-      return u - (1 - v * v * v * v) / 4;
-    }
-    default:
-      return (u * u) / 2; // ∫ u = u²/2
-  }
-}
 
 /* ---------------------------------------------------------------------------
    The catalogue of animatable properties
@@ -482,61 +452,39 @@ export const presets: readonly AnimPreset[] = [
 /* ---------------------------------------------------------------------------
    Speed ramps
 
-   *** MODEL EXTENSION — see the report. `SpeedRamp` is not in types.ts. ***
+   The model (`types.ts` -> `curve.ts`) owns the ramp type and the integral.
+   What is left here is the authoring side: the presets, the clamping rules
+   for a hand-dragged point, and the sampling the curve editor draws.
 
-   A ramp is a list of points in *clip-local output seconds* — time as the
-   viewer experiences it — each carrying the playback speed at that instant.
-   Speed is a multiplier on the clip's own `speed` field: 1 means "as `speed`
-   says", 0.25 is quarter-speed slow motion.
-
-   Why an integral. Media time is not `tLocal * speed` once speed varies: the
-   source position at output time T is however much source has been consumed
-   up to T, which is the *area under the speed curve*:
-
-       mediaTime(T) = inPoint + clip.speed · ∫₀ᵀ ramp(u) du
-
-   Doing it any other way — sampling the speed at T and multiplying — makes
-   the picture run at the right rate but land at the wrong frame, and the
-   error accumulates, so sound recorded alongside drifts away from it. Every
-   segment is integrated in closed form via `easeIntegral`, so the result is
-   exact rather than a Riemann sum whose error depends on the frame rate.
+   The one thing worth restating, because getting it wrong is subtle: media
+   time is not `tLocal * speed` once the speed varies. The source position at
+   output time T is however much source has been consumed up to T, which is
+   the *area* under the speed curve. Sampling the speed at T and multiplying
+   makes the picture run at the right rate but land on the wrong frame, and
+   the error accumulates, so sound recorded alongside drifts away from it.
 --------------------------------------------------------------------------- */
 
-export type SpeedRamp = { points: { t: number; speed: number; ease: Easing }[] };
-
-/** Clip carrying the (not-yet-official) ramp field. */
-export type RampedClip = Clip & { ramp?: SpeedRamp };
+/** Read a ramp off a clip, structurally. Returns null when there is none. */
+export const rampOf = clipRamp;
 
 /**
- * A freeze is a near-zero speed, not zero: a true zero makes output time
- * advance with no source consumed, so the clip would never end and the
- * duration solve would not terminate.
+ * Build a sorted, clamped ramp. Passing fewer than two points gives null.
+ *
+ * Point times are clamped to the longest the clip could ever run — its
+ * un-ramped length divided by the slowest speed a point may hold. Clamping to
+ * the clip's *current* length would be circular (the length is what the ramp
+ * decides) and would fight the user the moment a slow stretch made the clip
+ * longer than it started.
  */
-export const MIN_RAMP_SPEED = 0.02;
-export const MAX_RAMP_SPEED = 8;
-
-function clampSpeed(v: number): number {
-  if (!Number.isFinite(v)) return 1;
-  return Math.max(MIN_RAMP_SPEED, Math.min(MAX_RAMP_SPEED, v));
-}
-
-/** Read a ramp off a clip, structurally. Returns null when there is none. */
-export function rampOf(clip: Clip): SpeedRamp | null {
-  const r = (clip as RampedClip).ramp;
-  if (!r || !Array.isArray(r.points) || r.points.length === 0) return null;
-  return r;
-}
-
-/** Build a sorted, clamped ramp. Passing fewer than two points gives null. */
 export function speedRamp(
   clip: Clip,
   points: Array<{ t: number; speed: number; ease?: Easing }>,
 ): SpeedRamp | null {
-  const len = Math.max(0.01, clipDuration(clip));
+  const reach = Math.max(1, clipBaseDuration(clip)) / MIN_RAMP_SPEED;
   const pts = points
     .map((p) => ({
-      t: Math.max(0, Math.min(len, Number.isFinite(p.t) ? p.t : 0)),
-      speed: clampSpeed(p.speed),
+      t: Math.max(0, Math.min(reach, Number.isFinite(p.t) ? p.t : 0)),
+      speed: clampRampSpeed(p.speed),
       ease: p.ease ?? "ease",
     }))
     .sort((a, b) => a.t - b.t);
@@ -550,107 +498,26 @@ export function speedRamp(
   return out.length >= 2 ? { points: out } : null;
 }
 
-/** The instantaneous speed multiplier at output time `t`. Held at both ends. */
-export function rampSpeedAt(ramp: SpeedRamp, t: number): number {
-  const p = ramp.points;
-  if (!p.length) return 1;
-  if (t <= p[0].t) return p[0].speed;
-  const last = p[p.length - 1];
-  if (t >= last.t) return last.speed;
-  for (let i = 0; i < p.length - 1; i++) {
-    const a = p[i];
-    const b = p[i + 1];
-    if (t < a.t || t > b.t) continue;
-    const span = b.t - a.t;
-    if (span <= 1e-9) return b.speed;
-    return a.speed + (b.speed - a.speed) * easeAt((t - a.t) / span, a.ease);
-  }
-  return last.speed;
-}
-
 /**
- * ∫₀ᵀ ramp(u) du — source seconds consumed by output time T, before the clip's
- * own `speed` multiplier.
+ * Clip-local output time -> media time inside the asset, honouring the ramp.
  *
- * Piecewise exact. On a segment [t0,t1] with speeds s0→s1 and easing e the
- * speed is s0 + (s1-s0)·e(x) with x = (u-t0)/span, so
- *
- *     ∫ over the whole segment = span · (s0 + (s1-s0) · E(1))
- *     ∫ up to a fraction x     = span · (s0·x + (s1-s0) · E(x))
- *
- * where E is `easeIntegral`. Before the first point and after the last the
- * speed is constant, so those stretches are a plain rectangle.
- */
-export function rampArea(ramp: SpeedRamp, T: number): number {
-  const p = ramp.points;
-  if (!p.length || T <= 0) return 0;
-  let area = 0;
-  // Head: constant at the first point's speed from 0 to p[0].t.
-  const head = Math.min(T, p[0].t);
-  if (head > 0) area += head * p[0].speed;
-  if (T <= p[0].t) return area;
-
-  for (let i = 0; i < p.length - 1; i++) {
-    const a = p[i];
-    const b = p[i + 1];
-    if (T <= a.t) break;
-    const span = b.t - a.t;
-    if (span <= 1e-9) continue;
-    const x = Math.min(1, (T - a.t) / span);
-    area += span * (a.speed * x + (b.speed - a.speed) * easeIntegral(x, a.ease));
-    if (T <= b.t) return area;
-  }
-  // Tail: constant at the last point's speed.
-  const last = p[p.length - 1];
-  if (T > last.t) area += (T - last.t) * last.speed;
-  return area;
-}
-
-/**
- * Clip-local output time → media time inside the asset, honouring the ramp.
- *
- * This is the function the frame fetcher would call in place of
- * `clipMediaTime` once the ramp lands in the model. Without a ramp it is
- * exactly `clipMediaTime` rebased to clip-local time, so swapping it in is
- * safe for every existing clip.
+ * A thin rebase of `clipMediaTime`, which is ramp-aware in the model. Kept
+ * because the renderer and the exporter both think in clip-local time and
+ * reading `rampedMediaTime(clip, t - clip.start)` says what it means.
  */
 export function rampedMediaTime(clip: Clip, tLocal: number): number {
-  const ramp = rampOf(clip);
-  const base = Math.max(0.01, clip.speed);
-  const consumed = ramp ? base * rampArea(ramp, Math.max(0, tLocal)) : base * Math.max(0, tLocal);
-  const span = Math.max(0, clip.outPoint - clip.inPoint);
-  const used = Math.min(span, consumed);
-  return clip.reversed ? clip.outPoint - used : clip.inPoint + used;
+  return clipMediaTime(clip, clip.start + Math.max(0, tLocal));
 }
 
 /**
- * How long the clip runs on the timeline once the ramp is applied: the output
- * time T at which the integral has consumed the whole in/out span.
+ * How long the clip runs on the timeline once the ramp is applied.
  *
- * Solved rather than evaluated. `rampArea` is strictly increasing (speeds are
- * clamped to at least MIN_RAMP_SPEED) so a bisection converges; 48 halvings
- * over a bracket that doubles until it overshoots puts the answer well inside
- * a single frame at any sane frame rate.
+ * This *is* `clipDuration` now — it used to be a separate solve that only the
+ * motion panel's readout called, which is precisely why a slow-motion ramp
+ * truncated the shot instead of lengthening it. Kept as a name because
+ * "ramped duration" is what the panel is talking about.
  */
-export function rampedDuration(clip: Clip): number {
-  const ramp = rampOf(clip);
-  const plain = clipDuration(clip);
-  if (!ramp) return plain;
-  const base = Math.max(0.01, clip.speed);
-  const need = Math.max(0, clip.outPoint - clip.inPoint) / base;
-  if (need <= 0) return 0;
-
-  let hi = Math.max(plain, 1);
-  let guard = 0;
-  while (rampArea(ramp, hi) < need && guard++ < 40) hi *= 2;
-  let lo = 0;
-  for (let i = 0; i < 48; i++) {
-    const mid = (lo + hi) / 2;
-    if (rampArea(ramp, mid) < need) lo = mid;
-    else hi = mid;
-  }
-  return (lo + hi) / 2;
-}
+export const rampedDuration = clipDuration;
 
 export type RampPreset = {
   id: string;
@@ -659,6 +526,14 @@ export type RampPreset = {
   build(clip: Clip, at: number): SpeedRamp | null;
 };
 
+/**
+ * Every preset here *replaces* whatever ramp the clip already has, so it
+ * builds against `clipBaseDuration` — the length the clip would run at a flat
+ * 1x — and not against `clipDuration`, which already has the old ramp's
+ * stretch baked into it. Build "slow down over the last 40%" against a length
+ * a previous slow-down already doubled and the whole curve lands past the end
+ * of the clip, where it does nothing at all.
+ */
 export const rampPresets: readonly RampPreset[] = [
   {
     id: "rampIn",
@@ -667,7 +542,7 @@ export const rampPresets: readonly RampPreset[] = [
     build: (clip) =>
       speedRamp(clip, [
         { t: 0, speed: 0.3, ease: "easeOut" },
-        { t: Math.min(1.2, clipDuration(clip) * 0.4), speed: 1 },
+        { t: Math.min(1.2, clipBaseDuration(clip) * 0.4), speed: 1 },
       ]),
   },
   {
@@ -675,7 +550,7 @@ export const rampPresets: readonly RampPreset[] = [
     name: "Ramp out",
     hint: "Glides into slow motion at the tail",
     build: (clip) => {
-      const d = clipDuration(clip);
+      const d = clipBaseDuration(clip);
       return speedRamp(clip, [
         { t: Math.max(0, d - Math.min(1.2, d * 0.4)), speed: 1, ease: "easeIn" },
         { t: d, speed: 0.3 },
@@ -687,8 +562,12 @@ export const rampPresets: readonly RampPreset[] = [
     name: "Freeze & go",
     hint: "Holds at the playhead, then snaps back",
     build: (clip, at) => {
-      const d = clipDuration(clip);
-      const t = Math.max(0.05, Math.min(d - 0.05, at));
+      const d = clipBaseDuration(clip);
+      // `at` arrives in the clip's *current* output time. This ramp replaces
+      // the old one, so it is built in un-ramped time and the playhead has to
+      // be translated: the frame under it is `clipConsumed(clip, at)` seconds
+      // into the source, which is where it would sit in a flat clip.
+      const t = Math.max(0.05, Math.min(Math.max(0.1, d - 0.05), atBaseTime(clip, at)));
       return speedRamp(clip, [
         { t: Math.max(0, t - 0.15), speed: 1, ease: "easeIn" },
         { t, speed: MIN_RAMP_SPEED, ease: "hold" },
@@ -702,7 +581,7 @@ export const rampPresets: readonly RampPreset[] = [
     name: "Whip",
     hint: "Races through the middle, normal at both ends",
     build: (clip) => {
-      const d = clipDuration(clip);
+      const d = clipBaseDuration(clip);
       return speedRamp(clip, [
         { t: 0, speed: 1, ease: "easeIn" },
         { t: d * 0.4, speed: 3, ease: "linear" },
@@ -713,10 +592,19 @@ export const rampPresets: readonly RampPreset[] = [
   },
 ];
 
+/** Clip-local output time -> the same frame's position in an un-ramped clip. */
+function atBaseTime(clip: Clip, at: number): number {
+  return clipConsumed(clip, Math.max(0, at)) / Math.max(0.01, clip.speed);
+}
+
 /**
  * A held still at `at`: a short plateau of (almost) no playback, bracketed by
  * normal speed, so the picture stops dead for `hold` seconds and resumes on
  * the very next source frame.
+ *
+ * Unlike the presets above this one *merges* with any ramp the clip already
+ * has, so it works in the clip's current output time — the base the existing
+ * points and the playhead are already in. Freezing twice adds two holds.
  */
 export function freezeAt(clip: Clip, at: number, hold = 1): SpeedRamp | null {
   const d = clipDuration(clip);

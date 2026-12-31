@@ -399,6 +399,41 @@ function drawShapeOverlay(ctx: Ctx2D, o: ShapeOverlay, a: Anim, w: number, h: nu
     ctx.ellipse(0, 0, Math.abs(bw) / 2, Math.abs(bh) / 2, 0, 0, Math.PI * 2);
     if (o.fill) ctx.fill();
     if (o.stroke) ctx.stroke();
+  } else if (o.shape === "corners") {
+    // Four brackets, nothing along the edges between them. Drawn as one path
+    // so a single `stroke()` gives every arm the same cap and join.
+    const stroke = o.stroke ?? o.fill;
+    if (!stroke) {
+      ctx.restore();
+      return;
+    }
+    ctx.strokeStyle = stroke;
+    const x = -bw / 2;
+    const y = -bh / 2;
+    // Clamped to half the box: past that the arms of neighbouring corners
+    // would meet and the thing stops being corner marks and becomes a border.
+    const arm = Math.max(
+      0,
+      Math.min((o.armLength ?? 0.05) * h, Math.abs(bw) / 2 - lw, Math.abs(bh) / 2 - lw),
+    );
+    if (arm <= 0) {
+      ctx.restore();
+      return;
+    }
+    ctx.beginPath();
+    ctx.moveTo(x, y + arm);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x + arm, y);
+    ctx.moveTo(x + bw - arm, y);
+    ctx.lineTo(x + bw, y);
+    ctx.lineTo(x + bw, y + arm);
+    ctx.moveTo(x + bw, y + bh - arm);
+    ctx.lineTo(x + bw, y + bh);
+    ctx.lineTo(x + bw - arm, y + bh);
+    ctx.moveTo(x + arm, y + bh);
+    ctx.lineTo(x, y + bh);
+    ctx.lineTo(x, y + bh - arm);
+    ctx.stroke();
   } else {
     // A line runs corner to corner of its box, so h = 0 gives a plain rule
     // and the overlay's own rotation handles any other angle.

@@ -8,6 +8,11 @@ export const SITE_NAME = "EPV";
 /** The nodes app/layout.tsx already puts in the page-level @graph. */
 export const ORG_ID = `${SITE}/#org`;
 export const WEBSITE_ID = `${SITE}/#website`;
+/* The site-wide WebApplication. Each tool page declares a WebApplication of
+   its own and points `isPartOf` here, so the twenty-eight of them read as one
+   product with twenty-eight entry points rather than as twenty-eight
+   unrelated applications that happen to share a publisher. */
+export const APP_ID = `${SITE}/#app`;
 
 /** Posts per page on /blog/ and /blog/page/N/. */
 export const POSTS_PER_PAGE = 9;
@@ -166,11 +171,55 @@ export const TOOLS: Tool[] = [
     blurb: "The full editor: crop, straighten, retouch, text, layers and export.",
     keywords: ["edit", "crop", "rotate", "straighten", "retouch", "text", "editor"],
   },
+  /* The video tools, split the same way the photo tools are: six single-task
+     pages that own a head term each, and the editor for the jobs where the
+     canvas IS the interface. Keep these keyword sets disjoint — they were
+     previously absent from this table entirely, which meant `relatedTools`
+     could not name them, `getPostsForTool` returned nothing for them, and
+     every video article sent its reader to the timeline regardless of what
+     they had searched for. The editor's own keywords are narrowed to the
+     multi-clip jobs so it stops absorbing the single-task queries. */
+  {
+    path: "/video/gif/",
+    name: "GIF maker",
+    blurb: "Turn a few seconds of video into a looping GIF, with the finished size measured before you commit.",
+    keywords: ["gif", "animated gif", "video to gif", "looping", "frame rate"],
+  },
+  {
+    path: "/video/compress/",
+    name: "Video compressor",
+    blurb: "Hit an upload limit — 10 MB, 25 MB, any size — without the file being rejected.",
+    keywords: ["compress video", "video file size", "video too big", "bitrate", "shrink video"],
+  },
+  {
+    path: "/video/trim/",
+    name: "Video trimmer",
+    blurb: "Cut the start, the end or the middle out of a clip and download it.",
+    keywords: ["trim", "cut", "shorten", "split", "start and end"],
+  },
+  {
+    path: "/video/convert/",
+    name: "Video converter",
+    blurb: "Re-encode to MP4 or WebM so the file plays where you need it to.",
+    keywords: ["convert video", "mp4", "webm", "mov", "mkv", "container", "codec"],
+  },
+  {
+    path: "/video/audio/",
+    name: "Audio extractor",
+    blurb: "Pull the sound out of a video as M4A or WAV, or save the picture with the sound removed.",
+    keywords: ["extract audio", "m4a", "wav", "mute", "audio only", "soundtrack"],
+  },
+  {
+    path: "/video/vertical/",
+    name: "Vertical video reframer",
+    blurb: "Reframe a landscape clip to 9:16 for Reels, TikTok and Shorts without squashing it.",
+    keywords: ["vertical", "9:16", "reels", "tiktok", "shorts", "portrait", "reframe"],
+  },
   {
     path: "/video/edit/",
     name: "Video editor",
-    blurb: "Trim, join, caption and export video in the browser with no watermark.",
-    keywords: ["video", "trim", "cut", "caption", "subtitle", "timeline", "watermark", "export"],
+    blurb: "The full editor: a timeline, several clips, colour, titles, captions and export.",
+    keywords: ["timeline", "join clips", "caption", "subtitle", "colour grade", "titles", "multi-track"],
   },
 ];
 

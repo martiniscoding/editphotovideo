@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ToPdf from "../../../components/tools/ToPdf";
 import ToolGuides from "../../../components/tools/ToolGuides";
+import ToolJsonLd from "../../../components/tools/ToolJsonLd";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function PhotoToPdfPage() {
   return (
     <>
+      <ToolJsonLd path="/photo/pdf/" />
       <ToPdf />
       <ToolGuides path="/photo/pdf/" />
     </>

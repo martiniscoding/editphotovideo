@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import VideoHub from "../../components/VideoHub";
+import { ToolHubJsonLd } from "../../components/tools/ToolJsonLd";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
   title: "Free Video Editing Tools — Crop, Trim, Export",
   description:
-    "Pick a video tool and start straight away: crop, trim, join clips, add text and subtitles, fix colour, improve quality and export MP4. Free, no sign-up, no watermark, nothing uploaded.",
+    "Pick a video tool and start straight away: trim, compress, convert, make a GIF, pull the audio out, go vertical, or open the full editor.",
   alternates: { canonical: "/video/" },
   openGraph: {
     type: "website",
@@ -18,5 +19,10 @@ export const metadata: Metadata = {
 };
 
 export default function VideoPage() {
-  return <VideoHub />;
+  return (
+    <>
+      <ToolHubJsonLd kind="video" />
+      <VideoHub />
+    </>
+  );
 }

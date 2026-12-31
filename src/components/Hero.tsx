@@ -1,26 +1,44 @@
 import Link from "next/link";
-import AppPreview from "./AppPreview";
+import HeroBackdrop from "./HeroBackdrop";
+import { TOOLS as PHOTO_TOOLS } from "./photoTools";
+import { TOOLS as VIDEO_TOOLS } from "./videoTools";
 
-const PROMISES = ["No signup", "No credit card", "Every feature free"];
+const TOOL_COUNT = PHOTO_TOOLS.length + VIDEO_TOOLS.length;
 
-function Check() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path
-        d="M3 8.6 6.2 11.8 13 5"
-        stroke="currentColor"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+/**
+ * The handful of tools people actually arrive wanting. They are looked up in
+ * the same lists that drive /photo and /video, so a renamed tool or a moved
+ * URL follows through to the home page instead of rotting here. Anything that
+ * cannot be found, or is not built yet, simply drops out of the row.
+ */
+const FEATURED: Array<[list: "photo" | "video", id: string]> = [
+  ["photo", "cutout"],
+  ["video", "trim"],
+  ["photo", "compress"],
+  ["video", "captions"],
+  ["photo", "crop"],
+  ["photo", "heic"],
+  ["photo", "blur"],
+  ["photo", "resize"],
+];
+
+const FEATURED_TOOLS = FEATURED.flatMap(([list, id]) => {
+  const tool = (list === "photo" ? PHOTO_TOOLS : VIDEO_TOOLS).find((t) => t.id === id);
+  return tool?.href
+    ? [{ id: tool.id, name: tool.name, href: tool.href, icon: tool.icon }]
+    : [];
+});
 
 export default function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <div className="mx-auto w-full max-w-[1120px] px-5 pb-20 pt-12 sm:px-8 sm:pb-28 sm:pt-16">
+      {/* The backdrop starts at the very top of the page: Nav is fixed and out
+          of the flow, so the lamp, the halftone and the bubbles run behind the
+          floating bar. The top padding below is what keeps the badge clear of
+          it — roughly the bar's height plus the breathing room the hero had
+          before. */}
+      <HeroBackdrop />
+      <div className="mx-auto w-full max-w-[1120px] px-5 pb-20 pt-28 sm:px-8 sm:pb-28 sm:pt-36">
         <div className="flex justify-center">
           <p className="inline-flex items-center gap-2.5 rounded-full bg-slab py-1.5 pl-1.5 pr-4 text-[0.875rem] text-dim ring-1 ring-edge">
             <span className="rounded-full bg-violet px-2.5 py-1 text-[0.6875rem] font-extrabold uppercase tracking-[0.08em] text-on-violet">
@@ -66,13 +84,14 @@ export default function Hero() {
         </h1>
 
         <p className="mx-auto mt-7 max-w-[54ch] text-center text-[1.0625rem] leading-[1.7] text-muted sm:text-[1.125rem]">
-          Photos, videos, all of it. Every feature on EPV is free, and there&rsquo;s no
-          account to make. Open it, drop your file in, and start editing.
+          Photos and videos, all in one place. Every tool is free, there&rsquo;s no
+          account to make, and your files never leave your device. Drop
+          something in and start.
         </p>
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            href="/photo"
+            href="/photo/"
             className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-coral px-7 py-3.5 text-[1rem] font-bold text-on-coral transition-transform hover:scale-[1.03] sm:w-auto"
           >
             Start editing — it&rsquo;s free
@@ -84,24 +103,31 @@ export default function Hero() {
             href="#features"
             className="inline-flex w-full items-center justify-center rounded-full bg-slab px-7 py-3.5 text-[1rem] font-bold text-bright ring-1 ring-edge transition-colors hover:bg-mist sm:w-auto"
           >
-            See every feature
+            See all {TOOL_COUNT} tools
           </a>
         </div>
 
-        <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-[0.9375rem] text-muted">
-          {PROMISES.map((p) => (
-            <li key={p} className="inline-flex items-center gap-2">
-              <span className="text-mint">
-                <Check />
-              </span>
-              {p}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-16 sm:mt-20">
-          <AppPreview />
+        <div className="mt-12 sm:mt-14">
+          <h2 className="text-center text-[0.9375rem] font-semibold text-dim">
+            What most people come here to do
+          </h2>
+          <ul className="mx-auto mt-4 flex max-w-[52rem] flex-wrap items-center justify-center gap-2.5">
+            {FEATURED_TOOLS.map((tool) => (
+              <li key={tool.id}>
+                <Link
+                  href={tool.href}
+                  className="group inline-flex items-center gap-2 rounded-full bg-slab py-2 pl-2.5 pr-4 text-[0.9375rem] font-semibold text-bright ring-1 ring-edge transition-colors hover:bg-mist hover:ring-line-strong"
+                >
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-violet-dim text-violet [&>svg]:h-[17px] [&>svg]:w-[17px]">
+                    {tool.icon}
+                  </span>
+                  {tool.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
+
       </div>
     </section>
   );

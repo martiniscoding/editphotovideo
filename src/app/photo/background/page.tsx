@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Background from "../../../components/tools/Background";
 import ToolGuides from "../../../components/tools/ToolGuides";
+import ToolJsonLd from "../../../components/tools/ToolJsonLd";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   // them -- usually the weaker one. So this page is pointed at the job it is
   // genuinely better at: a flat, even backdrop keyed by colour, which beats a
   // model on a green screen or a white product shot and runs instantly.
-  title: "Green Screen & Flat Backdrop Remover — Key Out a Colour",
+  title: "Green Screen & Backdrop Remover — Key Out a Colour",
   description:
     "Key out a green screen or a flat, even backdrop by colour, then keep it transparent, swap it or blur it. Instant, no model to download, nothing uploaded.",
   alternates: { canonical: "/photo/background/" },
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
 export default function BackgroundToolPage() {
   return (
     <>
+      <ToolJsonLd path="/photo/background/" />
       <Background />
       <ToolGuides path="/photo/background/" />
     </>

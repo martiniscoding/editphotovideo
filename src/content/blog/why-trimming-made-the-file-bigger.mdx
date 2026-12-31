@@ -1,0 +1,112 @@
+---
+title: "Why Your Trimmed Video Got Bigger"
+slug: why-trimming-made-the-file-bigger
+description: "You cut a minute out and the file grew. The reason is re-encoding at a higher bitrate than the source, and here is the arithmetic that makes it happen."
+date: 2028-01-27
+author: epv-team
+category: Video guides
+tags: [video, trim, file size, troubleshooting]
+cover:
+  path: /blog/video-trim.svg
+  alt: "A shorter clip producing a larger file than the original, shown as bitrate multiplied by duration"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/trim/
+  - /video/compress/
+faq:
+  - q: "Is a bigger file after trimming a bug?"
+    a: "No, and it happens in desktop editors too. The difference is that most tools do not show you the predicted size before you export, so you only find out afterwards and assume something went wrong."
+  - q: "Can I make the trimmed file match the original's bitrate?"
+    a: "Not directly in the trimmer, which has no bitrate control. The way to get a specific size is to trim first and then compress to a target, where you name the number and the tool works out the bitrate it needs."
+  - q: "Does exporting at a lower quality setting fix it?"
+    a: "It helps, with a limit: there is a floor below which the encoder will not go, so a long clip has a minimum size no quality setting can get under. Reducing the frame size is the other lever and usually the more effective one."
+  - q: "Would a stream copy have avoided this?"
+    a: "Yes. A copy keeps the original compressed bytes, so the result is always smaller than the source in proportion to how much you cut. The price is that the cut can only land on a keyframe, which may be seconds from where you wanted it."
+---
+
+You take a ten-minute recording, cut it down to ninety seconds, export, and the new file is larger than the one you started with.
+
+This is one of the most reliably confusing outcomes in video editing. It happens in browser tools, it happens in desktop editors, and it almost never comes with an explanation — most tools simply hand you the file and let you discover it in the downloads folder.
+
+The explanation is short, and once you have it the behaviour stops being mysterious and becomes something you can predict.
+
+## The one-line answer
+
+File size is roughly **bitrate × duration**.
+
+Trimming changes the duration. Re-encoding changes the bitrate. Nothing anywhere in that process guarantees the new bitrate is the same as the old one — and very often it is much higher.
+
+If the bitrate goes up by more than the duration goes down, the file grows. That is the whole mechanism.
+
+## The arithmetic, with real numbers
+
+Take a one-minute 1080p clip that reached you through a messaging app. Those are typically encoded somewhere around 1.5 Mbit/s, because the app's job is to make the file travel, not to look good.
+
+One minute at 1.5 Mbit/s is 90 megabits, which is about 11 MB. That matches what you see: short phone-to-phone videos are small.
+
+Now trim it to twenty seconds. The exporter is asked for a quality setting rather than a size, and it derives a bitrate from the frame size, the frame rate and that quality. The reference point the model is anchored on is the one every streaming service converges on — **1080p at 30 frames a second looks right at about 8 Mbit/s** — and with the default quality and a motion allowance on top, a 1080p30 export here lands near 10 Mbit/s.
+
+Twenty seconds at 10 Mbit/s is 200 megabits, or about 25 MB.
+
+So: a third of the length, and more than double the file. Nothing went wrong. The new encode is spending roughly six times as many bits per second on the same pictures as the original did.
+
+The general rule, if you want it:
+
+> The file grows whenever the new bitrate divided by the old bitrate is bigger than the old duration divided by the new duration.
+
+Cut a video to a tenth of its length and re-encode at six times the bitrate and it still shrinks. Cut it in half and re-encode at six times the bitrate and it balloons.
+
+## Why the new bitrate is higher
+
+Four reasons, and they stack.
+
+**1. The source's bitrate is never read.** When a file is opened here, what gets measured is its duration, its frame size, its frame rate, whether it has audio, its sample rate and channel count, and the codec strings. **Not its bitrate.** There is no "match the source" setting, because there is no source number to match.
+
+You could estimate one by dividing file size by duration, and that estimate would be poor: it is an average across the whole file, and the twenty seconds you kept are not average. A still screen for nine minutes drags the mean down; the ninety seconds of actual movement you trimmed to were always the expensive part.
+
+**2. Quality is chosen by a model of what looks good, not by what the source was.** This is deliberate, and it is the right default for the common case. Most footage people trim has already been through something — a messaging app, a social platform, a screen recorder set to save space. Matching that bitrate would bake the existing damage in *and* add a fresh generation of compression on top. Encoding generously means the one generation you pay for is as close to invisible as it can be.
+
+The cost of that choice is exactly the surprise in this article.
+
+**3. Keyframes.** The export writes a complete frame every two seconds. Many cameras, phones and screen recorders go much longer between them — ten seconds is common — because keyframes are the expensive frames and the recorder is not expecting you to seek around inside the file.
+
+A keyframe every two seconds instead of every ten means five times as many of the costly frames. It makes the result far nicer to scrub and to edit further, and it adds bytes.
+
+**4. There is a floor.** The encoder will not go below a minimum bitrate, so a long export has a smallest possible size that no quality setting gets under. This rarely matters on a short trim and matters a lot if you are trying to squeeze a twenty-minute file into an email.
+
+To which you can add a fifth, smaller one: the audio is re-encoded too, at a rate derived from the same quality setting rather than from whatever the source used.
+
+## This is not specific to the browser
+
+Worth saying, because the instinct is to blame the tool.
+
+Any editor that decodes and re-encodes does this. Premiere, Resolve, CapCut, a phone app that actually writes a new file — all of them choose an output bitrate from a preset, and all of them will produce a larger file than a heavily compressed source if the preset asks for more bits than the source had.
+
+The only tools that reliably shrink the file in proportion to what you cut are the ones doing a **stream copy**: reading the compressed packets out and writing them into a new container without decoding anything. Those are genuinely lossless and genuinely proportional, and the price is that the cut can only land on a keyframe. [Why this tool re-encodes instead](/blog/why-trimming-re-encodes-here/) sets out that trade properly.
+
+What is different here is only that you are told in advance.
+
+## What to do about it
+
+**Read the predicted size before you export.** The [video trimmer](/video/trim/) shows what you are going to get — the new length, the frame size and the estimated file size — next to what you started with, before anything runs. If it says 25 MB and you have a 10 MB limit, you know now rather than in four minutes.
+
+**If you need a specific size, trim first and then compress to it.** The [video compressor](/video/compress/) works the other way round from everything described above: you give it the number — 10 MB, 25 MB, whatever the form demands — and it works backwards to the bitrate that fits, stepping the resolution down a rung if the target is too small to look like anything at the original size. It predicts the result before it starts and tells you when a target is simply not reachable, rather than producing a file that misses.
+
+Trim, then compress, and do both from the original file.
+
+**Do not trim the same file repeatedly hoping it will shrink.** Each pass is another generation of lossy compression, and if the bitrate is the thing driving the size, a second trim of a trimmed file costs quality without buying much.
+
+**Check whether you need 1080p at all.** Bitrate scales with pixel count, so the single biggest lever on file size is the frame size, not the length. A 720p export needs roughly half the bits of a 1080p one for the same perceived quality — and if the clip is going to a feed where it will be re-encoded again anyway, nobody will ever see the difference. If it is going to a messaging app, [compressing it for that specifically](/blog/compress-a-video-for-whatsapp/) is the shorter route.
+
+## The trade-off
+
+**You can have the exact cut, or you can have the original bytes. Not both.**
+
+A re-encode gives you a cut on the frame you chose, a file that plays everywhere, and the ability to crop, caption or join in the same pass — at the cost of one generation of compression and, sometimes, a bigger file than you started with. A stream copy gives you the original bytes and proportional file sizes, and makes you accept whichever keyframe is nearest.
+
+Neither is wrong. What is wrong is a tool that does the first and lets you believe it did the second, which is most of them.
+
+If the size is what you actually care about and the length is not, you may not want to trim at all — [splitting a video into parts](/blog/split-a-video-into-parts/) and compressing to a target are both better answers to an upload limit than cutting content you wanted to keep. And for the general background on cutting in the browser, start with [the trimming guide](/blog/trim-a-video-online/).

@@ -1,0 +1,100 @@
+---
+title: "Video Aspect Ratios Explained"
+slug: video-aspect-ratios-explained
+description: "What 16:9, 9:16, 1:1 and 4:5 actually mean, where each belongs, and why a ratio is a shape rather than a size. The vocabulary, not the procedure."
+date: 2027-11-25
+author: epv-team
+category: Video guides
+tags: [video, aspect ratio, dimensions, vertical, social media]
+cover:
+  path: /blog/video-ratio.svg
+  alt: "Four video frames of the same width and different heights, labelled 9:16, 4:5, 1:1 and 16:9"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/vertical/
+  - /video/edit/
+faq:
+  - q: "What is the difference between aspect ratio and resolution?"
+    a: "The ratio is the shape; the resolution is how many pixels are used to draw it. 1280 x 720 and 1920 x 1080 are both 16:9 — the same shape at different sizes. Changing the resolution changes sharpness and file size. Changing the ratio changes what is in the picture."
+  - q: "Why is it written 16:9 and not 1.78:1?"
+    a: "Both are the same number — 16 divided by 9 is 1.78. Film tends to use the decimal form (2.39:1), broadcast and web use the whole-number form. The whole-number form is more useful day to day because the two figures divide cleanly into common pixel dimensions."
+  - q: "Is 9:16 just 16:9 turned on its side?"
+    a: "Yes, exactly. They are reciprocals: one is 1.78 times wider than it is tall, the other is 1.78 times taller than it is wide. That symmetry is why neither fits inside the other without something being cut off or left empty."
+  - q: "Which aspect ratio should I shoot in?"
+    a: "The one your largest audience will watch it in. If that is a vertical feed, shoot vertical. If it is a website or a television, shoot 16:9. If you genuinely do not know, shoot 16:9 in the highest resolution you can and keep the subject near the middle, because a wide, high-resolution frame has the most ways out of it later."
+  - q: "Does the aspect ratio affect file size?"
+    a: "Only through pixel count. A 1080 x 1920 vertical frame and a 1920 x 1080 widescreen frame contain the same two million pixels and encode to roughly the same size. A 1080 x 1080 square is about 44% fewer pixels than either, and is correspondingly smaller at the same bitrate per pixel."
+---
+
+An aspect ratio is a shape. That is the whole idea, and almost every confusion about video dimensions comes from treating it as a size instead.
+
+16:9 does not mean 1920 × 1080. It means *1.78 times wider than it is tall*, and 1920 × 1080 is one of many sizes with that shape. So are 1280 × 720, 3840 × 2160 and 640 × 360. They differ in how much detail they hold. They do not differ in shape, and it is shape — not detail — that decides whether your video fits where you are sending it.
+
+This article is the vocabulary. It does not tell you how to change a ratio, because the right way to do that depends on which ratio you are leaving and which you are going to, and those are separate articles.
+
+## How to read the two numbers
+
+Divide the first by the second and you have the shape as a single figure:
+
+- **16:9** → 16 ÷ 9 = **1.78**. Wider than tall.
+- **4:3** → 1.33. Wider than tall, but much less so.
+- **1:1** → 1.00. Square.
+- **4:5** → 0.80. Taller than wide.
+- **9:16** → 0.5625. Much taller than wide.
+
+Anything above 1 is landscape. Anything below 1 is portrait. The further the figure is from 1, the more extreme the shape, and the harder it is to convert to anything else without loss.
+
+To get from a ratio to pixels, pick one dimension and multiply. A 9:16 frame 1080 pixels wide is 1080 × 16 ÷ 9 = 1920 tall. A 4:5 frame 1080 wide is 1080 × 5 ÷ 4 = 1350 tall. The reason 1080 appears everywhere is not that it is magic; it is that 1080 divides cleanly by 9, by 5, by 4 and by 1, so every common ratio lands on a whole number from it. That is also why [the reframing tool](/video/vertical/) offers 1080 × 1920, 1080 × 1350, 1080 × 1080 and 1920 × 1080 rather than arbitrary figures.
+
+## The four shapes you will actually meet
+
+**16:9 — widescreen.** The default for cameras, screen recordings, televisions, webcams, projectors and almost every video file that is not from a phone held upright. If a video arrived without you choosing its shape, it is probably 16:9. It is also the only one of the four that is *not* native to a phone feed, which is the source of most of the trouble.
+
+**9:16 — full vertical.** Fills a phone screen completely with nothing left over. Reels, TikTok and Shorts are built around it, and it is the only ratio that gets the whole display. Its cost is that it is the most specific shape in the list: a 9:16 video shown anywhere else — a website, a presentation, a television — leaves two thirds of the screen empty.
+
+**1:1 — square.** The compromise shape, and more useful than its reputation. It is neither landscape nor portrait, which means it never looks wrong anywhere. On a vertically scrolling feed it occupies more height than a 16:9 clip of the same width, which is the actual argument for it, [set out properly in its own article](/blog/square-video-for-a-feed-post/).
+
+**4:5 — tall, but not all the way.** A portrait shape that takes up a lot of feed height without committing to the full-screen vertical format. It is the shape most people have never deliberately chosen and the one worth [knowing about](/blog/four-five-the-forgotten-ratio/).
+
+Two more exist and are worth recognising even though you will rarely choose them. **4:3** is the old television and early-digital-camera shape; you meet it in archive footage and in some screen recordings of older software. **2.39:1** is anamorphic cinema — much wider than 16:9, which is why a film on a 16:9 television still has black bars.
+
+## What "letterbox" and "pillarbox" actually name
+
+When a video of one shape is displayed in a frame of another shape and nothing is cut off, empty space appears. The two words name where it appears.
+
+**Letterboxing** is bars above and below. It happens when the video is *wider* than the frame — a 16:9 clip in a 1:1 or 9:16 frame, or a 2.39:1 film on a 16:9 television.
+
+**Pillarboxing** is bars at the left and right. It happens when the video is *taller* than the frame — a 9:16 phone clip played on a widescreen monitor.
+
+Neither is a fault, and neither is caused by a bad export. They are the geometric consequence of putting one shape inside another while keeping all of the picture. The only ways to avoid them are to cut the picture down to the frame's shape, or to put something else in the gap. Those are different decisions with different costs, and this article deliberately does not make them for you.
+
+It is worth knowing the size of the gap before you have an opinion about it. A 16:9 clip placed at full width in a 9:16 frame occupies 1080 × 607.5 pixels of a 1080 × 1920 frame — about **32% of the frame's height**. Two thirds of a vertical frame is empty. That single figure explains why landscape-to-vertical is the hardest conversion in the list and why so much advice exists about it.
+
+## Ratios do not nest, and that is the whole problem
+
+The reason reframing is never free is that none of these four shapes contains any of the others.
+
+Fit a 16:9 picture inside a 9:16 frame and you keep everything but use a third of the screen. Fill the 9:16 frame with it instead and you use all the screen but keep about a third of the width. There is no third option where both are true. You are choosing which of two things to lose, every time, and anyone who tells you a setting avoids the choice is describing one of the two losses without naming it.
+
+Square is the shape that loses least in both directions, which is exactly why it is the safe pick for anything that might be reposted somewhere you do not control. It is also why it never wins anywhere: a shape that is acceptable in every frame is optimal in none.
+
+## The ratio is a distribution decision
+
+The trade-off worth stating plainly: **choosing an aspect ratio is choosing an audience, not a look.**
+
+A 9:16 video is a bet that the people who matter will watch it on a phone, in a feed, held upright. That bet is right often enough that vertical has become the default advice. But it is a bet, and when it is wrong — a client watching on a laptop, a video embedded in a page, a clip shown in a meeting — the format works against you in a way that no amount of editing fixes.
+
+The practical consequence is that the ratio should be decided before the camera is pointed at anything, not after. If you cannot decide, there is one asymmetry worth using: a wide, high-resolution frame has more ways out of it than a narrow one. A 3840 × 2160 landscape clip can be cut down to a sharp 1215 × 2160 vertical strip. A 1080 × 1920 vertical clip cannot be turned into a widescreen one at all, because the pixels at the sides were never recorded. [Shooting with that in mind](/blog/shoot-video-so-it-reframes-well/) costs nothing and removes most of the later difficulty.
+
+## What this vocabulary is for
+
+Three sentences you can now read correctly:
+
+- "Upload a vertical video" is a statement about *shape*, and 1080 × 1920 is only one way to satisfy it.
+- "Your video was cropped" means the platform's frame was a different shape from yours and it chose to fill rather than fit.
+- "Export at 1080p" says nothing about shape at all — 1080p names a height, and both 1920 × 1080 and 1080 × 1920 contain a 1080.
+
+For a still image, the same arithmetic applies and [cropping to an exact ratio](/blog/crop-to-an-exact-aspect-ratio/) is a solved problem. For video, the decision is harder only because you are committing every frame at once.

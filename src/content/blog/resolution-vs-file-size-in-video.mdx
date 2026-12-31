@@ -1,0 +1,106 @@
+---
+title: "Does Lowering Resolution Shrink a Video?"
+slug: resolution-vs-file-size-in-video
+description: "Half the width and half the height is a quarter of the pixels — and often the same file size. Why video behaves differently from photos, and what to do."
+date: 2027-09-01
+author: epv-team
+category: Video guides
+tags: [video, file size, bitrate, dimensions]
+cover:
+  path: /blog/video-size.svg
+  alt: "A bitrate-by-duration diagram explaining why fewer pixels does not automatically mean a smaller video file"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/compress/
+  - /video/vertical/
+faq:
+  - q: "I exported at 720p and the file is the same size. What went wrong?"
+    a: "Nothing went wrong; the bitrate stayed where it was. A video encoder spends the number of bits per second you asked for regardless of how many pixels it is covering. Fewer pixels at the same bitrate is a better-looking file of the same size, not a smaller one."
+  - q: "So does resolution affect file size at all?"
+    a: "Indirectly, and that is the useful part. Fewer pixels need fewer bits to look acceptable, so dropping the resolution is what lets you lower the bitrate without the picture breaking up. It is permission to spend less, not an automatic saving."
+  - q: "Why does this work differently for photos?"
+    a: "Because a JPEG has no bitrate. Its encoder is given a quality level and writes however many bytes that takes, so halving a photo's dimensions really does cut the file by roughly four. Video exports are specified in bits per second, which is a budget the encoder fills."
+  - q: "What about constant-quality encoding — does resolution shrink the file then?"
+    a: "Yes. If you export with a quality target rather than a fixed bitrate, the encoder derives its own rate from the frame size, so a smaller frame produces a smaller file. That is the mode most size estimates assume, and it is why the behaviour seems inconsistent."
+---
+
+Someone exports a 1080p clip at 720p, expecting the file to come down by more than half, and it comes back the same size. This is the single most confusing thing about video file sizes, and it is not a bug in any particular tool.
+
+The short answer: **halving each dimension quarters the pixels but does not quarter the file, because the bitrate is a setting rather than something derived from the picture.**
+
+## What actually happens
+
+A photo encoder works one way and a video encoder works another.
+
+Give a JPEG encoder a quality level and an image, and it writes however many bytes that takes. Halve the image's dimensions and you have a quarter as many pixels to describe at that quality, so the file comes out at roughly a quarter of the size. The arithmetic is intuitive and it holds, which is why [image file size versus dimensions](/blog/image-file-size-vs-dimensions/) can give a straight answer.
+
+Give a video encoder a bitrate and a clip, and it spends that many bits per second — on 4K, on 720p, on a black screen. The bitrate is a budget, and the encoder's job is to fill it as usefully as it can. Hand it a smaller frame and nothing about the budget changes. You get the same number of bits lavished on a quarter as many pixels: a visibly better-looking 720p file, exactly as large as the 1080p one was.
+
+So the relationship people assume — fewer pixels, smaller file — is true for stills and conditional for video. The condition is whether the bitrate came down too. The five terms that do decide a video's size are set out in [why video files are so big](/blog/why-is-my-video-file-so-big/); this article is about the one that trips people up.
+
+## The exception that makes it confusing
+
+Half the time, lowering the resolution *does* shrink the file, which is why the behaviour feels random.
+
+It depends on which rate control mode the export used:
+
+**Fixed bitrate.** You name a number in Mbit/s. Resolution has no effect on file size at all. Size is bitrate × duration, full stop.
+
+**Quality target** (sometimes called constant quality, CRF, or just a quality slider). You name how good it should look, and the encoder works out its own rate from the frame size, the frame rate and the content. Here a smaller frame genuinely does produce a smaller file, usually by rather less than the pixel ratio — maybe 2.5× smaller rather than 4× — because some of the cost of encoding a video does not scale with resolution.
+
+Most consumer tools default to a quality target, which is why the expectation exists. Most tools that let you type a bitrate are using fixed bitrate, which is why the expectation fails. If you have ever had both experiences and concluded that video compression is arbitrary, this is why.
+
+## What resolution is actually for
+
+Here is the reframe that makes the whole subject easier.
+
+Dropping the resolution is not a way to spend fewer bits. It is **permission to spend fewer bits**.
+
+The number that decides whether a video looks acceptable is not the bitrate but the bitrate divided by the pixels it has to cover — bits per pixel per frame, explained properly in [bitrate explained](/blog/video-bitrate-explained/). Roughly 0.13 is a good-looking file; roughly 0.042 is the floor below which the picture breaks into blocks on movement.
+
+At 1080p30, that floor is about 2.6 Mbit/s. At 720p30 it is about 1.2 Mbit/s. So if your size budget works out to 1.5 Mbit/s:
+
+- Keep 1080p and you are well below the floor. The file will be the size you wanted and it will look like a mosaic whenever anything moves.
+- Drop to 720p and you are comfortably above the floor. Same file size, a slightly softer picture on a large screen, and no blocking at all.
+
+Same number of bytes, two completely different viewing experiences. **That is the entire value of lowering resolution: it is what makes a small file look sharp instead of broken.**
+
+## The practical rule
+
+When a video has to hit a size:
+
+1. Work out the budget — target in megabytes × 8 ÷ duration in seconds — in Mbit/s.
+2. Compare it against the floor for your current resolution: about 2.6 Mbit/s for 1080p30, 1.2 for 720p30, 0.5 for 480p30.
+3. If the budget is below the floor, drop a resolution step and check again. Repeat until the budget clears it.
+4. Export at that resolution with the bitrate set to the budget.
+
+That is a short enough procedure to do by hand, and it is exactly what the [video compressor](/video/compress/) does when you name a limit: it steps down a resolution ladder — 2160, 1440, 1080, 720, 540, 480, 360, 270 — until there are enough bits per pixel at the rung it has reached, then tells you which rung it picked and why before anything encodes. If the target is so small that even the bottom rung cannot carry it, it says so rather than handing you something unwatchable.
+
+Two details worth knowing from that ladder. It only ever steps **down** from your source: upscaling to spend a budget would be absurd and it will not do it. And before it gives up entirely it halves the frame rate, on the reasoning that 15 fps that holds together beats 30 fps of mush.
+
+## A third mode, which explains the remaining confusion
+
+There is a hybrid that sits between the two and is now the default in a lot of software: **capped variable bitrate**, sometimes presented as a quality target with a maximum rate.
+
+Here the encoder works to a quality level, which means resolution does affect the file size, but it is also forbidden from exceeding a ceiling you set. On easy footage it behaves like a quality target and the file shrinks when the frame does. On hard footage it hits the ceiling and behaves like a fixed bitrate, and the file stops shrinking.
+
+This is why the same tool can give you both experiences on two different clips, which is far more disorienting than either behaviour on its own. If you have ever concluded that resolution "sometimes" affects file size, you were probably using capped VBR and changing the content rather than the settings.
+
+The practical takeaway does not change. Do not reason about file size from the frame size. Reason about it from the bitrate, check what the bitrate buys at that frame size, and let the resolution be the thing you adjust to make the bitrate adequate.
+
+## Where this bites in reverse
+
+The same confusion produces the opposite surprise. Export a 720p clip at 4K, hoping for a sharper file for a big screen, and you get a file three or four times the size with no more detail in it than the original had — the upscale cannot invent what the sensor never recorded, and the extra bits are spent describing the resampler's own interpolation. If you are changing the frame for a platform rather than for quality, [reframing to vertical](/video/vertical/) is a shape change rather than a resolution one, and is usually what was meant.
+
+Content matters here too, and in a direction that cuts across the rule. Text and interface elements survive a bitrate cut far better than they survive a resolution cut, which is why a screen recording should be treated as the exception: keep the pixels and spend less per pixel. [Compressing a screen recording](/blog/compress-a-screen-recording/) works through that case.
+
+## The trade-off
+
+**Pixels and bits-per-pixel are two ways to spend the same budget, and you only get to pick one.**
+
+More pixels is more information in principle and less information in practice, because each one is described worse. Fewer pixels is a smaller picture described well. On a phone screen, in a chat window, inside an email, almost nobody can tell 720p from 1080p — and almost everybody can see blocking.
+
+The failure mode is reaching for the resolution lever expecting it to shrink the file, finding it does not, and concluding that the tool is broken. It is not. It is offering you a better-looking file at the same size, and waiting for you to lower the bitrate to collect the saving.

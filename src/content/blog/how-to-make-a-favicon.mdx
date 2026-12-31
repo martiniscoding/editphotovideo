@@ -1,0 +1,121 @@
+---
+title: "How to Make a Favicon That Works Everywhere"
+slug: how-to-make-a-favicon
+description: "A favicon is one square drawing saved at several sizes. What to draw, which sizes belong in the .ico, and how to export one in a browser tab."
+date: 2028-02-03
+author: epv-team
+category: File formats
+tags: [favicon, icons, ico, file formats]
+cover:
+  path: /blog/icons-favicons.svg
+  alt: "A square logo being exported into a single .ico file holding 16, 32, 48 and 256 pixel versions"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/convert/
+  - /photo/crop/
+  - /photo/resize/
+howTo:
+  name: "Make a favicon from an image"
+  steps:
+    - name: "Get a square master"
+      text: "Start from artwork that is already square, or crop one to 1:1 and ask for an exact output of 256 × 256. A non-square source will be squashed, not letterboxed."
+    - name: "Simplify until it reads at thumbnail size"
+      text: "Shrink your master to 16 px on screen and look at it. If the shape is unreadable, remove detail and thicken strokes before you export anything."
+    - name: "Open the converter and choose ICO"
+      text: "Drop the square PNG on the EPV image converter and pick the ICO chip. The file is decoded and re-encoded in your browser."
+    - name: "Tick the sizes you want inside the file"
+      text: "16, 32 and 48 are selected by default and cover tabs, bookmarks and Windows shortcuts. Add 256 if you want a large desktop icon as well."
+    - name: "Save it as favicon.ico at your site root"
+      text: "Download the file, rename it favicon.ico, and put it at the top level of the site so a browser finds it even with no markup in the head."
+    - name: "Add the link tags and hard-refresh"
+      text: "Declare the icon in the head, then reload with the cache bypassed. Favicons are cached hard and a stale one is the most common reason a new icon seems not to work."
+faq:
+  - q: "Do I still need a favicon.ico, or is a PNG enough?"
+    a: "A PNG is enough for current browsers, and plenty of sites ship nothing else — this one included. The .ico is still worth having at the site root because browsers request that path on their own, so it covers feed readers, older clients and anything that never reads your markup."
+  - q: "What size should a favicon be?"
+    a: "There is no single size. Put 16, 32 and 48 inside the .ico and the browser takes the one it needs. 16 is the tab, 32 is a high-density tab and most bookmark lists, 48 is a Windows shortcut."
+  - q: "Can a favicon have transparency?"
+    a: "Yes. ICO entries carry a full alpha channel, so a transparent background survives the conversion. Check the result against a dark tab bar as well as a light one — a dark mark on transparency disappears against dark chrome."
+  - q: "Why is my old favicon still showing?"
+    a: "Browsers cache favicons far more aggressively than pages, and some keep them per-profile rather than per-session. Load the icon file directly by URL to confirm the new bytes are being served, then hard-refresh or try a private window."
+---
+
+A favicon is the small square image a browser shows beside a page title — in the tab, in the bookmark list, in the history drop-down, in the shortcut on a desktop. It is the single piece of a website's design that is seen most often and designed least carefully, usually because it gets made in the last hour before launch by shrinking a logo.
+
+The job has two halves, and most guides only cover the second. The first half is deciding what the drawing should be, given that it will be looked at in a space about the size of this letter **o**. The second half is exporting it into the right container at the right sizes, which is mechanical and takes about a minute in [the image converter](/photo/convert/) once you have the artwork.
+
+## What the browser is actually asking for
+
+The browser wants a square image it can draw at whatever size the interface needs right now. On a standard display, a tab icon is 16 CSS pixels across. On a 2× display, that is 32 device pixels. A bookmarks bar, a history list, a pinned shortcut and a desktop icon all want different sizes again, and they want them from you rather than scaling one file themselves — because a browser scaling a 512 px drawing down to 16 px produces mush, and a browser scaling a 16 px drawing up to 48 produces a blocky mess.
+
+That is why the traditional favicon format, ICO, is a container rather than an image. One `.ico` holds several complete pictures at several sizes, each one drawn for the size it will be shown at, and the browser picks. [What an ICO file is](/blog/what-is-an-ico-file/) covers the format itself in detail; for now, the only thing that matters is that it is a box with more than one thing in it.
+
+## Design for 16 pixels first, not last
+
+Here is the trade-off, stated plainly: **you cannot keep your logo's detail and keep it legible.** A 16 × 16 icon is 256 pixels in total. Your logo probably has a wordmark, a gradient, a thin outline and some negative space inside a glyph. At 256 pixels, all four of those turn into the same grey smear.
+
+Give up the fidelity. Keep the recognition. In practice:
+
+- **One shape, not a composition.** A single letter, a single glyph, a single silhouette. If you have to describe the icon with the word "and", it is too complicated.
+- **Strokes at least 2 px wide at 16 × 16.** That is 1/8 of the icon's width. A hairline rule that looks elegant on a business card becomes a dotted line full of gaps.
+- **Two colours, maybe three.** Gradients at this size read as a flat average of their endpoints, so you may as well pick that average yourself and control it.
+- **No text beyond one or two characters.** Even one character needs a heavy weight. Three is already unreadable.
+- **Contrast against both light and dark.** Browser chrome is dark for a large share of users. A dark navy mark on transparency vanishes entirely in a dark tab strip.
+
+The cheapest test is also the best one: open your logo, scale it to 16 px on screen, and lean back. If you cannot tell what it is from normal reading distance, the export settings will not save you. [Why a logo goes blurry at small sizes](/blog/why-your-logo-looks-blurry-small/) explains why this is a property of the pixel grid rather than a problem with your export, and what redrawing instead of resizing actually means.
+
+## Make a square master at 256
+
+Whatever you draw, make the master square and make it big enough that every size you need comes from reduction rather than enlargement. 256 × 256 is the practical ceiling for icon work and a comfortable master.
+
+If your artwork is already square, you are done. If it is not — and a wordmark almost never is — crop it rather than squash it. [The crop tool](/photo/crop/) has a 1:1 ratio chip and an "exact output size" box, so you can select the region you want and get exactly 256 × 256 out, which saves a separate resizing step. A wide logo that cannot be cropped to a square without losing its meaning needs a different answer; [fitting a wide logo into a square](/blog/make-a-logo-fit-a-square-avatar/) covers that case, and the answer is usually to use a mark rather than the wordmark.
+
+Export the master as a PNG. PNG is lossless, keeps transparency, and the ICO entries are PNGs internally anyway, so starting from a JPEG just bakes compression artefacts into every size.
+
+## Export the .ico
+
+Drop the square PNG on [the converter](/photo/convert/) and pick the **ICO** chip. A row of size buttons appears: 16, 32, 48, 64, 128 and 256. Three of them — 16, 32 and 48 — are on by default, because that set is what a favicon has needed for twenty years and still needs.
+
+What each one is for:
+
+| Size | Where it shows up |
+| --- | --- |
+| 16 | Browser tab on a standard-density display |
+| 32 | Tab on a 2× display, and most bookmark and history lists |
+| 48 | Windows desktop and taskbar shortcuts to the site |
+| 64, 128, 256 | Large icon views in a file manager; rarely requested by a browser |
+
+Tick 256 if you want the file to look right when someone saves a shortcut and views it in a large-icon list. Leave it off if you want the smallest possible file — each entry is a complete image, so the file is the sum of its parts, and the 256 entry is usually bigger than the other three put together.
+
+Two details worth knowing, because they are unusual. No browser ships an ICO encoder at all, so the converter writes the file's bytes directly: a small directory header followed by one complete PNG per size, which is what every modern icon toolchain emits. And because each entry is a 32-bit PNG, **transparency survives**. You will notice that the "background behind transparent areas" colour picker that appears when you convert to JPG or BMP does not appear for ICO. It is not needed.
+
+If you are producing icons for several sites or several brands at once, the converter takes a whole folder and gives the results back as a ZIP, which beats doing them one at a time. [Converting a PNG to ICO](/blog/png-to-ico/) is the same procedure written as a straight recipe, with nothing about design in it.
+
+## Where the file goes
+
+Put the file at the root of the site as `/favicon.ico`. Browsers have requested that exact path for decades, with no markup required, which means it still works for anything that fetches your pages without parsing them properly — feed readers, link previewers, old clients, and your own site's 404 page.
+
+Then declare your icons explicitly in the `<head>` as well, because explicit beats inferred and because the modern set is not just one file. A tab icon, an Apple touch icon and a web-app manifest are three different requests with three different answers. [Which favicon sizes you actually need](/blog/favicon-sizes-explained/) lists the whole set, with the one this site ships as a worked example — it is smaller than most guides tell you to make.
+
+## Checking that it worked
+
+Favicons are cached harder than almost anything else a browser stores, and the caching is frequently per-profile rather than per-tab. Three checks, in order:
+
+1. **Load the icon file directly** by typing its URL. If the browser shows the old drawing, the problem is your server or CDN, not your markup.
+2. **Hard-refresh the page**, or open it in a private window. A private window is the fastest way to see what a first-time visitor sees.
+3. **Look at it in a dark theme and a light theme.** This catches the transparency mistake that nothing else catches.
+
+If the icon appears but looks soft, the usual cause is that only one large entry made it into the file and the browser is scaling it down. Re-export with 16 and 32 ticked.
+
+## The mistakes that cost the most
+
+**Shipping a 512 px PNG and nothing else.** It works, and it looks worse at 16 px than a purpose-made 16 would. The whole point of the multi-size container is that the small sizes get their own drawing.
+
+**Transparent background with a dark mark.** Fine on a white tab bar, invisible on a dark one. Either give the icon a solid background that works both ways, or use a mark light enough to survive dark chrome.
+
+**Using the app icon as the favicon.** They have different rules. An app icon is composited by the launcher, often gets a rounded mask applied to it, and should not be transparent. [Turning a logo into an app icon](/blog/make-an-app-icon-from-a-logo/) covers the safe margins that a favicon does not need.
+
+**Changing it quietly.** A favicon is a recognition cue. People find your tab among twenty others by its colour. Changing it is a bigger change to your users than changing your homepage hero, and it is worth doing deliberately rather than as a side effect of a brand refresh.

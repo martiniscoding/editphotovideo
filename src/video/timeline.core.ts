@@ -15,7 +15,11 @@
 import {
   clipDuration,
   clipEnd,
+  clipOutputFor,
+  clipRamp,
   projectDuration,
+  rampAfter,
+  rampMedia,
   type Clip,
   type MediaAsset,
   type Project,
@@ -89,7 +93,10 @@ export function clampClip(p: Project, c: Clip): Clip | null {
   if (outPoint - inPoint < MIN_CLIP) return null;
 
   const start = Math.max(0, Number.isFinite(c.start) ? c.start : 0);
-  const len = (outPoint - inPoint) / speed;
+  // Read through the ramp. `shiftKeys` *drops* keys past `len`, so measuring
+  // a slow-motion clip at its un-ramped length would silently delete the back
+  // half of the user's animation the moment the stretch was applied.
+  const len = clipDuration({ ...c, inPoint, outPoint, speed });
   const transition =
     c.transition && c.transition.kind !== "none" && c.transition.duration > EPS
       ? { kind: c.transition.kind, duration: Math.min(c.transition.duration, len / 2) }
@@ -197,10 +204,13 @@ export function setOutAt(p: Project, c: Clip, tEnd: number): Clip | null {
   const limit = mediaLimit(p, c);
   let len = tEnd - c.start;
   if (len < MIN_CLIP) return null;
-  const maxLen = c.reversed ? c.outPoint / c.speed : (limit - c.inPoint) / c.speed;
+  // Reachable media, turned into output seconds through the ramp.
+  const maxLen = clipOutputFor(c, c.reversed ? c.outPoint : limit - c.inPoint);
   len = Math.min(len, maxLen);
   if (len < MIN_CLIP) return null;
-  const media = len * c.speed;
+  // The out edge leaves the clip's start where it is, so the ramp is unchanged
+  // and the media this length consumes is just the integral up to it.
+  const media = rampMedia(c.speed, clipRamp(c), len);
   const next: Clip = c.reversed
     ? { ...c, inPoint: c.outPoint - media }
     : { ...c, outPoint: c.inPoint + media };
@@ -213,15 +223,20 @@ export function setInAt(p: Project, c: Clip, tStart: number): Clip | null {
   const end = clipEnd(c);
   let len = end - tStart;
   if (len < MIN_CLIP) return null;
-  const maxLen = c.reversed ? (limit - c.outPoint) / c.speed + clipDuration(c) : c.outPoint / c.speed;
+  const maxLen = clipOutputFor(c, c.reversed ? limit - c.inPoint : c.outPoint);
   len = Math.min(len, maxLen);
   if (len < MIN_CLIP) return null;
-  const media = len * c.speed;
+  // This edge keeps the tail and moves the start, so the speed curve has to
+  // move with it: the piece that survives must carry the part of the curve
+  // that was actually over it, or the clip changes length as it is dragged.
+  const ramp = clipRamp(c);
+  const rebased = ramp ? rampAfter(ramp, clipDuration(c) - len) : undefined;
+  const media = rampMedia(c.speed, rebased ?? null, len);
   const start = end - len;
   const delta = start - c.start;
   const next: Clip = c.reversed
-    ? { ...c, start, outPoint: c.inPoint + media }
-    : { ...c, start, inPoint: c.outPoint - media };
+    ? { ...c, start, ramp: rebased, outPoint: c.inPoint + media }
+    : { ...c, start, ramp: rebased, inPoint: c.outPoint - media };
   return { ...next, keyframes: shiftKeys(c.keyframes, -delta, len) };
 }
 

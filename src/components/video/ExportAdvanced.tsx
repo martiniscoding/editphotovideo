@@ -11,6 +11,7 @@ import type {
 } from "@/video/types";
 import { Chip, Slider, Toggle } from "../editor/ui";
 import { Group } from "./ui.video";
+import { containerFor } from "@/video/encode";
 import type { EditorApi } from "./useEditor";
 
 /**
@@ -47,10 +48,27 @@ function audioReason(caps: Capabilities | null, id: AudioCodecId): string | null
   return caps.encodeAudio.includes(id) ? null : "This browser cannot encode that codec.";
 }
 function containerReason(settings: ExportSettings, id: ContainerId): string | null {
+  // AV1 was missing here, so MP4 + AV1 was offered with no warning at all.
   if (id === "mp4" && settings.videoCodec === "vp9") return "VP9 goes in a WebM container.";
+  if (id === "mp4" && settings.videoCodec === "av1") return "AV1 goes in a WebM container.";
   if (id === "webm" && settings.videoCodec === "avc") return "H.264 goes in an MP4 container.";
+  if (id === "webm" && settings.videoCodec === "hevc") return "HEVC goes in an MP4 container.";
   return null;
 }
+
+/**
+ * What picking this codec costs you elsewhere.
+ *
+ * H.264 is the only one of the four that every upload form, phone and editing
+ * program takes. The others are offered because they make smaller files, and
+ * the chip should say what you are trading for that before you find out from
+ * a site that rejects the result.
+ */
+const CODEC_CAVEAT: Partial<Record<VideoCodecId, string>> = {
+  hevc: "Smaller, but many upload forms refuse HEVC.",
+  vp9: "Smaller, but it has to be a WebM — not an MP4.",
+  av1: "Smallest, slow to encode, and it has to be a WebM.",
+};
 
 export default function ExportAdvanced({
   api,
@@ -72,9 +90,23 @@ export default function ExportAdvanced({
         />
         <Picker
           label="Video codec"
-          options={VIDEO_CODECS.map((c) => ({ ...c, reason: videoReason(caps, c.id) }))}
+          options={VIDEO_CODECS.map((c) => ({
+            ...c,
+            reason: videoReason(caps, c.id),
+            note: CODEC_CAVEAT[c.id],
+          }))}
           value={settings.videoCodec}
-          onChange={(id) => onChange((prev) => ({ ...prev, videoCodec: id }))}
+          // The container follows the codec. Previously the picker set only
+          // the codec and merely disabled the now-wrong container chip while
+          // leaving it selected, so MP4 + VP9 was two clicks away and produced
+          // a `.mp4` that most of the world refuses to open.
+          onChange={(id) =>
+            onChange((prev) => ({
+              ...prev,
+              videoCodec: id,
+              container: containerFor(id, prev.container),
+            }))
+          }
         />
         <Picker
           label="Audio codec"
@@ -185,7 +217,12 @@ export function Picker<V extends string | number>({
   onChange,
 }: {
   label: string;
-  options: Array<{ id: V; label: string; reason: string | null }>;
+  /**
+   * `reason` disables the chip and is shown in coral: you cannot have this.
+   * `note` leaves it enabled and is shown quietly: you can have this, here is
+   * what it costs you.
+   */
+  options: Array<{ id: V; label: string; reason: string | null; note?: string }>;
   value: V;
   onChange: (v: V) => void;
 }) {
@@ -205,9 +242,13 @@ export function Picker<V extends string | number>({
           </Chip>
         ))}
       </div>
-      {options.find((o) => o.id === value)?.reason && (
+      {options.find((o) => o.id === value)?.reason ? (
         <p className="mt-1 text-[0.75rem] text-coral">{options.find((o) => o.id === value)?.reason}</p>
-      )}
+      ) : options.find((o) => o.id === value)?.note ? (
+        <p className="mt-1 text-[0.75rem] text-shell-text">
+          {options.find((o) => o.id === value)?.note}
+        </p>
+      ) : null}
     </div>
   );
 }

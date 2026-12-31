@@ -287,7 +287,13 @@ export async function exportGif(
   }
   const pool = new SourcePool(project, deps.blobs);
   const encoder = new GifEncoder({ width, height, loop: gif.loop, colors: gif.colors, dither: gif.dither });
-  const delayCs = Math.max(2, Math.round(100 / fps));
+  // GIF can only express a delay in whole centiseconds, so a rate that is not
+  // a factor of 100 — 8 fps wants 12.5 cs — drifts if every frame is rounded
+  // the same way. Taking each delay as the gap between two rounded cumulative
+  // times spreads the remainder (12, 13, 12, 13…) and keeps the total right:
+  // a 5.000 s source used to come out as a 5.200 s GIF.
+  const delayAt = (i: number) =>
+    Math.max(2, Math.round(((i + 1) * 100) / fps) - Math.round((i * 100) / fps));
   const note = clamped
     ? `Encoding GIF at ${width}x${height} — GIF files get unusable above ${GIF_MAX_EDGE}px, so the frame was scaled down.`
     : `Encoding GIF at ${width}x${height}.`;
@@ -305,7 +311,7 @@ export async function exportGif(
       pool.releasePast(t);
       await renderFrame(stage, project, frameSettings, pool, t, signal);
       const data = readPixels(stage, width, height);
-      if (data) encoder.addFrame(data.data, delayCs);
+      if (data) encoder.addFrame(data.data, delayAt(i));
 
       const rate = meter.tick();
       report(

@@ -1,0 +1,107 @@
+---
+title: "Why Is My Video File So Big?"
+slug: why-is-my-video-file-so-big
+description: "Five numbers decide how big a video file is, and four of them are yours to change. The vocabulary, explained once, so the rest stops being guesswork."
+date: 2027-08-12
+author: epv-team
+category: Video guides
+tags: [video, file size, compression, bitrate]
+cover:
+  path: /blog/video-size.svg
+  alt: "A box whose height is bitrate and width is duration, with a shorter box inside it showing the same clip under a limit"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/compress/
+  - /video/trim/
+faq:
+  - q: "Why is a one-minute video bigger than a thousand photos?"
+    a: "Because it is a few thousand photos with a soundtrack. A minute at 30 frames a second is 1,800 frames. Codecs store most of those as differences from the frame before rather than as whole pictures, which is the only reason the file is hundreds of megabytes rather than tens of gigabytes."
+  - q: "Does the length of a video matter more than its resolution?"
+    a: "Length is the only term that is strictly proportional: twice as long is exactly twice as big. Resolution is not, because the bitrate is a setting rather than something derived from the pixel count. Halving the dimensions of a clip only shrinks the file if the bitrate comes down with it."
+  - q: "Why are two videos of the same length and resolution wildly different sizes?"
+    a: "Content. A codec spends bits where the picture changes. A static interview shot and a handheld pan through autumn leaves have completely different amounts of change in them, so at a quality target they end up at very different sizes."
+  - q: "Is a bigger file always better quality?"
+    a: "No. A file can be large because it was encoded inefficiently, because it was exported at a resolution higher than it was shot at, or because it is uncompressed. Size is evidence of how many bits were spent, not of how well they were spent."
+---
+
+A phone shoots a forty-second clip of a birthday cake and produces a 420 MB file. The same phone's photos are two megabytes each. Nothing in the camera app explains the gap, and nothing in the share sheet does either — you find out when something refuses the file.
+
+This article is the vocabulary, not the procedure. There are five terms that decide how big a video file is, and once you can name them, every other question about video size becomes arithmetic you can do yourself. Nothing here tells you which button to press; the rest of this cluster does that.
+
+## The one equation
+
+**file size ≈ (video bitrate + audio bitrate) × duration ÷ 8**
+
+Bitrate in bits per second, duration in seconds, result in bytes. That is the whole model. Everything else in this article is a term in that equation or a thing that changes one.
+
+Run it on the birthday cake: 40 seconds at 80 Mbit/s of video — which is what a modern phone shooting 4K at 60 frames a second actually writes — plus a little audio, gives 40 × 80 ÷ 8 = 400 megabytes. The file is big because the camera was told to spend eighty million bits every second, and it did.
+
+The equation also runs backwards, which is the useful direction. If a form will take 25 MB and your clip is 45 seconds long, the budget is 25 × 8 ÷ 45 = 4.4 Mbit/s for everything. Now the question is not "how much should I compress" but "can this clip look acceptable at 4.4 Mbit/s", which is a question with an answer.
+
+## Bitrate
+
+Bitrate is how many bits the encoder is allowed to spend per second of video. It is the quality control, and it is the only term in the equation that is a direct lever on how the picture looks.
+
+Two things make bitrate confusing. The first is that it is a **budget, not a measurement** — you tell the encoder a number and it does its best to stay near it. The second is that the same bitrate means different things at different resolutions and frame rates: 5 Mbit/s is generous for a 720p clip, adequate for 1080p and visibly broken at 4K, because the same bits are being spread over four or nine times as many pixels.
+
+That ratio has a name — **bits per pixel per frame** — and it is the number that actually predicts whether a video will look fine or look like a mosaic. There is a [longer explanation of bitrate with worked numbers](/blog/video-bitrate-explained/) in this cluster, because it is the term everything else leans on.
+
+## Resolution
+
+The pixel count of each frame. 1920 × 1080 is just over two million pixels; 3840 × 2160 is four times that; 1280 × 720 is under a million.
+
+The trap here is assuming resolution and file size move together automatically. They do not, because bitrate is set rather than derived. Export a 4K clip at 1080p and leave the bitrate where it was and you get a file of exactly the same size, now containing a quarter as many pixels described in luxurious detail. This catches people out often enough that it has [its own article](/blog/resolution-vs-file-size-in-video/).
+
+What resolution genuinely buys you is **room to lower the bitrate**. Fewer pixels need fewer bits to describe acceptably, so dropping from 1080p to 720p is what makes a small file look sharp instead of blocky. It is a tool for spending a small budget well, not a way to spend less.
+
+## Frame rate
+
+Frames per second. 24, 25 and 30 are normal; 60 is common on phones; 120 and 240 are slow-motion captures.
+
+Frame rate is a weaker lever than people expect. Going from 60 fps to 30 does not halve the file, because consecutive frames at 60 fps are nearly identical and therefore cheap — a codec stores the difference, and when there is barely any difference there is barely anything to store. In practice the saving is more like 20–30%, and it is invisible on anything that is not fast sport or a game capture.
+
+It is still worth knowing about, because 60 fps is a default on most phones and almost nobody chose it deliberately.
+
+## Duration
+
+Seconds. The only term in the equation that is strictly proportional: twice as long is exactly twice as big, with no argument and no trade-off.
+
+This makes trimming the highest-value edit available and the one people skip, because cutting footage feels like losing something while turning a quality slider down feels free. It is the other way round. If eleven of your fifty seconds are the camera being raised and lowered, [cutting them off](/video/trim/) takes 22% off the file and costs you nothing you wanted to keep.
+
+## Codec
+
+The compression scheme inside the file. The common ones, in rough order of age:
+
+- **H.264 / AVC** — the universal one. Everything made since about 2005 plays it. Least efficient of the modern set, and still the right choice for anything you are handing to someone else.
+- **H.265 / HEVC** — roughly a third to a half smaller than H.264 at the same quality. This is what your iPhone records by default. Also what a surprising number of web uploaders, older TVs and browsers refuse.
+- **VP9** and **AV1** — the royalty-free equivalents, used heavily by YouTube and increasingly by browsers. AV1 is the most efficient and the slowest to encode.
+
+The codec is the efficiency term: it decides how much picture you get per bit. It is **not** the file extension. An `.mp4` is a container, a box that can hold H.264 or H.265 or several other things, which is why two files with the same extension can behave completely differently. [Video formats explained](/blog/video-formats-explained/) covers the box-versus-contents distinction properly.
+
+## The sixth thing: content
+
+Not in the equation, but it decides what any given bitrate buys.
+
+A codec spends bits where the picture changes. A locked-off shot of someone talking in front of a plain wall changes very little from frame to frame, so most frames cost almost nothing. A handheld shot panning across grass changes everywhere at once, and every frame costs nearly full price. Film grain, falling snow, confetti and water are expensive for the same reason: they are noise, and noise does not compress.
+
+This is why the same settings produce a 12 MB file from one clip and a 60 MB file from the next, and why "what bitrate should I use" has no answer that is not "it depends on the footage".
+
+## What this means in practice
+
+Put the five terms together and the shape of the problem is clear. To make a file smaller you must reduce bitrate, duration, resolution, frame rate, or move to a more efficient codec — and only duration is free. Everything else costs either picture quality or compatibility.
+
+That is the honest trade-off at the centre of this whole subject: **you cannot make a video smaller without giving up either detail or reach.** Lower bitrate gives up detail. A more efficient codec gives up the people whose device will not play it. Trimming gives up footage. There is no fourth option, and any tool that implies otherwise is choosing one of those three for you without saying so.
+
+If you would rather not pick, that is a reasonable position and it is what the [video compressor](/video/compress/) is for: you name the limit you were given — a number from a form, an upload cap, a figure someone emailed you — and it works out the resolution, bitrate and frame rate that fit, then shows you the predicted size before anything encodes. You can see which lever it moved and overrule it by choosing a different limit.
+
+One last piece of vocabulary, because it causes a specific kind of frustration: **a browser encoder treats a bitrate as a suggestion rather than a cap**. Ask for 4 Mbit/s on a clip with a lot of motion and you may get 4.4. That is not a bug in any one tool; it is how the underlying encoders work, and it is why a size-targeted export sometimes needs a second pass with the rate corrected. A tool that tells you this is being straight with you. A tool that silently hands you a file over the limit is not.
+
+## Where to go from here
+
+- The limit is a specific number: [compressing to 25 MB](/blog/compress-a-video-to-25-mb/) shows the arithmetic end to end.
+- You want to understand the number itself: [bitrate, with numbers](/blog/video-bitrate-explained/).
+- You suspect the resolution is the problem: [does lowering resolution shrink a video](/blog/resolution-vs-file-size-in-video/).
+- The footage came off a phone: [making an iPhone video smaller](/blog/compress-an-iphone-video/) covers the setting that stops the problem recurring.

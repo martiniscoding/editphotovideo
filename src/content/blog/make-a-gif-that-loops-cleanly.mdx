@@ -1,0 +1,111 @@
+---
+title: "How to Make a GIF Loop Cleanly"
+slug: make-a-gif-that-loops-cleanly
+description: "A seamless loop is chosen, not generated. How to find two matching frames in a clip, where to put the out point, and what no tool can fix for you."
+date: 2027-08-05
+author: epv-team
+category: Video guides
+tags: [gif, video, export]
+cover:
+  path: /blog/gif-maker.svg
+  alt: "A GIF's last frame meeting its first, showing where a loop joins and where it jumps"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/gif/
+  - /video/trim/
+howTo:
+  name: "Choose a range that loops cleanly"
+  steps:
+    - name: "Pick a clip where the camera does not move"
+      text: "A handheld shot cannot loop, because the framing at the end is never the framing at the start. If the camera drifts even slightly, the join will jump."
+    - name: "Find a distinctive pose and note its time"
+      text: "Scrub through the clip and stop on a moment with a clear shape — an arm at the top of its swing, a wheel with a mark at twelve o'clock, a face at the peak of an expression. This is your start frame."
+    - name: "Find the next time that same pose occurs"
+      text: "Keep scrubbing until the subject is back in the same position. Cyclic motion gives you this for free; a gesture gives you one chance at the end of it."
+    - name: "Set the in point at the first pose"
+      text: "Type the time into the start field rather than dragging to it, so the number is exact."
+    - name: "Set the out point one frame before the second pose"
+      text: "If the pose repeats at 4.60 seconds and you are exporting at 15 frames a second, set the end at about 4.53. Including the repeated frame shows the same picture twice in a row, which reads as a hitch every time it loops."
+    - name: "Export and watch it loop five times"
+      text: "Make the GIF and watch it play through several cycles. A join that looks acceptable once usually looks wrong on the third repeat, which is when the eye has learnt where to expect it."
+faq:
+  - q: "Can the tool make a seamless loop automatically?"
+    a: "No, and nothing in it pretends to. There is no crossfade, no ping-pong, no frame blending and no clever matching of the ends. The loop is as clean as the range you choose, which means the work is in picking the two frames rather than in the settings."
+  - q: "How do I make a boomerang, where it plays forward and then backward?"
+    a: "The GIF maker will not do it. A boomerang is the whole clip followed by a reversed copy of itself, which doubles the frame count and therefore roughly doubles the file. If you need one, build it in a video editor that can reverse a clip and bring the finished file back here."
+  - q: "Why does my loop flash at the join?"
+    a: "Almost always the camera's automatic exposure. If the brightness drifted by even a small amount between your first and last frame, the loop point shows it as a flicker. Shoot with exposure locked, or choose a range from a stretch where nothing in the light changed."
+  - q: "Can I make a GIF play once and stop?"
+    a: "Not with this tool. Every GIF it writes carries a loop count of zero, which in this format means loop for ever. The looping is most of the reason the format still exists, and a GIF that stops is usually a sign the content wanted to be a video."
+  - q: "Does a clean loop make the file bigger?"
+    a: "No. The loop is a single instruction in the file header — there is no extra copy of anything and no transition frames. Choosing a good range costs you nothing but the time spent choosing it."
+---
+
+Every GIF this tool makes loops for ever. That is not a setting; it is one instruction written into the file header, and there is no option to turn it off. So a GIF is not really a short clip — it is a short clip with its end stitched to its beginning, and whether that join is invisible or jarring is decided entirely by which two frames you put either side of it.
+
+Nothing in the software does this for you. No crossfade, no automatic matching of the ends, no ping-pong, no frame blending. The loop is as clean as the range you choose, and choosing it is a judgement about the footage rather than a setting on the panel — [the panel itself](/blog/how-to-make-a-gif-from-a-video/) takes about a minute. This article is about the judgement.
+
+## What "clean" actually means
+
+When the last frame finishes, the first frame appears immediately. There is no gap and no transition. So the question is simply: **does the first frame look like a plausible continuation of the last one?**
+
+Not identical — a plausible next frame. If the subject's arm is coming down at the end and starting from the top at the beginning, the eye reads a jump. If the arm is at the bottom in both, the eye reads a continuous swing.
+
+Three things have to agree across the join:
+
+**The framing.** The camera must be in the same place. This is why handheld footage essentially cannot loop: it has drifted by the end, so the whole picture steps sideways at the join. A tripod, a phone on a table or a locked-off screen recording loops; a shot taken while walking does not.
+
+**The light.** Automatic exposure is the subtle killer. A phone adjusting brightness over three seconds produces a loop that flashes at the join, and it is remarkably hard to diagnose because each individual frame looks fine. Lock the exposure when shooting, or pick a range from a stretch where nothing moved in or out of the frame to trigger a change.
+
+**The subject's position.** The actual thing you are looking for, below.
+
+## Finding the two frames
+
+The method is the same whatever the footage.
+
+Scrub to a moment with a clear, distinctive shape — not a blur, not a midpoint, but a position you could describe in words. An arm at the top of its arc. A head turned fully to the left. A door at the exact moment it is closed. Note the time.
+
+Then keep scrubbing until the subject is in that same position again. Set your start at the first one and your end just before the second.
+
+What makes a clip loopable is therefore the presence of cyclic motion, and most footage has more of it than you expect: a wave, a nod, a bounce, a spin, a blink, a pendulum, a looping animation on a screen, water, flags, a hand returning to rest. The alternative — and the one most short GIFs actually use — is to start and end on *stillness*. A held pose at the beginning and the same held pose at the end loops perfectly, because the eye cannot see a jump between two frames in which nothing is happening.
+
+## The one-frame detail that matters
+
+**Set the out point one frame before the repeated pose, not on it.**
+
+If the pose is at 1.20 seconds and recurs at 4.60 seconds, your range is 1.20 to about 4.53 at 15 frames a second — one frame short of 4.60. Include 4.60 and you have written the same picture twice in a row, once at the end and once at the start of the next cycle. That shows as a small stall, a hitch, and it is exactly the kind of fault that is invisible on the first play and impossible to unsee on the fourth.
+
+One frame is a different amount of time at different rates: a fifteenth of a second at 15 fps, an eighth at 8 fps, a twentieth at 20 fps. If you change the frame rate after setting the range — which is likely, since [frame rate is the usual lever when the file is too big](/blog/gif-frame-rate-explained/) — the end point shifts slightly in terms of which frame it lands on. Re-check the loop after changing it.
+
+Type the times into the fields rather than dragging the handles. Dragging to a precise frame on a trackpad is a losing game, and the [GIF maker](/video/gif/) takes exact timecodes for both ends.
+
+## Why short loops are easier
+
+A two-second loop is easier to make clean than a six-second one, for two reasons that compound.
+
+The first is arithmetic: the shorter the range, the less time the camera, the light and the background have to drift. The second is perceptual. A short loop reads as a single moving object rather than as a clip that restarts. The viewer never locates the join because there is no sense of a beginning to return to.
+
+This runs in the same direction as every other constraint on the format. [Two to six seconds](/blog/how-long-should-a-gif-be/) is the right length for file size, and it is also the right length for looping, which is a rare case of two pressures agreeing.
+
+## When the clip will not loop
+
+Sometimes there is no second occurrence of the pose, and no stillness at either end. Honest options, in order:
+
+**Choose a different range from the same clip.** Most footage contains several loopable stretches that are not the stretch you first thought of.
+
+**End on the result rather than the action.** If the point is that a button turns green, start on grey and end on green, held. It will not loop invisibly, but a loop that cycles grey → green → grey reads as a demonstration repeating, which is legitimate and often clearer than a seamless one.
+
+**Accept a visible cut.** Plenty of good GIFs simply restart. If the content is a demonstration or a reaction with an obvious beginning, the restart is information, not a defect. Spending twenty minutes hiding it is twenty minutes wasted.
+
+**Build the loop somewhere else.** A boomerang — forward then backward — loops perfectly by construction, and the tool cannot make one. It requires reversing a copy of the clip and joining it to the original, which is a [video editing job](/video/trim/), and it doubles the frame count and so roughly doubles the file. Bring the finished video back here when you have it.
+
+## The trade-off
+
+**The frames that match are rarely the frames you wanted.** That is the cost of a clean loop, and it is not a small one.
+
+The moment that made you want to make a GIF is usually a peak — the biggest gesture, the funniest expression, the instant the thing lands. Peaks are by definition the point where motion changes direction, which means the frames either side of them are the *least* similar frames in the clip. A loop built around a peak jumps. A loop that does not jump is usually built around a rest position, and tends to contain the approach and the recovery rather than the moment itself.
+
+So you are choosing: a seamless loop that cycles a smaller gesture, or a visible restart that contains the whole moment. For ambient content — a background, a logo animation, a texture, something that sits on a page — take the seamless loop, because anything that jumps every three seconds becomes irritating fast. For a reaction, a punchline or a demonstration, take the moment and let it restart. Nobody has ever been annoyed by the join in a GIF they were enjoying.

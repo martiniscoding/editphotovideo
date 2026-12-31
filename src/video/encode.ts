@@ -22,6 +22,7 @@
  * `avcC` box the muxer needs. Without it, the file plays nowhere.
  */
 
+import { measureAudioPriming } from "./priming";
 import type {
   AudioCodecId,
   Capabilities,
@@ -147,12 +148,36 @@ export function audioCodecString(id: AudioCodecId): string {
   return id === "aac" ? "mp4a.40.2" : "opus";
 }
 
+/**
+ * The codec this browser will most likely settle on, without asking it.
+ *
+ * `pickVideoCodec` is the authority, but it is async — it queries the encoder
+ * — so a dialog cannot call it while painting. This mirrors its fallback
+ * order against the capability list we already probed at startup, which is
+ * enough for a label. Used for the filename preview, which otherwise promised
+ * `.webm` to a Safari user whose export would actually land as `.mp4`.
+ */
+export function likelyVideoCodec(
+  wanted: EncodeCodecId,
+  caps: Capabilities | null,
+): EncodeCodecId {
+  if (!caps || !caps.webCodecs) return wanted;
+  const order: EncodeCodecId[] = [wanted, "avc", "hevc", "vp9", "vp8"];
+  return order.find((id) => caps.encodeVideo.includes(id as VideoCodecId)) ?? wanted;
+}
+
 /** Containers each codec can legally live in, so we never mux an illegal pair. */
 export function containerFor(id: EncodeCodecId, wanted: ContainerId): ContainerId {
   if (id === "vp8") return "webm";
   if (id === "hevc") return "mp4";
-  if (id === "av1") return wanted; // legal in both
-  if (id === "vp9") return wanted; // legal in both
+  // VP9 and AV1 are legal inside MP4 by the letter of the spec, and honouring
+  // an MP4 request for them produced a file that Chrome plays and almost
+  // nothing else will: macOS itself reports `playable=false` for VP9-in-MP4.
+  // A user who exported one got something called `.mp4` that every upload form
+  // refused. An honest `.webm` is worse to receive and far better to be given,
+  // because the name tells you what you have before you try to use it.
+  if (id === "av1") return "webm";
+  if (id === "vp9") return "webm";
   return "mp4"; // H.264 in WebM is not a thing anybody can play
 }
 
@@ -180,15 +205,19 @@ const CODEC_LABEL: Record<EncodeCodecId, string> = {
 
 /**
  * Ask the browser, in order of preference, which codec it will encode.
- * The fallback order is the brief's: whatever was asked for first, then
- * HEVC -> H.264 -> VP9 -> VP8, because H.264 is the one every machine has in
- * hardware and VP8 is the one every machine has at all.
+ *
+ * Whatever was asked for first, then H.264 -> HEVC -> VP9 -> VP8. H.264 leads
+ * the fallback because it is the only one of the five that every upload form,
+ * phone and editing program accepts. HEVC used to sit ahead of it, which meant
+ * a Safari user asking for VP9 silently received HEVC-in-MP4 — a file their own
+ * machine plays and most services reject. Falling back should move towards the
+ * most compatible thing available, not the most advanced.
  */
 export async function pickVideoCodec(
   settings: ExportSettings,
   caps: Capabilities,
 ): Promise<CodecChoice | null> {
-  const order: EncodeCodecId[] = [settings.videoCodec, "hevc", "avc", "vp9", "vp8"];
+  const order: EncodeCodecId[] = [settings.videoCodec, "avc", "hevc", "vp9", "vp8"];
   const seen = new Set<EncodeCodecId>();
   const { width, height, frameRate } = settings;
 
@@ -387,6 +416,12 @@ const AUDIO_FRAME = 1024;
 
 export class AudioTrackEncoder {
   readonly codec: string;
+  /**
+   * Samples of encoder lead-in sitting in front of the real audio, measured
+   * at creation. The muxer needs it to write the edit list that hides the
+   * padding; `priming.ts` explains why it cannot be a constant.
+   */
+  primingSamples = 0;
 
   private enc: AudioEncoder;
   private sink: AudioChunkSink;
@@ -431,6 +466,10 @@ export class AudioTrackEncoder {
       self.dispose();
       return null;
     }
+    // Measured here, before a single chunk exists, because the muxers read
+    // the answer synchronously while writing their headers and the first
+    // chunk is the earliest moment they could need it.
+    self.primingSamples = await measureAudioPriming(config);
     return self;
   }
 

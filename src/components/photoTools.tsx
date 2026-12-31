@@ -3,8 +3,14 @@ import type { ReactNode } from "react";
 /**
  * The index of photo tools shown on /photo.
  *
- * One list drives the tile grid, the "in the works" row and the page's
- * JSON-LD, so a tool cannot appear in one place and be forgotten in another.
+ * One list drives the tile grid and the "in the works" row.
+ *
+ * It does NOT drive the page's structured data, and the comment that used to
+ * say so was describing JSON-LD that did not exist. The hub's `ItemList` and
+ * the per-tool `WebApplication` nodes both come from the catalogue in
+ * `lib/site.ts` (see `components/tools/ToolJsonLd.tsx`): an ItemList is a
+ * list of pages, and this list also carries tiles for tools that are not
+ * built yet.
  *
  * `href` deep-links into the editor with the tool already chosen. Anything
  * without an href is not built yet and is rendered as plain text, never as a

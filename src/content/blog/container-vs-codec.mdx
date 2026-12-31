@@ -1,0 +1,109 @@
+---
+title: "Container or Codec: Why .mp4 Tells You Little"
+slug: container-vs-codec
+description: "Two .mp4 files can behave completely differently. The extension names the container and says nothing reliable about the codec inside — here is the difference."
+date: 2027-09-16
+author: epv-team
+category: Video guides
+tags: [video, codecs, file formats, mp4]
+cover:
+  path: /blog/video-formats.svg
+  alt: "A video container labelled .mp4 with video, audio and index tracks stacked inside it"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/convert/
+  - /video/edit/
+faq:
+  - q: "Can I just rename a .webm to .mp4?"
+    a: "No. The extension is a label your operating system reads; the bytes inside are unchanged. A player that opens the renamed file will look at the actual structure, find Matroska where it expected an ISO base media file, and refuse. Renaming changes the sticker, not the box."
+  - q: "How do I find out which codec is inside my file?"
+    a: "VLC's Tools → Codec Information panel names the video and audio codecs of whatever is playing. MediaInfo does the same for a file you are not playing. On a Mac, Finder's Get Info panel lists the codecs for files QuickTime understands. None of this is visible from the filename."
+  - q: "If MP4 and MOV are nearly the same box, why does converting between them fix anything?"
+    a: "Usually it does not fix the box — it fixes the contents, because almost every tool that converts also re-encodes. If your MOV held HEVC and the MP4 you got back holds H.264, the container change was incidental and the codec change was the whole repair."
+  - q: "Does changing the container lose quality?"
+    a: "Moving the compressed data into a different box without touching it — a remux, or stream copy — loses nothing and takes seconds. Decoding every frame and compressing it again costs one generation of quality. The converter on this site does the second, deliberately, because its job is to change the codec rather than the label."
+---
+
+You have two files. Both end in `.mp4`. One plays on the television in the living room; the other gives a blank screen and an error with no detail in it. Nothing about the two filenames explains the difference, and no amount of staring at them will.
+
+That is the whole subject of this article, and it comes down to one distinction that almost every confusing thing about video sits on top of.
+
+**The extension names the box. It does not name what is inside the box.**
+
+## What the box actually is
+
+A video file is a container: a defined arrangement of bytes that holds several things at once and keeps them in step.
+
+- A **video track** — the compressed pictures.
+- An **audio track**, or several, or none.
+- **Timing**, so that frame 400 is shown at the right moment and the sound stays with it.
+- An **index**, so a player asked to jump to 03:12 can find the right bytes without reading the whole file.
+- **Metadata** — a creation date, a camera model, and a rotation matrix that tells a player to turn the picture ninety degrees before showing it.
+
+`.mp4`, `.mov`, `.webm`, `.mkv` and `.avi` are all containers. They differ in how they arrange those parts and what else they permit, and the differences matter mostly to the people writing the software that reads them.
+
+What the container does *not* contain is a description of how the pictures were compressed, in any form a human reads. That is the codec, and it is a separate decision made by whatever produced the file.
+
+## Why the extension is a weak promise
+
+`.mp4` guarantees roughly this: the file is laid out as an ISO base media file, with its data in nested boxes, and it declares a brand near the start saying which flavour of the specification it conforms to. Our own demuxer reads those brand codes, because they are how you tell an MP4 from a MOV when the extension has been changed by someone's upload pipeline.
+
+That is a real guarantee and it is nearly useless to you, because the question you actually have is "will this play", and that is decided by the codec.
+
+An `.mp4` can hold H.264, which has hardware decoding in essentially every device made this side of about 2012. It can also hold HEVC, which a lot of Windows machines will not decode without an extra download. It can hold AV1, which old devices have never heard of. All three are legal; all three produce a file called `.mp4`; and a player that handles the first and not the third will take one file and reject the other with the same uninformative message.
+
+The same goes for sound. An `.mp4` normally carries AAC, which is as widely supported as H.264. It can also carry AC-3, which came from DVD and broadcast and which a browser will generally not touch. That is the file that plays with a picture and no sound — a supported video codec next to an unsupported audio one, in the same box.
+
+## The one question worth asking
+
+When a video misbehaves, work out which layer the problem is on, because the two have completely different fixes.
+
+**If the problem is the container**, the file opens in nothing at all, including things that have no trouble with the codec. This is rare. Containers are a solved problem and the common ones are read by nearly everything.
+
+**If the problem is the codec**, the file opens in some things and not others. A browser plays it and an editor refuses. The laptop is fine and the television is not. One app shows a picture and another shows only sound. That asymmetry is the signature, and it points at the codec essentially every time.
+
+So: does it work *somewhere*? If yes, the box is fine and the contents are the issue. That is as far as the diagnosis usually needs to go, and the symptom-by-symptom version of it is in [why your video will not play](/blog/why-your-video-wont-play/).
+
+## How to see inside a file
+
+Nothing in the filename will tell you, so you have to ask something that reads the bytes.
+
+- **VLC** has a Codec Information panel under Tools. Open the file and it names the video codec and the audio codec, along with the resolution and frame rate.
+- **MediaInfo** reports the same thing for a file you have not opened in a player, in more detail than most people want.
+- **On a Mac**, Finder's Get Info panel lists codecs for files QuickTime can read, which covers MP4 and MOV.
+- **On Windows**, the Details tab of a file's Properties is thinner but usually names the video codec.
+
+There is also a cruder test that answers the question you actually care about. Drop the file into [the converter](/video/convert/): if it opens and shows you its dimensions and length, your browser can decode what is inside it, whatever that turns out to be. If it refuses, the codec is outside what your browser ships — which is the same answer, arrived at from the other side.
+
+Be aware of what that test does not tell you. The converter reports the file's size, dimensions, duration and frame rate; it does not print the codec string, because the page is built around getting you a working file rather than around forensics. For the name of the codec, use VLC.
+
+## What "convert to MP4" is really doing
+
+Here is where the distinction stops being academic.
+
+There are two completely different operations that both get called converting.
+
+**A remux**, also called a stream copy, lifts the compressed video data out of one container and writes it unchanged into another. Nothing is decoded. Nothing is re-compressed. It takes seconds regardless of how long the video is, and the result is bit-for-bit the same pictures in a different box. If your `.mov` already holds H.264 and you only need the extension to say `.mp4`, this is the correct operation and it costs you nothing.
+
+**A re-encode** decodes every frame back to pixels and compresses them again, with whatever codec you asked for. It takes real time, it costs one generation of lossy compression, and it can change the thing a remux cannot touch: the codec itself.
+
+Our converter does the second. It says so on the page — "converting always re-encodes, so this is a new file at a good quality rather than a copy of the old bits" — and that is a deliberate trade, not an oversight. It means the tool can turn HEVC your laptop will not play into H.264 that it will, which is the problem most people actually have. It also means that using it to change a label is paying for a repair you did not need.
+
+The honest rule: **if the codec inside is already the one you want, you want a stream copy, not a conversion. If it is not, a re-encode is the only thing that exists.** Nothing can change a codec for free; that is what codecs are.
+
+Which is also why MP4 and MOV are a special case. Both are ISO base media files — the same structure, differing in a brand code, the layout of the metadata box and the MIME type — so moving between those two genuinely does not need a decoder. Between an MP4 and a WebM there is no such shortcut, because the codecs on either side have nothing in common.
+
+## Two files called .mp4
+
+Back to the pair at the top.
+
+Chances are one of them came out of a phone set to High Efficiency and holds HEVC, and the other came from somewhere older or more cautious and holds H.264. The television's decoder is a fixed piece of silicon with a fixed list of things it understands, and HEVC is either on that list or it is not. The extension was identical because the box was identical. The contents were never the same file at all.
+
+You can change the contents by [converting the file to an H.264 MP4](/video/convert/), which is what the converter's default settings produce. You cannot change them by renaming anything.
+
+For the tour of the individual formats — which container is used where, and what each codec costs — [video formats explained](/blog/video-formats-explained/) covers the ground this article deliberately does not. If the file you are holding is a MOV, [the MOV-to-MP4 walkthrough](/blog/convert-mov-to-mp4/) goes through the specific case. And if you are choosing what to export rather than diagnosing what you received, [H.264 or H.265](/blog/h264-vs-h265/) is the decision that matters most.
+
+Everything the converter does runs in your browser on your own machine, and the file is not uploaded anywhere. Once the page has loaded you can disconnect from the network and the conversion still runs, which is the shortest way to check that claim rather than take it.

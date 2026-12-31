@@ -64,8 +64,11 @@ export {
   renderCancellable,
   reverseBuffer,
   sliceBuffer,
+  rampedClipAudio,
+  prepareSegment,
 } from "./mix";
 export type { MixOptions, Span } from "./mix";
 export { AudioPreview } from "./preview";
 export type { AudioPreviewOptions } from "./preview";
 export { dbToGain, gainToDb, createBuffer, likeBuffer, toMono } from "./util";
+export { rampKey, warpToRamp } from "./warp";

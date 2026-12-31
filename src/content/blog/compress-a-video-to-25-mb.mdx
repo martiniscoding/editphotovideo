@@ -1,0 +1,127 @@
+---
+title: "How to Compress a Video to 25 MB"
+slug: compress-a-video-to-25-mb
+description: "Work backwards from the limit instead of guessing at a quality slider. The arithmetic for 25 MB, what it buys at each length, and when it cannot be done."
+date: 2027-08-15
+author: epv-team
+category: Video guides
+tags: [video, compression, file size, bitrate]
+cover:
+  path: /blog/video-size.svg
+  alt: "A bitrate-by-duration diagram showing a clip re-encoded to fit inside a 25 MB budget"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/compress/
+  - /video/trim/
+howTo:
+  name: "Compress a video to 25 MB"
+  steps:
+    - name: "Work out the bitrate 25 MB allows"
+      text: "Multiply 25 by 8 to get 200 megabits, then divide by the clip's length in seconds. A 60-second clip gets 3.3 Mbit/s for picture and sound together."
+    - name: "Decide whether that bitrate suits the resolution"
+      text: "Below roughly 4 Mbit/s, 1080p starts to break up on motion. If the arithmetic puts you under that, plan to export at 720p rather than fighting for sharpness you cannot afford."
+    - name: "Trim anything the clip does not need"
+      text: "Duration is the only term that is strictly proportional. Ten seconds off a sixty-second clip is a sixth off the file before you touch quality."
+    - name: "Open the compressor and name the limit"
+      text: "Open the EPV video compressor, drop the file in, and either pick a ready-made destination or choose 'A number I was given' and type 25 MB. Nothing is uploaded."
+    - name: "Read the predicted size before you start"
+      text: "The panel shows the size it expects to write, the frame it will use and whether the sound still fits. If the prediction is wrong for you, change the limit rather than the settings."
+    - name: "Check the real file, and run a second pass if it overshot"
+      text: "Browser encoders treat a bitrate as a suggestion, so a result can land slightly over. If it does, the page says so and offers one corrected pass that lands under."
+faq:
+  - q: "Is 25 MB measured in megabytes or mebibytes?"
+    a: "It depends who is asking, and the difference is 5%. 25 MB is 25,000,000 bytes; 25 MiB is 26,214,400. Some systems label the second one 'MB'. Aim 5–10% under whichever number you were given and the ambiguity stops mattering."
+  - q: "What length of video fits in 25 MB and still looks good?"
+    a: "At 720p, roughly two minutes before it starts to look soft, and four or five minutes of a static talking-head shot. At 1080p, about a minute of ordinary footage. Fast motion halves all of those."
+  - q: "Why did my export come out at 26 MB when I asked for 25?"
+    a: "Because a bitrate is a target the encoder aims at, not a ceiling it enforces, and clips with a lot of motion pull it over. A second pass with the rate scaled down by the amount it missed by lands under, which is what a two-pass encoder does."
+  - q: "Should I drop the audio to save space?"
+    a: "Only if nobody needs it. Audio costs 64–128 kbit/s, which is about 0.5–1 MB a minute — meaningful on a very tight budget and irrelevant on a loose one. Silence is usually a worse answer than a slightly softer picture."
+---
+
+Twenty-five megabytes is the most common hard number in the whole subject. It is Gmail's sending limit, it is the default attachment ceiling on a great many corporate mail servers, and it turns up on upload forms that were specified around an email client and never revisited.
+
+The good news is that a hard number makes this easy. You are not trying to make a video "smaller"; you are solving for one unknown.
+
+## The arithmetic, once
+
+**file size ≈ (video bitrate + audio bitrate) × duration ÷ 8**
+
+Rearranged for the thing you actually want:
+
+**bitrate = target size × 8 ÷ duration**
+
+In megabytes and megabits: 25 MB × 8 = 200 megabits. Divide by the clip's length in seconds and you have your total budget, audio included.
+
+| Clip length | Total budget | Realistic resolution |
+| --- | --- | --- |
+| 15 s | 13.3 Mbit/s | 1080p, comfortably |
+| 30 s | 6.7 Mbit/s | 1080p |
+| 60 s | 3.3 Mbit/s | 720p |
+| 2 min | 1.7 Mbit/s | 720p, or 540p if there is motion |
+| 5 min | 0.67 Mbit/s | 480p, and it will look it |
+| 10 min | 0.33 Mbit/s | not really, no |
+
+Subtract the audio before you spend the rest on picture. At 128 kbit/s stereo that is 0.128 Mbit/s — trivial for a fifteen-second clip and a fifth of the whole budget for a five-minute one.
+
+The right-hand column is the part that is easy to miss. The budget does not tell you whether the video will look acceptable; the budget divided by the pixels does. That ratio is the thing to internalise, and [bitrate explained with numbers](/blog/video-bitrate-explained/) sets it out properly. The short version: around 4 Mbit/s is where 1080p stops holding together on motion, and around 2 Mbit/s is where 720p does.
+
+If your arithmetic lands under those thresholds, do not try to keep the resolution. Drop it. A sharp 720p picture beats a blocky 1080p one at identical file size, on every screen, every time.
+
+## Why the file is big in the first place
+
+Worth a sentence, because it changes what you do about it. A phone shooting 4K at 60 frames a second writes something like 80–100 Mbit/s. That is 10 to 12 megabytes per second of footage, so 25 MB is about two and a half seconds of original material. You are not shaving a bit off; you are asking for a twentieth or a fortieth of what the camera produced. The general case is covered in [why video files are so big](/blog/why-is-my-video-file-so-big/).
+
+That ratio is why the answer is almost never "turn the quality down a notch". It is a structural reduction, and it will involve giving something up.
+
+## Doing it
+
+Open the [video compressor](/video/compress/) and drop the clip in. It does not ask you for a bitrate — the whole point of the page is that you were handed a number by something else and want a file under it, so the question it asks is where the file is going.
+
+Pick **A number I was given** and type `25 MB`. It also accepts `25`, `25mb`, `900 KB` and `1.5 GB`; a bare number is read as megabytes.
+
+What appears next is the part worth reading rather than clicking past:
+
+- **The predicted size**, with the frame it intends to use. If the clip has to come down from 1920 × 1080 to 1280 × 720 to fit, it says so and explains why rather than quietly resizing.
+- **Whether the sound survives.** On a tight budget there may be no room for an audio track at all, and the page warns you before you spend four minutes encoding a silent film.
+- **A time estimate** for the machine you are on.
+- **A refusal, where one is honest.** If 25 MB for the length of your clip is below what any encoder can make watchable, it says that too, and points at trimming instead of promising a result it cannot produce.
+
+Then it encodes, in your browser. Nothing is uploaded, which on this particular job is a plain practical win rather than a privacy slogan: a 900 MB source file would cost you the upload before any compressing began, and then the download again afterwards.
+
+### If the result comes out over 25 MB
+
+It happens, and the reason is worth knowing. Browser video encoders treat a bitrate as a target to aim at, not a ceiling to enforce. A clip with more motion than the encoder expected overshoots, typically by a few per cent.
+
+The page detects this, tells you by how much, and offers one corrected pass with the rate scaled down by exactly the amount it missed. That is the correction a two-pass encoder makes, and in practice it converges in a single step. The alternative — a tool that hands you a 26.8 MB file and calls it done — is how you find out at the upload screen instead.
+
+### Judge the result on the right frame
+
+An export that came out at the size you asked for is not automatically a success. Open it and find **the busiest second in the clip** — the pan, the moment someone moves quickly, the cut. That is where a tight bitrate fails, and it is the only part worth inspecting.
+
+What you are looking for is the difference between *soft* and *blocky*. A soft picture has lost fine detail and looks slightly out of focus; it is an acceptable price and most viewers never register it. A blocky picture has visible rectangular patches that appear and disappear with movement, and it reads as broken rather than small. Blocking means the bitrate is too low **for the resolution**, which is a different problem from the bitrate being too low: the fix is to drop to 720p and keep the same target, not to raise the target.
+
+Content decides how much room you have. A static shot of someone talking will sail through a budget that a handheld walk through a market will shred, because a codec spends bits where the picture changes and in one of those clips almost nothing does. If your clip is the second kind, assume you need a resolution step more than the table suggests.
+
+## When 25 MB is not actually the constraint
+
+Two cases where the arithmetic above is the wrong tool.
+
+**The 25 MB is an email limit.** Mail attachment caps apply to the whole message, encoded, and the recipient's server has its own limit that you cannot see. Compressing a video to exactly 25 MB for email is usually the wrong move — [here is the arithmetic that actually applies](/blog/compress-a-video-for-email/), and it often ends in a link rather than an attachment.
+
+**The limit was written in MiB.** A system that says "25 MB" may mean 25,000,000 bytes or 26,214,400 bytes depending on who wrote it, and some count the base64-encoded size, which is about a third larger again. This is the same ambiguity that gets photos rejected, and it is worth reading [why forms reject a file that looks small enough](/blog/kb-vs-kib-why-forms-reject-your-file/) once. The practical fix is to aim 5–10% under: ask for 23 MB and stop thinking about it.
+
+## The trade-off, stated plainly
+
+Getting a minute of 4K phone footage into 25 MB is a reduction of roughly 95%. There is no version of that which is free. You are choosing between three costs, and the only question is which one you mind least:
+
+- **Lose footage.** [Trim](/video/trim/) the clip to the part that matters. Costs you content, costs you no quality at all, and is the only lever with no downside on the picture.
+- **Lose pixels.** Export at 720p instead of 1080p. Costs you sharpness on a large screen, costs you nothing visible on a phone.
+- **Lose detail.** Keep the resolution and let the bitrate fall. Costs you motion — fast movement breaks into blocks while static shots stay fine, because a codec spends its budget where things change.
+
+Most people reach for the third because it is the one that does not feel like a decision. It is the worst of the three. Blocking reads as "broken" in a way that softness and brevity do not, and a viewer who notices blocking stops watching the video and starts looking at the artefacts.
+
+Take the length off first, the pixels second, and let the bitrate fall only as far as it has to.

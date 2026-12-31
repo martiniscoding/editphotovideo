@@ -14,20 +14,19 @@ cover:
 draft: true
 featured: false
 relatedTools:
+  - /video/convert/
   - /video/edit/
 howTo:
   name: "Convert a MOV file to MP4 in the browser"
   steps:
-    - name: "Open the editor and drop the MOV in"
-      text: "Open the EPV video editor and drag the file onto the page. It reads MOV and MP4 directly, and the file is never uploaded."
-    - name: "Check it decoded"
-      text: "If the first frame appears in the preview, your browser can decode the codec inside. If it does not, the container was never the problem — see the section on ProRes and HEVC below."
-    - name: "Open the export dialog"
-      text: "Press Cmd or Ctrl plus E."
-    - name: "Set the container to MP4 and the codec to H.264"
-      text: "Open Advanced. Container: MP4. Video codec: H.264. That combination plays on effectively everything."
-    - name: "Pick a quality that matches the source"
-      text: "Choose 'Same as source' so you are not throwing away quality you did not mean to. The export re-encodes, so the preset matters."
+    - name: "Open the converter and drop the MOV in"
+      text: "Open the EPV video converter and drag the file onto the page. It reads MOV and MP4 directly, and the file is never uploaded."
+    - name: "Check it opened"
+      text: "If the file's details appear — size, dimensions, length — your browser can decode the codec inside. If it does not, the container was never the problem; see the section on ProRes and HEVC below."
+    - name: "Choose MP4"
+      text: "MP4 is the default and it is the right answer almost every time: H.264 in an MP4 plays on effectively everything. WebM is the other option, for a file going on a page you control."
+    - name: "Leave the size alone unless the point is a smaller file"
+      text: "'Same size' keeps the source's resolution so you are not throwing away quality you did not mean to. 1080p, 720p and 480p are there when the conversion is really about file size."
     - name: "Export and check it plays"
       text: "Save the file and open it in whatever refused the MOV. If it plays, you are done."
 faq:
@@ -62,17 +61,17 @@ Three symptoms worth telling apart:
 
 If the problem is HEVC on Windows, Microsoft's HEVC Video Extensions package from the Store is the usual answer; it is widely reported as a paid item of about a dollar, and the reporting genuinely disagrees about whether a free route covers it. Converting to H.264 sidesteps the whole question, which is why most people end up converting.
 
-## What the browser editor does, and what it does not
+## What the browser does, and what it does not
 
-Open the [video editor](/video/edit/) and drop the MOV in. It demuxes MOV and MP4 directly, so there is no upload and no waiting on a queue, and it asks your browser — with a real capability check rather than a guess — which codecs it can decode. H.264, HEVC, VP9 and AV1 are all probed; what you actually get depends on the browser and the machine.
+Open the [video converter](/video/convert/) and drop the MOV in. It demuxes MOV and MP4 directly, so there is no upload and no waiting on a queue, and it asks your browser — with a real capability check rather than a guess — which codecs it can decode. H.264, HEVC, VP9 and AV1 are all probed; what you actually get depends on the browser and the machine.
 
-Export with **Container: MP4** and **Video codec: H.264** under Advanced, and you have an MP4 that plays everywhere.
+Pick **MP4**, which is the default, and you have a file that plays everywhere. The only other output is WebM, which is for a page you control rather than for a file you are sending to somebody.
 
 Now the honest part, because it decides whether this tool is the right one for you.
 
-**The editor re-encodes. It does not remux.** A remux — a stream copy — takes the compressed video data out of one container and writes it, byte for byte, into another. It is lossless, it takes seconds regardless of how long the video is, and it is the mathematically correct way to turn a MOV containing H.264 into an MP4 containing H.264. Command-line tools do it; the browser editor does not. Every export here decodes every frame, composites it and encodes it again.
+**It re-encodes. It does not remux.** A remux — a stream copy — takes the compressed video data out of one container and writes it, byte for byte, into another. It is lossless, it takes seconds regardless of how long the video is, and it is the mathematically correct way to turn a MOV containing H.264 into an MP4 containing H.264. Command-line tools do it; the converter does not. Every file it writes is decoded frame by frame, composited and encoded again.
 
-That costs you one generation of lossy compression. It also means the editor can do things a remux fundamentally cannot: change the codec when the destination cannot play the original, change the resolution, crop, add captions, fix the colour. A remux cannot change a single pixel, which is the point of it.
+That costs you one generation of lossy compression. It also means a re-encode can do things a remux fundamentally cannot: change the codec when the destination cannot play the original, change the resolution, crop, add captions, fix the colour. A remux cannot change a single pixel, which is the point of it.
 
 So:
 

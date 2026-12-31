@@ -1,0 +1,87 @@
+---
+title: "Pulling One Clip Out of a Long Recording"
+slug: make-a-clip-from-a-long-recording
+description: "The cut takes twenty seconds. Finding the moment takes twenty minutes. How to search a long recording efficiently, and why to cut wide before you tighten."
+date: 2028-01-20
+author: epv-team
+category: Video guides
+tags: [video, trim, video editing, browser]
+cover:
+  path: /blog/video-trim.svg
+  alt: "A long recording shown as a filmstrip, with one short moment located and marked out of it"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/trim/
+  - /video/edit/
+---
+
+Somebody sends you ninety minutes of a recorded call and says the good bit is somewhere in the second half. You need forty seconds of it.
+
+The cutting is not the problem. Two handles and an export; call it a minute. The problem is the other twenty, which you will spend dragging a playhead back and forth across an hour of footage trying to find a moment you would recognise instantly if you heard it.
+
+Almost everything written about trimming is about the cut. This is about the search, which is the part that actually takes the time.
+
+## Stop scrubbing linearly
+
+The default behaviour is to drag the playhead slowly rightwards from roughly where you think the moment is, watching for it. This is the slowest possible method and it feels productive, which is why everybody does it.
+
+Search by halving instead. You know the moment is in the second half, so jump to three-quarters. Is it before or after? That one judgement eliminates a quarter of the file. Jump again. Eight or nine of those and you are within a minute of it, on a ninety-minute recording, having looked at nine points instead of dragging across forty.
+
+The judgement is usually easy because long recordings have structure you can read at a glance: a different person is on screen, a different slide is up, the window layout has changed. You are not looking for the moment, you are answering "is this before or after the thing I want", which is a much cheaper question.
+
+The filmstrip helps more than the bar does. A trim bar that is just a coloured rectangle tells you nothing about where you are; a strip of actual frames across the whole clip gives you a map, and you can often spot the section you want without playing anything. Both are drawn in the [browser trimmer](/video/trim/), and if a file seeks badly enough that frames cannot be extracted the strip simply renders plain and nothing else changes.
+
+There is also a blunter method that beats all of this when the recording has audio: play it somewhere else at double speed, write down the time when you hear the thing, and type that number into the trimmer. The timecode boxes take `7`, `7.5` or `0:07.5` and all three mean the same. A player you can listen to at 2× is a better search tool than any timeline, and the handles then only have to do the last two seconds of work.
+
+## Why dragging backwards feels so much worse than dragging forwards
+
+This is not your imagination and it is not the tool being badly written.
+
+Compressed video is stored as occasional complete frames with long runs of difference frames between them. Playing forwards, the decoder applies each difference to the picture it already has, which is cheap. Seeking backwards, it has nothing to work from, so it has to jump to the keyframe *before* the point you want and decode everything from there to get one picture. Drag the playhead left across a long recording and you are asking for that, repeatedly, several times a second.
+
+Which is why the halving method is not just tidier — it is faster in wall-clock terms, because nine deliberate seeks cost far less than a continuous backwards drag. If you want the full account of where browser editing is quick and where it is not, [that is its own article](/blog/why-browser-video-editing-is-slow/).
+
+## Cut wide, then tighten — in the handles, not in two exports
+
+The standard advice is to cut generously first and trim down afterwards, and it is good advice that is very often applied in the most expensive possible way: export a wide clip, open the export, and trim that.
+
+Do not do that. Each export is a full re-encode, so a wide export followed by a tight one costs you two generations of lossy compression where one would have done. Everything in this tool is re-encoded on the way out — [here is why](/blog/why-trimming-re-encodes-here/) — and the damage accumulates.
+
+Cut wide and tighten **before you export**. Set the handles generously around the moment, watch what you have selected, then drag them in until it is right, and only then press the button. Nothing is committed until the export runs, so there is no cost to adjusting, and you can move a handle back out and recover footage you had "cut" because it was never gone.
+
+The reason to start wide at all is that the moment almost always begins earlier than you think. The sentence you want is a reply to a question, and without the question it is incomprehensible. The reaction you want is a reaction to something. People habitually set the start handle at the first word of the thing they remember and end up with a clip that makes no sense to anyone who was not in the room.
+
+So: start the clip on whatever sets it up, and end it on the beat *after* the thing resolves rather than on the thing itself. Both of those are usually two or three seconds wider than your instinct.
+
+## Leave handles if the clip is going into an edit
+
+One case where tight is wrong.
+
+If this clip is going to be dropped onto a timeline next to other clips, give it an extra second at each end before you export. Those seconds are material: they are what a dissolve crossfades through, what lets you slide the clip a few frames to land a cut on a movement, and what saves you going back to a ninety-minute source file because the join needs eight more frames.
+
+Editors call this leaving handles, and it is the difference between a clip you can work with and a clip that can only ever be used at exactly the length you cut it. The cost is a slightly longer file. The alternative is re-opening the original, finding the moment again, and re-exporting — at the price of another generation.
+
+If the clip is going straight to a viewer, do the opposite. Cut it tight, start on the first interesting frame, and get out as soon as the point has landed.
+
+## Where the boundaries should fall
+
+Three things, once you are close:
+
+**Put both cuts in silence if you can.** An edit in the middle of a word is audible to everyone; an edit in a pause is audible to no one. If there is a gap within half a second of where you wanted to cut, use the gap. The picture can change abruptly and the eye forgives it instantly — the ear does not forgive a vowel that stops.
+
+**Start on a still frame, not mid-gesture.** The viewer needs a moment to work out what they are looking at. Opening on someone's hand already in motion costs you the first two seconds of their attention.
+
+**Check the two neighbouring frames, not the middle.** What you kept does not matter; what matters is the frame before the start and the frame after the end, because those are now the first and last things anybody sees.
+
+## The one trade-off worth stating
+
+**A clip that stands alone needs setup. A clip that lives inside an edit should not have any.**
+
+Posted on its own, forty seconds that begin mid-thought will be scrolled past, and the eight seconds of context you did not want to include are the eight seconds that make it work. Dropped into a longer piece where the surrounding material already explains everything, those same eight seconds are padding and should go.
+
+Decide which one you are making before you set the handles, because it changes where both of them belong. And if the recording needs more than one piece taken out of it, you are no longer pulling a clip — you are [splitting it into parts](/blog/split-a-video-into-parts/), or [cutting the dead stretches out](/blog/remove-dead-air-from-a-recording/), which are different jobs with different methods.
+
+For the basics of cutting in the browser, [the trimming guide](/blog/trim-a-video-online/) is the place to start.

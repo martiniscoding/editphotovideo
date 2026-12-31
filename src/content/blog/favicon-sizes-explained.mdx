@@ -1,0 +1,106 @@
+---
+title: "Which Favicon Sizes You Actually Need"
+slug: favicon-sizes-explained
+description: "Icon generators hand you forty files. Here is the short list that covers every real surface, what each size is for, and what this site ships."
+date: 2028-02-07
+author: epv-team
+category: File formats
+tags: [favicon, icons, dimensions, file formats]
+cover:
+  path: /blog/icons-favicons.svg
+  alt: "A chart of favicon sizes from 16 pixels to 512, grouped by the surface each one is drawn on"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/convert/
+  - /photo/resize/
+faq:
+  - q: "How many favicon files do I need?"
+    a: "Three or four. One .ico or PNG for the tab, one 180 px PNG for Apple's touch icon, and two PNGs — 192 and 512 — referenced from a web app manifest. Everything beyond that is covering surfaces that no longer exist."
+  - q: "Is 16 × 16 still relevant?"
+    a: "Yes. A browser tab is still 16 CSS pixels across on a standard-density screen, and that is where most people see your icon most often. It is the size worth designing for first, not the one to drop."
+  - q: "Why does Apple's touch icon need to be 180 and not 192?"
+    a: "They are different systems with different conventions: 180 × 180 is the long-standing Apple touch icon size, and 192 is the smallest icon a web app manifest conventionally lists. Ship both — they are two files from the same master and cost nothing."
+  - q: "Can one PNG cover everything?"
+    a: "It can, and some sites do exactly that. The cost is that the browser does the downscaling to 16 px, and a browser's downscale of a detailed drawing is worse than one you made yourself. Fine for a simple mark, visibly worse for anything intricate."
+---
+
+Run a logo through an icon generator and you get a ZIP with thirty-odd files in it: `favicon-194x194.png`, `mstile-310x150.png`, `android-chrome-36x36.png`, an XML file you have never heard of, and a `browserconfig` for a tile system that was retired. Most of them are for platforms that no longer exist, and all of them are now files you have to keep in sync forever.
+
+The real list is short. This page is that list, with what each entry is for and what happens if you leave it out. [How to make a favicon](/blog/how-to-make-a-favicon/) is the full procedure; this is the reference you check afterwards.
+
+## The list
+
+| Size | Format | Where it is used | Skip it? |
+| --- | --- | --- | --- |
+| 16 × 16 | inside `.ico`, or PNG | Browser tab, standard-density display | No |
+| 32 × 32 | inside `.ico`, or PNG | Tab on a 2× display; bookmarks and history | No |
+| 48 × 48 | inside `.ico` | Windows desktop and taskbar shortcut | Cheap to include |
+| 180 × 180 | PNG | Apple touch icon — iOS home screen | Only if you have no mobile users |
+| 192 × 192 | PNG | Web app manifest, smaller launcher | No, if you ship a manifest |
+| 512 × 512 | PNG | Web app manifest, splash and large launcher | No, if you ship a manifest |
+| 256 × 256 | PNG or inside `.ico` | Large icon view in a file manager | Usually |
+
+That is at most four files: one icon for the tab, one for Apple, two for the manifest. Everything else on a generator's list is optional at best.
+
+## Why there are three groups and not one
+
+The sizes do not form a ladder. They form three groups that belong to three different consumers, each with its own history.
+
+**The browser tab.** This is the oldest and the smallest. 16 CSS pixels, doubled to 32 on a high-density screen, and 48 when Windows makes a shortcut out of your page. These three live together inside one `.ico`, which is a container holding several complete images rather than a single picture — [what an ICO file is](/blog/what-is-an-ico-file/) covers how that works. Modern browsers also accept a PNG here, declared with a `link` tag.
+
+**Apple's touch icon.** When someone adds your page to an iOS home screen, the system looks for `apple-touch-icon` in your markup and uses that. 180 × 180 is the size to ship. The important rule is not the number: **it must not be transparent.** iOS composites the icon onto a square and applies its own rounded-corner mask, so transparent pixels come out as whatever the system puts behind them, which is usually black. Give it a solid background. [Turning a logo into an app icon](/blog/make-an-app-icon-from-a-logo/) covers the margins and the background properly.
+
+**The web app manifest.** A `manifest.webmanifest` or `manifest.json` lists icons for installable web apps — Android launchers, desktop PWA installs, task switchers. The convention is a 192 and a 512, both PNG. The same rule about transparency applies and for the same reason: a launcher composites your icon onto whatever background it feels like.
+
+## What this site ships
+
+A worked example is more useful than a specification, so here is ours, which you can verify by looking at the page source of any page on this site.
+
+- **`icon.png`, 256 × 256.** One PNG for the tab, bookmarks and everything else a browser asks for. No `.ico` at all.
+- **`apple-icon.png`, 180 × 180.** Opaque, with the mark drawn inside a safe margin.
+- **A web app manifest** listing exactly two icons: `epv-mark-192.png` at 192 × 192 and `epv-mark-512.png` at 512 × 512. Both PNG, both on a solid ground, for the reason given in the manifest's own source comment: an installed icon with a transparent background gets composited onto whatever the launcher picks.
+
+Four files. That is the whole set.
+
+Two things about that list are worth drawing out. First, there is no `favicon.ico`, which is a deliberate choice and a defensible one in 2028 — every browser in use reads a PNG icon. The cost is that anything which blindly requests `/favicon.ico` without parsing the page gets a 404, and that is still a real category: link previewers, feed readers, some scrapers. If that matters to you, add the `.ico`; it takes a minute in [the converter](/photo/convert/) and it is the one file in this list that needs no markup to be found.
+
+Second, the tab icon is a single 256 px PNG rather than a multi-size `.ico`. That means the browser is doing the downscale to 16 px itself. For a mark as simple as ours that is fine. For a drawing with fine strokes it is not, and the multi-size `.ico` is the better answer — which is the whole reason the format exists.
+
+## Sizes you can stop shipping
+
+**The Microsoft tile images.** `mstile-70x70`, `mstile-150x150`, `mstile-310x310`, and the `browserconfig.xml` that points at them. These were for Windows 8 Start screen tiles. Nothing reads them.
+
+**`favicon-194x194.png`.** This was a specific older Chrome-on-Android request. It has not been needed for years and generators still emit it.
+
+**The long ladder of Apple sizes.** `apple-touch-icon-57x57` through `-152x152` existed because early iOS devices wanted exact matches. Current iOS scales a 180 down perfectly well.
+
+**Anything at 64 × 64 for a browser.** Browsers do not request it. It is a file-manager size, and if you want file-manager sizes, put them inside the `.ico` rather than shipping separate files.
+
+## Sizes that are not in pixels at all
+
+Two entries in a modern icon set are not sizes in the usual sense, and it is worth knowing they exist so you can decide against them deliberately.
+
+**An SVG icon.** Browsers accept a vector favicon declared with a `type` of `image/svg+xml`, and it is re-rasterised at whatever size the interface needs rather than scaled from a fixed grid. Where your mark is simple enough to read at 16 pixels, this is genuinely elegant. Where it is not, the vector renders your complexity faithfully and you still cannot tell what it is — so it fixes the scaling problem and not the design problem.
+
+**A monochrome mask icon.** Safari's pinned-tab icon is a single-colour vector that the browser tints to match the tab. It is a different drawing from your favicon by definition, since it has no colour to work with. Ship one only if pinned tabs matter to your audience.
+
+Neither replaces the raster set. A vector favicon does nothing for an Apple touch icon or a manifest entry, both of which are consumed by systems that want pixels.
+
+## The trade-off
+
+Completeness and maintenance pull against each other, and this is the one place where you have to pick.
+
+A thirty-file icon set covers every surface anyone ever defined. It also means that when your brand changes, you have thirty files to regenerate, a `browserconfig.xml` to remember, and a near-certainty that two of them will end up out of sync and nobody will notice for a year. A four-file set covers every surface that actually exists today, and when the brand changes you can redo it in five minutes from one master.
+
+**Ship four. Add the fifth only when something concrete asks for it.**
+
+## Making the set from one master
+
+All of these come from one square drawing at the largest size you need, which is 512. Work down, never up: a 512 reduced to 192 looks correct, a 192 enlarged to 512 looks soft no matter what resamples it. [Resizing without losing quality](/blog/resize-without-losing-quality/) covers why reduction is the safe direction.
+
+The practical route is to make the 512 PNG, then run it through [the resize tool](/photo/resize/) at each size you need — it takes several files at once and gives them back as a ZIP, so a batch of exports is one pass rather than six. Then convert the square master to `.ico` if you want the multi-size tab icon, ticking 16, 32 and 48.
+
+One thing the sizes do not tell you is whether the drawing still reads. A 192 px icon that looks crisp in your file manager can be illegible at 16, and the only way to find out is to look at it at 16. That check is worth more than any of the numbers on this page.

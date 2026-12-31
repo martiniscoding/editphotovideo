@@ -252,6 +252,16 @@ export type EditInfo = {
   emptyLead: number;
   /** Media time (seconds) the first real edit starts at. */
   mediaStart: number;
+  /**
+   * Seconds of media the first real edit presents, or 0 when there is no
+   * edit list at all.
+   *
+   * The head of a track is trimmed by `mediaStart`; this is what bounds the
+   * *tail*. An AAC encoder flushes a final partial frame, so the media runs a
+   * few hundred samples past the real end and the edit list is what hides
+   * them. Zero means "no edit list said otherwise, present everything".
+   */
+  presented: number;
 };
 
 export function readElst(
@@ -260,7 +270,7 @@ export function readElst(
   movieTimescale: number,
   mediaTimescale: number,
 ): EditInfo {
-  const info: EditInfo = { emptyLead: 0, mediaStart: 0 };
+  const info: EditInfo = { emptyLead: 0, mediaStart: 0, presented: 0 };
   if (!elst || movieTimescale <= 0 || mediaTimescale <= 0) return info;
   const c = at(cursor, elst);
   const { version } = c.fullHeader();
@@ -278,6 +288,7 @@ export function readElst(
       continue;
     }
     info.mediaStart = mediaTime / mediaTimescale;
+    info.presented = segDuration / movieTimescale;
     break; // Only the first real edit is honoured; the rest need a full EDL.
   }
   return info;

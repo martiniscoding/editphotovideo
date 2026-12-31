@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Resize from "../../../components/tools/Resize";
 import ToolGuides from "../../../components/tools/ToolGuides";
+import ToolJsonLd from "../../../components/tools/ToolJsonLd";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
-  title: "Resize an Image — Exact Pixels, Percentage or Longest Side",
+  title: "Resize an Image — Exact Pixels or a Percentage",
   description:
     "Resize an image to exact pixels, a percentage, or a longest side. See the output size before you download. Free, no sign-up, and nothing is uploaded.",
   alternates: { canonical: "/photo/resize/" },
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function ResizePage() {
   return (
     <>
+      <ToolJsonLd path="/photo/resize/" />
       <Resize />
       <ToolGuides path="/photo/resize/" />
     </>

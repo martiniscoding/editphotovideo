@@ -8,32 +8,37 @@
  *    file is seekable the instant it is downloaded (and playable while it
  *    still is). The cost is that chunk offsets depend on the size of the very
  *    table that contains them, so `moov` is built twice: once with zeroed
- *    offsets to measure it, once for real. `co64` is used unconditionally
- *    because its entries are fixed-width, which makes the two builds
- *    byte-identical in size — with `stco` a file crossing 4 GB would change
- *    size between passes and every offset would be wrong.
+ *    offsets to measure it, once for real. The offset table's width has to be
+ *    settled *before* either pass, because `stco` and `co64` entries are
+ *    different sizes: if the two passes disagreed the moov would change size
+ *    between them and every offset in the file would be wrong. So a pass at
+ *    maximum width runs first purely to bound the finished size, the width is
+ *    fixed from that, and only then do the two sizing passes run. 32-bit
+ *    (`stco`) for an ordinary file, because a 64-bit table on a 7 MB file is
+ *    the single most unusual thing an MP4 can carry and simple parsers —
+ *    the kind sitting behind an upload form — reject it.
  *
- * 2. **DTS from sorted PTS.** WebCodecs hands us composition timestamps. With
- *    B-frames, composition order is not decode order, and MP4 needs decode
- *    timestamps that rise monotonically and never exceed the composition
- *    time. Taking the sorted list of PTS and assigning the i-th smallest to
- *    the i-th chunk in *emission* order satisfies both by construction, and
- *    the differences become the `ctts` offsets.
+ * 2. **Timing lives next door.** Decode timestamps, composition offsets and
+ *    the edit list are the subtle part and they are all in `timing.ts`; this
+ *    file is the box layout. The one thing worth knowing here is that the
+ *    audio track's priming delay is read at `finish()`, because only the
+ *    encoder knows it and only it can measure it.
  *
  * 3. **No giant copy.** Payloads are kept as separate `Uint8Array`s and
  *    handed to the `Blob` constructor as parts. A 4 GB export never exists as
  *    one buffer.
  */
 
+import { knownAudioPriming } from "../priming";
 import type { AudioCodecId } from "../types";
 import {
   IDENTITY_MATRIX,
   box,
+  displayMatrix,
   flatten,
   fourcc,
   fullBox,
   i16,
-  i32,
   type Part,
   u16,
   u24,
@@ -43,6 +48,8 @@ import {
   zeros,
 } from "./boxes";
 import { av1CFromString, buildAudioSpecificConfig, buildEsdsPayload, dOpsFromOpusHead, vpcCFromString } from "./codecs";
+import { type Mp4Tags, buildUdta, toMp4Time } from "./tags";
+import { type Timing, buildEdts, presentedSeconds, timeTrack } from "./timing";
 
 const VIDEO_TIMESCALE = 90000; // the MPEG convention; divides 24/25/30/50/60 cleanly
 const MOVIE_TIMESCALE = 1000;
@@ -71,6 +78,9 @@ type TrackState = {
   sampleRate: number;
   channels: number;
   bytes: number;
+  /** Samples of encoder lead-in the edit list has to skip. Video: 0. */
+  priming: number;
+  tailTrim: number;
 };
 
 export type Mp4MuxerOptions = {
@@ -78,7 +88,66 @@ export type Mp4MuxerOptions = {
   height: number;
   frameRate: number;
   audio?: { sampleRate: number; channels: number; codec: AudioCodecId };
+  /**
+   * Which flavour of the same format to write. MP4 and MOV share a box tree
+   * — a `.mov` is very nearly an MP4 that says `qt  ` — so this changes the
+   * `ftyp` brands, the metadata layout and the MIME type, and nothing else.
+   * Defaults to MP4.
+   */
+  brand?: "mp4" | "mov";
+  /** Tags for the `udta` box. Omitted entirely when absent; see `tags.ts`. */
+  tags?: Mp4Tags;
+  /**
+   * Quarter turns to declare in the video track's display matrix.
+   *
+   * A phone shooting in portrait records a landscape frame and a 90° matrix,
+   * so a remuxer that copies the samples and drops the matrix hands back a
+   * video that plays on its side. Our own encodes are always upright and
+   * leave this at 0.
+   */
+  rotation?: 0 | 90 | 180 | 270;
+  /**
+   * Samples to drop from the tail of the audio track, from the source's own
+   * edit list. Only a remuxer should set this; see `TimedTrack.tailTrim`.
+   */
+  audioTailTrim?: number;
+  /**
+   * Priming samples to trim at the head of the audio track, overriding the
+   * measurement taken from this machine's own encoder.
+   *
+   * Only a remuxer should set this. `knownAudioPriming` answers "how much
+   * lead-in does the encoder in *this browser* add", which is the right
+   * question when we encoded the audio ourselves and the wrong one when the
+   * samples came out of somebody else's file — Apple's AudioToolbox primes
+   * 2112 and Chrome's bundled encoder 1024, so guessing locally about a
+   * foreign file misplaces the audio by about 22 ms.
+   */
+  audioPriming?: number;
+  /**
+   * The date to stamp into the movie and track headers.
+   *
+   * Left unset the headers carry zero, which is what we want by default: a
+   * creation time accurate to the second says when and therefore often where
+   * a file was made, and nothing in a player needs it.
+   */
+  creationTime?: Date | null;
 };
+
+/**
+ * The four-character sample-entry format a codec string maps to.
+ *
+ * Split out so the `ftyp` brand list and the sample entry are decided by one
+ * function: when they were chosen in two places they drifted, and an HEVC
+ * file ended up advertising `avc1` compatibility it did not have.
+ */
+function sampleEntryFormat(codec: string): string {
+  const c = codec.toLowerCase();
+  if (c.startsWith("hvc1") || c.startsWith("hev1")) return "hvc1";
+  if (c.startsWith("vp09") || c.startsWith("vp9")) return "vp09";
+  if (c.startsWith("vp08") || c.startsWith("vp8")) return "vp08";
+  if (c.startsWith("av01")) return "av01";
+  return "avc1";
+}
 
 export class Mp4Muxer {
   private readonly opts: Mp4MuxerOptions;
@@ -86,6 +155,8 @@ export class Mp4Muxer {
   private readonly audio: TrackState | null;
   private readonly payloads: Uint8Array[] = [];
   private mdatLength = 0;
+  /** Offset-table width, settled before the sizing passes so both agree. */
+  private use64 = false;
   private last: TrackState | null = null;
   private finished = false;
 
@@ -103,6 +174,8 @@ export class Mp4Muxer {
       sampleRate: 0,
       channels: 0,
       bytes: 0,
+      priming: 0,
+      tailTrim: 0,
     };
     this.audio = opts.audio
       ? {
@@ -119,6 +192,8 @@ export class Mp4Muxer {
           sampleRate: Math.max(1, Math.round(opts.audio.sampleRate)),
           channels: Math.max(1, Math.round(opts.audio.channels)),
           bytes: 0,
+          priming: 0,
+          tailTrim: 0,
         }
       : null;
   }
@@ -189,26 +264,60 @@ export class Mp4Muxer {
 
   finish(): Blob {
     this.finished = true;
+    // The encoder measured its own lead-in before it could emit a chunk, so
+    // this read is always warm; chunks from elsewhere get 0 and no trim.
+    if (this.audio) {
+      this.audio.priming =
+        this.opts.audioPriming !== undefined
+          ? Math.max(0, Math.round(this.opts.audioPriming))
+          : knownAudioPriming(this.audio.codec, this.audio.sampleRate, this.audio.channels);
+      this.audio.tailTrim = Math.max(0, Math.round(this.opts.audioTailTrim ?? 0));
+    }
     const tracks = [this.video, this.audio].filter(
       (t): t is TrackState => t !== null && t.samples.length > 0,
     );
 
+    // The brand list is a claim about what is inside the file, and readers
+    // act on it. It used to be hardcoded to include `avc1` on every export,
+    // so an HEVC file advertised AVC compatibility, contained none, and never
+    // declared `hvc1` — a file that lies about itself, which plays in Chrome
+    // and gets refused by anything that checks. ffmpeg drops `avc1` for HEVC;
+    // so do we now. An audio-only file is an M4A and should say so.
+    const videoFormat =
+      this.video && this.video.samples.length > 0 ? sampleEntryFormat(this.video.codec) : null;
+    // A QuickTime file lists only its own brand: the ISO brands would claim
+    // a conformance the QuickTime `udta` layout deliberately does not meet.
+    const mov = this.opts.brand === "mov";
+    const brands: string[] = mov ? ["qt  "] : ["isom", "iso2"];
+    if (mov) {
+      // No further brands.
+    } else if (videoFormat === "avc1") brands.push("avc1");
+    else if (videoFormat === "hvc1") brands.push("hvc1", "iso4");
+    else if (videoFormat === "av01") brands.push("av01");
+    // VP9/VP8 in MP4 is unreachable today — `containerFor` sends both to
+    // WebM, and the only other muxer caller (`proxy.ts`) hardcodes H.264 —
+    // but a format the brand list does not know about would otherwise write
+    // a file declaring no video codec at all. Cheaper to cover than to
+    // rediscover.
+    else if (videoFormat === "vp09" || videoFormat === "vp08") brands.push("iso6");
+    else if (!videoFormat) brands.push("M4A ", "mp42");
+    if (!mov) brands.push("mp41");
     const ftyp = flatten(
       box(
         "ftyp",
-        fourcc("isom"),
-        u32(0x200),
-        fourcc("isom"),
-        fourcc("iso2"),
-        fourcc("avc1"),
-        fourcc("mp41"),
+        fourcc(mov ? "qt  " : videoFormat ? "isom" : "M4A "),
+        // QuickTime's minor version is a date-shaped constant, not 0x200.
+        u32(mov ? 0x2005_0300 : 0x200),
+        ...brands.map((b) => fourcc(b)),
       ),
     );
 
     if (tracks.length === 0) {
-      // Nothing was ever encoded. Return a valid, empty file rather than
-      // throwing into whatever UI is awaiting the export.
-      return new Blob(asBlobParts([ftyp, flatten(box("mdat"))]), { type: "video/mp4" });
+      // This used to hand back `ftyp` plus an empty `mdat` and call it "a
+      // valid, empty file". It is not valid — it has no `moov`, so every
+      // reader rejects it — and handing the user an unopenable download is a
+      // worse failure than an error message saying nothing was encoded.
+      throw new Error("Nothing was encoded, so there is no video to save.");
     }
 
     // One timeline origin for every track, so relative A/V offsets survive
@@ -223,14 +332,25 @@ export class Mp4Muxer {
       ? flatten([u32(1), fourcc("mdat"), u64(this.mdatLength + 16)])
       : flatten([u32(this.mdatLength + 8), fourcc("mdat")]);
 
-    // Pass one: measure moov with placeholder offsets. co64 is fixed-width,
-    // so the real build below is exactly the same size.
+    // Pass zero: measure moov at its widest (64-bit offsets) to get an upper
+    // bound on the finished file, and from that decide the offset width. A
+    // 32-bit table is never larger, so the bound stays a bound either way.
+    this.use64 = true;
+    const widest = flatten(this.buildMoov(tracks, timings, 0));
+    const upperBound = ftyp.length + widest.length + mdatHeader.length + this.mdatLength;
+    this.use64 = upperBound > 0xffff_fffe;
+
+    // Pass one: measure moov with placeholder offsets. The entries are fixed
+    // width and the width is now settled, so the real build below is exactly
+    // the same size.
     const probe = flatten(this.buildMoov(tracks, timings, 0));
     const mdatPayloadStart = ftyp.length + probe.length + mdatHeader.length;
     const moov = flatten(this.buildMoov(tracks, timings, mdatPayloadStart));
 
     const parts = [ftyp, moov, mdatHeader, ...this.payloads];
-    return new Blob(asBlobParts(parts), { type: "video/mp4" });
+    return new Blob(asBlobParts(parts), {
+      type: mov ? "video/quicktime" : "video/mp4",
+    });
   }
 
   private buildMoov(tracks: TrackState[], timings: Timing[], mdatStart: number): Part {
@@ -246,12 +366,15 @@ export class Mp4Muxer {
       this.buildTrak(t, timings[i], i + 1, mdatStart, movieDuration),
     );
 
+    // Zero unless a caller asked for a date: see `creationTime` above.
+    const stamp = toMp4Time(this.opts.creationTime);
+
     const mvhd = fullBox(
       "mvhd",
       0,
       0,
-      u32(0), // creation time — left at 0, this is not metadata anyone wants
-      u32(0), // modification time
+      u32(stamp), // creation time
+      u32(stamp), // modification time
       u32(MOVIE_TIMESCALE),
       u32(movieDuration),
       u32(0x0001_0000), // rate 1.0
@@ -263,7 +386,8 @@ export class Mp4Muxer {
       u32(tracks.length + 1), // next_track_ID
     );
 
-    return box("moov", mvhd, traks);
+    const udta = buildUdta(this.opts.tags, this.opts.brand === "mov" ? "mov" : "mp4");
+    return box("moov", mvhd, traks, ...(udta ? [udta] : []));
   }
 
   private buildTrak(
@@ -274,12 +398,13 @@ export class Mp4Muxer {
     movieDuration: number,
   ): Part {
     const isVideo = t.kind === "video";
+    const stamp = toMp4Time(this.opts.creationTime);
     const tkhd = fullBox(
       "tkhd",
       0,
       0x3, // track_enabled | track_in_movie
-      u32(0),
-      u32(0),
+      u32(stamp),
+      u32(stamp),
       u32(trackId),
       u32(0),
       u32(Math.min(movieDuration, Math.round(presentedSeconds(t, timing) * MOVIE_TIMESCALE))),
@@ -288,7 +413,8 @@ export class Mp4Muxer {
       i16(0), // alternate_group
       u16(isVideo ? 0 : 0x0100), // volume: 1.0 for audio, 0 for video
       u16(0),
-      IDENTITY_MATRIX,
+      // Only the video track carries the rotation; `mvhd` stays upright.
+      isVideo ? displayMatrix(this.opts.rotation ?? 0) : IDENTITY_MATRIX,
       // Display size is 16.16 fixed; square pixels, so it matches the coded
       // size and `pasp` below says 1:1.
       u32(isVideo ? t.width * 65536 : 0),
@@ -299,8 +425,8 @@ export class Mp4Muxer {
       "mdhd",
       0,
       0,
-      u32(0),
-      u32(0),
+      u32(stamp),
+      u32(stamp),
       u32(t.timescale),
       u32(timing.durationTicks),
       u16(0x55c4), // ISO-639-2/T "und", packed 5 bits per letter
@@ -335,7 +461,7 @@ export class Mp4Muxer {
       ...(isVideo ? [stss(timing)] : []),
       stsc(t),
       stsz(t),
-      co64(t, mdatStart),
+      chunkOffsets(t, mdatStart, this.use64),
     );
 
     const edts = buildEdts(t, timing);
@@ -355,26 +481,26 @@ export class Mp4Muxer {
 
   private videoSampleEntry(t: TrackState): Part {
     const codec = t.codec.toLowerCase();
-    let format = "avc1";
+    const format = sampleEntryFormat(t.codec);
     let config: Part;
 
     if (codec.startsWith("hvc1") || codec.startsWith("hev1")) {
       // hvc1 means parameter sets live here, in hvcC; hev1 allows them
       // in-band. WebCodecs' "avc"-style description is the hvc1 form.
-      format = "hvc1";
-      config = box("hvcC", t.description ?? new Uint8Array(0));
+      // An empty hvcC makes the file unreadable — MP4Box calls the whole
+      // thing invalid — so failing the export is the kinder outcome.
+      if (!t.description) throw new Error("The encoder gave no HEVC configuration.");
+      config = box("hvcC", t.description);
     } else if (codec.startsWith("vp09") || codec.startsWith("vp9")) {
-      format = "vp09";
       config = box("vpcC", t.description ?? vpcCFromString(t.codec));
     } else if (codec.startsWith("vp08") || codec.startsWith("vp8")) {
-      format = "vp08";
       config = box("vpcC", t.description ?? vpcCFromString("vp08.00.10.08"));
     } else if (codec.startsWith("av01")) {
-      format = "av01";
       config = box("av1C", t.description ?? av1CFromString(t.codec));
     } else {
-      format = "avc1";
-      config = box("avcC", t.description ?? new Uint8Array(0));
+      // Same reasoning as hvcC: an 8-byte empty avcC is a file nothing opens.
+      if (!t.description) throw new Error("The encoder gave no H.264 configuration.");
+      config = box("avcC", t.description);
     }
 
     return box(
@@ -411,7 +537,12 @@ export class Mp4Muxer {
       u16(16), // sample size
       u16(0),
       u16(0),
-      // 16.16 fixed; fine up to 65535 Hz, which covers every real rate.
+      // 16.16 fixed, so this field tops out at 65535 Hz. Every export this
+      // app produces is 48 kHz (`quality.ts` offers 44100 and 48000 only), so
+      // the ceiling is unreachable from the UI. Rates at or above 65536 would
+      // need a version-1 sound sample entry, which carries a 32-bit rate in
+      // four extra fields; it is deliberately not written here, because an
+      // approximate version-1 entry is worse than a correct version-0 one.
       u32(Math.min(0xffff, rate) * 65536),
     ];
 
@@ -428,148 +559,8 @@ export class Mp4Muxer {
 }
 
 /* ---------------------------------------------------------------------------
-   Timing
---------------------------------------------------------------------------- */
-
-type Timing = {
-  /** Decode timestamps in track ticks, starting at 0 as `stts` requires. */
-  dts: number[];
-  /** Composition offsets (cts - dts) in ticks, never negative. */
-  cto: number[];
-  /** Per-sample durations in ticks. */
-  dur: number[];
-  sync: number[];
-  hasCtts: boolean;
-  durationTicks: number;
-  durationSeconds: number;
-  /**
-   * `elst` media_time, in track ticks: what a player must subtract from the
-   * composition timeline in the file to recover the real presentation time.
-   * Negative means the track starts late and needs an empty edit instead.
-   */
-  editMediaTime: number;
-};
-
-function timeTrack(t: TrackState, originUs: number, frameRate: number): Timing {
-  const n = t.samples.length;
-  const scale = t.timescale;
-  // Each timestamp is rounded from its own absolute value, never accumulated
-  // from deltas, so rounding error cannot build up over a long export.
-  const pts = new Array<number>(n);
-  for (let i = 0; i < n; i++) {
-    pts[i] = Math.round(((t.samples[i].ptsUs - originUs) * scale) / 1_000_000);
-  }
-
-  // Decode order is emission order; the decode *timestamps* are the same set
-  // of values sorted, which is the only assignment that is both monotonic and
-  // consistent with the presentation times.
-  const sorted = pts.slice().sort((a, b) => a - b);
-
-  // Sorted PTS alone does not guarantee dts[i] <= pts[i]: with an IPBB
-  // pattern the third decoded frame is presented before the third-smallest
-  // PTS. The fix is a constant composition delay — present everything
-  // `delay` ticks later — which makes every ctts offset non-negative (so the
-  // version-0 unsigned table is valid) and is then cancelled by the edit list
-  // written from `editMediaTime`.
-  let delay = 0;
-  for (let i = 0; i < n; i++) delay = Math.max(delay, sorted[i] - pts[i]);
-
-  // stts has no absolute origin: sample 0 decodes at time 0 by definition.
-  const base = n > 0 ? sorted[0] : 0;
-  const dts = new Array<number>(n);
-  for (let i = 0; i < n; i++) dts[i] = sorted[i] - base;
-
-  const cto = new Array<number>(n);
-  let hasCtts = false;
-  for (let i = 0; i < n; i++) {
-    cto[i] = pts[i] + delay - sorted[i];
-    if (cto[i] !== 0) hasCtts = true;
-  }
-
-  const fallback =
-    t.kind === "video"
-      ? Math.max(1, Math.round(scale / Math.max(1, frameRate)))
-      : Math.max(1, Math.round(scale / 50));
-
-  const dur = new Array<number>(n);
-  for (let i = 0; i < n - 1; i++) dur[i] = Math.max(0, dts[i + 1] - dts[i]);
-  if (n > 0) {
-    const lastUs = t.samples[n - 1].durUs;
-    dur[n - 1] =
-      lastUs && lastUs > 0
-        ? Math.max(1, Math.round((lastUs * scale) / 1_000_000))
-        : n > 1
-          ? Math.max(1, dur[n - 2])
-          : fallback;
-  }
-
-  const sync: number[] = [];
-  for (let i = 0; i < n; i++) if (t.samples[i].sync) sync.push(i + 1);
-
-  const durationTicks = n > 0 ? dts[n - 1] + dur[n - 1] : 0;
-  return {
-    dts,
-    cto,
-    dur,
-    sync,
-    hasCtts,
-    durationTicks,
-    durationSeconds: durationTicks / scale,
-    editMediaTime: delay - base,
-  };
-}
-
-/* ---------------------------------------------------------------------------
    Sample tables
 --------------------------------------------------------------------------- */
-
-/** Wall-clock length of a track once its edit list is applied. */
-function presentedSeconds(t: TrackState, timing: Timing): number {
-  const lead = Math.max(0, -timing.editMediaTime) / t.timescale;
-  const trimmed = Math.max(0, timing.editMediaTime) / t.timescale;
-  return lead + Math.max(0, timing.durationSeconds - trimmed);
-}
-
-/**
- * The edit list that cancels the composition delay (and the track's own late
- * start, if it has one). Without it a file with B-frames plays a few frames
- * behind its audio — the classic "A/V drift at the start" bug.
- *
- * `segment_duration` is in movie ticks, `media_time` in track ticks: a
- * mismatch here is the single easiest thing to get wrong in the whole box.
- */
-function buildEdts(t: TrackState, timing: Timing): Part | null {
-  const m = timing.editMediaTime;
-  if (m === 0 || timing.durationTicks === 0) return null;
-  const segment = Math.round(
-    ((timing.durationTicks - Math.max(0, m)) / t.timescale) * MOVIE_TIMESCALE,
-  );
-  if (m > 0) {
-    return box(
-      "edts",
-      fullBox("elst", 0, 0, u32(1), u32(Math.max(0, segment)), i32(m), u16(1), u16(0)),
-    );
-  }
-  // The track starts late: an empty edit holds the timeline back first.
-  const lead = Math.round((-m / t.timescale) * MOVIE_TIMESCALE);
-  return box(
-    "edts",
-    fullBox(
-      "elst",
-      0,
-      0,
-      u32(2),
-      u32(lead),
-      i32(-1), // media_time -1 marks an empty edit
-      u16(1),
-      u16(0),
-      u32(Math.round((timing.durationTicks / t.timescale) * MOVIE_TIMESCALE)),
-      i32(0),
-      u16(1),
-      u16(0),
-    ),
-  );
-}
 
 function stts(timing: Timing): Part {
   const runs: number[] = [];
@@ -650,10 +641,24 @@ function stsz(t: TrackState): Part {
   return fullBox("stsz", 0, 0, body);
 }
 
-function co64(t: TrackState, mdatStart: number): Part {
+/**
+ * The chunk offset table, 32-bit (`stco`) or 64-bit (`co64`).
+ *
+ * This was `co64` unconditionally, which is legal but is the single most
+ * unusual thing about our output: no mainstream encoder writes a 64-bit
+ * offset table for a 13 KB file, and a simple in-house parser that only
+ * implements `stco` — the kind sitting in front of an upload form — chokes on
+ * it. The width is chosen once, before either sizing pass, so the two-pass
+ * invariant that both passes measure the same bytes still holds.
+ */
+function chunkOffsets(t: TrackState, mdatStart: number, use64: boolean): Part {
   const body: Part[] = [u32(t.runs.length)];
-  for (const r of t.runs) body.push(u64(mdatStart + r.offset));
-  return fullBox("co64", 0, 0, body);
+  if (use64) {
+    for (const r of t.runs) body.push(u64(mdatStart + r.offset));
+    return fullBox("co64", 0, 0, body);
+  }
+  for (const r of t.runs) body.push(u32(mdatStart + r.offset));
+  return fullBox("stco", 0, 0, body);
 }
 
 /* ---------------------------------------------------------------------------

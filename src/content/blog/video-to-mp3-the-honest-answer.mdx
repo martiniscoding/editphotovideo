@@ -1,0 +1,93 @@
+---
+title: "Video to MP3: What You Actually Get"
+slug: video-to-mp3-the-honest-answer
+description: "No browser ships an MP3 encoder, so this tool gives you an M4A. Here is why that is the same answer, and how to tell what the other sites are doing."
+date: 2027-10-24
+author: epv-team
+category: Video guides
+tags: [video, audio, m4a, aac, codecs]
+cover:
+  path: /blog/video-audio.svg
+  alt: "A video file separating into an M4A soundtrack and a silent picture"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/audio/
+  - /video/convert/
+faq:
+  - q: "Will an M4A work everywhere an MP3 works?"
+    a: "Almost everywhere. Every phone, every browser, every operating system, every upload form that takes audio, every transcription service and every modern car stereo reads AAC in an M4A. The exceptions are old hardware MP3 players, some DJ and in-car systems from before about 2010, and upload forms that filter on the file extension rather than the contents."
+  - q: "Can I just rename the file to .mp3?"
+    a: "No. The extension is a label; the bytes inside are AAC in an MPEG-4 container, and an MP3 decoder cannot read them. A player that opens the renamed file is one that ignored the extension and sniffed the contents, which means it would have opened the M4A anyway."
+  - q: "Why does my browser play MP3s if it cannot make them?"
+    a: "Decoding and encoding are separate capabilities and browsers only ever needed the first. Playing an MP3 requires a decoder, which every browser has had for years. Writing one requires an encoder, which no browser exposes to a web page."
+  - q: "What if I genuinely need an MP3 file?"
+    a: "Take the M4A from here and run it through a desktop encoder — FFmpeg, Audacity, or whatever audio software you already have. You will be re-encoding a lossy file into a different lossy format, which costs a little quality, so only do it if something is actually refusing the M4A."
+  - q: "Is the M4A smaller or larger than an MP3 would be?"
+    a: "Smaller for the same perceived quality. AAC was designed as the successor to MP3 and is meaningfully more efficient, particularly below about 128 kbps. An M4A at 192 kbps is comfortably transparent for a video soundtrack."
+---
+
+You searched for a way to turn a video into an MP3, and this page is going to tell you that you cannot have one — not from a tool that runs entirely in your browser, anyway. What you can have is an M4A, which will do the job, and the explanation of why is more useful than it sounds, because it also tells you what the sites that *do* hand you an MP3 are doing with your file.
+
+## No browser can write an MP3
+
+Every browser can play an MP3. None of them can create one.
+
+Those are separate pieces of machinery. Playback needs a *decoder*, which turns compressed bytes into sound; creation needs an *encoder*, which turns sound into compressed bytes. Browsers shipped MP3 decoders years ago because the web is full of MP3s that need playing. No browser exposes an MP3 encoder to a web page, because nothing on the web ever needed to make one — by the time browsers gained the ability to encode audio at all, the formats worth encoding to were AAC and Opus.
+
+So a web page that wants to hand you an MP3 has exactly two options, and neither is free.
+
+**Option one: send your file to a server.** The site uploads your video, runs a real encoder on a machine it controls, and sends you back an MP3. This works perfectly and is what most "video to MP3" sites do. It also means your recording — the interview, the lecture, the voice memo, the client call — was copied to someone else's computer, where its lifetime is governed by a policy you did not read.
+
+**Option two: ship an encoder into your browser.** It is possible to compile an MP3 encoder to WebAssembly and send it to the visitor along with the page. The file never leaves the machine, which is the good part. The cost is a sizeable download of compiled code before anything can happen, and a dependency that has to be kept, audited and trusted.
+
+This site does neither. The processing is local, and we take no dependencies — which leaves the formats a browser can already write. That is AAC, and the file extension for AAC in an MPEG-4 container is **.m4a**. If you only want the procedure rather than the argument, [how to extract the audio from a video](/blog/extract-the-audio-from-a-video/) covers it end to end; the rest of this page is about why the file is named what it is named.
+
+## How to tell which one a site did
+
+This is the part worth keeping. If a site hands you an MP3 in the browser, you can find out in about forty seconds which of the two routes it took.
+
+Open your browser's developer tools and go to the Network tab. Load the site, let it finish, then clear the list. Now drop your video in and convert. If your file was uploaded you will see it: a request carrying megabytes of outbound data, and a wait that scales with the size of your file rather than with your processor. If nothing outbound appears, the work was done locally — and you will usually have seen a large `.wasm` download earlier in the page load.
+
+The full method, with the things that trip people up, is in [how to check in DevTools whether a site uploads your files](/blog/check-in-devtools-whether-a-site-uploads/). It is the single most useful habit to have around free file-conversion sites, and [most of them do upload](/blog/do-online-photo-tools-upload-your-files/).
+
+Run it on us too. Open [the audio tool](/video/audio/), clear the Network tab, drop a video in and extract: there is no outbound request, because the file is decoded and re-encoded in the tab. Once the page has loaded you can disconnect from the network entirely and the extraction still completes.
+
+## What an M4A actually is
+
+An M4A is an MPEG-4 container with an audio track and no video track. The container is the same box an MP4 uses; `.m4a` is a convention that tells you not to expect a picture. Inside it, in our case, is AAC — the format your phone already records in, the format a video's soundtrack almost always already uses, and the format every streaming service delivers.
+
+That last point is the one that settles the argument. **The soundtrack inside your video was AAC before you touched it.** Extracting it to an M4A keeps it in the family it was born in. Converting it to an MP3 would mean decoding AAC and re-encoding it into an older, less efficient format — a round trip that costs quality and buys nothing except four different characters at the end of the filename.
+
+There is a fuller reference in [what is an M4A file](/blog/what-is-an-m4a-file/), including the related extensions — `.m4b`, `.m4r` — that confuse people.
+
+## Will it actually be accepted?
+
+In practice, yes, nearly always. AAC in an M4A is read by every phone, every desktop operating system, every browser, every modern car, every media player, every transcription service, every podcast host and every editor. Something that asked you for "an MP3" was almost certainly using the word to mean "an audio file".
+
+The places it genuinely fails are narrow and worth knowing:
+
+- **Hardware MP3 players and older car systems.** A dedicated player from 2006, or a car head unit that predates AAC support, may read only MP3 from a USB stick. This is a real and shrinking category.
+- **Upload forms that filter on the extension.** Some portals accept `.mp3` and nothing else, not because the system cannot read AAC but because someone wrote a list a decade ago. The form will reject the M4A before anything looks inside it.
+- **Legacy telephony and IVR systems**, which often want something stranger than MP3 anyway.
+
+If you hit one of those, the answer is a desktop encoder — FFmpeg, Audacity, or whatever audio software is already on the machine. Take the M4A from here and convert it there. What does *not* work is renaming the file, because the extension is a label and the bytes are AAC; an MP3 decoder opening an M4A finds nothing it recognises.
+
+### The trade-off, stated plainly
+
+You cannot have all three of: no upload, no dependency, and an MP3 file. Pick two. We picked the first two, because the third one costs almost nothing to give up — an M4A does the job of an MP3 in every situation most people will meet, and the one thing an MP3 has over it is a filename that matches what you typed into a search box. A site that gives you the MP3 gave up one of the other two, and it is worth knowing which.
+
+## One edge case in our own tool
+
+If the browser you are using has no AAC encoder available, the extraction falls back to Opus in a WebM container, and the file arrives as `.webm` rather than `.m4a`. Opus is an excellent codec — better than AAC at low bitrates — but it is less widely accepted by upload forms and older software, so it is worth noticing if it happens. The result panel names the codec it used, so you will not have to guess.
+
+If that happens and you need broader compatibility, the other option on the page is WAV, which has no encoder requirement at all because nothing is compressed. It is large — around 11.5 MB a minute — but it is read by everything ever written. [The size arithmetic](/blog/how-big-is-an-audio-file/) is worth a look before you commit to it on anything long.
+
+## The short version
+
+- There is no MP3 at the end of this. There is an M4A, which holds AAC, and it will be accepted everywhere an MP3 would be except on old hardware and badly written upload forms.
+- A website that gives you an MP3 either uploaded your file or downloaded an encoder into your browser. Both are legitimate; only one of them involves your recording leaving the machine.
+- Check which, in the Network tab, before you hand a confidential recording to anything.
+- Nothing is lost by trying it: the extraction takes seconds, your original video is untouched, and if the M4A is refused somewhere you still have every other option open.

@@ -89,11 +89,27 @@ export {
 
 export async function exportProject(
   project: Project,
-  settings: ExportSettings,
+  rawSettings: ExportSettings,
   deps: ExportDeps,
   onProgress: (p: ExportProgress) => void,
   signal: AbortSignal,
 ): Promise<VideoExportResult> {
+  // Defence in depth on the frame size. Three paths upstream already round to
+  // even — the crop tool, the typed width/height fields and the destination
+  // presets — and `exportWarnings` has always *told* the user odd dimensions
+  // get rounded. Nothing actually did it here, so the promise was empty and
+  // any new path that skipped those guards would hand 4:2:0 chroma an odd
+  // dimension: the encoder rounds silently, the muxer writes what it was
+  // given, and the file contradicts itself. One chokepoint, once.
+  const settings: ExportSettings =
+    rawSettings.width % 2 === 0 && rawSettings.height % 2 === 0
+      ? rawSettings
+      : {
+          ...rawSettings,
+          width: rawSettings.width + (rawSettings.width % 2),
+          height: rawSettings.height + (rawSettings.height % 2),
+        };
+
   const started = now();
   const duration = projectDuration(project);
   const fps = Math.max(1, settings.frameRate);

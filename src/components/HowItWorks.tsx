@@ -21,7 +21,11 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section id="how" aria-labelledby="how-heading" className="scroll-mt-20">
+    <section
+      id="how"
+      aria-labelledby="how-heading"
+      className="scroll-mt-28 border-y border-edge bg-mist"
+    >
       <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 sm:py-24">
         <h2
           id="how-heading"

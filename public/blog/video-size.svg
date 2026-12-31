@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="0" y="0" width="1200" height="630" fill="none" stroke="#e6e1ee" stroke-width="2"/>
+
+  <!-- The diagram: file size is the area of bitrate x duration. The violet
+       block is the original, the coral block the same clip re-encoded under
+       a limit: shorter in height (bitrate) and the same width (duration). -->
+  <g>
+    <!-- axes -->
+    <line x1="676" y1="150" x2="676" y2="476" stroke="#e6e1ee" stroke-width="3"/>
+    <line x1="676" y1="476" x2="1140" y2="476" stroke="#e6e1ee" stroke-width="3"/>
+
+    <!-- original -->
+    <rect x="680" y="176" width="440" height="300" fill="#5a46d6" opacity="0.28"/>
+    <rect x="680" y="176" width="440" height="300" fill="none" stroke="#5a46d6" stroke-width="3"/>
+    <!-- compressed, same duration, a third of the bitrate -->
+    <rect x="680" y="376" width="440" height="100" fill="#c75429" opacity="0.5"/>
+    <rect x="680" y="376" width="440" height="100" fill="none" stroke="#c75429" stroke-width="3"/>
+
+    <!-- bitrate ticks -->
+    <line x1="664" y1="176" x2="680" y2="176" stroke="#5a46d6" stroke-width="3"/>
+    <line x1="664" y1="376" x2="680" y2="376" stroke="#c75429" stroke-width="3"/>
+
+    <text x="656" y="312" text-anchor="middle" transform="rotate(-90 656 312)" font-family="Verdana,DejaVu Sans,sans-serif" font-size="19" font-weight="700" letter-spacing="2" fill="#16101c">BITRATE</text>
+    <text x="900" y="512" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="19" font-weight="700" letter-spacing="2" fill="#16101c">DURATION</text>
+
+    <text x="700" y="214" font-family="Verdana,DejaVu Sans,sans-serif" font-size="21" font-weight="700" fill="#16101c">original</text>
+    <text x="700" y="412" font-family="Verdana,DejaVu Sans,sans-serif" font-size="21" font-weight="700" fill="#16101c">under the limit</text>
+    <text x="700" y="442" font-family="Verdana,DejaVu Sans,sans-serif" font-size="17" fill="#c75429">same length, fewer bits a second</text>
+  </g>
+
+  <text x="72" y="120" font-family="Verdana,DejaVu Sans,sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#1f8a5b">VIDEO FILE SIZE</text>
+  <text x="72" y="232" font-family="Verdana,DejaVu Sans,sans-serif" font-size="46" font-weight="700" fill="#16101c">File size is the</text>
+  <text x="72" y="296" font-family="Verdana,DejaVu Sans,sans-serif" font-size="46" font-weight="700" fill="#16101c">area of this box</text>
+  <text x="72" y="364" font-family="Verdana,DejaVu Sans,sans-serif" font-size="23" fill="#5a46d6">bitrate &#215; duration &#247; 8</text>
+  <text x="72" y="552" font-family="Verdana,DejaVu Sans,sans-serif" font-size="21" fill="#16101c" opacity="0.6">editphotovideo.com &#8212; free, no sign-up, nothing uploaded</text>
+  <rect x="0" y="606" width="1200" height="24" fill="#5a46d6"/>
+</svg>

@@ -1,0 +1,81 @@
+---
+title: "Wallet Prints and Other Small Sizes"
+slug: wallet-and-small-print-sizes
+description: "A reference table of small print sizes in millimetres, inches, ratio and pixels — plus the warning that wallet size is not actually a standard anywhere."
+date: 2028-04-12
+author: epv-team
+category: Photo guides
+tags: [printing, dimensions, pixels, resize]
+cover:
+  path: /blog/print-paper.svg
+  alt: "A row of small photo prints in ascending size, each labelled with its measurements"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/resize/
+  - /photo/crop/
+---
+
+This is a lookup page. Below is every small print size people commonly ask for, in millimetres and inches, with its aspect ratio and the pixels it needs — and one warning that belongs at the top rather than the bottom.
+
+**"Wallet size" is not a standard.** There is no body that defines it, and labs do not agree. The most widely used figure is 2.5 x 3.5 inches, which is the size of a playing card, and that is what the table below uses. Plenty of labs sell 2 x 3 inches under the same name. Some trim a wallet print from a larger sheet, which produces whatever the trimming leaves. If the print has to slide into a specific card slot or frame, **measure the slot** and use the custom route rather than trusting the word.
+
+## The table
+
+Pixels are given at 300 DPI, which is the sensible density for something held in the hand, and at 200 DPI, which is still perfectly good at arm's length and three fifths of the data.
+
+| Size | Millimetres | Inches | Ratio | At 300 DPI | At 200 DPI |
+| --- | --- | --- | --- | --- | --- |
+| Wallet (common) | 63.5 x 88.9 | 2.5 x 3.5 | 1.400 | 750 x 1050 | 500 x 700 |
+| Wallet (small) | 50.8 x 76.2 | 2 x 3 | 1.500 | 600 x 900 | 400 x 600 |
+| Mini print | 88.9 x 127 | 3.5 x 5 | 1.429 | 1050 x 1500 | 700 x 1000 |
+| Square small | 101.6 x 101.6 | 4 x 4 | 1.000 | 1200 x 1200 | 800 x 800 |
+| 9 x 13 cm | 90 x 130 | 3.54 x 5.12 | 1.444 | 1063 x 1535 | 709 x 1024 |
+| 10 x 15 cm | 100 x 150 | 3.94 x 5.91 | 1.500 | 1181 x 1772 | 787 x 1181 |
+| 13 x 18 cm | 130 x 180 | 5.12 x 7.09 | 1.385 | 1535 x 2126 | 1024 x 1417 |
+| 4 x 6 in | 101.6 x 152.4 | 4 x 6 | 1.500 | 1200 x 1800 | 800 x 1200 |
+| ID photo | 35 x 45 | 1.38 x 1.77 | 1.286 | 413 x 531 | 276 x 354 |
+| US ID photo | 50.8 x 50.8 | 2 x 2 | 1.000 | 600 x 600 | 400 x 400 |
+| Card photo | 55 x 85 | 2.17 x 3.35 | 1.545 | 650 x 1004 | 433 x 669 |
+
+### The arithmetic, so none of it has to be taken on trust
+
+> **pixels = millimetres ÷ 25.4 × DPI**
+
+For the 9 x 13 cm row: 90 ÷ 25.4 = 3.5433 inches. 3.5433 × 300 = 1063.0, so **1063 pixels**. The long edge: 130 ÷ 25.4 = 5.1181 inches, × 300 = 1535.4, so **1535 pixels**.
+
+For a size that is not in the table, that line is all you need. For the full-size prints and the A-series papers, [print sizes in pixels](/blog/print-sizes-in-pixels/) carries the same treatment upwards.
+
+## The ratio column is the one that matters
+
+The pixel columns tell you whether you have enough data. You almost always do — a 750 x 1050 wallet print is 0.8 megapixels, which every phone made this century clears several times over. The ratio column tells you what the print is going to do to your photograph, and that is the part people discover afterwards.
+
+Three ratios appear in the table, and your camera matches at most one of them:
+
+- **1.500** — a 3:2 photo from a camera fits these exactly, with nothing cropped: 2 x 3 inch, 10 x 15 cm and 4 x 6 inch prints.
+- **1.400 and 1.429** — the wallet and mini-print sizes. A 3:2 photo loses about 6.7% of its long edge on a wallet print, and 4.8% on a 3.5 x 5.
+- **1.000** — the square sizes take a third off a 3:2 photo and a quarter off a 4:3 one.
+
+Phone photographs are 4:3, or 1.333, and match **none** of these. On a 10 x 15 cm print a 4:3 photo loses 11.1% of its short edge; on a wallet print, 4.8% of its short edge; on a square, 25%.
+
+The general rule, with the working: the fraction that disappears when a print is filled edge to edge is **1 − (smaller ratio ÷ larger ratio)**, and it comes off the long edge when the photo is proportionally longer than the paper, or off the short edge when it is squarer. A 3:2 photo on a 1.400 wallet print: 1 − (1.400 ÷ 1.500) = 0.067, which is the 6.7% above. [Why your print came out cropped](/blog/why-your-print-came-out-cropped/) works through why that is a decision rather than an accident, and how to choose where the loss falls instead of letting a lab's centred crop choose for you.
+
+## Small prints are where scaling errors hide
+
+Two notes specific to this end of the scale.
+
+A few percent of silent resizing by a print dialogue is a millimetre or two on a 4 x 6 and barely noticeable. On a 35 x 45 mm ID photo it is the difference between acceptance and rejection, and on a print that has to slot into a card holder it is the difference between fitting and not. The smaller the print, the less forgiving it is — so for anything in the bottom three rows of the table, print at **actual size with scaling and borderless both off**, and put a steel rule across the result before you cut it.
+
+And the pixel figures are minimums, not targets. More pixels than the table asks for is never a problem; the printer uses what it needs. Fewer means either a lower density or a smaller print, and at this end of the scale you will not run short: a wallet print at 300 DPI asks for 0.8 megapixels, and the largest row in the table asks for 3.3.
+
+## Getting a file to the figure
+
+Crop first, to the ratio in the table, so you choose what leaves the frame. Then resize once, to the pixel figure, with the [resizer](/photo/resize/) — it takes an exact width and height, reports the real output dimensions and byte count before you download, and resamples with a Lanczos 3 filter rather than a single canvas draw, which is visible on fine detail when reducing a 12-megapixel photo to 750 x 1050.
+
+Cropping at full resolution and resampling a single time is sharper than scaling first and cutting a smaller image afterwards. The order is free and the difference is not.
+
+If several of these are going onto one sheet to be cut up — a page of wallet prints, a set of ID frames — that is a packing problem rather than a sizing one, and [printing ID photos several to a sheet](/blog/make-an-id-card-print-sheet/) has the arithmetic for how many fit and why turning the paper changes the answer.
+
+The crop and the resize run in your browser on your own machine. Nothing is uploaded and the page makes no third-party requests.

@@ -1,0 +1,106 @@
+---
+title: "How to Extract the Audio From a Video"
+slug: extract-the-audio-from-a-video
+description: "Pull the soundtrack out of a video as an M4A or a WAV, in your browser. What each format costs you, and why neither one is a copy of the original."
+date: 2027-10-21
+author: epv-team
+category: Video guides
+tags: [video, audio, m4a, wav, export]
+cover:
+  path: /blog/video-audio.svg
+  alt: "A video file separating into a soundtrack and a silent picture"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/audio/
+  - /video/trim/
+howTo:
+  name: "Extract the audio from a video"
+  steps:
+    - name: "Open the audio tool"
+      text: "Open the EPV audio extractor and drop the video in. The file is read from your disk and decoded in the tab, so nothing is uploaded."
+    - name: "Check that the file has a soundtrack"
+      text: "The card that appears lists the file's duration, dimensions and whether it has audio. If it says there is no sound, the two audio options are switched off and the problem is in the recording, not in the tool."
+    - name: "Choose M4A or WAV"
+      text: "M4A holds AAC and is roughly a megabyte a minute. WAV is uncompressed 16-bit stereo at 48 kHz, which is 11.5 MB a minute. Pick M4A unless something downstream is going to re-encode or edit the audio."
+    - name: "Read the size estimate before you commit"
+      text: "The panel on the right shows what you are about to get, in bytes and in format. For a long recording that number is the thing worth looking at before you press the button."
+    - name: "Export and listen"
+      text: "The extraction finishes in seconds because no picture is encoded. A player appears with the result in it — play a few seconds before you close the tab, because a file of the right length that plays nothing means the browser could not decode the audio codec."
+faq:
+  - q: "Does extracting the audio lose quality?"
+    a: "Yes, a little, and there is no way around it in a browser. The soundtrack inside your video is already compressed, and both options here decode it and write it out again — M4A re-compresses it once more, WAV freezes the decoded version at full size. Neither hands you the original bytes untouched."
+  - q: "Can I get an MP3?"
+    a: "Not from this tool, because no browser ships an MP3 encoder and this site takes no dependencies. You get M4A, which holds AAC, and everything that asked for an MP3 will accept it. If something genuinely refuses an M4A, you need a desktop encoder — renaming the file does not work."
+  - q: "How long does it take for a two-hour recording?"
+    a: "Seconds to a couple of minutes, depending on the machine. No picture is encoded at all, which is where almost all the time in a normal video export goes. The limit on a very long file is memory rather than speed, and WAV hits it first."
+  - q: "Can I extract only part of the soundtrack?"
+    a: "Not in one pass. The audio tool takes the whole file. Trim the video to the range you want first, save it, then extract the audio from the trimmed copy — two passes, both of them fast."
+  - q: "Will this work on an audio file that is already an M4A or an MP3?"
+    a: "It will open one, yes. There is little point converting an M4A to an M4A, but opening an MP3 and saving a WAV is a reasonable way to get an uncompressed copy for an editor that wants one."
+---
+
+A video file is two recordings in one box: a stream of pictures and a stream of sound, interleaved so a player can read both at once. Extracting the audio means taking the second one out and writing it to a file of its own.
+
+That sounds like it should be a copy operation, and in principle it can be. In a browser it is not, and the reason is worth understanding before you choose a format — because it is the thing that decides which format you should choose.
+
+## What extraction actually does here
+
+A desktop tool like FFmpeg can do this as a *stream copy*: find the audio track in the container, lift the compressed bytes out without decoding them, and drop them into a new container. Nothing is re-encoded, nothing is lost, and it takes about as long as copying the file.
+
+There is no stream-copy path in a browser. What a browser gives you is a decoder and an encoder, so the only route from a video's soundtrack to a standalone file is: decode the audio to raw samples, then write those samples out again. [The audio tool](/video/audio/) does exactly that — it decodes the soundtrack at 48 kHz in stereo, mixes it down, and then either encodes it as AAC or writes it as uncompressed PCM.
+
+This matters in one specific way. The soundtrack in your video is almost certainly already lossy — AAC, usually, because that is what phones and cameras record. So:
+
+- **M4A** puts it through a lossy encoder a second time. The loss is small at 192 kbps and you will not hear it on speech, but it is a second generation.
+- **WAV** does not compress it again, but it does not undo the first compression either. You get a perfect, enormous copy of something that was already thrown away once.
+
+Neither option is "the original". The honest framing is that you are choosing which compromise to take, and for most people that choice is simple.
+
+## The two formats, and which to pick
+
+**M4A** is the compressed option. It is an MPEG-4 container holding AAC audio, requested at 192 kbps, 48 kHz, stereo. In practice the file comes out smaller than the arithmetic suggests, because the encoder treats a bitrate request as a ceiling rather than a target and spends less on quiet or simple material. Expect somewhere around a megabyte a minute.
+
+**WAV** is uncompressed: 16-bit samples, two channels, 48,000 of them a second. That is exactly 192,000 bytes a second — 11.5 MB a minute, 691 MB an hour — and the arithmetic is not approximate, because there is no compression to be clever about.
+
+The rule of thumb is this: **pick M4A unless something downstream is going to re-encode or edit the audio.** If the file is going into a podcast editor, a DAW, or a tool that will chop it up and export it again, WAV avoids stacking another generation of loss on top of whatever that tool does. If the file is going into a transcription service, a phone, a messaging app, a lecture archive or your own ears, M4A is the right answer and it is ten times smaller.
+
+There is a longer version of that decision in [M4A or WAV](/blog/m4a-vs-wav/), which goes through the cases where the obvious answer is wrong.
+
+### The trade-off, stated plainly
+
+WAV is the technically better file and the worse choice most of the time. It is better in the narrow sense that it adds no new loss. It is worse in every practical sense: it is ten times the size, it will not fit in an email, it takes ten times as long to upload, and the quality it is protecting was already spent by the camera. You cannot have both small and lossless. For a soundtrack that was lossy when you got it, small is usually the one worth having.
+
+## The procedure
+
+Drop the video in. A card appears listing what the file actually is — duration, dimensions, frame rate, and whether there is sound in it at all. That last line is worth reading, because if the file has no audio track the two audio options are disabled and the tool says so directly rather than letting you wait for an empty export.
+
+Choose M4A or WAV, and look at the panel on the right before you commit. It shows the size you are about to produce. On a four-minute clip this is a formality; on a ninety-minute lecture the difference between the two options is about a gigabyte, and the panel is where you find that out rather than in your downloads folder.
+
+Then export. This is the part people do not expect: **it finishes in seconds**, even on a very long recording, because no picture is encoded. Encoding video frames is where essentially all the time in a normal export goes, and an audio-only export skips that work entirely — a two-hour lecture that would take twenty minutes to re-encode as video comes out as audio almost immediately.
+
+A player appears with the result loaded. Play a few seconds of it before you close the tab.
+
+## Why you should actually listen to it
+
+If the extracted file is the right length but plays nothing, you have hit the one failure mode that is not obvious. The tool reads the file's track table to decide whether there is audio, and the track table can say yes while the browser's decoder says no — some containers carry audio in codecs no browser ships, AC-3 in a recorded broadcast stream being the usual example. When that happens the mixer finds nothing to mix and writes silence of the correct duration.
+
+A silent file of exactly the right length is the signature. [Why your video has no sound](/blog/why-your-video-has-no-sound/) works through that case and the four more common ones.
+
+## Trimming first, if you only want part of it
+
+The audio tool takes the whole file. There is no range selector on it, deliberately — it does one thing. If you want thirty seconds out of the middle of an hour, do it in two passes: [trim the video](/video/trim/) to the range you want, save that, then open the trimmed copy here and extract from it. Both passes are fast, and the trim is the slower of the two because it re-encodes the picture.
+
+## The other direction
+
+The same page does the opposite job: keep the picture, drop the sound. That is a different operation with different mechanics — the picture has to be re-encoded, so it takes as long as any other video export, where the audio-only versions do not — and the procedure is covered separately in [how to remove or mute the audio in a video](/blog/remove-audio-from-a-video/), including the distinction between muting a track and deleting it.
+
+It is worth saving the soundtrack before you make a silent version, if there is any chance you will want it. Exporting a silent copy does not touch your original, so nothing is destroyed — but a year later the sound of an event exists only in whichever file you still have, and a megabyte a minute is a cheap insurance premium.
+
+## Where your file goes
+
+Nowhere. The video is read from your disk, decoded in the tab, and written back to your downloads folder. There is no upload step and no server copy, which matters more than it sounds when the recording is an interview, a consultation or a client call.
+
+You do not have to take that on faith. Open your browser's developer tools, let the page finish loading, clear the Network tab, then drop a file in and extract — nothing appears. Once the page has loaded you can disconnect from the network entirely and the extraction still works. The method is written up in [how to check in DevTools whether a site uploads your files](/blog/check-in-devtools-whether-a-site-uploads/), and it is worth running on any site that asks you for a recording.

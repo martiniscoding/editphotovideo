@@ -1,0 +1,101 @@
+---
+title: "Fixing an Overexposed Photo (Within Limits)"
+slug: fix-an-overexposed-photo
+description: "A pixel at pure white holds no data, so nothing recovers it. How to measure what is actually gone, and the moves that genuinely help with the rest."
+date: 2028-05-22
+author: epv-team
+category: Photo guides
+tags: [exposure, enhance, troubleshooting, lighting]
+cover:
+  path: /blog/colour-light.svg
+  alt: "A bright photo with its highlight areas marked as empty, beside a histogram pushed against the right edge"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/enhance/
+  - /photo/filters/
+faq:
+  - q: "Can a blown-out sky be recovered?"
+    a: "If it is genuinely blown — every channel at maximum — no. Those pixels record that the light exceeded what the sensor could count, and nothing about how far it exceeded it. Darkening them produces grey, not cloud. If some channels are below maximum there is partial information and a partial recovery."
+  - q: "How do I tell whether a photo is clipped or just bright?"
+    a: "Measure it. The enhancer reports the share of pixels sitting at pure white as a percentage. Under about one per cent is usually specular highlights, which are supposed to be white. Several per cent across a large area is lost detail."
+  - q: "Why does my sunset go magenta when I darken it?"
+    a: "Because only the red channel was clipped. Darkening scales the channels that still have values and leaves the pinned one where it is, so the ratio between them changes and the hue swings. Reducing saturation in the brightest areas is the usual repair."
+  - q: "Does shooting raw help with overexposure?"
+    a: "Somewhat. Raw keeps more levels at the bright end than an eight-bit JPEG does, so a highlight that looks white in the preview may still hold values. It does not change the ceiling: once the sensor saturates, raw files are as empty as any other."
+---
+
+Start with the part that decides everything else: a pixel recorded at pure white holds no information about the scene. It does not mean "very bright". It means "brighter than this sensor could count", and the amount by which it exceeded that limit was never written down. There is nothing in the file to recover, so no tool recovers it — not this one, not an expensive one, not one with a model behind it.
+
+What a tool can do is make the *rest* of the photograph better, and decide what to put where the data is missing. That is a real improvement and it is worth doing properly. It is just not the same as recovery, and pages that blur the difference are the reason people spend an hour on a photo that was finished the moment the shutter closed.
+
+## First, find out how much is actually gone
+
+"Overexposed" covers two quite different conditions and they have opposite prognoses.
+
+**Clipped.** Pixels sat at the top of the range. Information destroyed, permanently.
+
+**Merely bright, or flat.** Everything is pale and washed out, but nothing reached the ceiling. All the information is present and badly distributed — the fix is complete and takes about ten seconds.
+
+The second is far more common than people assume, which is the good news in this article. You cannot tell them apart by looking, because a pale photograph looks the same either way on a bright screen.
+
+So measure. Drop the photo into the [photo enhancer](/photo/enhance/) and read the panel of measurements it produces before you touch a slider. The number that matters here is **Clipped highlights**: the share of pixels sitting at pure white. Alongside it, **White point** tells you where the brightest real tone sits out of 255, and **Range in use** tells you how much of the available scale the photo occupies.
+
+Read them like this:
+
+- **Clipped highlights near zero, range in use low.** Nothing is lost. The photo is flat, not overexposed. Skip to the last section — this is a levels problem.
+- **Clipped highlights under about one per cent.** Almost certainly specular reflections: the sun on chrome, a lamp bulb, a sparkle on water. These are *supposed* to be white. Leave them.
+- **Clipped highlights at several per cent, in large continuous areas.** A blown sky, a blown window, a face lit by direct flash. This is the real thing, and it is the case the rest of this article is about.
+
+## What happens when you pull a blown area down
+
+The instinct is to reach for the Highlights slider and drag it left until the sky stops being white. Watch what you get: a flat grey sky. Not cloud, not gradient, not blue — grey.
+
+That is the honest cost of the operation. The missing region was uniform white, so darkening it produces uniform grey, and uniform grey is a more conspicuous error than white is. Viewers have seen a thousand photographs with a blown-out window in them and read it as a normal property of pictures. Nobody reads a grey rectangle where a window should be as anything but a mistake.
+
+So the first rule of a genuinely clipped photo is a strange one: **leave the clipped region white, and fix everything around it.** White is a non-answer that the eye forgives. Grey is a wrong answer.
+
+Where the Highlights control earns its place is on pixels that are bright but not yet at the ceiling — the shoulder just below white, where detail still exists and is being crowded. Pulling that down does recover something real. The enhancer's automatic pass does exactly this, and only when it is warranted: when it measures clipping at the top of the range it eases the white point and the highlights back rather than pushing them further, which is the opposite of what a generic "auto-contrast" does.
+
+## The case where recovery is real: partial clipping
+
+A pixel has three channels, and they do not clip together.
+
+A sunset blows the red channel first, while green and blue are still recording. Skin under flash blows red and green while blue survives. In every case the pixel is not empty — it has lost one dimension and kept the others.
+
+This matters in a specific, visible way. When you darken the photo, the channels that still hold values scale down and the pinned one does not, so the *ratio* between them changes and the colour swings. That is why a recovered sunset turns magenta and recovered skin turns cyan at the edges of the bright areas. The brightness came back; the hue went wrong.
+
+Two things help:
+
+**Take saturation out of the brightest areas.** A near-white area with a strong hue reads as broken. A near-white area with almost no hue reads as a highlight. Dropping overall saturation slightly, or using a look that desaturates the top end, is usually enough.
+
+**Correct the white balance after the exposure, not before.** Partial clipping has already distorted the colour balance of the bright regions, so any cast estimate made before you darken them is measuring a distortion. Do the tone work first, then look at colour.
+
+## The moves that actually improve an overexposed photo
+
+In the order that gets the most from the least damage:
+
+1. **Set a real black point.** This is the single highest-value move and almost nobody does it. An overexposed photo usually has nothing genuinely dark in it, which is what makes it look washed out even more than the bright end does. Pulling Blacks down until there is a small amount of true black restores the sense of a photograph. The enhancer's **Levels only** mode does this and the white point and nothing else, with no colour touched.
+2. **Reduce exposure for the parts that still have data** — not to rescue the sky, which cannot be rescued, but to put faces and midtones where they belong.
+3. **Add a little contrast, carefully.** The photo is flat; contrast puts shape back. Too much and the clipped region grows.
+4. **Desaturate the top end** if partial clipping has pushed hues around.
+5. **Crop the blown region out.** Frequently the whole problem is one bright window or one strip of sky at the top of the frame. Removing it is not a compromise — it is usually a better photograph.
+6. **Convert to black and white.** This is the strongest rescue available and it is genuinely underused. A blown highlight in a monochrome image reads as a high-key choice; the same area in colour reads as a fault. The [filters](/photo/filters/) include four black-and-white treatments, each with a strength dial, and a bright, low-contrast one suits exactly this photograph.
+
+What is *not* on the list: sharpening, clarity, or any attempt to pull texture out of the white. There is no texture there to find, and these controls will only exaggerate the boundary where the clipped region begins, producing a hard, ugly edge around a sky.
+
+## If it turns out nothing was clipped
+
+Then you have the easy version, and it deserves saying plainly because the measurement step so often ends here.
+
+A photo with a white point well below 255, a high black point and little of the range in use is a flat photo, not an overexposed one. Setting the two end points fixes it completely — contrast returns, colours deepen, and nothing is lost because nothing was missing. Levels-only mode makes that one action. It is the mirror image of the problem covered in [fixing a photo that came out too dark](/blog/fix-a-dark-photo/), and the same control solves both from opposite directions.
+
+## Preventing it, since prevention is the only real fix
+
+**Expose for the brightest thing you care about.** Cameras meter for an average, so a bright background drags the subject down and a dark one blows the subject out. Tap on the bright area, not the dark one — a slightly dark photo keeps its data and can be lifted, while a clipped one cannot be filled in.
+
+**Watch for the backlit case specifically.** When the subject is dark and the background is correct, lifting the exposure is how a correct background becomes a blown one; [fixing a backlit photo](/blog/fix-a-backlit-photo/) is a different operation with a different control.
+
+**Stop before it looks right on your screen.** Phone screens are bright, and an edit that looks balanced on one is often a stop hot. Deciding how far to take any of this is its own discipline, and [making a photo better without overcooking it](/blog/enhance-without-overdoing-it/) is where that judgement lives.

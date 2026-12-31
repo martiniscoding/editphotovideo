@@ -2,9 +2,13 @@ import Link from "next/link";
 import Wordmark from "./Wordmark";
 import { getCategories } from "../lib/content";
 
+/* Trailing slashes are not cosmetic here: next.config sets
+   `trailingSlash: true`, so "/photo" is a 308 to "/photo/". These two links
+   sit in the footer of every page on the site, which made them the most
+   repeated redirect hop we shipped. */
 const EDITORS = [
-  { href: "/photo", label: "Photo editor", route: true },
-  { href: "/video", label: "Video editor", route: true },
+  { href: "/photo/", label: "Photo editor", route: true },
+  { href: "/video/", label: "Video editor", route: true },
   { href: "#features", label: "Features", route: false },
   { href: "#how", label: "How it works", route: false },
 ];

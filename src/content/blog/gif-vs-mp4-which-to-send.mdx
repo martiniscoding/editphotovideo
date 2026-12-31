@@ -1,0 +1,94 @@
+---
+title: "GIF or MP4: Which One Should You Send"
+slug: gif-vs-mp4-which-to-send
+description: "A five-megabyte GIF is a three-hundred-kilobyte MP4 of the same thing. GIF is a bad video format that survives for reasons worth understanding."
+date: 2027-07-15
+author: epv-team
+category: Video guides
+tags: [gif, video, file formats, file size]
+cover:
+  path: /blog/gif-maker.svg
+  alt: "A comparison of how a GIF and an MP4 store the same six frames, one whole and one as differences"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/gif/
+  - /video/compress/
+---
+
+GIF is a bad video format. It stores every frame as a separate picture, it can show 256 colours at a time, it has no sound, and a five-second clip that an MP4 carries in 300 KB will cost it five megabytes. By every technical measure it lost this argument around 1995.
+
+It is also still, thirty years later, the right answer several times a week. That is not nostalgia. It is a set of properties no video file has, and knowing which ones you need is the whole decision — and worth settling before you spend twenty minutes [making the GIF](/blog/how-to-make-a-gif-from-a-video/) and finding out it was the wrong container for the job.
+
+## What the size difference actually comes from
+
+Two things, and neither is a tuning setting you can fix.
+
+**Inter-frame compression.** A video codec writes one complete picture and then, for each frame after it, only what changed. On a locked-off shot most of each frame did not change, so most of each frame is free. GIF has nothing of the kind: every frame is a complete image with its own colour table, compressed on its own. Six hundred frames means six hundred pictures in one file. [Why your GIF is too big](/blog/why-your-gif-is-too-big/) works through the arithmetic, but the headline is that the ratio is usually between ten and twenty to one.
+
+**Colour depth.** A GIF frame can contain at most 256 distinct colours, chosen from a palette written into that frame. An MP4 frame carries eight bits per channel — millions. This is why a sky in a GIF comes out in visible bands and a face comes out slightly plasticky, and no setting repairs it, because the limit is in the format's design.
+
+GIF also cannot carry audio. Not "does not by default" — there is no provision for it at all.
+
+## What GIF has that MP4 does not
+
+**It is an image.** A GIF is served by an `<img>` tag and treated by every piece of software as a picture. That means it pastes into an email body, a wiki page, a README, a Jira ticket, a Notion block and a support form, in places where a video would become an attachment or a link or nothing at all.
+
+**It autoplays, silently, with no player.** No play button, no controls, no permission prompt, no "tap to unmute". It starts when the page shows it and loops for ever. Video on the web can be made to behave this way, with the right four attributes, and only if whoever built the page did that work.
+
+**It is one self-contained file.** Nothing to transcode, no container-and-codec question, no client that cannot decode it. A GIF written in 1993 opens today in everything.
+
+**It degrades to a still.** When a client refuses to animate it, it shows the first frame — a sensible fallback rather than a broken box, and the reason the first frame is worth choosing deliberately.
+
+That list is why the format refuses to die. It is a universal, silent, self-starting, no-player, pastes-anywhere animated picture, and nothing else is.
+
+## The thing worth checking before you argue about it
+
+A good number of the "GIFs" you see are not GIFs. Several large platforms accept a GIF upload, convert it to a short silent video for delivery, and keep showing a little GIF badge over the top — so the thing you are looking at has a GIF's behaviour and a video's file size.
+
+You can check this in ten seconds rather than taking anyone's word for it, including ours. Open the page, open your browser's Network tab, filter to media, and reload. If what comes down is an `.mp4` or a `.webm`, the badge is a label describing a behaviour, not a file format. Platforms change this quietly and often, which is why the only honest version of this paragraph is an instruction rather than a claim.
+
+What it means practically: when you are posting to a large platform, you are mostly choosing what *you* upload, not what your reader downloads. When you are pasting into an email, a document or a chat tool, you are choosing both.
+
+## The decision
+
+**Send a GIF when:**
+
+- it is going in the body of an email, a wiki, a README or a ticket
+- it has to start by itself with no play button and no sound
+- it is under about six seconds and the point is a loop, a reaction or a three-step demonstration
+- the destination previews images but not video — some chat tools, most ticketing systems, plenty of internal wikis
+- you cannot control the page it lands on and need it to work regardless
+
+**Send an MP4 when:**
+
+- there is sound, or there could be
+- it is longer than about ten seconds
+- it is going on a social platform, which will treat a video at least as well as a GIF
+- quality matters — a gradient, a product shot, anything with skin tones
+- it is going on a web page you control, where a muted looping `<video>` does everything a GIF does at a twentieth of the weight
+- someone will download and keep it
+
+**The tie-breaker**, when both would work: send the MP4. It is smaller, it looks better, and nothing is lost except the guarantee that it will autoplay somewhere you have not tested.
+
+There is one exception worth naming, because it catches people out. If the destination is somewhere you cannot test — a customer's mail client, a client's intranet, a ticketing system you have never logged into — the GIF's guarantee is worth more than the MP4's quality. You are not choosing the better file; you are choosing the one that will not arrive as a grey box with a broken play icon in it. That calculus flips the moment you can see the result yourself.
+
+## Making whichever one you decided on
+
+If the answer is a GIF, the [GIF maker](/video/gif/) takes an MP4, MOV or WebM, lets you pick the seconds, and shows you the measured file size before you export — which matters more here than anywhere else, because "GIF or MP4" very often turns out to mean "will this fit".
+
+If the answer is a video, [compressing it to a size](/video/compress/) keeps the sound and the colour and will land far under whatever limit you are fighting. For what the extensions and codecs on either side of that choice actually mean, [video formats explained](/blog/video-formats-explained/) is the reference.
+
+Both run in the browser on your own machine, with nothing uploaded.
+
+## The trade-off, stated plainly
+
+**GIF buys you universality and charges you in bytes and colour.** That is the entire exchange. You are paying ten to twenty times the file size, and giving up most of the colours and all of the sound, in return for a file that starts by itself and goes anywhere.
+
+Sometimes that is a good price. A four-second loop in an email signature chain, a UI bug shown to a developer in a ticket, a reaction in a chat that will not preview video — in all of those, universality is the only property that matters and the bytes are small enough not to.
+
+Sometimes it is a terrible price. A twenty-second screen recording of a whole workflow, posted somewhere that handles video perfectly well, at eighteen megabytes, is a worse file in every respect than the eight-hundred-kilobyte MP4 nobody made.
+
+The mistake is not choosing GIF. It is choosing it by habit, for something four times too long, and then spending twenty minutes wondering why it will not upload.

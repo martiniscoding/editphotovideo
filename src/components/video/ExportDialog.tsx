@@ -1,53 +1,50 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatBytes } from "@/editor/encode";
-import { audioBufferToWav, mixdown } from "@/video/audio/mix";
-import { openFrameSource } from "@/video/frames";
-import { Renderer } from "@/video/gl/renderer";
-import {
-  ENHANCE_PRESETS,
-  EXPORT_PRESETS,
-  bitrateFor,
-  enhanceFor,
-  estimateSize,
-  estimateTime,
-  recommendedSettings,
-  type EnhancePreset,
-  type ExportPreset,
-} from "@/video/quality";
-import type { Enhance, ExportSettings, Project } from "@/video/types";
-import {
-  NEUTRAL_COLOR,
-  NEUTRAL_ENHANCE,
-  NEUTRAL_TRANSFORM,
-  clipEnd,
-  clipMediaTime,
-} from "@/video/types";
-import { BarButton, Chip, Hint, Icon, Row, Slider, Toggle } from "../editor/ui";
+import { bitrateFor, recommendedSettings } from "@/video/quality";
+import type { Capabilities, ExportSettings, Project } from "@/video/types";
+import { NEUTRAL_ENHANCE } from "@/video/types";
+import { BarButton, Icon, Row } from "../editor/ui";
 import { Group } from "./ui.video";
-import ExportAdvanced from "./ExportAdvanced";
-import EnhancePreview from "./EnhancePreview";
-import type { EditorApi } from "./useEditor";
+import ExportDestinations, { ExportOther } from "./ExportDestinations";
+import { containerFor, likelyVideoCodec } from "@/video/encode";
+import { extensionFor } from "@/video/export-common";
+import ExportSettingsView from "./ExportSettingsView";
+import type { EditorApi, ExportKind } from "./useEditor";
 import { VIcon } from "./vicons";
 import {
-  RESOLUTIONS,
-  clamp,
-  downloadBlob,
-  fmtBitrate,
-  fmtDuration,
-  totalDuration,
-} from "./util";
+  factsFor,
+  factsLine,
+  settingsForDestination,
+  type DestinationId,
+} from "./destinations";
+import { clamp, downloadBlob, fmtDuration, totalDuration } from "./util";
 
 /**
  * The export dialog.
  *
- * Its job is to make quality legible. Codec menus hide the only question most
- * people have — "will this look good?" — so the honest answer is given twice:
- * as an estimated file size next to every preset, and as a real before/after
- * of the enhance pass on the frame you are looking at. Everything a codec
- * nerd wants is still here, one disclosure down.
+ * It used to open on **Quality**, **Size / Resolution** and a bitrate, which
+ * are three questions a beginner cannot answer. It now opens on one they can
+ * — *where is this going* — and derives all three from the answer. Clipchamp,
+ * the easiest tool in this market, has no bitrate control at all and writes
+ * its entire export vocabulary in destinations, file sizes and upload speeds;
+ * Premiere, a professional tool, still ships a named YouTube preset because
+ * even professionals would rather pick a destination than a number.
+ *
+ * Nothing was removed. "Set it myself" is the dialog that was here before,
+ * complete, one click away, and it shares this component's settings object so
+ * switching views never loses a choice.
+ *
+ * The other change is the last line. The finish used to read "The file is
+ * ready." The research is unambiguous that affection in review corpora
+ * attaches to one specific moment where something tedious happened
+ * instantly — so the finish now says what actually happened, including the
+ * two things that are true here and are not true of the tools people come
+ * from: no watermark, and nothing left the tab.
  */
+
+type View = "where" | "other" | "expert";
 
 function defaultSettings(p: Project): ExportSettings {
   return {
@@ -84,29 +81,24 @@ export default function ExportDialog({
 }) {
   const project = api.project;
   const duration = Math.max(0.1, project.duration || totalDuration(project));
-  const caps = api.caps;
+  const caps: Capabilities | null = api.caps;
   const dialogRef = useRef<HTMLDivElement | null>(null);
-  const enhanceRef = useRef<HTMLDivElement | null>(null);
-  const didAutoEnhance = useRef(false);
 
   const [settings, setSettings] = useState<ExportSettings>(() =>
     caps ? recommendedSettings(project, caps) : defaultSettings(project),
   );
-  /** Once the user has chosen anything, stop re-deriving from capabilities. */
-  const [touched, setTouched] = useState(false);
-  const [presetId, setPresetId] = useState<string | null>(null);
-  const [recipeId, setRecipeId] = useState("off");
-  const [fineTune, setFineTune] = useState(false);
-  /** Set by \u201cSave another format\u201d, which puts the settings back. */
+  /* "Keep it exactly as it is" is the default because it is the least
+     surprising answer and because it is what the old dialog did anyway. It
+     means the primary button always works: no dead end on a first open. */
+  const [destination, setDestination] = useState<DestinationId>("same");
+  const [view, setView] = useState<View>(autoEnhance ? "expert" : "where");
+  /** Set by “Save another format”, which puts the settings back. */
   const [dismissed, setDismissed] = useState(false);
   const [askClose, setAskClose] = useState(false);
   const [busyNote, setBusyNote] = useState<string | null>(null);
 
   const job = api.exporting;
   const running = job !== null && job.stage !== "done" && job.stage !== "cancelled" && job.stage !== "failed";
-
-  const presets: ExportPreset[] = EXPORT_PRESETS;
-  const recipes: EnhancePreset[] = ENHANCE_PRESETS;
 
   /* ---- source size, for the enlargement note ------------------------- */
 
@@ -130,15 +122,13 @@ export default function ExportDialog({
     return { w, h };
   }, [project.clips, project.assets]);
 
-  const enlarging = source.w > 0 && settings.width * settings.height > source.w * source.h * 1.05;
-
-  /* ---- estimates ------------------------------------------------------ */
+  /* ---- the settings that will actually run --------------------------- */
 
   /**
    * `estimateSize` and the encoder both read `settings.bitrate`, so a quality
    * target has to become a number of bits somewhere. Deriving it here rather
-   * than storing it keeps one source of truth: move the quality slider and the
-   * readout, the preset cards and the exported file all change together.
+   * than storing it keeps one source of truth: move the quality slider and
+   * the readout, the preset cards and the exported file all change together.
    */
   const effective: ExportSettings = useMemo(
     () =>
@@ -157,11 +147,16 @@ export default function ExportDialog({
     [settings],
   );
 
-  const estBytes = useMemo(() => estimateSize(effective, duration), [effective, duration]);
-  const estSeconds = useMemo(
-    () => (caps ? estimateTime(effective, project, caps) : 0),
-    [effective, project, caps],
+  /** What the chosen destination card promises, recomputed as the user edits. */
+  const facts = useMemo(
+    () => factsFor(effective, project, caps, duration),
+    [effective, project, caps, duration],
   );
+
+  // The "Audio only" preset is the one setup that describes a file with no
+  // picture, and it says so by asking for no video bits. Reading it off the
+  // settings keeps the preset list's own state inside the view that owns it.
+  const audioOnly = effective.includeAudio && effective.bitrate <= 0;
 
   /* ---- modal plumbing -------------------------------------------------- */
 
@@ -201,139 +196,42 @@ export default function ExportDialog({
 
   /* ---- actions --------------------------------------------------------- */
 
-  function applyPreset(preset: ExportPreset) {
-    setPresetId(preset.id);
-    setTouched(true);
-    setSettings((s) => preset.apply({ ...s }, project));
-  }
+  /** Install a destination's derived settings, keeping the user's own clean-up. */
+  const pick = useCallback(
+    (id: DestinationId) => {
+      setDestination(id);
+      setSettings((s) => settingsForDestination(id, s, project, caps, duration));
+    },
+    [caps, duration, project],
+  );
 
-  function applyRecipe(recipe: EnhancePreset) {
-    setRecipeId(recipe.id);
-    setTouched(true);
-    setSettings((s) => ({ ...s, enhance: { ...recipe.value } }));
-  }
-
-  /** The clean-up `enhanceFor` recommends for this source at this target size. */
-  function applyAutoRecipe() {
-    if (!source.w) {
-      api.toast("Add a clip first", "bad");
-      return;
-    }
-    setRecipeId("auto");
-    setTouched(true);
-    const want = enhanceFor(source.w, source.h, settings.width, settings.height, 0);
-    setSettings((s) => ({ ...s, enhance: want }));
-  }
-
-  /* Someone who clicked "Improve video quality" on /video asked for exactly
-     one thing; land them on it with it already switched on, not on a dialog
-     where it is the fourth section down and off. */
+  /* The dialog opens before capabilities are known on a cold load, so the
+     default destination's numbers have to be installed once they arrive —
+     otherwise the first card the user sees is priced off `defaultSettings`.
+     Runs once; `pick` after that is the user's own doing. */
+  const primed = useRef(false);
   useEffect(() => {
-    if (!autoEnhance || didAutoEnhance.current || !source.w) return;
-    didAutoEnhance.current = true;
-    setRecipeId("auto");
-    setTouched(true);
-    setSettings((s) => ({
-      ...s,
-      enhance: enhanceFor(source.w, source.h, s.width, s.height, 0),
-    }));
-    const el = enhanceRef.current;
-    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
-  }, [autoEnhance, source.w, source.h]);
+    if (primed.current || !caps || autoEnhance) return;
+    primed.current = true;
+    setSettings((s) => settingsForDestination("same", s, project, caps, duration));
+    // Deliberately not reacting to later project edits: the user may have
+    // chosen a destination by then and re-deriving would overwrite it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [caps]);
 
-  function setEnhance(patch: Partial<Enhance>) {
-    setTouched(true);
-    setSettings((s) => ({ ...s, enhance: { ...s.enhance, ...patch } }));
-  }
-
-  async function start() {
+  async function start(kind: ExportKind = "video") {
     setDismissed(false);
     try {
-      await api.startExport(effective);
+      await api.startExport(effective, kind);
     } catch {
       api.toast("The export could not be started", "bad");
     }
   }
 
-  async function exportStill() {
-    setBusyNote("Rendering the still…");
+  async function saveFrame() {
+    setBusyNote("Rendering the picture…");
     try {
-      const clip = [...project.clips]
-        .filter((c) => api.time >= c.start && api.time < clipEnd(c) && !c.hidden)
-        .sort((a, b) => b.start - a.start)[0];
-      const asset = clip ? project.assets.find((a) => a.id === clip.assetId) : null;
-      const blob = clip ? api.blobs.get(clip.assetId) : null;
-      if (!clip || !asset || !blob) {
-        api.toast("Put the playhead over a clip first", "bad");
-        return;
-      }
-      const src = await openFrameSource(asset, blob);
-      try {
-        const frame = await src.frameAt(clamp(clipMediaTime(clip, api.time), 0, Math.max(0, asset.duration - 0.05)));
-        if (!frame) {
-          api.toast("That frame could not be decoded", "bad");
-          return;
-        }
-        const canvas = document.createElement("canvas");
-        canvas.width = settings.width;
-        canvas.height = settings.height;
-        const renderer = Renderer.create(canvas);
-        if (renderer) {
-          try {
-            renderer.resize(settings.width, settings.height);
-            renderer.draw(
-              [
-                {
-                  texture: frame,
-                  crop: clip.crop,
-                  transform: { ...NEUTRAL_TRANSFORM, ...clip.transform },
-                  color: { ...NEUTRAL_COLOR, ...clip.color },
-                  lut: null,
-                  opacity: 1,
-                  blend: "normal",
-                  transition: null,
-                },
-              ],
-              project.background,
-            );
-            renderer.present(settings.width, settings.height, settings.scaleKernel, settings.enhance);
-          } finally {
-            renderer.dispose();
-          }
-        }
-        const out = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/png"));
-        if (!out) {
-          api.toast("The still could not be saved", "bad");
-          return;
-        }
-        downloadBlob(out, `${settings.fileName}-still.png`);
-        api.toast("Still saved");
-      } finally {
-        src.close();
-      }
-    } catch {
-      api.toast("The still could not be rendered", "bad");
-    } finally {
-      setBusyNote(null);
-    }
-  }
-
-  async function exportAudio() {
-    setBusyNote("Mixing the audio…");
-    const controller = new AbortController();
-    try {
-      const buffer = await mixdown(
-        project,
-        api.blobs,
-        settings.sampleRate,
-        settings.channels,
-        (f) => setBusyNote(`Mixing the audio… ${Math.round(f * 100)}%`),
-        controller.signal,
-      );
-      downloadBlob(audioBufferToWav(buffer), `${settings.fileName}.wav`);
-      api.toast("Audio saved");
-    } catch {
-      api.toast("The audio could not be mixed", "bad");
+      await api.exportFrame(effective, api.time);
     } finally {
       setBusyNote(null);
     }
@@ -378,16 +276,16 @@ export default function ExportDialog({
         {/* ---- finished ------------------------------------------------ */}
         {result ? (
           <Group title="Done">
-            <p className="flex items-center gap-2 text-[0.9375rem] text-shell-ink">
-              <span className="text-mint">
-                <VIcon.Check />
-              </span>
-              {result.fileName} — {formatBytes(result.blob.size)}, {result.width}×{result.height},
-              rendered in {fmtDuration(result.elapsed)}
-            </p>
+            <Finished
+              fileName={result.fileName}
+              bytes={result.blob.size}
+              width={result.width}
+              height={result.height}
+              elapsed={result.elapsed}
+            />
             <Row>
               <BarButton primary onClick={() => downloadBlob(result.blob, result.fileName)}>
-                <Icon.Download /> Download
+                <Icon.Download /> Download it again
               </BarButton>
               <BarButton onClick={() => setDismissed(true)}>Save another format</BarButton>
               <BarButton onClick={onClose}>Close</BarButton>
@@ -395,12 +293,7 @@ export default function ExportDialog({
           </Group>
         ) : job?.stage === "done" ? (
           <Group title="Done">
-            <p className="flex items-center gap-2 text-[0.9375rem] text-shell-ink">
-              <span className="text-mint">
-                <VIcon.Check />
-              </span>
-              {job.message || "The file is ready."} {formatBytes(job.bytes)} written.
-            </p>
+            <Finished fileName={settings.fileName} bytes={job.bytes} width={settings.width} height={settings.height} elapsed={0} />
             <Row>
               <BarButton primary onClick={onClose}>
                 Close
@@ -457,191 +350,84 @@ export default function ExportDialog({
               </p>
             )}
 
-            {caps && !touched && (
-              <div className="border-b border-shell-line px-5 py-2.5">
+            {view === "other" ? (
+              <ExportOther
+                settings={effective}
+                duration={duration}
+                busy={busyNote !== null}
+                onBack={() => setView("where")}
+                onAudio={() => void start("audio")}
+                onGif={() => void start("gif")}
+                onFrame={() => void saveFrame()}
+              />
+            ) : view === "expert" ? (
+              <ExportSettingsView
+                api={api}
+                project={project}
+                duration={duration}
+                settings={settings}
+                setSettings={setSettings}
+                effective={effective}
+                source={source}
+                autoEnhance={autoEnhance}
+              />
+            ) : (
+              <ExportDestinations
+                api={api}
+                project={project}
+                duration={duration}
+                settings={settings}
+                setSettings={setSettings}
+                destination={destination}
+                onPick={pick}
+                onOther={() => setView("other")}
+              />
+            )}
+
+            {view !== "other" && (
+              <div className="border-t border-shell-line px-5 py-2.5">
                 <button
                   type="button"
-                  onClick={() => {
-                    setTouched(true);
-                    setSettings(recommendedSettings(project, caps));
-                    setPresetId(null);
-                  }}
+                  onClick={() => setView(view === "expert" ? "where" : "expert")}
                   className="text-[0.8125rem] font-semibold text-green-on-shell hover:text-shell-ink"
                 >
-                  Use the settings recommended for this browser →
+                  {view === "expert"
+                    ? "← Back to where it is going"
+                    : "Set it myself — quality, size, codec →"}
                 </button>
               </div>
             )}
 
-            <Group title="Quality">
-              <div className="grid gap-2 sm:grid-cols-2">
-                {presets.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    aria-pressed={presetId === p.id}
-                    onClick={() => applyPreset(p)}
-                    className={`rounded-[11px] border p-3 text-left transition-colors ${
-                      presetId === p.id
-                        ? "border-green-on-shell bg-green-on-shell/10"
-                        : "border-shell-line bg-shell-3 hover:border-green-on-shell/60"
-                    }`}
-                  >
-                    <span className="block text-[0.9375rem] font-semibold text-shell-ink">{p.label}</span>
-                    <span className="mt-0.5 block text-[0.8125rem] leading-[1.45] text-shell-text">
-                      {p.hint}
-                    </span>
-                    <span className="mt-1.5 block font-mono text-[0.75rem] text-green-on-shell">
-                      ≈ {formatBytes(estBytesFor(p, presetId, estBytes))}
-                    </span>
-                  </button>
-                ))}
-              </div>
-              <p className="mt-2.5 font-mono text-[0.75rem] text-shell-text">
-                This setup: ≈ {formatBytes(estBytes)} ·{" "}
-                {fmtBitrate(settings.bitrate)}
-                {estSeconds > 0 ? ` · about ${fmtDuration(estSeconds)} to render` : ""}
-              </p>
-            </Group>
-
-            <div ref={enhanceRef}>
-            <Group title="Improve quality">
-              <Hint>
-                A clean-up pass runs after scaling and before encoding. Drag the divider to compare
-                the frame under the playhead.
-              </Hint>
-              <EnhancePreview
-                api={api}
-                enhance={settings.enhance}
-                width={480}
-                height={270}
-                kernel={settings.scaleKernel}
-              />
-              <div className="mt-3 grid gap-1.5 sm:grid-cols-2">
-                {recipes.map((r) => (
-                  <Chip key={r.id} title={r.hint} active={recipeId === r.id} onClick={() => applyRecipe(r)}>
-                    {r.label}
-                  </Chip>
-                ))}
-                <Chip
-                  title="Pick a clean-up to match this source and this output size"
-                  active={recipeId === "auto"}
-                  onClick={applyAutoRecipe}
+            {view !== "other" && (
+              <div className="sticky bottom-0 flex flex-wrap items-center gap-2 border-t border-shell-line bg-shell-2/95 px-5 py-3.5 backdrop-blur">
+                <span className="min-w-0 flex-1 truncate font-mono text-[0.75rem] text-shell-text">
+                  {/* The name the export will really write. Two things move
+                      it: H.264 forces MP4 whatever container is chosen, and a
+                      browser that cannot encode the chosen codec falls back to
+                      one that may want a different container. Reading only the
+                      chosen codec promised `.webm` to a Safari user whose file
+                      landed as `.mp4`. */}
+                  {busyNote ??
+                    `${settings.fileName}.${extensionFor(
+                      containerFor(
+                        likelyVideoCodec(settings.videoCodec, caps),
+                        settings.container,
+                      ),
+                    )} · ${factsLine(facts, formatBytes)}`}
+                </span>
+                <BarButton
+                  primary
+                  // The "Audio only" preset describes a file with no picture,
+                  // so exporting it as a video handed back a full-size MP4 —
+                  // the one thing its label promises you will not get.
+                  onClick={() => void start(audioOnly ? "audio" : "video")}
+                  disabled={!project.clips.length}
                 >
-                  Recommend for me
-                </Chip>
+                  <Icon.Download />{" "}
+                  {audioOnly ? "Export audio" : "Export video"}
+                </BarButton>
               </div>
-              <p className="mt-2 text-[0.8125rem] leading-[1.5] text-shell-text">
-                {recipeId === "auto"
-                  ? `Chosen for a ${source.w}×${source.h} source going to ${settings.width}×${settings.height}.`
-                  : (recipes.find((r) => r.id === recipeId)?.hint ?? "")}
-              </p>
-
-              <button
-                type="button"
-                aria-expanded={fineTune}
-                onClick={() => setFineTune((v) => !v)}
-                className="mt-2 flex items-center gap-1.5 rounded px-1 py-1 text-[0.8125rem] font-semibold text-shell-text hover:text-shell-ink"
-              >
-                <VIcon.Sliders size={14} /> Fine-tune {fineTune ? "▴" : "▾"}
-              </button>
-              {fineTune && (
-                <div className="rounded-[10px] border border-shell-line bg-shell-3/40 px-3 py-2">
-                  <Slider label="Sharpen" value={settings.enhance.sharpen} min={0} max={100} onChange={(v) => setEnhance({ sharpen: v })} />
-                  <Slider label="Denoise" value={settings.enhance.denoise} min={0} max={100} onChange={(v) => setEnhance({ denoise: v })} />
-                  <Slider label="Deblock" value={settings.enhance.deblock} min={0} max={100} onChange={(v) => setEnhance({ deblock: v })} />
-                  <Slider label="Clarity" value={settings.enhance.clarity} min={0} max={100} onChange={(v) => setEnhance({ clarity: v })} />
-                  <Slider label="Saturation" value={settings.enhance.saturation} min={0} max={100} onChange={(v) => setEnhance({ saturation: v })} />
-                  <Slider label="Grain" value={settings.enhance.grain} min={0} max={100} onChange={(v) => setEnhance({ grain: v })} />
-                  <Toggle
-                    label="Dither — stops banding in skies and gradients"
-                    checked={settings.enhance.dither}
-                    onChange={(v) => setEnhance({ dither: v })}
-                  />
-                </div>
-              )}
-            </Group>
-            </div>
-
-            <Group title="Size">
-              <label className="block text-[0.8125rem] text-shell-text">
-                <span className="mb-1.5 block">Resolution</span>
-                <select
-                  value={
-                    RESOLUTIONS.some((r) => r.w === settings.width && r.h === settings.height)
-                      ? `${settings.width}x${settings.height}`
-                      : "custom"
-                  }
-                  onChange={(e) => {
-                    if (e.target.value === "custom") return;
-                    const [w, h] = e.target.value.split("x").map(Number);
-                    setTouched(true);
-                    setSettings((s) => ({ ...s, width: w, height: h }));
-                  }}
-                  className="h-9 w-full rounded-[8px] border border-shell-line bg-shell-3 px-2.5 text-[0.8125rem] text-shell-ink outline-none focus:border-green-on-shell"
-                >
-                  {RESOLUTIONS.map((r) => (
-                    <option key={r.label} value={`${r.w}x${r.h}`}>
-                      {r.label}
-                    </option>
-                  ))}
-                  <option value="custom">Custom…</option>
-                </select>
-              </label>
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <NumBox
-                  label="Width"
-                  value={settings.width}
-                  min={16}
-                  max={7680}
-                  onChange={(v) => setSettings((s) => ({ ...s, width: Math.round(v / 2) * 2 }))}
-                />
-                <NumBox
-                  label="Height"
-                  value={settings.height}
-                  min={16}
-                  max={4320}
-                  onChange={(v) => setSettings((s) => ({ ...s, height: Math.round(v / 2) * 2 }))}
-                />
-              </div>
-              {enlarging && (
-                <p className="mt-2.5 rounded-[9px] border border-shell-line bg-shell-3/60 px-2.5 py-2 text-[0.8125rem] leading-[1.5] text-shell-text">
-                  Your clip is {source.w}×{source.h}. Exporting at {settings.width}×{settings.height}{" "}
-                  will enlarge it — the detail that is not there cannot be invented, but the
-                  clean-up pass above will make the enlargement look better.
-                </p>
-              )}
-              <label className="mt-2.5 block text-[0.8125rem] text-shell-text">
-                <span className="mb-1.5 block">File name</span>
-                <input
-                  value={settings.fileName}
-                  onChange={(e) => setSettings((s) => ({ ...s, fileName: e.target.value }))}
-                  className="h-9 w-full rounded-[8px] border border-shell-line bg-shell-3 px-2.5 text-[0.8125rem] text-shell-ink outline-none focus:border-green-on-shell"
-                />
-              </label>
-              <Toggle
-                label="Burn the captions into the picture"
-                checked={settings.burnCaptions}
-                onChange={(v) => setSettings((s) => ({ ...s, burnCaptions: v }))}
-              />
-            </Group>
-
-            <ExportAdvanced api={api} settings={settings} onChange={setSettings} />
-
-            <div className="sticky bottom-0 flex flex-wrap items-center gap-2 border-t border-shell-line bg-shell-2/95 px-5 py-3.5 backdrop-blur">
-              <BarButton onClick={() => void exportStill()} disabled={busyNote !== null}>
-                <Icon.Image /> Export a still
-              </BarButton>
-              <BarButton onClick={() => void exportAudio()} disabled={busyNote !== null}>
-                <VIcon.Music /> Audio only
-              </BarButton>
-              <span className="ml-auto font-mono text-[0.75rem] text-shell-text">
-                {busyNote ?? `${settings.container.toUpperCase()} · ${formatBytes(estBytes)}`}
-              </span>
-              <BarButton primary onClick={() => void start()} disabled={!project.clips.length}>
-                <Icon.Download /> Export video
-              </BarButton>
-            </div>
+            )}
           </>
         )}
 
@@ -681,8 +467,50 @@ export default function ExportDialog({
 }
 
 /* ---------------------------------------------------------------------------
-   Small pieces
+   The finish line
 --------------------------------------------------------------------------- */
+
+/**
+ * The last thing anyone reads, and — per the research — the moment that
+ * decides whether they come back. "The file is ready" says nothing. This says
+ * what happened, in the four facts that matter: the size of the picture, the
+ * size of the file, that nobody stamped a logo on it, and that none of it
+ * went anywhere.
+ */
+function Finished({
+  fileName,
+  bytes,
+  width,
+  height,
+  elapsed,
+}: {
+  fileName: string;
+  bytes: number;
+  width: number;
+  height: number;
+  elapsed: number;
+}) {
+  const shape = width > 0 && height > 0 ? `${width}×${height}` : "audio only";
+  return (
+    <>
+      <p className="flex items-start gap-2 text-[1rem] leading-snug text-shell-ink">
+        <span className="mt-0.5 shrink-0 text-mint">
+          <VIcon.Check />
+        </span>
+        <span>
+          <strong className="font-semibold">
+            Done — {shape}, {formatBytes(bytes)}, no watermark.
+          </strong>{" "}
+          Nothing left this tab.
+        </span>
+      </p>
+      <p className="mt-1.5 font-mono text-[0.75rem] text-shell-text">
+        Saved as {fileName}
+        {elapsed > 0 ? ` · rendered in ${fmtDuration(elapsed)}` : ""}
+      </p>
+    </>
+  );
+}
 
 function stageLabel(stage: string): string {
   switch (stage) {
@@ -697,46 +525,4 @@ function stageLabel(stage: string): string {
     default:
       return "Working…";
   }
-}
-
-/**
- * A preset card shows the estimate for the settings it would produce. Until it
- * is the chosen preset we only have the current estimate, so cards other than
- * the active one show a rough multiple rather than a precise lie.
- */
-function estBytesFor(preset: ExportPreset, activeId: string | null, current: number): number {
-  if (preset.id === activeId) return current;
-  const scale: Record<string, number> = { small: 0.28, web: 0.6, high: 1.3, master: 3.2 };
-  return current * (scale[preset.id] ?? 1);
-}
-
-function NumBox({
-  label,
-  value,
-  min,
-  max,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  onChange: (v: number) => void;
-}) {
-  return (
-    <label className="block text-[0.8125rem] text-shell-text">
-      <span className="mb-1.5 block">{label}</span>
-      <input
-        type="number"
-        value={Math.round(value)}
-        min={min}
-        max={max}
-        onChange={(e) => {
-          const n = Number(e.target.value);
-          if (Number.isFinite(n)) onChange(clamp(n, min, max));
-        }}
-        className="h-9 w-full rounded-[8px] border border-shell-line bg-shell-3 px-2.5 font-mono text-[0.8125rem] tabular-nums text-shell-ink outline-none focus:border-green-on-shell"
-      />
-    </label>
-  );
 }

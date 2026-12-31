@@ -1,0 +1,103 @@
+---
+title: "What YouTube Shorts Actually Requires"
+slug: youtube-shorts-requirements
+description: "One rule decides whether an upload becomes a Short, and it is about shape and length. What YouTube's own pages say, and the figures they never publish."
+date: 2027-12-19
+author: epv-team
+category: Video guides
+tags: [video, youtube, aspect ratio, vertical, resolution]
+cover:
+  path: /blog/video-ratio.svg
+  alt: "Four video frames of different shapes, with the square and vertical ones marked as qualifying for YouTube Shorts"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/vertical/
+  - /video/edit/
+faq:
+  - q: "Does a Short have to be 9:16?"
+    a: "No. YouTube's help page on three-minute Shorts says that videos uploaded with a square or vertical aspect ratio up to three minutes in length are categorised as Shorts. Square qualifies. 9:16 is the shape that fills a phone screen and is the sensible default, but it is not the stated requirement."
+  - q: "What happens if my video is longer than three minutes?"
+    a: "It is uploaded as a normal video rather than a Short, whatever its shape. YouTube's upload flow offers to trim longer videos so they can go up as a Short instead, which is a choice you make at upload rather than something that happens automatically."
+  - q: "What resolution should I export a Short at?"
+    a: "YouTube's page on creating Shorts says you can upload Short videos with a maximum resolution of 1080p, read on 31 December 2026. That is a ceiling, not a target, so a 4K vertical master buys you nothing here and costs you upload time. 1080 x 1920 is the practical export."
+  - q: "Is there a file size limit for a Short?"
+    a: "YouTube's Shorts help pages do not publish one, as of 31 December 2026. General upload limits apply, and in practice a three-minute 1080p vertical clip is comfortably inside them. Any specific megabyte figure you find for Shorts is third-party, and worth treating as such."
+  - q: "How do I stop a vertical video becoming a Short?"
+    a: "Change the shape. YouTube's own advice on that page is to use a wider aspect ratio such as 16:9 for long-form videos. If the content has to stay vertical, putting it inside a 16:9 frame is the way to do it."
+---
+
+Most of what is published about Shorts requirements is a table of pixel dimensions and megabyte limits, much of it copied from somewhere else and not dated. Very little of it is on YouTube's own pages.
+
+What is on YouTube's own pages is a single rule, and it is more consequential than any of the figures: it decides whether your upload is a Short at all. Everything else is either a maximum you will not reach or something YouTube does not state.
+
+The figures below were read on **31 December 2026**. Re-check them before you rely on them; YouTube changes these pages and most of the web is still quoting an older version.
+
+## The rule that actually decides it
+
+From YouTube's help page *Understand three-minute YouTube Shorts*: any video uploaded with "a square or vertical aspect ratio up to three minutes in length" is categorised as a Short.
+
+Two conditions, both about the file rather than about what you ticked at upload:
+
+**Shape.** Square or vertical. Not "9:16" — the page says square *or* vertical, so 1:1 qualifies, and so does 4:5. If you have been assuming 9:16 is a requirement, it is not; it is the shape that fills a phone screen, which is a different and better reason to use it. [What those ratios mean](/blog/video-aspect-ratios-explained/) is worth two minutes if the notation is unfamiliar.
+
+**Length.** Up to three minutes. Longer than that and the upload becomes an ordinary video regardless of its shape. The upload flow offers to trim a longer video so it can go up as a Short, which is a decision you make rather than one made for you.
+
+The rule has a date attached, which is the kind of detail that gets lost in republished tables. The same page says it applies to videos uploaded after **15 October 2024** for standard channels, and after **8 December 2025** for Official Artist Channels and channels linked to a music content owner. Anything uploaded before those dates was classified under the older rules.
+
+## The rule works in both directions
+
+This is the part worth internalising, because it catches people out with square footage in particular.
+
+Classification is automatic and it is based on the file. If you upload a two-minute square product clip to your main channel expecting it to appear as a normal video, it will not — it meets both conditions and it becomes a Short. That changes which surface it lives on, how it is measured and who is shown it.
+
+YouTube states the escape route plainly on the same page: "If you don't want your content to be classified as Shorts, use a wider aspect ratio such as 16:9 for long-form videos."
+
+So the shape of your export is a distribution decision before it is a design one. If vertical footage needs to go up as a long-form video, the answer is to put the vertical picture inside a widescreen frame — [the mechanics of doing that](/blog/vertical-video-in-a-widescreen-frame/) are straightforward and the sharpness cost is nil.
+
+And if you are weighing square against vertical for other reasons, note that this rule removes one of the usual objections: square is not a second-class shape on YouTube, it is an explicitly listed qualifying one. [The case for 1:1](/blog/square-video-for-a-feed-post/) is stronger than it looks.
+
+## Resolution: a maximum, not a target
+
+YouTube's page on creating Shorts says: "You can upload Short videos with a maximum resolution of 1080p."
+
+A maximum. That is the opposite of how most guidance reads, and it has a practical consequence: exporting a Short at 4K is wasted effort. You spend longer encoding, you upload a larger file, and the extra pixels have nowhere to go.
+
+1080 × 1920 is the sensible export for a 9:16 Short, and the arithmetic behind it is unremarkable — 1080 × 16 ÷ 9 = 1920. For a square Short, 1080 × 1080. Both are well inside the stated ceiling and both are exactly what a phone screen can show.
+
+Where high resolution *does* earn its keep is in the source, not the export. If you shot landscape in 4K and are cutting a vertical strip out of it, the strip is 2160 × 9 ÷ 16 = 1215 pixels wide before scaling, which is larger than the 1080 you need, so the export scales down and the result is genuinely sharp. Shoot big, deliver 1080.
+
+## What YouTube does not publish for Shorts
+
+Three figures you will find everywhere and will not find on YouTube's Shorts pages, as of the read date:
+
+**A file size limit specific to Shorts.** The Shorts pages do not state one. General upload limits apply, and a three-minute 1080p vertical clip is not close to them. Any specific megabyte figure quoted for Shorts is somebody's inference.
+
+**Frame rate.** Not stated on the Shorts pages. Thirty frames a second is the practical default — it is what short-form platforms re-encode to anyway, which is why [the reframing tool](/video/vertical/) caps its output there rather than preserving 60 fps phone footage and doubling the export time for nothing.
+
+**A safe zone.** The Shorts pages give no guidance at all on where the interface sits over your video — no margins, no template, nothing. That absence is real and it is a problem, because the interface is certainly there. The working method is [to measure it yourself](/blog/safe-zones-in-vertical-video/) rather than to adopt a figure from a platform that does publish one, because the layouts differ.
+
+Thumbnails are their own subject with their own figures, and the widely republished ones are out of date; [the thumbnail article](/blog/youtube-thumbnail-size/) covers what the current page says.
+
+## Making a file that qualifies
+
+Short, because the shape change is the whole job and it is covered elsewhere.
+
+If your footage is already vertical, export at 1080 × 1920, keep it under three minutes, and you are done. If it is landscape, you are choosing between cropping down to a vertical strip and keeping the whole picture on a filled background, and that choice depends on your composition rather than on YouTube — the reframing tool will show you both from the same file in about a minute, with a real export frame rather than an approximation.
+
+What is worth checking before you upload, in order:
+
+1. **Duration under three minutes**, with a few seconds of margin. A clip that lands at 3:01 is an ordinary video.
+2. **The shape is exactly what you intended.** Square and vertical both qualify, so an accidental 1:1 export still becomes a Short.
+3. **Nothing important in the bottom sixth or against the right edge.** The interface goes there.
+4. **The export is 1080p or less.** Anything more is spent for nothing.
+
+## The trade-off
+
+**Qualifying as a Short is trivially easy, and that is the problem.**
+
+There is no gate here. Any square or vertical video under three minutes becomes a Short, with no quality bar and no intent check. The requirements are so light that they tell you almost nothing about what to make — and the things that actually decide whether a Short works, like whether the first second earns the second one, are not in any specification.
+
+The practical reading of that: stop optimising the file and start deciding the format. The only genuinely consequential choice in this article is whether you want to be in Shorts at all, and that is answered by the shape of your frame. Everything downstream of it is 1080 × 1920, under three minutes, and nothing in the corners.

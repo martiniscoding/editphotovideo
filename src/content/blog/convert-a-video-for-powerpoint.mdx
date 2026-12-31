@@ -1,0 +1,102 @@
+---
+title: "Getting a Video to Play in PowerPoint"
+slug: convert-a-video-for-powerpoint
+description: "PowerPoint wants one thing: H.264 video with AAC audio in an MP4. Here is how to get there, and why the deck breaks when you present from another machine."
+date: 2027-10-11
+author: epv-team
+category: Video guides
+tags: [video, conversion, codecs, troubleshooting]
+cover:
+  path: /blog/video-formats.svg
+  alt: "A video being converted to an H.264 MP4 so a slide will play it"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/convert/
+  - /video/compress/
+howTo:
+  name: "Convert a video so PowerPoint will play it"
+  steps:
+    - name: "Open the converter"
+      text: "Open the EPV video converter and drop the clip onto the page. The file is processed on your own machine and is not uploaded."
+    - name: "Keep the format on MP4"
+      text: "MP4 is the default. It writes H.264 video with AAC audio, which is the combination PowerPoint relies on."
+    - name: "Drop the size to 1080p"
+      text: "A slide is never shown above 1080p in a room. Choosing 1080p cuts the file substantially and costs nothing you will see on a projector."
+    - name: "Keep or drop the sound deliberately"
+      text: "If the clip is background texture behind you talking, set it to Silent. A deck that plays unexpected audio in a meeting is its own problem."
+    - name: "Convert and save the MP4"
+      text: "The page shows the expected output size before you start, so you know what the deck is about to gain."
+    - name: "Insert it as a file on the slide, not as a link"
+      text: "Use Insert and choose the video from your device so a copy goes inside the deck. Save the deck and check its file size grew by roughly the size of the video — that is how you know it embedded."
+    - name: "Test it on the machine that will present"
+      text: "Open the deck on the presenting laptop and play the slide. Codec problems and missing linked files both show up here and nowhere earlier."
+---
+
+PowerPoint is not fussy about much, and it is extremely fussy about this. The answer, before anything else:
+
+**H.264 video, AAC audio, in an `.mp4`, at 1080p or smaller, embedded rather than linked.**
+
+Get those five things right and the video plays on every machine that opens the deck. Get any one of them wrong and you find out in front of an audience, which is the specific failure this article exists to prevent.
+
+## Why PowerPoint refuses things
+
+PowerPoint does not decode video itself. It asks the operating system's media stack to do it, and then plays whatever comes back. So the question "will PowerPoint play this" is really "does Windows or macOS decode this out of the box" — and the list is shorter than people expect.
+
+**WebM does not work.** It is a web format, served by browsers to browsers, and the desktop media stack has no interest in it. If your clip came out of a browser recorder or a meeting tool's local recording, it is almost certainly a WebM and this is your problem. [Convert it to MP4](/blog/convert-webm-to-mp4/).
+
+**HEVC is a maybe, which is worse than a no.** An iPhone clip recorded in High Efficiency may play on your Mac and show nothing on the Windows laptop in the meeting room, because HEVC support on Windows depends on a media extension that is not installed by default. A format that works on the machine you built the deck on and fails on the one you present from is the worst possible kind. [H.264 or H.265](/blog/h264-vs-h265/) covers why this keeps happening and why H.264 is the correct answer for anything that travels.
+
+**MKV and AVI do not work**, and converting them needs a desktop tool rather than a browser — [here is why](/blog/why-your-mkv-or-avi-wont-convert/).
+
+**MOV is a coin toss.** A phone MOV holding H.264 is usually fine. A MOV from a camera or an edit suite may hold ProRes, which nothing outside professional software decodes. The extension does not distinguish the two, because [the extension names the box and not the contents](/blog/container-vs-codec/).
+
+So: convert to H.264 MP4 and all four of those uncertainties disappear at once. That is why the recommendation is so blunt.
+
+## Doing the conversion
+
+Drop the clip into [the video converter](/video/convert/), leave the format on MP4, and choose 1080p for the size. Convert, and save the file somewhere you will find it again.
+
+The 1080p step is worth making deliberately. A slide is displayed on a projector or a shared screen, neither of which shows more than 1080p, and often considerably less. A 4K clip in a deck is several times the file size for detail nobody in the room can resolve. The converter shows the expected output size before you start, so you can see what you are about to add to the deck.
+
+### Cut it down before you insert it
+
+The other half of the size problem is duration, and it is the half people skip.
+
+A clip on a slide is almost always longer than the point it is making. Thirty seconds of a demo, four seconds of a product in motion, a single loop of an animation — that is usually the whole requirement, and the twelve-minute recording it came from is carrying eleven and a half minutes of deck weight for nothing.
+
+Trim before converting, not after. [The trimmer](/video/trim/) will cut the range you want, and then the conversion has far less to do: a browser re-encodes every frame it keeps, so the wait and the resulting file both scale with what survives the cut. Doing it the other way round means waiting while your machine carefully re-encodes material you are about to throw away.
+
+If the clip is long and the deck is going to be emailed, think about size before you insert rather than after. The compressor on this site takes a target in megabytes and works out the bitrate and resolution needed to hit it, which is a more direct route than guessing at quality settings and re-inserting the video three times.
+
+Everything runs in your browser on your own machine. Nothing is uploaded, which matters more than usual here, because the clip in a work deck is frequently something that should not be sitting on a stranger's server — a customer recording, an internal demo, an unreleased product.
+
+## Embed it, do not link it
+
+This is the second half of the problem and it has nothing to do with codecs.
+
+PowerPoint can either put a copy of the video inside the `.pptx` file or keep a pointer to the video on your disk. Inserting the video from your device embeds it in current desktop versions; inserting from an online source does not. The failure mode of a linked video is brutal and familiar: the deck works perfectly for you, you email it or copy it to a USB stick, and on the other machine the slide shows a grey box, because the file it points at is on a disk four hundred miles away.
+
+**The reliable test is the deck's file size.** Save it and look. If a 40 MB video went in and the `.pptx` grew by roughly 40 MB, it embedded. If the deck is still 2 MB, it did not, and it will fail the moment it travels.
+
+This is the trade-off in the whole exercise, and it is worth stating plainly: **an embedded video gives you a deck that works anywhere and is enormous; a linked video gives you a small deck that breaks as soon as it moves.** Take the enormous one, and shrink the video to make it bearable. A deck that opens in a meeting is worth more than a deck that fits in an inbox.
+
+If it genuinely has to go by email and the result is too big, the honest alternative is to put the video on a shared drive, link to it from the slide as text, and open it separately. That is uglier and it is at least predictable.
+
+## Before the meeting
+
+Three checks, and all of them take a minute.
+
+**Open the deck on the machine that will present.** Not a similar machine — that one. Codec gaps and missing linked files both only appear here.
+
+**Play the slide, do not just look at it.** A video that will not decode often shows its first frame as a static poster and then does nothing when the slide runs. Looking at the slide in editing view proves nothing.
+
+**Check the start behaviour and the volume.** Whether the clip starts on click or automatically is a setting, and a deck that plays audio into a quiet room because nobody checked is a familiar kind of memorable.
+
+If something still refuses to play on the presenting machine, read the symptom rather than converting again at random — a clip that plays with sound and no picture is telling you something quite different from one that does nothing at all. The first is an unsupported video codec. The second is usually an unsupported container, or a linked file that is not there.
+
+## The summary
+
+Convert to H.264 MP4 at 1080p, embed it, and test on the presenting machine. The conversion is a minute in a browser tab. The alternative is finding out live that the laptop in the meeting room does not decode what your phone recorded, which is a minute you cannot get back.

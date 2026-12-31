@@ -121,6 +121,104 @@ const MIN_HOMEPAGE_ARTICLES = 3;
 }
 
 // ---------------------------------------------------------------------------
+// STRUCTURED DATA ON THE TOOL PAGES.
+//
+// Same reasoning as the named edges: the per-tool WebApplication node and the
+// breadcrumb are added by one component, so the way they go missing is not a
+// bad node — it is a new tool page shipped without the component on it. That
+// is invisible in review and invisible in the browser, and it is only visible
+// here, where every built tool page is enumerated rather than sampled.
+//
+// It also closes the loop the hub ItemList opens: a tool page that exists but
+// is not in its hub's list is a page nothing declares as part of the product.
+// ---------------------------------------------------------------------------
+{
+  /** The ld+json payloads on a page, parsed. Unparseable is a failure. */
+  const jsonLdOn = (url) => {
+    const f = fileFor(url);
+    if (!f || !f.endsWith(".html")) return null;
+    const html = fs.readFileSync(f, "utf8");
+    const out = [];
+    for (const m of html.matchAll(
+      /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
+    )) {
+      try {
+        out.push(JSON.parse(m[1]));
+      } catch {
+        return "unparseable";
+      }
+    }
+    return out;
+  };
+  const typesOn = (url) => {
+    const blobs = jsonLdOn(url);
+    if (blobs === null || blobs === "unparseable") return blobs;
+    return blobs.flatMap((b) => (b["@graph"] ?? [b]).map((n) => n["@type"]));
+  };
+  const nodesOn = (url) => {
+    const blobs = jsonLdOn(url);
+    if (blobs === null || blobs === "unparseable") return [];
+    return blobs.flatMap((b) => b["@graph"] ?? [b]);
+  };
+
+  const hubs = { "/photo/": [], "/video/": [] };
+  for (const hub of Object.keys(hubs)) {
+    const dir = path.join(OUT, hub);
+    if (!fs.existsSync(dir)) continue;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!e.isDirectory()) continue;
+      const url = `${hub}${e.name}/`;
+      const f = fileFor(url);
+      if (!f) continue;
+      // The unlisted workbench is noindex on purpose and is not a product
+      // page; it is excluded here the same way it is excluded from sitemap.ts.
+      if (/<meta name="robots" content="[^"]*noindex/.test(fs.readFileSync(f, "utf8"))) continue;
+      hubs[hub].push(url);
+    }
+  }
+
+  for (const [hub, tools] of Object.entries(hubs)) {
+    assert(`${hub} has tool pages under it`, tools.length > 0, `found ${tools.length}`);
+
+    for (const url of tools) {
+      const types = typesOn(url);
+      assert(`${url} structured data parses`, types !== "unparseable");
+      if (types === "unparseable" || types === null) continue;
+      // By @id, not by @type: the root layout's own @graph puts a
+      // WebApplication on every page in the site, so a type check here would
+      // pass on a tool page carrying no node of its own at all.
+      const app = nodesOn(url).find((n) => n["@id"]?.endsWith(`${url}#app`));
+      assert(
+        `${url} declares its own WebApplication`,
+        Boolean(app),
+        "missing <ToolJsonLd path=... /> on the page",
+      );
+      assert(
+        `${url} declares a BreadcrumbList`,
+        types.includes("BreadcrumbList"),
+        "missing <ToolJsonLd path=... /> on the page",
+      );
+      assert(
+        `${url} prices its app at zero`,
+        app?.isAccessibleForFree === true && app?.offers?.price === "0",
+        "a free tool that does not say so in the graph reads as an unpriced one",
+      );
+    }
+
+    const list = nodesOn(hub).find((n) => n["@type"] === "ItemList");
+    assert(`${hub} publishes an ItemList`, Boolean(list));
+    if (!list) continue;
+    const listed = new Set((list.itemListElement ?? []).map((i) => new URL(i.url).pathname));
+    const absent = tools.filter((t) => !listed.has(t));
+    assert(
+      `${hub} ItemList covers every tool under it`,
+      absent.length === 0,
+      `not listed: ${absent.join(", ")}`,
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
 // GLOBAL CHECKS. Necessary, not sufficient.
 // ---------------------------------------------------------------------------
 

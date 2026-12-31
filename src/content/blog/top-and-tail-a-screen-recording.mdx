@@ -1,0 +1,101 @@
+---
+title: "Topping and Tailing a Screen Recording"
+slug: top-and-tail-a-screen-recording
+description: "The commonest trim there is: cutting the fumbling off both ends of a recording. Where exactly to put the two cuts, and why a beat of stillness helps."
+date: 2028-01-16
+author: epv-team
+category: Video guides
+tags: [video, trim, screenshot, export]
+cover:
+  path: /blog/video-trim.svg
+  alt: "A screen recording with the fumbling at the start and the reach for the stop button at the end marked off"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/trim/
+  - /video/compress/
+howTo:
+  name: "Trim the start and end off a screen recording"
+  steps:
+    - name: "Open the trimmer and drop the recording in"
+      text: "Open the EPV video trimmer and drag the file in. It is read off your disk and decoded in the tab, so there is no upload before you can see a frame."
+    - name: "Find the first frame worth showing"
+      text: "Scrub to where the screen is settled and the cursor has stopped moving. That is usually a second or two before the first real action, not at it."
+    - name: "Put the left handle a beat earlier than that"
+      text: "Leave half a second to a second of still screen at the front. The viewer needs that long to take in what they are looking at before anything starts moving."
+    - name: "Find where the last action finishes"
+      text: "Scrub to the end and look for the moment the cursor starts travelling towards the recorder's stop button. Everything after that is you, not the demonstration."
+    - name: "Put the right handle about a second after the last action resolves"
+      text: "Let the result sit on screen for a beat. Cutting the instant a dialog closes reads as an error rather than an ending."
+    - name: "Check the predicted length, then export"
+      text: "The panel shows the new length and the predicted file size before anything runs. Press 'Keep this part' and save the file."
+---
+
+Almost every recording has the same two problems, and neither of them is in the middle. The first few seconds are you getting started — reaching for the mouse, finding the right window, waiting for the countdown to clear. The last few are you going to find the stop button. Everything between is usually fine.
+
+Cutting those two ends off is the most common edit anyone ever makes to a video, and it is worth doing properly rather than quickly, because the two cuts are most of what a viewer uses to decide whether a clip is worth watching.
+
+## The two cuts are not symmetrical
+
+The instinct is to treat the head and the tail the same way: find the content, cut to it. That is right at the front and wrong at the back.
+
+**At the head, the enemy is motion the viewer cannot follow.** Someone clicking into your video has no idea what they are looking at. If the first frame is already mid-action — a menu opening, a window being dragged — they spend the next two seconds working out the layout instead of watching what you are showing them, and they have missed it.
+
+**At the tail, the enemy is an ending that does not land.** A clip that stops the instant the last dialog closes feels like it was cut off. A clip that holds for a second afterwards feels finished.
+
+So the head cut wants *less* aggression than feels right, and the tail cut wants a little more content than feels necessary.
+
+## Where to put the left handle
+
+Find the first frame of real content, then move back.
+
+Half a second to a second of still, settled screen before anything happens is enough for a viewer to orient. More than about two seconds and it reads as dead air. The frame you land on should be one where **the cursor is not moving**, because in a screen recording the cursor is the thing the eye follows, and starting on a cursor already in flight is disorienting in a way a static frame is not.
+
+If there is narration, the rule changes slightly and becomes stricter. Do not cut flush to the first word. The breath before a sentence lives in what looks like silence on a meter, and the consonant at the start of the word often begins a few frames before you would say it does. Cutting tight to the first word reliably clips the beginning of it — you get "…ello and welcome" and you will not hear it until the third listen. Leave a quarter of a second of room tone.
+
+What you should remove without hesitation: the recorder's own countdown, the click that started the recording, any moment where your taskbar, notifications or another window are visible, and the first attempt if you started twice.
+
+One more thing to look for at the front, because it is invisible until somebody else watches the clip: the state of the screen before you began. If the recording opens on a half-scrolled page, a dialog you were about to dismiss, or a search box with somebody else's query still in it, that is now the establishing shot of your video. Scroll back to the top before you start the next recording, and in this one, move the handle to the first frame where the screen looks like a starting point rather than a middle.
+
+## Where to put the right handle
+
+Scrub to the end and watch for the cursor beginning a long, purposeful journey — usually towards a corner of the screen. That is you going for the stop button and it is the clearest possible marker of where the recording ends and the demonstration ended.
+
+Put the right handle roughly a second after whatever the last meaningful thing was. If the recording ends with a page loading, let the loaded page sit there. If it ends with a file being saved, let the confirmation be readable. A held final frame is the cheapest possible ending and it works.
+
+Two things to check before you commit:
+
+- **Nothing private is in the last frames.** The end of a recording is where people stop performing and start closing windows, and it is where email clients, notifications and file names show up.
+- **The narration has finished resolving.** If the audio ends on a rising tone, the sentence is not over. Move the handle later.
+
+## Doing it
+
+Both cuts are one operation. In the [browser video trimmer](/video/trim/) you drag the two handles, with the preview following whichever one you are holding so you are judging the actual frame, and the selection stays on "Keep this part". The new length is shown before you export anything.
+
+If dragging will not land where you want it, the two boxes beneath the bar accept typed times — `7`, `7.5` or `0:07.5` are all read the same way. For screen recordings this is often faster than scrubbing, because you can play the file in any player, note the two times, and type them.
+
+The result is a new file in your downloads folder. The original is untouched; the browser only ever read it.
+
+Nothing is committed until you press the button, which is worth knowing because it changes how you work. Dragging a handle inwards does not delete anything — move it back out and the footage is still there, because it was never removed. So you can be bolder than you would be in a tool that destroys as it goes: cut tighter than feels comfortable, watch the selection, and loosen it if you were wrong. The expensive version of this is exporting a cautious trim, watching it, and exporting a tighter one from the result, which costs you a second generation of compression for a decision you could have made before pressing anything.
+
+## One thing specific to screen recordings
+
+Screen content is the hardest thing there is for a video codec. It is mostly flat colour with razor-sharp text edges, which is the exact opposite of what a codec designed around smooth photographic gradients is good at. Text is also where any compression damage is most visible, because you read it.
+
+Two consequences:
+
+**Judge the export on the text, not on the pictures.** Open the trimmed file, find the smallest text in it, and look at the edges. If they are soft or haloed, the export did not have enough bits for the content. Everything else in the frame will look fine while the text is unreadable.
+
+**Expect the file size to behave oddly.** Screen recorders often write surprisingly small files, because a mostly-static screen compresses extremely well. A re-encode does not know that and may spend far more bits per second on the same content, which is why a trimmed screen recording can come out of this — or any other editor — larger than the original despite being shorter. [That outcome has its own article](/blog/why-trimming-made-the-file-bigger/), and the short version is that the trimmer shows you the predicted size before you commit, so you can see it coming.
+
+## The trade-off
+
+**A tight top is punchy and loses the context.**
+
+If the clip is going into a feed, where you have about two seconds to earn attention, cut hard — start on the first interesting frame and let people catch up. If the clip is a tutorial that somebody has deliberately opened to learn something, the extra second of settled screen at the front is not waste, it is the shot that tells them where they are. Cutting it to look professional makes the video harder to use.
+
+When the problem is not the ends at all but a stretch in the middle — the ninety seconds where you went to find a file — that is [cutting the middle out](/blog/cut-the-middle-out-of-a-video/), which is a single pass rather than two exports. And if what you are really doing is hunting through a long recording for the one part worth showing, [pulling one clip out of a long recording](/blog/make-a-clip-from-a-long-recording/) is the method for that.
+
+The general background — in and out points, what the export costs you, why nothing is uploaded — is in [the trimming guide](/blog/trim-a-video-online/).

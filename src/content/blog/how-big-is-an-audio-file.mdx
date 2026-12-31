@@ -1,0 +1,110 @@
+---
+title: "How Big Will the Audio File Be?"
+slug: how-big-is-an-audio-file
+description: "Audio file size is one multiplication for uncompressed and one division for compressed. Both sums, the constants behind them, and why estimates say about."
+date: 2027-11-18
+author: epv-team
+category: Video guides
+tags: [video, audio, wav, file size, m4a]
+cover:
+  path: /blog/video-audio.svg
+  alt: "The arithmetic behind the size of an extracted audio file"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/audio/
+  - /video/compress/
+---
+
+Audio is the one part of a media file whose size you can work out exactly, in your head, before you make it. Video has codecs that spend bits where the picture is complicated and save them where it is not, so an estimate is a guess with a range. Audio has one sum for uncompressed and one for compressed, and the uncompressed one is not an approximation at all.
+
+This is where the number in [the audio tool](/video/audio/) comes from — the panel that tells you the size before you commit, rather than after you find the file in your downloads folder. If you want the procedure rather than the sums, [how to extract the audio from a video](/blog/extract-the-audio-from-a-video/) covers it; what follows is only the arithmetic.
+
+## Uncompressed: one multiplication
+
+A WAV file is a 44-byte header followed by the samples, in order. No compression, no analysis, no cleverness. So its size is entirely determined by three constants and the duration:
+
+> **sample rate × bytes per sample × channels = bytes per second**
+
+Our extraction uses 48,000 samples a second, 16 bits per sample — that is 2 bytes — and 2 channels. So:
+
+> 48,000 × 2 × 2 = **192,000 bytes a second**
+
+Multiply by the length of the recording and you have the file, to the byte. Add 44 for the header if you are feeling precise; nobody is.
+
+| Duration | WAV size |
+| --- | --- |
+| 10 seconds | 1.92 MB |
+| 1 minute | 11.52 MB |
+| 5 minutes | 57.6 MB |
+| 30 minutes | 345.6 MB |
+| 1 hour | 691.2 MB |
+| 3 hours | 2.07 GB |
+
+The useful shorthand is **11.5 MB a minute**, or **just under 700 MB an hour**.
+
+### Where the three constants come from
+
+**48,000 samples a second** is the rate used by video. Film, broadcast and digital video have worked at 48 kHz for decades, so a video's soundtrack is almost always 48 kHz already and mixing at that rate avoids resampling. (Audio CDs use 44,100, which is why that number also looks familiar; the two have coexisted for forty years for historical reasons that have long stopped mattering.)
+
+**16 bits a sample** rather than 24 or 32-bit float, because every program ever written reads 16-bit PCM, and because the source was a lossy soundtrack to begin with. The extra bits would be faithfully storing the decoder's rounding error, at fifty per cent more size.
+
+**2 channels**, because that is what the mixer produces. A mono option would halve every number in that table, and it is not offered — so for a single-microphone recording you are storing the same sound twice.
+
+Change any one of those and the arithmetic changes in exact proportion. 24-bit mono at 44.1 kHz is 44,100 × 3 × 1 = 132,300 bytes a second. The formula does not care which values you put in it.
+
+## Compressed: one division
+
+A compressed format is specified by its bitrate, in bits per second, and the conversion to file size is simply dividing by eight:
+
+> **bitrate ÷ 8 = bytes per second**
+
+So at the 192 kbps our M4A asks for:
+
+> 192,000 ÷ 8 = **24,000 bytes a second** = 1.44 MB a minute
+
+| Bitrate | Per minute | Per hour |
+| --- | --- | --- |
+| 64 kbps | 0.48 MB | 29 MB |
+| 96 kbps | 0.72 MB | 43 MB |
+| 128 kbps | 0.96 MB | 58 MB |
+| 192 kbps | 1.44 MB | 86 MB |
+| 320 kbps | 2.4 MB | 144 MB |
+
+Add one or two per cent for the container — the box around the audio carries a header, an index and timing information, and it is not free.
+
+Those figures are also why the choice between the two formats is so lopsided. Uncompressed is 192,000 bytes a second; 192 kbps AAC is 24,000. A factor of eight before the container, about ten in practice. [M4A or WAV](/blog/m4a-vs-wav/) is where that difference turns into a decision.
+
+## Why the estimate says "about"
+
+Here is the part that is genuinely imprecise, and the reason the panel in the tool hedges on one of its two numbers and not the other.
+
+The WAV figure is exact. There is nothing to predict.
+
+The M4A figure is not, because **a bitrate request to an AAC encoder is a ceiling, not a target**. The encoder decides how many bits the material actually needs and spends fewer on quiet, simple or sparse sound. Speech with pauses in it uses far less than the full allowance; dense music uses close to it.
+
+We measured this. Three clips of the same material — ten seconds, thirty seconds and two minutes — came out at 0.55, 0.74 and 0.81 of the requested rate. There is no single multiplier that is right for all three. The estimate therefore assumes three-quarters of the request, adds two per cent for the container, and says "about", which means the real file is usually a little smaller than the figure you were shown.
+
+An earlier version predicted the full 192 kbps and overstated a two-minute extraction by eighty-three per cent. A confident wrong number is worse than an honest approximate one, which is why the word "about" is there.
+
+## What the formula does not include
+
+**Content.** PCM does not care what the sound is — a WAV of silence is the same size as a WAV of an orchestra. A compressed format cares enormously, which is the entire source of the imprecision above.
+
+**Metadata.** Titles, artwork and chapter marks live in the container. Embedded cover art can add a few hundred kilobytes, which is irrelevant on an hour of audio and noticeable on a ten-second clip.
+
+**Variable bitrate on the input.** If you are estimating the size of audio *already* inside a video, you are guessing at the encoder's choices when that file was made rather than predicting your own.
+
+## Two rules of thumb worth memorising
+
+**A minute of uncompressed stereo is about 11.5 MB.** From that one number you can derive everything else: an hour is 690, ten minutes is 115, a three-hour conference is two gigabytes and will not be going through an email attachment limit.
+
+**A minute of good compressed audio is about one megabyte.** It is the simplest useful approximation in media and it is accurate enough for every practical decision. An hour of speech is around 60–90 MB. If something tells you a one-hour audio file is 12 MB, it is a low-bitrate mono file; if it tells you it is 600 MB, it is uncompressed.
+
+Those two numbers answer "will this fit" for almost every case you will meet — the email cap, the upload form, the phone with no space left — without opening anything.
+
+### The trade-off, stated plainly
+
+There are only two terms in either sum, and you have real control over exactly one of them. The rate is effectively fixed: 48 kHz stereo is what the mixer produces, and dropping the bitrate far enough to matter makes speech sound like a telephone before it makes the file meaningfully smaller. Duration is the term that is yours. If a file is too big, the honest fix is almost never a format change — it is [trimming the recording](/video/trim/) to the part you were actually going to listen to, which is usually a tenth of what you recorded. Everything else is arguing with a multiplication.

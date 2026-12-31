@@ -1,0 +1,133 @@
+---
+title: "What Resolution a Poster Actually Needs"
+slug: print-resolution-for-a-poster
+description: "300 DPI is a rule for things you hold. A poster is seen from two metres, where the eye cannot resolve it — here is the arithmetic that replaces the rule."
+date: 2028-03-30
+author: epv-team
+category: Photo guides
+tags: [printing, dpi, resolution, upscale]
+cover:
+  path: /blog/print-paper.svg
+  alt: "A large poster viewed from a distance, with the resolution it needs falling as the viewer steps back"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/resize/
+  - /photo/upscale/
+faq:
+  - q: "Does a poster need to be 300 DPI?"
+    a: "Almost never. 300 is calibrated for something held about 30 cm from your eyes. A poster on a wall is seen from a metre or more, where ordinary eyesight cannot resolve beyond roughly 90 dots per inch. The exceptions are posters people walk up to and read closely, and anything with fine type."
+  - q: "What is the minimum resolution for a large print?"
+    a: "Work it out rather than looking it up: divide 3438 by the viewing distance in inches. At one metre that gives 87 DPI, at two metres 44. Double the result if the poster carries small text or hard-edged graphics, and meet whatever minimum your print shop states regardless of the arithmetic."
+  - q: "Can I print a 12-megapixel phone photo as an A1 poster?"
+    a: "Yes, at about 122 DPI. That is comfortably above what the eye resolves at a metre and it will look fine on a wall. It would look soft if someone stood 30 cm away and inspected it, which is not how posters are looked at."
+  - q: "Should I upscale the file before sending it to the printer?"
+    a: "Only to meet a stated minimum. Enlarging does not add detail, so it cannot improve the print — but if a shop's system rejects anything under a pixel count, resampling with a proper filter is a cleaner way to get there than letting their equipment do it with an unknown one."
+  - q: "Why does my print shop insist on 300 DPI then?"
+    a: "Because one rule is cheaper to enforce than a conversation about viewing distance, and because it is safe for every job they take. It is a business policy, and a perfectly reasonable one. If their system rejects your file, meet the number rather than arguing with it."
+---
+
+The 300 DPI rule is not wrong. It is a rule for a specific situation — a photograph held about a foot from your face — that has been promoted into a universal law, and applied to a poster it asks for four or five times the data anyone can see.
+
+The honest version of the rule has a variable in it, and the variable is **how far away the viewer stands**. Once that is in the equation, a poster stops being a resolution problem and becomes an arithmetic one.
+
+This page is only about density. The other half of a poster — whether a photograph is even the right shape for the sheet, and how much of it the paper will eat if it is not — is [why your print came out cropped](/blog/why-your-print-came-out-cropped/), and it is worth settling first, because cropping changes the pixel count you have before any of this applies to it.
+
+What follows is that arithmetic. If the underlying concept is the murky part — why a DPI number on its own means nothing at all, and why changing the tag in a file changes no pixels — [what 300 DPI actually means](/blog/what-300-dpi-actually-means/) covers it properly and this page will make more sense afterwards.
+
+## Where 300 comes from
+
+Normal human visual acuity is conventionally about **one arcminute**: at best, an eye with ordinary 20/20 vision distinguishes two features separated by 1/60 of a degree. That is the standard on which the eye chart is built.
+
+Turn it into a distance. At a viewing distance *D*, the smallest separation the eye resolves is D × tan(1/60°), which is very close to **D ÷ 3438**. Flip it round, and the number of dots per inch beyond which the eye cannot tell the difference is:
+
+> **DPI = 3438 ÷ viewing distance in inches**
+
+Put the usual reading distance in — about 12 inches, or 30 cm — and you get 287. Hold something a little closer, at 10 inches, and you get 344. That band, roughly 280 to 350, is where the 300 DPI convention comes from. It is not arbitrary and it is not marketing. It is the resolution at which a print held in the hand stops rewarding more data.
+
+Now keep going:
+
+| Viewing distance | Resolution the eye can use |
+| --- | --- |
+| 25 cm (10 in) | 344 DPI |
+| 30 cm (12 in) | 287 DPI |
+| 50 cm (20 in) | 172 DPI |
+| 1 m (39 in) | 87 DPI |
+| 1.5 m (59 in) | 58 DPI |
+| 2 m (79 in) | 44 DPI |
+| 3 m (118 in) | 29 DPI |
+| 5 m (197 in) | 17 DPI |
+
+Worked, so you can check it: two metres is 78.74 inches. 3438 ÷ 78.74 = **43.7**. A poster seen from two metres carries no visible benefit above about 44 dots per inch, and printing it at 300 means producing — and paying for, and waiting on — **forty-seven times** the pixel data that reaches the viewer.
+
+That is the whole argument, and it is why billboards are produced at densities that would be laughable on a postcard.
+
+## Where the model is too optimistic
+
+If this page stopped there it would be giving you a number you could be embarrassed by in a gallery, so: the one-arcminute model is a floor, not a target, and there are four honest reasons to sit above it.
+
+**Not everyone has average eyes.** 20/20 is normal, not maximum; 20/10 vision is uncommon but real, and it halves the separation the eye resolves, which doubles the useful DPI.
+
+**High-contrast edges are detectable below the acuity limit.** Resolving two features as separate is not the same as noticing that an edge is soft or stepped. A black line on white — type, a logo, a chart rule — betrays low resolution long before a photograph does.
+
+**Nobody only stands where you planned.** People walk up to posters. The minimum viewing distance for a thing on a wall is however close the most curious person in the room gets.
+
+**The print process is not perfect.** Inkjet dithering, dye diffusion and the lab's own resampling all eat a little of what you sent.
+
+So the working rule, which is what I would actually use:
+
+> **minimum = 3438 ÷ distance in inches. Comfortable = twice that. Never below about 100 DPI for anything carrying text.**
+
+At two metres that is a 44 DPI floor and an 88 DPI comfortable figure. At one metre, 87 and 174. Those are still a fraction of 300, and the file is a fraction of the size.
+
+## What that means for real poster sizes
+
+Pixel dimensions for the standard large ISO sizes, at three densities:
+
+| Poster | Inches | At 100 DPI | At 150 DPI | At 300 DPI |
+| --- | --- | --- | --- | --- |
+| A3 (297 x 420 mm) | 11.7 x 16.5 | 1169 x 1654 | 1754 x 2480 | 3508 x 4961 |
+| A2 (420 x 594 mm) | 16.5 x 23.4 | 1654 x 2339 | 2480 x 3508 | 4961 x 7016 |
+| A1 (594 x 841 mm) | 23.4 x 33.1 | 2339 x 3311 | 3508 x 4967 | 7016 x 9933 |
+| A0 (841 x 1189 mm) | 33.1 x 46.8 | 3311 x 4681 | 4967 x 7022 | 9933 x 14043 |
+
+Two observations worth more than the table itself.
+
+**A2 at 150 DPI is 2480 x 3508 — exactly A4 at 300 DPI.** The same file, printed four times the area, at half the density, viewed from twice the distance. Nothing has been lost; the arithmetic simply moved.
+
+**A1 at 300 DPI is 70 megapixels.** No phone and almost no camera produces that. If 300 DPI were genuinely required for posters, consumer poster printing could not exist — and it plainly does.
+
+Running it the other way, from a file you already have:
+
+| Your photo | A3 | A2 | A1 | A0 |
+| --- | --- | --- | --- | --- |
+| 4032 x 3024 (12 MP) | 244 DPI | 172 DPI | 122 DPI | 86 DPI |
+| 6000 x 4000 (24 MP) | 363 DPI | 257 DPI | 181 DPI | 128 DPI |
+| 8256 x 5504 (45 MP) | 499 DPI | 353 DPI | 249 DPI | 176 DPI |
+
+The twelve-megapixel row is the one most people are in. 4032 pixels across an A1 poster's 33.1-inch long edge is **122 DPI**, which clears the one-metre floor of 87 comfortably and sits below the doubled comfortable figure of 174. In practice: it looks right on a wall, and it looks soft if you press your nose to it. For a photographic poster that is a perfectly good trade. For a poster carrying 12-point text it is not, and the fix is to set the type in the poster at full size rather than to find more pixels.
+
+## When enlarging is legitimate, and when it is theatre
+
+Enlarging a file does not add information. Nothing does. The [upscaler](/photo/upscale/) here uses Lanczos 3 resampling — a correct reconstruction filter applied to the pixels you already have, with no model and nothing downloaded — and its own source says plainly that it cannot invent detail the sensor never recorded. Any tool promising otherwise is generating plausible detail rather than recovering real detail, which is a different thing and occasionally an actively bad one.
+
+So enlarging cannot make the poster better. There is exactly one situation where it is still the right move: **a print shop's system has a minimum pixel count and will reject the file below it.** Then you are not improving the image, you are satisfying a gate, and doing the resampling yourself with a known filter is better than letting unknown equipment do it at the other end. Use the [resizer](/photo/resize/) to hit their stated figure exactly, in one pass, from the original file.
+
+What not to do is enlarge "to be safe". It costs upload time, it costs processing at the shop, and it produces a file that is larger in every sense except the one that matters. [Upscaling a small photo](/blog/upscale-a-small-photo/) covers how far resampling can sensibly be pushed before it stops helping.
+
+## The practical sequence
+
+1. Measure or estimate the closest distance anyone will realistically view it from.
+2. Divide 3438 by that distance in inches. That is your floor.
+3. Double it if the poster has small text or hard-edged graphics.
+4. Multiply by the poster's dimensions in inches to get the pixel count you need.
+5. Compare with what you have. If you have more, crop to the poster's shape and send it — more pixels than step 4 are simply discarded.
+6. If the shop states a minimum, meet the shop's minimum. Their system does not take arguments.
+
+Step five hides the thing that spoils more posters than resolution ever has: a poster is usually a different shape from a photograph, and filling it means cropping. The arithmetic for how much is in the cropping guide above, and it is a larger number than most people expect — an A-size poster takes 5.7% off a 3:2 photograph, and a square poster takes a third.
+
+The trade-off, stated once and plainly: **a higher density costs you nothing but file size, right up until it costs you the print.** If a 70-megapixel file means you miss a deadline, or the shop's uploader times out, or you spend a day finding a bigger camera, the 300 was not a safety margin. It was a tax levied by a rule that was written for a photograph in your hand.
+
+The resize happens in your browser, on your machine, and the file is never uploaded here — which, for a poster-sized image, also means you are not waiting on anyone's server to hand it back.

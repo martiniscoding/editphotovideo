@@ -1,0 +1,96 @@
+---
+title: "H.264 or H.265: Which to Export"
+slug: h264-vs-h265
+description: "H.265 gives you roughly the same picture in half the bytes, and is refused by about half the places you will send it. How to decide, in one rule."
+date: 2027-09-30
+author: epv-team
+category: Video guides
+tags: [video, codecs, compression, comparison]
+cover:
+  path: /blog/video-formats.svg
+  alt: "H.264 and H.265 weighed against each other, with file size on one side and compatibility on the other"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/convert/
+  - /video/edit/
+---
+
+There is a rule at the bottom of this article and you can have it now, because it decides the question nine times in ten:
+
+**If somebody else has to open the file, export H.264. Compatibility beats efficiency for anything you hand to another person.**
+
+The rest of this is why that is true, and the narrow set of cases where the other answer is better.
+
+## The same picture, in fewer bits
+
+H.264 and H.265 are both codecs — schemes for compressing video. They are not containers; both of them live quite happily inside an `.mp4`, which is why [the extension tells you nothing about which one you have](/blog/container-vs-codec/).
+
+H.265, also called HEVC, came out roughly nine years after H.264 and does the same job with better tools: larger and more flexible block partitioning, better prediction, better entropy coding. The usual figure is **30 to 50% smaller at matched quality**, and the spread in that range is real — the gain is largest on high-resolution, detailed footage and smallest on short, flat, low-resolution clips.
+
+That is a genuine engineering improvement, not marketing. A 4K recording that would have been 100 MB as H.264 can be 60 MB as HEVC and look the same. For a phone trying to fit a holiday on 128 GB, that is the difference between keeping the footage and deleting it, which is exactly why Apple made High Efficiency the camera default.
+
+## Why the better codec is the harder one to use
+
+H.264's patents were pooled and licensed through a single body, and the licensing was largely settled before the codec became ubiquitous. The practical effect is that the cost was absorbed into hardware you already bought: the decoder in your phone, your laptop, your television and your browser was paid for by whoever made the chip.
+
+H.265's licensing fragmented across competing patent pools making separate demands, and several large companies declined to pay. Browser and operating-system support fractured along those lines rather than along technical ones. That is the whole explanation for the thing you have actually experienced — an iPhone clip that plays perfectly on a Mac and shows a grey rectangle on a colleague's Windows laptop.
+
+A decade on, the situation has improved and is still uneven. Apple platforms are fine. Recent Windows machines often have hardware decoding but Windows itself may want an extra media extension from the Store, which is widely reported as a paid item of about a dollar; sources genuinely disagree about whether a free route covers it. Android support depends on the device. Browser support is patchy enough that no sensible tool assumes it.
+
+Meanwhile H.264 plays on effectively everything made since about 2012, including things with no software update path, which is most televisions.
+
+## The comparison, as a table
+
+| | H.264 (AVC) | H.265 (HEVC) |
+| --- | --- | --- |
+| File size at matched quality | The baseline | 30–50% smaller |
+| Plays on | Effectively everything | Apple reliably; elsewhere, check |
+| Hardware decoding | Universal | Common on recent devices |
+| Encoding speed in a browser | Fast where hardware encoding exists | Slower, and often unavailable |
+| Upload forms and web players | Accepted everywhere | Frequently refused |
+| Editors | Universal | Usually fine |
+| Televisions | Yes | Model-dependent, and the error will not say so |
+| Good for | Anything leaving your machine | Your own archive, your own devices |
+
+## What the tools here actually give you
+
+Worth being specific, because this is the point at which an article normally tells you to pick HEVC from a menu that does not exist.
+
+**[The video converter](/video/convert/) does not offer H.265.** It offers two formats: MP4, which it writes as H.264 with AAC audio, and WebM, which it writes as VP9 or AV1 with Opus. That is not an omission. The converter exists to answer "this file will not open", and handing someone HEVC is a way of asking that question again in a different accent.
+
+**The full editor's Advanced panel does offer HEVC**, and two things happen when you pick it. The container is forced to MP4, because HEVC in a WebM is not a thing anybody plays. And the exact codec string is computed from your real width, height and frame rate and then checked against the browser before anything is encoded — so if your machine has no HEVC encoder, you find out immediately rather than at the end of a long export. Many machines do not have one. Browser encoding support for HEVC is considerably thinner than decoding support.
+
+So in practice, on this site, H.264 is what you get unless you go looking, and that default is the recommendation written into the software.
+
+## When H.265 is the right answer
+
+Three cases, and they have something in common: you know what will play the file.
+
+**You are archiving your own footage.** Nobody else opens it, your own machines handle it, and the storage saving compounds over years. This is the strongest case, and it is why phone cameras default to it.
+
+**You are feeding a pipeline you control.** A capture rig writing to a NAS, an internal workflow where every machine is known, a step before another encode. The compatibility question does not arise because there is no unknown recipient.
+
+**The file is genuinely too large to move and the recipient is technical.** Occasionally the size difference is the whole problem, and the person on the other end can install a codec. Ask first. An unopenable file plus an apology is worse than a larger file.
+
+## When it is not
+
+**Email, chat, a shared drive, an upload form, a slide deck, a television.** All unknown recipients, all plausible failure points, and the failure mode is bad: the file does not announce the problem, it just shows a grey rectangle or plays sound with no picture. The person on the other end concludes the video is broken, not that their machine is missing a decoder, because nothing in the error message distinguishes those.
+
+That asymmetry is what makes the decision lopsided. Choosing H.264 costs you some megabytes, which you will not notice. Choosing H.265 costs you a working file some fraction of the time, and you do not get to know in advance which fraction.
+
+## The third option nobody asks about
+
+If the reason you want H.265 is file size, there is a more direct lever: encode H.264 at a lower bitrate or a smaller frame. A 1080p H.264 file at a sensible bitrate is smaller than a 4K HEVC one and plays everywhere, and for most things people share — a clip of a dog, a screen recording, a few seconds of a concert — the resolution was more than the content needed. [The compressor](/video/compress/) takes a target size and works out the rest, and the arithmetic behind it is in [compressing a video for WhatsApp](/blog/compress-a-video-for-whatsapp/), which applies to any cap.
+
+Codec choice is the last few tens of per cent of a size problem. Resolution and bitrate are the first several hundred.
+
+## The rule, restated
+
+Export H.264 for anything that leaves your machine. Export H.265 for things that stay on it, or that go somewhere you have personally checked.
+
+The trade is explicit and it does not have a clever third way: **half the size, or twice the places it opens.** Most of the time the second one is worth more, and it is worth more precisely at the moment you care most — when the file is already sent and someone else is looking at a grey rectangle.
+
+If the file you are holding came out of a phone and already is HEVC, [the converter](/video/convert/) will give you an H.264 MP4 of it in one pass, and [the MOV walkthrough](/blog/convert-mov-to-mp4/) covers that specific journey. If it refuses to open at all, start with [why your video will not play](/blog/why-your-video-wont-play/).

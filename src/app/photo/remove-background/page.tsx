@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Cutout from "../../../components/tools/Cutout";
 import ToolGuides from "../../../components/tools/ToolGuides";
+import ToolJsonLd from "../../../components/tools/ToolJsonLd";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
-  title: "Remove the Background from a Photo — Free, Unlimited, No Upload",
+  title: "Remove the Background From a Photo — Free, No Upload",
   description:
     "Remove the background from a photo of a person, free and unlimited at full resolution. No account, no watermark, and the photo never leaves your device.",
   alternates: { canonical: "/photo/remove-background/" },
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function RemoveBackgroundPage() {
   return (
     <>
+      <ToolJsonLd path="/photo/remove-background/" />
       <Cutout />
       <ToolGuides path="/photo/remove-background/" />
     </>

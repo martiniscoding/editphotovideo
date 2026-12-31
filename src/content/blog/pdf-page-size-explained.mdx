@@ -1,0 +1,121 @@
+---
+title: "PDF Page Sizes, and Why Yours Is Wrong"
+slug: pdf-page-size-explained
+description: "A PDF measures in points, not pixels, and a PDF built from photos has no page size until something invents one. Where the absurd numbers come from."
+date: 2028-03-26
+author: epv-team
+category: File formats
+tags: [pdf, documents, dimensions, file formats]
+cover:
+  path: /blog/print-paper.svg
+  alt: "A PDF page outline labelled in points beside the same page labelled in millimetres and inches"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/pdf/
+  - /photo/resize/
+faq:
+  - q: "What size is an A4 page in a PDF?"
+    a: "595.28 x 841.89 points. A4 is 210 x 297 mm; 210 ÷ 25.4 = 8.2677 inches, and a PDF point is 1/72 inch, so 8.2677 × 72 = 595.28. The height works out the same way from 297 mm. US Letter is the tidier number in this system — 612 x 792 points exactly, because 8.5 and 11 inches multiply by 72 without a remainder."
+  - q: "Why does my PDF reader say the page is 1422 x 1067 mm?"
+    a: "Because the page was made from a photograph with no paper size attached, so the image's pixel count was treated as points. A 4032 x 3024 photo becomes a 4032 x 3024 point page, which is 56 x 42 inches. The page is enormous and the image inside it is unchanged — it is a labelling decision, not a quality one."
+  - q: "Is there a default page size for a PDF?"
+    a: "No. The format requires every page to declare its own box, and nothing in the specification says what that box should be. Every page in one file may be a different size. That is why a PDF built from photos has no size until the software making it picks one."
+  - q: "Can I change the page size of a PDF I already have?"
+    a: "Not with this site, which builds PDFs from images and never opens an existing one. The reliable route is to rebuild from the source images at the page size you want. A print dialogue's fit-to-page will scale an existing PDF onto different paper, but that changes the printed result, not the file."
+  - q: "Does the page size affect the file size?"
+    a: "Barely. The page box is a few numbers in the file structure; the bytes are overwhelmingly the images. Changing A4 to Letter alters the file by a handful of bytes, while re-encoding the photographs alters it by megabytes."
+---
+
+Almost everything that goes wrong with a PDF page size traces back to one fact: **a PDF does not measure in pixels.** It measures in points, each one 1/72 of an inch, and that unit has nothing to do with the pixels in the images you put on the page.
+
+The second fact follows from the first and is the one that produces the strange numbers. **A PDF has no default page size.** The format requires every page to declare its own box and says nothing about what that box should be, so when you build a PDF out of photographs — which carry no paper size, because a photograph is not a page — something has to invent one. Whatever it invents is your page size.
+
+Everything below follows from those two facts. None of it is about image quality, which is a separate subject with its own arithmetic — a page box is a label, and the same images can sit on a sensible page or an absurd one without a single pixel changing. It is the same category of confusion as [a print coming out cropped](/blog/why-your-print-came-out-cropped/): a shape has been decided for you, and the decision is invisible until something physical happens.
+
+## Points, and the three units you will be shown
+
+One point is 1/72 inch. That is the whole definition, and converting is one line:
+
+> **points = millimetres ÷ 25.4 × 72**
+
+The common page sizes, in all three units:
+
+| Page | Millimetres | Inches | Points |
+| --- | --- | --- | --- |
+| A3 | 297 x 420 | 11.69 x 16.54 | 841.89 x 1190.55 |
+| A4 | 210 x 297 | 8.27 x 11.69 | 595.28 x 841.89 |
+| A5 | 148 x 210 | 5.83 x 8.27 | 419.53 x 595.28 |
+| US Letter | 215.9 x 279.4 | 8.5 x 11 | 612 x 792 |
+| US Legal | 215.9 x 355.6 | 8.5 x 14 | 612 x 1008 |
+
+Worked, so the table is checkable: A4 is 210 mm wide. 210 ÷ 25.4 = 8.2677 inches. 8.2677 × 72 = **595.28 points**. The height: 297 ÷ 25.4 = 11.6929 inches, × 72 = **841.89 points**.
+
+Notice that the American sizes are whole numbers and the ISO sizes are not. That is not an accident of rounding — the point is defined from the inch, and Letter is defined in inches, so 8.5 × 72 = 612 exactly. A4 is defined in millimetres and will never land on a whole number of points. Every tool that reports A4 as "595 x 842" has rounded, and the difference is invisible on paper and occasionally visible in a validator.
+
+Pixels appear nowhere in that table, and that is the point of it.
+
+## Where the 1422-millimetre page comes from
+
+Build a PDF from photographs with the page size set to **fit to image** and the page takes the shape of its own photo — which sounds obvious until you ask what size it is in.
+
+The only sensible answer available is to treat the image's pixel count as points, which is the same as placing the image at 72 DPI. So a 4032 x 3024 pixel photograph from a phone produces a page of 4032 x 3024 points:
+
+> 4032 ÷ 72 = 56 inches = **1422 mm**
+> 3024 ÷ 72 = 42 inches = **1067 mm**
+
+A page nearly a metre and a half across. Your reader will report it faithfully, your printer will either refuse it or shrink it to a tenth of its size, and the photograph inside it is exactly as good as it ever was. Nothing has been damaged. A page box is a label, and that label is now wrong for every purpose except reading on a screen.
+
+A smaller example, for calibration: a 1200 x 1800 pixel image — a 4 x 6 inch print at 300 DPI — becomes a 1200 x 1800 point page, which is 16.7 x 25 inches, or 423 x 635 mm. Still four times the area of A4, from a file that was never meant to be larger than a postcard.
+
+This is why **fit to image is right for screens and wrong for paper**. It gives you pages with no blank bands and nothing cropped, each matching its own photo exactly, which is what you want for scans and screenshots that will only ever be scrolled. The moment someone prints it, the mismatch between a 1422 mm page and a 297 mm sheet is resolved by a print dialogue's scaling, and you have handed a stranger's software a decision you could have made yourself.
+
+## A4 against Letter, and what the mismatch costs
+
+The two defaults of the paper world are close enough to look interchangeable and different enough to matter:
+
+- Letter is **5.9 mm wider** than A4.
+- A4 is **17.6 mm taller** than Letter.
+
+Neither fits inside the other. Print an A4 page on Letter paper with fit-to-page switched on and the scale factor is the smaller of the two ratios:
+
+> width: 612 ÷ 595.28 = 1.028
+> height: 792 ÷ 841.89 = 0.941
+> the smaller wins, so everything is printed at **94.1%** — about 6% smaller
+
+Six percent is harmless on a photograph and unhelpful on a form that was already cramped, and it is invisible unless you measure. Going the other way, Letter content on A4 scales to 97.3%, which is smaller still but just as silent.
+
+So choose by geography, not by habit: A4 for anything outside North America, Letter inside it. If a form names a size, use the one it names. [Turning photos into a PDF an office will accept](/blog/photos-to-pdf-for-an-application/) covers the rest of what a submission is checked for.
+
+## What decides where the image sits on the page
+
+Once the page box exists, three settings decide what happens to an image that is not the same shape as it — the same three choices paper always forces:
+
+**Contain** scales the image until all of it fits inside the page, leaving background colour where the shapes disagree. **Cover** scales until the page is full and crops the overflow. **Stretch** distorts the image to the page.
+
+A margin, in millimetres, shrinks the area the image is fitted into before any of that happens. And the background colour fills whatever the image does not reach — a PDF page carries no transparency, so a transparent PNG is flattened onto that colour rather than staying see-through.
+
+One behaviour worth knowing because it is easy to miss: with orientation set to **auto**, each page follows its own image, so a landscape photo produces a landscape page even in a file where every other page is portrait. Set portrait or landscape explicitly if the document should be consistent.
+
+## What this site does not do
+
+[The PDF builder here](/photo/pdf/) makes a PDF out of images. That is the whole of its remit, and it is worth being explicit about the things people reasonably assume come with it:
+
+- It does not open an existing PDF, so it cannot change the page size of one.
+- It does not split a PDF, extract pages, or reorder the pages of a file you already have.
+- It does not turn a PDF back into images.
+- It does not perform OCR, so no PDF it builds contains selectable or searchable text.
+
+If you need to change the page size of a document you already have, the route that always works is to rebuild it from the source images at the size you want. That is a better outcome than rescaling in any case: rescaling a finished PDF either re-encodes the images, which costs quality, or merely changes the box while leaving the images at whatever size they already were.
+
+## The short version
+
+- A point is 1/72 inch, and pixels do not appear in a PDF's geometry at all.
+- A4 is 595.28 x 841.89 points; Letter is 612 x 792.
+- A PDF has no inherent page size, so one is always chosen for you unless you choose it.
+- Fit-to-image sets the page from the pixel count at 72 DPI, which produces pages measured in metres.
+- Choose a real paper size whenever the file might be printed, and choose the one your reader's printer has.
+
+For the related confusion about what a pixel count means once something leaves the screen, [image file size versus dimensions](/blog/image-file-size-vs-dimensions/) separates the two numbers a form usually asks for. Everything described here is built in your browser, so the documents never leave your machine.

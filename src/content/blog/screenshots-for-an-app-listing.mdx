@@ -1,0 +1,100 @@
+---
+title: "Screenshots for an App Store Listing"
+slug: screenshots-for-an-app-listing
+description: "Store screenshots are marketing, not documentation. The sizes both stores asked for when this was written, how to check them yourself, and what gets rejected."
+date: 2028-05-17
+author: epv-team
+category: Photo guides
+tags: [screenshot, dimensions, captions, documentation]
+cover:
+  path: /blog/screenshots-docs.svg
+  alt: "A column of app store listing screenshots at a fixed size, each with a short headline above the interface"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+  - /photo/add-text/
+  - /photo/resize/
+faq:
+  - q: "Can I just upload raw screenshots with no captions?"
+    a: "Yes, both stores accept plain captures, and for a utility with an obvious interface they can work fine. You give up the chance to say what the app is for, which is what the first two images are actually asked to do. The usual compromise is a short headline on the first two or three and plain captures after that."
+  - q: "Why was my PNG rejected?"
+    a: "Most often an alpha channel. Both stores ask for images with no transparency, and a PNG exported from a design tool commonly carries an alpha channel even when nothing in it is transparent. Flatten it onto a solid background, or export JPEG, which has no alpha channel at all."
+  - q: "Do I need a different set for every device size?"
+    a: "Not necessarily on the App Store: at the time of writing, App Store Connect says that if your interface is consistent across sizes you can upload the highest required resolution and it will scale the images down for the others. Check the current wording before you rely on it, and upload a tailored set when a device genuinely shows a different layout."
+  - q: "Should I put a device frame around the screenshot?"
+    a: "It is a design decision rather than a rule, and both plain and framed listings do well. A frame costs you perhaps fifteen per cent of the pixels the interface could have used, which matters more on a dense screen than on a simple one. Whichever you choose, use it on every image in the set."
+---
+
+Every other kind of screenshot in this cluster is documentation: it exists to show a reader something that is true. A store listing screenshot is an advertisement that happens to be made of interface. Someone is scrolling, they will look at the first one or two for about a second each, and the question in their head is "what is this for" rather than "where is the button".
+
+That difference changes almost every decision, and it is why a set of perfectly composed documentation screenshots — the kind [taking a screenshot that explains something](/blog/screenshots-that-explain-something/) is about — makes a weak listing. The framing discipline still applies underneath: one point per image, nothing in the frame that is not doing work. What changes is that the point is now a reason to install rather than a fact about the interface.
+
+## Get the sizes from the store, on the day
+
+Store requirements change, and they are the sort of thing a third-party blog gets wrong by eighteen months. There are two pages worth bookmarking, and both are the store's own:
+
+- Apple: **App Store Connect Help → Screenshot specifications**, at `developer.apple.com/help/app-store-connect/reference/screenshot-specifications/`
+- Google: **Play Console Help → Add preview assets to showcase your app**, at `support.google.com/googleplay/android-developer/answer/9866151`
+
+What follows was read off those two pages on **31 December 2026**. Treat it as a worked example of what the requirements look like, not as a figure to paste into a build script — check the pages before you ship.
+
+**Apple, as of that date.** At least one screenshot is required for "iPhone with Dynamic Island (medium display)", accepted at 1179 × 2556 or 1206 × 2622 pixels portrait, with the dimensions transposed for landscape. If the app runs on iPad, at least one screenshot for the 13-inch iPad display is also required, at 2064 × 2752 or 2048 × 2732 portrait. Up to ten screenshots per device size. Files must be `.jpg`, `.jpeg` or `.png`, and must not include alpha channels or transparency. The page also notes that where the interface is consistent across sizes, you can supply the highest required resolution and App Store Connect will scale it down for the rest.
+
+**Google Play, as of that date.** Between two and eight phone screenshots, and a minimum of two screenshots across device types before you can publish. PNG or JPEG, with the general asset rules specifying 24-bit PNG with no alpha. Up to 8 MB each. Each side between 320 and 3,840 pixels, with the longer side no more than 2.3 times the shorter one. Portrait 9:16, landscape 16:9, or both. To be eligible for large-format recommendations the page asks for at least four screenshots at a minimum of 1080 pixels — 1920 × 1080 landscape or 1080 × 1920 portrait.
+
+Two things in there catch people out regardless of the exact numbers: **no alpha channel**, and **an aspect-ratio bound** on Play that a hand-cropped image can easily fall outside.
+
+## Capture at the device's real resolution
+
+The required sizes are large because they are device resolutions, and the only way to produce one honestly is to capture at it.
+
+- **A real device** gives you a true screenshot at its native size.
+- **A simulator or emulator** set to the required device gives you the same thing, and is the practical choice for devices you do not own.
+- **Resizing a smaller capture up** does not. Enlarging produces a soft image at the right dimensions, and softness is more obvious in a store listing than anywhere else because the images are shown large and side by side with competitors'.
+
+If a capture comes out slightly off — a status bar you want gone, a few pixels of overscan — crop and scale in one operation rather than two. The [crop tool](/photo/crop/) has an exact-output-size option that locks the selection to the shape you type and scales the selection to precisely those pixels, which is what a store upload wants. It warns you when you have asked for more pixels than you selected, which is the case where the result will be soft; if you see that warning, go back to the capture rather than accepting it. [Resizing an image to exact pixels](/blog/resize-an-image-to-exact-pixels/) covers the general case.
+
+Clean the status bar before you capture, not after. Full signal, full battery, a sensible time. Device screenshot modes and simulator tooling often do this for you, and it is much less work than editing a status bar by hand.
+
+## The first two images carry the listing
+
+Order is a design decision and it is the most consequential one. Many people see only the images visible without scrolling.
+
+A structure that works for most apps:
+
+1. **What it is.** The main screen, with a short headline saying what the app does in four or five words.
+2. **The one thing that makes it different.** The feature someone would choose you for.
+3. **Onwards** — the remaining features, in descending order of how much anybody cares.
+
+Put a short line of text above or below the interface on at least the first two. The headline is the part that answers "what is this for", because the interface alone cannot: a screenshot of a list is a screenshot of a list, whatever the list is of.
+
+Keep headlines to about five words, keep them in the same position and at the same size across the set, and keep them inside a safe margin — roughly a tenth of the image in from every edge — because listing images are shown cropped and scaled in more places than the store page itself. [Adding a caption to an image](/blog/add-a-caption-to-an-image/) covers setting a line of text so it stays readable over whatever is behind it, and the [add text tool](/photo/add-text/) will place it with a background plate if the interface underneath is busy.
+
+Then look at the set at thumbnail size, which is how it will first be seen. If the headlines are unreadable there, they are too long or too small.
+
+## Format: JPEG is usually simpler here
+
+This is the one place in this cluster where PNG is not the automatic answer, and it is worth being precise about why.
+
+PNG is still the better format for the *pixels* — these are screenshots, and [a screenshot should be PNG](/blog/screenshot-png-or-jpg/) for the usual reason that JPEG rings around interface text. If your PNG is within the store's limits and has no alpha channel, upload the PNG.
+
+But the alpha-channel rule rejects a lot of PNGs, including ones that look completely opaque, and Play's 8 MB per-file limit is reachable with a 2,000-pixel-wide lossless PNG of a detailed screen. A high-quality JPEG sidesteps both: no alpha channel exists in the format, and the file is a fraction of the size. At quality 90 or above, on a store listing seen at a few hundred pixels wide, the ringing is not what loses you the install.
+
+So: PNG if it passes, JPEG at high quality if it does not. Never a low-quality JPEG — that one is visible.
+
+## The trade-off
+
+**Designed screenshots convert better and go stale faster.**
+
+A set with headlines, consistent backgrounds and a narrative order is more persuasive than eight raw captures. It is also a set that has to be rebuilt every time the interface changes materially, re-rendered for every device size you tailor, and re-made for every language you localise into — because the headline is now a picture of English text that no translation system can touch.
+
+Raw captures have the opposite profile: cheap, honest, trivially updated, and they say nothing.
+
+Pick by how much the listing is worth to you and how often the app changes. A reasonable middle path, and the one most small teams end up at: headlines on the first two or three images only, built from a template you keep, with plain captures after that. Those two or three are where the attention is, they are the only ones you have to re-make for a new language, and the plain captures behind them age gracefully.
+
+Whatever you choose, apply it to every image in the set. A listing where images one and two are designed and image three is a raw capture with a different background looks unfinished — which is a strange first impression to give about software.
+
+Before you upload, read the store's own specification page again. It is two minutes, the numbers in this article are a snapshot of one day, and a rejected build costs a review cycle.

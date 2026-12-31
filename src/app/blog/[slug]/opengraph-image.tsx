@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { OgMark } from "../../../lib/ogMark";
 import {
   assertBuildablePosts,
   getAllPosts,
@@ -47,7 +48,7 @@ export default async function BlogOgImage({
           justifyContent: "space-between",
           background: "#ffffff",
           padding: "72px",
-          borderBottom: "24px solid #0a0a0a",
+          borderBottom: "24px solid #5a46d6",
         }}
       >
         <div
@@ -57,25 +58,7 @@ export default async function BlogOgImage({
             justifyContent: "space-between",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <div
-              style={{
-                width: 56,
-                height: 56,
-                borderRadius: 15,
-                background: "#0a0a0a",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#ffffff",
-                fontSize: 30,
-                fontWeight: 700,
-              }}
-            >
-              E
-            </div>
-            <div style={{ fontSize: 40, fontWeight: 700, color: "#0a0a0a" }}>EPV</div>
-          </div>
+          <OgMark />
           <div
             style={{
               display: "flex",
@@ -97,7 +80,7 @@ export default async function BlogOgImage({
             flexDirection: "column",
             fontSize,
             fontWeight: 700,
-            color: "#0a0a0a",
+            color: "#16101c",
             lineHeight: 1.08,
             letterSpacing: "-0.03em",
             maxWidth: 1000,

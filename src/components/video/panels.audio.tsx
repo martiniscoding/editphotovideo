@@ -1,15 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import type { AudioFx } from "@/video/audio/graph";
-import { detectSilence, extractAudio, fxForClip, type Span } from "@/video/audio/mix";
-import type { Clip, Project, Track } from "@/video/types";
-import { clipDuration, clipEnd, uid } from "@/video/types";
+import { fxForClip } from "@/video/audio/mix";
+import type { Clip, Track } from "@/video/types";
+import { clipDuration, clipEnd } from "@/video/types";
 import { BarButton, Hint, Row, Slider, Toggle } from "../editor/ui";
 import { Group } from "./ui.video";
 import type { EditorApi } from "./useEditor";
 import { VIcon } from "./vicons";
-import { clamp, detachAudio, fmtTimecode, patchClips, totalDuration } from "./util";
+import { clamp, detachAudio, fmtTimecode, patchClips } from "./util";
 
 /**
  * The audio panel.
@@ -59,8 +59,6 @@ export function AudioPanel({ api, clip, ids }: { api: EditorApi; clip: Clip; ids
   const length = clipDuration(clip);
   const asset = api.project.assets.find((a) => a.id === clip.assetId);
   const waveform = api.waveforms.get(clip.assetId) ?? null;
-  const [gaps, setGaps] = useState<Span[] | null>(null);
-  const [scanning, setScanning] = useState(false);
 
   const set = (patch: Partial<Clip>, label: string) =>
     api.edit((p) => patchClips(p, ids, patch), label);
@@ -82,56 +80,14 @@ export function AudioPanel({ api, clip, ids }: { api: EditorApi; clip: Clip; ids
   const shown = api.playing && typeof liveLevel === "number" ? liveLevel : level;
   const db = shown > 0.0005 ? 20 * Math.log10(shown) : -60;
 
-  async function scanSilence() {
-    const blob = api.blobs.get(clip.assetId);
-    if (!blob) {
-      api.toast("That clip's audio is not loaded", "bad");
-      return;
-    }
-    setScanning(true);
-    try {
-      const buffer = await extractAudio(blob);
-      if (!buffer) {
-        api.toast("That clip has no audio to scan", "bad");
-        return;
-      }
-      // −38 dBFS over a third of a second: quiet enough to be a pause, long
-      // enough not to be a breath between two words.
-      const found = detectSilence(buffer, -38, 0.35);
-      const inside = (Array.isArray(found) ? found : [])
-        .filter((g) => g && g.end > clip.inPoint && g.start < clip.outPoint)
-        .map((g) => ({
-          start: Math.max(g.start, clip.inPoint),
-          end: Math.min(g.end, clip.outPoint),
-        }))
-        .filter((g) => g.end - g.start > 0.15);
-      setGaps(inside);
-      if (!inside.length) api.toast("No silent gaps worth cutting");
-    } catch {
-      api.toast("Could not scan this clip", "bad");
-    } finally {
-      setScanning(false);
-    }
-  }
-
-  function applyGapRemoval(found: Span[]) {
-    api.edit((p) => {
-      const next = removeSilence(p, clip.id, found);
-      return { ...next, duration: totalDuration(next) };
-    }, "Remove silent gaps");
-    setGaps(null);
-  }
-
-  const removed = gaps ? gaps.reduce((n, g) => n + (g.end - g.start) / Math.max(0.01, clip.speed), 0) : 0;
-
   return (
     <>
       <Group
-      title="Audio"
-      collapsible
-      id="audio"
-      note="Level, pan, fades, EQ, compression and noise clean-up."
-    >
+        title="Audio"
+        collapsible
+        id="audio"
+        note="Level, pan, fades, EQ, compression and noise clean-up."
+      >
         {!asset?.hasAudio && <Hint>This clip has no audio track.</Hint>}
         <Slider
           label="Volume"
@@ -250,96 +206,10 @@ export function AudioPanel({ api, clip, ids }: { api: EditorApi; clip: Clip; ids
           <BarButton onClick={() => api.edit((p) => detachAudio(p, clip.id), "Detach audio")}>
             <VIcon.Music /> Detach audio
           </BarButton>
-          <BarButton onClick={() => void scanSilence()} disabled={scanning}>
-            <VIcon.Scissors /> {scanning ? "Scanning…" : "Find silent gaps"}
-          </BarButton>
         </Row>
 
-        {gaps && (
-          <div className="mt-3 rounded-[10px] border border-shell-line bg-shell-3/60 p-2.5">
-            {gaps.length === 0 ? (
-              <p className="text-[0.8125rem] text-shell-text">Nothing silent enough to cut.</p>
-            ) : (
-              <>
-                <p className="text-[0.8125rem] text-shell-ink">
-                  {gaps.length} {gaps.length === 1 ? "gap" : "gaps"} — {removed.toFixed(1)}s would come out.
-                </p>
-                <ul className="epv-scroll mt-1.5 max-h-28 overflow-y-auto font-mono text-[0.6875rem] text-shell-text">
-                  {gaps.map((g, i) => (
-                    <li key={`${g.start}-${i}`}>
-                      {fmtTimecode(g.start, api.project.frameRate)} →{" "}
-                      {fmtTimecode(g.end, api.project.frameRate)}
-                    </li>
-                  ))}
-                </ul>
-                <Row>
-                  <BarButton primary onClick={() => applyGapRemoval(gaps)}>
-                    Cut them
-                  </BarButton>
-                  <BarButton onClick={() => setGaps(null)}>Keep them</BarButton>
-                </Row>
-              </>
-            )}
-          </div>
-        )}
       </Group>
     </>
   );
 }
 
-/**
- * Replaces one clip with the pieces between its silent ranges, laid end to
- * end, and pulls everything later on the track back by what was removed. Doing
- * it here rather than through a sequence of split/delete calls keeps it to one
- * undo entry and avoids a half-cut timeline if a range is malformed.
- */
-export function removeSilence(p: Project, clipId: string, gaps: Span[]): Project {
-  const clip = p.clips.find((c) => c.id === clipId);
-  if (!clip || !gaps.length) return p;
-
-  const ordered = [...gaps].sort((a, b) => a.start - b.start);
-  const keep: Array<{ in: number; out: number }> = [];
-  let cursor = clip.inPoint;
-  for (const g of ordered) {
-    const s = clamp(g.start, clip.inPoint, clip.outPoint);
-    const e = clamp(g.end, clip.inPoint, clip.outPoint);
-    if (s - cursor > 0.02) keep.push({ in: cursor, out: s });
-    cursor = Math.max(cursor, e);
-  }
-  if (clip.outPoint - cursor > 0.02) keep.push({ in: cursor, out: clip.outPoint });
-  if (!keep.length) return p;
-
-  const speed = Math.max(0.01, clip.speed);
-  let at = clip.start;
-  const pieces: Clip[] = keep.map((k, i) => {
-    const first = i === 0;
-    const last = i === keep.length - 1;
-    const piece: Clip = {
-      ...clip,
-      // The first piece keeps the original id so a selection survives the cut.
-      id: first ? clip.id : uid("c"),
-      start: at,
-      inPoint: k.in,
-      outPoint: k.out,
-      transition: first ? clip.transition : null,
-      fadeIn: first ? clip.fadeIn : 0,
-      audioFadeIn: first ? clip.audioFadeIn : 0,
-      fadeOut: last ? clip.fadeOut : 0,
-      audioFadeOut: last ? clip.audioFadeOut : 0,
-      keyframes: first ? clip.keyframes : [],
-    };
-    at += (k.out - k.in) / speed;
-    return piece;
-  });
-
-  const oldEnd = clipEnd(clip);
-  const shift = at - oldEnd; // negative: everything after moves left
-  const clips = p.clips
-    .filter((c) => c.id !== clipId)
-    .map((c) =>
-      c.trackId === clip.trackId && c.start >= oldEnd - 1e-6
-        ? { ...c, start: Math.max(0, c.start + shift) }
-        : c,
-    );
-  return { ...p, clips: [...clips, ...pieces] };
-}

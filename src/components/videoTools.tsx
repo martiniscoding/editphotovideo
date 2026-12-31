@@ -3,14 +3,31 @@ import type { ReactNode } from "react";
 /**
  * The index of video tools shown on /video.
  *
- * Mirrors `photoTools.tsx`: one list drives the tile grid, the "being built"
- * row and the page's JSON-LD, so a tool cannot appear in one place and be
- * forgotten in another.
+ * Mirrors `photoTools.tsx`: one list drives the tile grid and the "being
+ * built" row.
  *
- * `href` deep-links into the editor with that tool already chosen, which is
- * why every tile points at /video/edit/ rather than at a page of its own —
- * someone who came to crop a clip should land on the crop handles, not on a
- * marketing page about cropping.
+ * It does NOT drive the page's structured data, and the comment that used to
+ * say so was describing JSON-LD that did not exist. The hub's `ItemList` and
+ * the per-tool `WebApplication` nodes both come from the catalogue in
+ * `lib/site.ts` (see `components/tools/ToolJsonLd.tsx`), because an ItemList
+ * is a list of pages and this list also carries tiles that are not pages:
+ * tools still being built, and tiles that deep-link into the editor with a
+ * query string.
+ *
+ * **What changed and why.** Every tile here used to deep-link into the
+ * multi-track editor. The research says that is the wrong destination for
+ * most arrivals: ezgif.com takes 6.2M visits a month at a 24% bounce rate and
+ * 5.4 pages per visit, which is the signature of people who come to do one
+ * thing, succeed, and go and do another. Dropping those people onto a
+ * timeline loses them. So the six jobs with the clearest demand evidence now
+ * have single-task pages of their own under /video/<tool>/, built on the same
+ * pattern as the 21 photo tools, and they lead the grid in demand order.
+ *
+ * The rest still deep-link into the editor, deliberately: cropping to an
+ * arbitrary rectangle, joining clips with transitions, grading colour,
+ * placing text and masking a face are all jobs where the canvas *is* the
+ * interface, and a stripped-down page would be a worse version of the thing
+ * that already exists.
  */
 
 const S = {
@@ -30,6 +47,8 @@ export type VideoTool = {
   group: VideoGroup;
   /** Omitted while the tool is still being built. */
   href?: string;
+  /** True when this is a page of its own rather than a door into the editor. */
+  standalone?: boolean;
   icon: ReactNode;
 };
 
@@ -40,29 +59,106 @@ export const GROUP_TONE: Record<VideoGroup, { tile: string; ring: string }> = {
 };
 
 export const TOOLS: VideoTool[] = [
+  /* ---- the six single-task pages, in the order the demand evidence puts
+     them. `gif maker` alone is 1.5M searches a month. ---- */
   {
-    id: "crop",
-    name: "Crop video",
-    blurb: "Reframe to any ratio with live handles, then export at full size.",
-    group: "cut",
-    href: "/video/edit/?tool=crop",
+    id: "gif",
+    name: "Make a GIF",
+    blurb: "Video in, looping GIF out. The size it will be is shown before you commit.",
+    group: "finish",
+    href: "/video/gif/",
+    standalone: true,
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M5.5 1.5v13h13M1.5 5.5h13v13" {...S} />
+        <rect x="1.5" y="3.5" width="17" height="13" rx="2" {...S} />
+        <path d="M8.5 7.5a2.5 2.5 0 1 0 0 5h1.5v-2" {...S} />
+        <path d="M12.5 7.5v5M15 7.5v5M15 10h-1.4" {...S} />
+      </svg>
+    ),
+  },
+  {
+    id: "compress",
+    name: "Make it smaller",
+    blurb: "Under 10 MB for Discord, 25 MB for email. Say the limit, not a bitrate.",
+    group: "finish",
+    href: "/video/compress/",
+    standalone: true,
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M3 2.5v3.5h3.5M17 17.5V14h-3.5" {...S} />
+        <path d="M3 6 7.5 10.5M17 14l-4.5-4.5" {...S} />
+        <path d="M17 2.5v3.5h-3.5M3 17.5V14h3.5" {...S} />
+        <path d="M17 6l-4.5 4.5M3 14l4.5-4.5" {...S} />
       </svg>
     ),
   },
   {
     id: "trim",
-    name: "Trim & split",
-    blurb: "Cut the dead air, split a clip, drop the bits you don't want.",
+    name: "Trim a video",
+    blurb: "Keep one piece, or cut a bit out of the middle and close the gap.",
     group: "cut",
-    href: "/video/edit/?tool=select",
+    href: "/video/trim/",
+    standalone: true,
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <circle cx="4.5" cy="14.5" r="2.5" {...S} />
         <circle cx="15.5" cy="14.5" r="2.5" {...S} />
         <path d="M6.3 12.7 15.5 2.5M13.7 12.7 4.5 2.5" {...S} />
+      </svg>
+    ),
+  },
+  {
+    id: "convert",
+    name: "Convert to MP4",
+    blurb: "MOV, WebM, MKV or AVI in — a clean MP4 out. Or the other way round.",
+    group: "finish",
+    href: "/video/convert/",
+    standalone: true,
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M3 7h11l-3-3M17 13H6l3 3" {...S} />
+      </svg>
+    ),
+  },
+  {
+    id: "audio",
+    name: "Get the audio",
+    blurb: "Save the sound as M4A or WAV — or save the video without it.",
+    group: "finish",
+    href: "/video/audio/",
+    standalone: true,
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M3 8v4M6.5 5.5v9M10 3v14M13.5 6.5v7M17 8.5v3" {...S} />
+      </svg>
+    ),
+  },
+  {
+    id: "vertical",
+    name: "Make it vertical",
+    blurb: "9:16 for Reels, TikTok and Shorts, with a crop or a blurred bed.",
+    group: "cut",
+    href: "/video/vertical/",
+    standalone: true,
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="6.5" y="1.5" width="7" height="17" rx="1.5" {...S} />
+        <path d="M6.5 6.5h7M6.5 13.5h7" {...S} opacity="0.5" />
+      </svg>
+    ),
+  },
+
+  /* ---- the jobs where the canvas is the interface. These open the editor
+     with the right tool already chosen. ---- */
+  {
+    id: "crop",
+    name: "Crop video",
+    blurb: "Reframe to any rectangle with live handles, then export at full size.",
+    group: "cut",
+    href: "/video/edit/?tool=crop",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M5.5 1.5v13h13M1.5 5.5h13v13" {...S} />
       </svg>
     ),
   },
@@ -158,14 +254,17 @@ export const TOOLS: VideoTool[] = [
     ),
   },
   {
-    id: "audio",
-    name: "Audio",
-    blurb: "Levels, fades, background-noise removal, or strip the sound.",
+    id: "mix",
+    name: "Mix the sound",
+    blurb: "Levels, fades, background-noise removal, music under a voice.",
     group: "look",
     href: "/video/edit/?panel=audio",
     icon: (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M3 8v4M6.5 5.5v9M10 3v14M13.5 6.5v7M17 8.5v3" {...S} />
+        <path d="M4 3v14M10 3v14M16 3v14" {...S} />
+        <circle cx="4" cy="12" r="2" {...S} />
+        <circle cx="10" cy="7" r="2" {...S} />
+        <circle cx="16" cy="11" r="2" {...S} />
       </svg>
     ),
   },
@@ -179,18 +278,6 @@ export const TOOLS: VideoTool[] = [
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="m10 1.8 1.9 4.3 4.3 1.9-4.3 1.9L10 14.2 8.1 9.9 3.8 8l4.3-1.9z" {...S} />
         <path d="M15.5 13.5 16.3 15l1.5.8-1.5.8-.8 1.5-.8-1.5-1.5-.8 1.5-.8z" {...S} />
-      </svg>
-    ),
-  },
-  {
-    id: "export",
-    name: "Export & convert",
-    blurb: "MP4, WebM, GIF, a still or just the audio. No watermark.",
-    group: "finish",
-    href: "/video/edit/?panel=export",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M10 2.5v10m0 0 3.5-3.5M10 12.5 6.5 9M3 14v2.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V14" {...S} />
       </svg>
     ),
   },

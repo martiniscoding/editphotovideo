@@ -1,0 +1,98 @@
+---
+title: "Why Your GIF Is Too Big, and How to Fix It"
+slug: why-your-gif-is-too-big
+description: "A GIF's size is seconds times frame rate times pixels, with no compression between frames. Here is the arithmetic, and which lever to pull first."
+date: 2027-07-11
+author: epv-team
+category: Video guides
+tags: [gif, video, file size, compression]
+cover:
+  path: /blog/gif-maker.svg
+  alt: "A diagram of why a GIF is large: every frame stored whole, against a video that stores only the changes"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/gif/
+  - /video/compress/
+faq:
+  - q: "Why is my GIF bigger than the MP4 it came from?"
+    a: "Because the MP4 compresses between frames and the GIF cannot. Video codecs store one full picture and then describe what changed; GIF stores every frame as a complete image with its own colour table. On a static shot that difference is twenty to one."
+  - q: "Does cropping a GIF make it smaller?"
+    a: "Yes, and more than people expect, because it removes pixels from every frame at once. Cropping away a third of the width and a third of the height leaves 44% of the pixels and roughly 44% of the file."
+  - q: "Will fewer colours fix a file that is twice the limit?"
+    a: "No. Going from 256 colours to 64 saves something in the region of a third on camera footage and less on a gradient. It is a finishing move, not a rescue. Length, frame rate and width are the levers that move a file by multiples."
+  - q: "Is there a lossless way to shrink a GIF?"
+    a: "Not meaningfully. GIF's LZW compression is already lossless and already applied, so there is nothing left to squeeze without throwing away frames, pixels or colours. Everything that genuinely shrinks a GIF is lossy."
+  - q: "Why does one five-second GIF come out at 800 KB and another at 9 MB?"
+    a: "Content. A locked-off shot of a person talking quantises to a small palette and compresses well; a handheld shot of leaves, water or a busy street gives the encoder a different picture every frame and nothing repeats. Same settings, ten times the file."
+---
+
+Your GIF is too big because GIF has no compression between frames. That is the whole explanation, and everything else in this article is a consequence of it.
+
+An MP4 stores one complete picture and then, for every frame after it, a description of what changed. On a shot where the camera is still and only a face is moving, that description is tiny — most of the frame did not change, so most of the frame costs nothing. A GIF cannot do this. Each frame is written as its own complete image, with its own colour table, compressed on its own. Six frames means six full pictures. Six hundred frames means six hundred.
+
+So the file is, to a close approximation, **the cost of one frame multiplied by the number of frames** — and both halves of that are under your control. [Making the GIF](/blog/how-to-make-a-gif-from-a-video/) takes a minute; getting it under a limit is the part that takes an afternoon, and it does not have to.
+
+## The arithmetic
+
+**Frames = seconds × frames per second.** Five seconds at 15 fps is 75 frames. Ten seconds at 20 fps is 200. This part is exact.
+
+**The cost of one frame scales with the pixel count**, which scales with the *square* of the width, because the height follows along. A 640 px GIF has four times the pixels of a 320 px one. Not twice — four times.
+
+**And it scales, loosely, with how complicated the picture is.** This is the part no formula gets right. A frame of flat colour with a face in it quantises to a few dozen distinct colours and compresses hard. A frame of foliage, confetti, rain or a crowd has detail in every region and compresses badly. Two clips at identical settings can differ by a factor of ten, which is exactly why guessing never works.
+
+Put together, roughly:
+
+```
+size ≈ seconds × fps × width² × (how busy the picture is)
+```
+
+Three of those four you set with a chip. The fourth is in the footage.
+
+## Why the estimate in your head is wrong
+
+Everyone's instinct is to reach for colours first, because 256 colours sounds like the obviously wasteful part. It is the weakest lever on the panel. Dropping from 256 to 64 is a visible change to the image and typically takes perhaps a third off the file. Halving the frame rate takes off half. Halving the width takes off three quarters.
+
+The reason the instinct misfires is that the colour table is a tiny fixed cost — a few hundred bytes a frame — and the real weight is in the *pixel data*, where a smaller palette only helps indirectly, by giving the compressor longer runs of identical bytes to collapse.
+
+So the order to work in is the opposite of the intuitive one: **length, then frame rate, then width, then colours.** The [GIF maker](/video/gif/) applies exactly that order when you ask it to hit a size, except that it will not touch your length, because it has no way to know which seconds you cared about.
+
+## Stop estimating and read the number
+
+The practical problem with everything above is that it tells you the shape of the answer and not the answer. You cannot tell by looking at a clip whether it is a 600 KB clip or a 6 MB clip.
+
+So the tool measures it. Before you export anything, the panel on the right shows what the finished GIF will weigh — not modelled, measured: three frames spread across your own clip, rendered and encoded through the same code path the real export uses, at the same palette size and dither, then multiplied by the frame count. The finished file comes in within a few per cent.
+
+The reason three samples are enough is the same reason the file is big in the first place. Because each frame carries its own palette and is never diffed against its neighbour, per-frame cost really is close to constant across the clip, so extrapolating from a handful of frames is honest rather than optimistic. The format's worst property is what makes it predictable.
+
+The measurement re-runs when a control settles rather than while you drag, so trying four combinations costs four short waits instead of four full encodes — which is the difference between tuning a GIF and gambling on one.
+
+## Fixing it, in order
+
+**Shorten it.** This is first because it is linear and because it is nearly always available. Two seconds off a seven-second GIF is 29% of the file, and the last two seconds of a GIF are usually the part where the thing you were showing has already happened. The three "make it fit" buttons deliberately do not do this for you.
+
+**Drop the frame rate.** 15 to 12 is about a fifth. 15 to 8 is nearly half, and on anything that is not fast motion the difference reads as a style rather than a defect. Do this before touching width whenever the GIF contains text, a UI or a diagram, because legibility lives in the pixels and not in the smoothness.
+
+**Drop the width.** 640 to 480 is a 44% saving. 480 to 320 is 56%. This is the biggest single step available, and it is the one to take when the subject is a person or a gesture — a face still reads at 320 px, and a line of 11-point text does not.
+
+**Drop to 64 colours.** Worth a third on busy footage. On a gradient — a sky, a studio backdrop, a slow fade — it produces hard bands that look worse than the file was large. Last resort, as the tool treats it.
+
+**Crop, if the tool you came from can.** Not available in the GIF maker, which keeps your source's shape, but worth knowing: cutting dead space off the edges removes pixels from every frame at once and is the only lossless-feeling saving in the list.
+
+## The trade-off
+
+Here it is plainly: **the cheapest megabyte in any GIF is the last second of it, and that is the second you are least willing to give up.** Every other saving degrades the image. Length is the only lever that costs you nothing in quality — it costs you content instead, and people would rather look at a worse version of all of it than a good version of most of it.
+
+That instinct is wrong more often than not. A three-second GIF at 480 px and 15 fps is better received than the same moment at seven seconds, 320 px and 8 fps, even though the second one contains more. Trim the setup, keep the payoff.
+
+## When the answer is to stop making a GIF
+
+If you have been through the whole ladder and a reasonable clip still will not fit a chat window, the format is wrong for what you are doing. A GIF is efficient at nothing; it is merely convenient. The same five seconds [compressed as a video](/video/compress/) will be a fraction of the size, will keep its sound, and on every major platform will autoplay muted in the timeline anyway — which is the only property anyone actually wanted from a GIF.
+
+The cases where GIF genuinely wins are narrow and real: an email body, a wiki page, a README, a chat that previews images but not video, and a reaction that has to loop silently without a play button. [Which to send](/blog/gif-vs-mp4-which-to-send/) goes through them properly.
+
+## Where this happens
+
+The weighing, the quantising and the GIF-writing all run in your browser, on your machine. Nothing about your video is sent anywhere, there is no queue, and no watermark lands on the output. Once the page has loaded you can take the network away and the tool keeps working — which is both the privacy argument and, when you are testing five settings in a row, the speed one.

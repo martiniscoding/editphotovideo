@@ -1,0 +1,166 @@
+---
+title: "Checking Colour Contrast for Accessibility"
+slug: colour-contrast-for-accessibility
+description: "The contrast ratio is four lines of arithmetic you can do yourself. Here it is worked through, with the thresholds and what the number cannot tell you."
+date: 2028-06-08
+author: epv-team
+category: Photo guides
+tags: [palette, contrast, hex, design]
+cover:
+  path: /blog/colour-light.svg
+  alt: "Two colour swatches with their luminance values and the contrast ratio calculated between them"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/palette/
+  - /photo/add-text/
+howTo:
+  name: "Check the colour contrast of a palette"
+  steps:
+    - name: "Get the exact hex values"
+      text: "Read them from your stylesheet, or pick them off an image with the colour picker. A value you guessed by eye from a screenshot is not the value in the design."
+    - name: "Decide which colour is text and which is background"
+      text: "The ratio is symmetric, so the order does not change the number, but the threshold you must clear depends on the text's size and weight rather than on the colours."
+    - name: "Compute the relative luminance of each colour"
+      text: "Divide each channel by 255, undo the sRGB curve, then weight the three results by 0.2126 for red, 0.7152 for green and 0.0722 for blue, and add them."
+    - name: "Divide, with the offset"
+      text: "Take the lighter luminance plus 0.05, divide by the darker luminance plus 0.05. The answer runs from 1 for two identical colours to 21 for black against white."
+    - name: "Compare against the threshold for that text"
+      text: "4.5:1 for body text, 3:1 for large text, 7:1 to meet the stricter level. A pass is a floor, not a target — clearing it by a margin costs nothing."
+    - name: "Check it on real text, at real size, on a real screen"
+      text: "A pair that passes on paper can still read badly as thin light type on a bright background. Look at the actual thing before you call it done."
+faq:
+  - q: "What contrast ratio do I need?"
+    a: "4.5:1 for ordinary body text and 3:1 for large text, where large means around 24px, or 19px when bold. The stricter level asks for 7:1. Those thresholds apply to the text and its immediate background, not to the page as a whole."
+  - q: "Why is black on white 21:1 and not infinite?"
+    a: "Because the formula adds 0.05 to both luminances before dividing. That offset models the light reflecting off the screen's own surface in a real room, which is why the practical maximum is 21 rather than unbounded."
+  - q: "Does a passing ratio mean the colours are colour-blind safe?"
+    a: "No. The ratio is calculated from luminance alone and knows nothing about hue, so red and green of equal lightness can pass comfortably and still be indistinguishable to a substantial number of readers. Never let colour be the only thing carrying a meaning."
+  - q: "How do I check text placed over a photograph?"
+    a: "Sample the lightest and the darkest pixel in the area the text covers and check both. A photo has no single background colour, so you must pass against the worst case, or put a solid or gradient panel behind the text so there is one."
+---
+
+A contrast ratio is a single number describing how far apart two colours are in brightness. It runs from 1:1, for two identical colours, to 21:1, for black against white. Everything about legibility that can be reduced to arithmetic is in that number, and everything that cannot is in the second half of this article.
+
+It is also genuinely easy to compute. Most people treat it as something only a checker tool can produce, which means they cannot sanity-check a result, cannot see which colour to move, and cannot tell when the number is misleading them. So here is the whole calculation.
+
+## The arithmetic, worked through
+
+Take a colour pulled from a photograph: `#8C6B4F`, a warm mid-brown. The question is whether white text will read on it.
+
+**Step 1 — channels to a 0-to-1 scale.** The hex pairs are 140, 107 and 79, so divide each by 255:
+
+| Channel | Byte | ÷255 |
+| --- | --- | --- |
+| Red | 140 | 0.5490 |
+| Green | 107 | 0.4196 |
+| Blue | 79 | 0.3098 |
+
+**Step 2 — undo the sRGB curve.** This is the step everyone skips and it is the one that matters. The numbers in a hex code are not proportional to light; they are encoded on a curve that spends more of the available range on dark values, because human vision is more sensitive there. To reason about brightness you have to convert back to linear light, channel by channel:
+
+```
+if s <= 0.04045:  linear = s / 12.92
+else:             linear = ((s + 0.055) / 1.055) ^ 2.4
+```
+
+For our three values, all of which take the second branch:
+
+| Channel | Encoded | Linear |
+| --- | --- | --- |
+| Red | 0.5490 | 0.2623 |
+| Green | 0.4196 | 0.1470 |
+| Blue | 0.3098 | 0.0782 |
+
+Notice how much smaller the linear numbers are. A hex value of 140 — a little over half of 255 — is only about a quarter of the light.
+
+**Step 3 — weight and add.** The three primaries do not contribute equally to perceived brightness. Green dominates, red is a fifth, blue is almost negligible:
+
+```
+L = 0.2126 × 0.2623  +  0.7152 × 0.1470  +  0.0722 × 0.0782
+  = 0.0558           +  0.1051           +  0.0056
+  = 0.1666
+```
+
+That is the colour's **relative luminance**: 0.1666 on a scale where black is 0 and white is 1.
+
+**Step 4 — divide, with an offset.**
+
+```
+ratio = (L_lighter + 0.05) / (L_darker + 0.05)
+```
+
+Against white, whose luminance is 1:
+
+```
+(1 + 0.05) / (0.1666 + 0.05) = 1.05 / 0.2166 = 4.85
+```
+
+So white text on `#8C6B4F` is **4.85:1**. It clears the body-text threshold, with not much to spare.
+
+Now the other direction. Against black, whose luminance is 0:
+
+```
+(0.1666 + 0.05) / (0 + 0.05) = 0.2166 / 0.05 = 4.33
+```
+
+Black text on the same brown is **4.33:1** — and it fails. Two obvious choices, one passes and one does not, and nothing about looking at the swatch would have told you which.
+
+The `0.05` in both lines is not a fudge. It represents the light that a real screen reflects from the room it is in, which is why pure black against pure white comes out at 21:1 rather than at infinity.
+
+## The thresholds
+
+- **4.5:1** — ordinary body text.
+- **3:1** — large text, counted as around 24px, or 19px when bold.
+- **7:1** — the stricter level, for body text held to a higher standard.
+
+Two things that trip people up. The requirement applies to the text against its *immediate* background, not against the page colour — light grey text in a white card on a grey page is measured against the card. And the ratio is symmetric: swapping which colour is text and which is background does not change the number at all. What changes is the threshold, which depends on the size and weight of the type.
+
+Some useful anchors, all on white, all computed with the four steps above:
+
+| Grey | Ratio on white | Verdict |
+| --- | --- | --- |
+| `#949494` | 3.03:1 | Large text only |
+| `#767676` | 4.54:1 | The lightest grey that clears body text |
+| `#595959` | 7.00:1 | Clears the stricter level exactly |
+
+`#767676` is worth remembering. It is the boundary, and every "subtle" grey lighter than it — the ones that look so clean in a mockup — is below the line for body text.
+
+## Doing it with the tools here
+
+Pick the colour first. In the [colour picker and palette tool](/photo/palette/) you can point at any pixel in an image to read its exact hex, or take a swatch from the extracted palette, and either way clicking locks it.
+
+Once a colour is locked, the page shows it rendered twice — once with black text on it and once with white — each labelled with the real ratio to two decimal places and a verdict against all three thresholds. That answers the most common question directly: *given this colour, which of black or white can I put on it, and for what size of type?*
+
+Be clear about the limit, because it is the reason the arithmetic above is in this article. The panel measures the locked colour **against black and against white**. It does not measure two of your palette colours against each other. For "does my brand blue work as text on my brand sand?" there is no button — you take the two hex values and run the four steps. Doing it by hand takes a minute, and it has the side benefit of showing you *which* channel is holding the ratio down, which a pass/fail badge never does.
+
+## What the number cannot tell you
+
+This is the part that separates a checklist from a judgement.
+
+**It knows nothing about hue.** Luminance is all it measures. A red and a green of identical lightness have a ratio of 1:1 and are invisible against each other, which is correct — but the reverse also holds: a pair that passes handsomely can still be a poor choice for readers with reduced colour vision, because the ratio cannot see that the only difference between your "error" and "success" states is hue. The rule that follows is older than any ratio: never let colour alone carry a meaning. Add a word, an icon, an underline.
+
+**It knows nothing about weight or face.** 24px of a hairline display face and 24px of a sturdy text face are not equally legible at the same ratio. The size thresholds are a crude proxy for stroke width, and a thin typeface deserves more margin than the minimum.
+
+**It is a floor, not a goal.** A design that scrapes 4.6:1 everywhere is technically compliant and tiring to read. Margin above the threshold is free and generous.
+
+**It assumes a screen, in a room, at some unknown brightness.** The formula's 0.05 offset is one fixed guess at ambient reflection. The actual conditions your reader is in — a phone outdoors, a dimmed laptop, a projector in a lit room — vary enormously, and no single number covers them. That whole category of variation is the subject of [why your photo looks different on every screen](/blog/why-your-photo-looks-different-everywhere/), and the lesson transfers exactly: design for the middle of the range, not for the screen in front of you.
+
+**It is a model, and models get revised.** The luminance-ratio formula is known to misjudge pairs at the very dark end, and newer perceptual contrast models handle those better. The thresholds above remain what is actually required and tested against; treat them as the standard, and treat your eyes as the tie-breaker on dark interfaces.
+
+## Text over a photograph
+
+A photograph has no single background colour, so there is nothing to put in the formula — which is exactly why so much text on images is unreadable.
+
+Two honest approaches:
+
+**Measure the worst case.** Use the picker to sample the lightest and the darkest pixel in the region the text will cover, and check your text colour against both. If it passes against both, it passes everywhere in between.
+
+**Remove the problem.** Put a solid panel, a gradient scrim or a blurred strip behind the text so that there *is* a single background colour, then measure that. This is what every caption on every photograph you have ever found easy to read is doing.
+
+## The order that saves time
+
+Build from the text outwards. Choose a dark and a light that pass against each other and against your main surfaces, then add the colours with character on top — as accents, borders and fills, where the thresholds are easier.
+
+The opposite order — pull five lovely swatches out of a photograph and then try to retrofit legibility — fails often, because a photograph's colours were determined by light rather than by readability, and extracted palettes are frequently four mid-tones with no usable text colour among them. Picking those swatches well is covered in [pulling brand colours out of an image](/blog/brand-colours-from-an-image/), and the general extraction-and-pruning method in [pulling a colour palette out of a photo](/blog/extract-a-colour-palette-from-a-photo/). The vocabulary underneath — neutral, luminance, cast — is in [what white balance actually is](/blog/what-is-white-balance/).

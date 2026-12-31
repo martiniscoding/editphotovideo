@@ -14,6 +14,7 @@ cover:
 draft: true
 featured: false
 relatedTools:
+  - /video/compress/
   - /video/edit/
   - /photo/compress/
 howTo:
@@ -21,8 +22,8 @@ howTo:
   steps:
     - name: "Work out the bitrate your target allows"
       text: "Multiply the target size in megabytes by 8 to get megabits, then divide by the clip's length in seconds. That is your total bitrate budget in megabits per second, audio included."
-    - name: "Open the editor and add the clip"
-      text: "Open the EPV video editor and drop the file in. Nothing uploads, so the size of the source does not cost you a transfer."
+    - name: "Open the compressor and add the clip"
+      text: "Open the EPV video compressor and drop the file in. Nothing uploads, so the size of the source does not cost you a transfer. If you only need to name a limit, stop here: it works the bitrate out for you and shows the predicted size."
     - name: "Trim anything you do not need"
       text: "Duration is a straight multiplier on file size. Ten seconds removed from a sixty-second clip is a sixth off the result before you touch quality."
     - name: "Open the export dialog and try a preset first"
@@ -62,9 +63,11 @@ Everything you can do about file size is a move on one of those three terms, and
 
 Frame rate is a fourth, smaller lever. Dropping 60 fps to 30 does not halve the file, because consecutive frames at 60 fps are nearly identical and cheap to encode, but it typically saves 20–30% and is invisible on anything that is not fast sport.
 
-## Doing it in the editor
+## Doing it in the browser
 
-Open the [video editor](/video/edit/), drop the clip in, and press `Cmd`/`Ctrl` + `E`.
+The short route skips the arithmetic entirely. Open the [video compressor](/video/compress/), drop the clip in, and name the limit you were given — 10 MB for Discord, 16 MB for WhatsApp, 25 MB for email, or a figure you type. It picks the resolution and the bitrate itself and shows the predicted size before anything encodes, and if a run lands over the line it says so and offers a corrected second pass rather than pretending.
+
+The long route is for when you want the controls rather than the answer. Open the [video editor](/video/edit/), drop the clip in, and press `Cmd`/`Ctrl` + `E`.
 
 The quality presets carry an estimated file size on each card, which is usually enough to finish the job:
 

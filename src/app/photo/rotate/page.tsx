@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Rotate from "../../../components/tools/Rotate";
 import ToolGuides from "../../../components/tools/ToolGuides";
+import ToolJsonLd from "../../../components/tools/ToolJsonLd";
 
 export const metadata: Metadata = {
   title: "Rotate an Image — Turn 90°, Mirror or Straighten",
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 export default function RotatePage() {
   return (
     <>
+      <ToolJsonLd path="/photo/rotate/" />
       <Rotate />
       <ToolGuides path="/photo/rotate/" />
     </>

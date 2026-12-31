@@ -1,0 +1,111 @@
+---
+title: "Taking a Screenshot That Explains Something"
+slug: screenshots-that-explain-something
+description: "A screenshot is an argument, not a recording. What to include, what to crop and what to zoom — the decisions that happen before you draw a single arrow."
+date: 2028-04-13
+author: epv-team
+category: Photo guides
+tags: [screenshot, documentation, crop, annotation]
+cover:
+  path: /blog/screenshots-docs.svg
+  alt: "A cluttered full-screen grab beside the same screen cropped to one control, with an arrow and a numbered marker"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+  - /photo/annotate/
+---
+
+Most advice about screenshots starts at the arrow. Which colour, how thick, where to put the label. That is the last ten per cent of the job and it is the only part anybody writes about.
+
+The other ninety per cent happened before you pressed the shortcut. A screenshot is not a recording of your screen — it is an argument, made in one picture, that something is true. The frame you choose is the argument. Everything after it is decoration on a case you have already won or lost.
+
+## Every screenshot should answer one question
+
+Before you capture anything, finish this sentence: *this image exists so the reader can see that…*
+
+If you cannot finish it, you are taking a screenshot because something interesting is on screen, which is not a reason. If you need an "and" to finish it, you want two screenshots.
+
+This is the rule that does the most work, because it makes every later decision mechanical. Does the sidebar help the reader see that the save button is greyed out? No. Crop it. Does the URL bar help them see that the error is on the checkout page rather than the basket? Yes. Keep it. You stop arguing with yourself about composition and start asking one testable question about each region of the frame.
+
+A set of images where each one makes a single point reads as deliberate. A set where each one is a full-screen grab reads as someone forwarding their monitor and hoping.
+
+## Capture wide, then throw most of it away
+
+Capture tools offer a drag-a-region mode, and it is the wrong default for anything you care about.
+
+Region capture asks you to make the composition decision in the half-second before the picture exists, while the thing you are documenting is still live and possibly about to disappear. You will clip the edge of the error toast. You will miss the breadcrumb that proves which page you were on. And because the pixels outside your drag were never recorded, the fix is to reproduce the state and take the shot again.
+
+Capture the whole window, or the whole screen, and crop afterwards. Cropping is free, reversible until you save, and you can do it twice if the first crop was too tight. Nothing is lost by being generous at capture time except a few hundred kilobytes that you were going to discard anyway.
+
+The one exception is a screen that will not hold still — a hover state, a menu that closes when anything else gets focus, a notification that times out. There, use whatever mode gets the pixels at all. A badly framed picture of the thing beats a perfectly framed picture of the moment after it.
+
+## Capture at the resolution you actually have
+
+A screenshot taken on a high-density display contains roughly twice as many pixels per on-screen point as one taken on an older monitor. That matters because it sets the ceiling on everything downstream: you can crop into a dense screenshot and still have readable text, and you can scale it down for a document and have it stay crisp. You cannot go the other way. Enlarging a screenshot afterwards enlarges the softness along with everything else — no filter puts back detail the capture never held.
+
+So if you have a choice of machines, take the shot on the better screen. And if the text in the interface is small, raise the application's own zoom before you capture rather than enlarging the image afterwards. Zooming the app re-renders the text at a larger size, which produces real pixels. Enlarging the image interpolates between the pixels you have, which produces a bigger blur.
+
+Two practical consequences:
+
+- **Browser screenshots:** set the page zoom to 125% or 150% first if the point depends on reading small type, such as a field label or a validation message.
+- **Phone screenshots:** these are already dense and usually fine, but a phone grab dropped into a wide document becomes a tall sliver. Decide at capture time whether you want the whole phone screen or the top third of it.
+
+## What belongs in the frame
+
+Interface chrome is either load-bearing or it is noise, and the same element can be either depending on the question.
+
+**Keep it when it proves something.** The URL bar proves which page. A tab title proves which document. A breadcrumb or an active sidebar item proves where in the app you are. A clock or a log timestamp proves when. A version string in a footer proves which build. If the reader's reasonable next question is "where was this?", the answer belongs in the picture.
+
+**Cut it when it does not.** Your bookmarks bar, your other tabs, the dock, the desktop wallpaper, the half of the window that is an empty table. None of it carries the argument and all of it costs attention and pixels.
+
+**Think twice about yourself.** A screenshot of a browser is a screenshot of your bookmarks, your logged-in account, your name in the corner of the app, and sometimes an open message thread. This is the most common way a work screenshot leaks something, and it leaks it to everyone who sees the image rather than to an attacker. Decide what to cut for privacy *at the same time* as you decide what to cut for clarity, because the crop that fixes one often fixes the other. Where cutting is not enough and something has to be covered rather than removed, that is a different and more demanding job — see [redacting a screenshot so it stays redacted](/blog/redact-a-screenshot-safely/), because drawing a box over a password does not remove the password from the file.
+
+## The crop is the edit
+
+If you do one thing from this page, do this one: [crop the screenshot](/photo/crop/) before you do anything else to it.
+
+Cropping is the highest-leverage edit available and almost nobody does it, because the screenshot already looks like a reasonable picture and there is no error message prompting you. The gain is large and immediate: the subject gets bigger in the reader's view without a single pixel being enlarged, the file gets smaller, and about half of the annotation you were going to add becomes unnecessary. An arrow pointing at the only control in the frame is an arrow you did not need.
+
+Crop in this order:
+
+1. **Cut whole regions first** — the dock, the other half of a split view, the empty area below the content. Big rectangles of nothing.
+2. **Then cut the chrome you decided was not load-bearing.**
+3. **Then stop**, at the point where removing anything else would leave the reader unable to tell where they are.
+
+That last step is the one that goes wrong. There is a tighter crop than the right one, and it is very tempting, because the subject keeps getting bigger as you squeeze. A button floating on a grey field is unidentifiable. Keep one recognisable landmark — a heading, a form label, the window edge — so the reader can place the fragment in the interface they are looking at.
+
+[Cropping a screenshot down to what matters](/blog/crop-a-screenshot-to-what-matters/) goes through this in more detail, including what to do when the two things you need to show are at opposite corners of the screen.
+
+## The trade-off, stated plainly
+
+**Context and focus are the same pixels, spent twice.** Every bit of surrounding interface you keep makes the picture easier to locate and harder to read. Every bit you cut makes the point sharper and the reader less sure where they are standing.
+
+You cannot have both. What you can do is decide which failure is worse for this particular reader. Someone following your instructions live, with the app open in front of them, has the context already and wants the focus — crop hard. Someone reading a bug report three weeks later, who has never seen this screen, needs the orientation more than the magnification — leave the window frame in.
+
+When you genuinely need both, the answer is two images: one wide shot establishing where you are, one tight shot of the detail. That is cheaper than one compromised image that does neither job.
+
+## Consistency is what makes a set look professional
+
+For a single screenshot, none of this matters. For a set — a guide, a report, a slide deck — the thing readers notice is not the quality of any one image but whether the images agree with each other.
+
+Agree on these, once, before you take the first one:
+
+- **The same window size.** Resize the app window to a fixed width and leave it there for the whole session. Two screenshots of the same screen at different widths look like two different products.
+- **The same theme.** Light or dark, not both. Nothing dates a document faster than image three switching to dark mode.
+- **The same zoom level**, for the same reason.
+- **The same output width** in the finished document, so the interface renders at the same apparent scale throughout.
+
+This is much easier to do at capture time than to repair afterwards, which is the actual reason guides end up inconsistent: the repair is tedious and the original window size is gone.
+
+## Then, and only then, annotate
+
+Once the frame is right, marking it up is quick, and it is quick precisely because the frame is right. The arrow has one obvious thing to point at. The box has one obvious thing to contain. The order of numbered steps is already clear because nothing else is in the picture.
+
+The mechanics — which colour survives against an arbitrary interface, how thick to draw so the mark reads at the size the image is actually displayed, and why a thin red line disappears on a red error banner — are covered in [annotating a screenshot with arrows and boxes](/blog/annotate-a-screenshot-with-arrows/).
+
+One last decision belongs to the capture rather than the markup, and it has a definite answer: save screenshots as PNG, not JPEG. Screens are flat colour and hard-edged text, which is the exact content JPEG handles worst, and the damage shows as a faint fringe around letterforms. [Should a screenshot be PNG or JPG?](/blog/screenshot-png-or-jpg/) explains why the usual "it depends" does not apply here.
+
+Composition, crop, consistency, then marks. In that order, most screenshots need almost no marks at all.

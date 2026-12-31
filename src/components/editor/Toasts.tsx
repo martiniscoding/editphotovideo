@@ -41,7 +41,12 @@ export default function Toasts({
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 flex-col items-center gap-2"
+      // Above every dialog, not below them. At z-60 this sat under the
+      // export dialog's z-80 scrim and backdrop-blur, so the one message a
+      // user most needs — "your export failed, and here is why" — was painted
+      // behind a 78%-black overlay. An export error by definition arrives
+      // while that dialog is open.
+      className="pointer-events-none fixed bottom-4 left-1/2 z-[95] flex -translate-x-1/2 flex-col items-center gap-2"
     >
       {toasts.map((t) => (
         <button

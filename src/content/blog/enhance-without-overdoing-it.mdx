@@ -1,0 +1,97 @@
+---
+title: "Making a Photo Better Without Overcooking It"
+slug: enhance-without-overdoing-it
+description: "Overcooked is not a matter of taste — it has named symptoms. The checks that catch them, and the restraint rules worth stealing from the engine."
+date: 2028-06-21
+author: epv-team
+category: Photo guides
+tags: [enhance, filters, colour, quality, exposure]
+cover:
+  path: /blog/colour-light.svg
+  alt: "One photograph shown three times, progressively more processed until the skin and sky break down"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/enhance/
+  - /photo/filters/
+faq:
+  - q: "How do I know if I have overdone an edit?"
+    a: "Look for named symptoms rather than asking whether you like it: light halos along high-contrast edges, crunchy skin texture, grey or ruddy faces, banding in a sky, and a picture with no genuinely dark or genuinely bright tone left in it. Any of those means back off."
+  - q: "Why does my photo look worse the next day?"
+    a: "Because your eye adapted to it while you worked. Every adjustment is judged against the previous state rather than against the original, so twenty small moves feel smaller than the one big move they add up to. Coming back cold restores the comparison."
+  - q: "Is auto-enhance bad for photos?"
+    a: "It is bad when it changes a photograph that was already correct, and useful when a photograph's tonal range is genuinely misallocated. A tool that is willing to report almost no change on a good photo is the one to trust."
+  - q: "Should I edit the original or an exported copy?"
+    a: "The original, every time, in one pass. JPEG is lossy, so each save-and-reopen cycle discards a little more. Re-editing yesterday's export compounds the damage and there is no way to get it back."
+---
+
+There is a version of every photograph that looks better than the one you took, and a version a little past it that looks processed. The gap between them is narrow, and the reason people sail through it is not bad taste. It is that your eye adapts to a picture while you are working on it, so every adjustment is judged against the state the photo was in one move ago rather than against where it started.
+
+Twenty small moves, each of which looked like an improvement, add up to one large move that nobody would have made deliberately. This article is about catching that.
+
+## Overcooked has symptoms, and they have names
+
+The useful shift is from "do I like this" to "can I find any of these". All of them are visible at 100% zoom and most are invisible at thumbnail size.
+
+**Halos.** A light or dark outline tracking a high-contrast edge — a roofline against sky, a shoulder against a wall. This is sharpening or clarity pushed past what the image holds, and it is the single most reliable sign of over-processing.
+
+**Crunchy skin.** Pores and fine texture rendered as hard, high-contrast speckle. Skin shows over-sharpening before anything else in the frame.
+
+**Grey or ruddy faces.** The signature of white balance pushed to a technical neutral. Skin is not neutral: a photograph in which the walls are perfectly balanced and the faces look ill has gone too far.
+
+**No true black, or no true white.** A photo in which the darkest pixel is mid-grey looks foggy at any brightness. Usually caused by a heavy shadow lift with no black point restored afterwards.
+
+**Banding in smooth areas.** Visible steps where a sky or a wall should be a gradient. This is an eight-bit file being stretched further than its levels allow, and it cannot be fixed afterwards.
+
+**Flat, backwards contrast.** The look people call "HDR": large areas where something that should be bright is darker than its surroundings because local contrast has been pushed until the global relationships inverted.
+
+**Foliage and skies gone electric.** Saturation applied globally to colours that were already strong.
+
+## The restraint rules worth stealing
+
+The automatic engine here was written around the idea that the common failure of auto-enhance is not weakness but damage to pictures that were already fine. Its rules are a decent checklist for hand editing too, whether or not you use the tool.
+
+**Be willing to do nothing.** A well-exposed photograph comes back from the analysis with an almost empty set of changes, and the panel in the [photo enhancer](/photo/enhance/) says so. If a tool always finds something to change, it is not measuring, it is performing.
+
+**Drop changes too small to see.** Any decision below a small threshold is discarded rather than written into a slider, because a correction nobody can see is just noise in the panel.
+
+**Clamp the correction.** Exposure decisions are limited to a narrow band around the middle, because exposure is the adjustment people notice being wrong. Big problems are corrected partly rather than completely.
+
+**Stop short of perfect neutral.** The automatic white balance moves roughly 85% of the way to a grey world and no further, deliberately, because candlelight is meant to be warm and a photo corrected to clinical neutrality has lost the reason it was taken.
+
+**Prefer vibrance to saturation, and only sometimes.** Vibrance lifts the muted colours and leaves the strong ones alone, so a red coat does not clip and skin comes up gently. It is applied only when the photo measures as mildly colourful — roughly between five and thirty per cent — and an image that is already vivid receives none at all. A photo with almost no colour in it, like fog or snow, also receives none, because that is usually the point of the photograph.
+
+**Sharpen only in a window.** Sharpening is applied only when the measured focus falls between about six and thirty-four per cent: a crisp photo gets none, because it does not need it, and a hopelessly soft one gets none either, because sharpening a blurred photo produces halos rather than detail.
+
+That last pair is the general principle in miniature. Most controls have a range where they help and a range where they damage, and the most common editing mistake is applying a control outside its useful range because the photo "still does not look right".
+
+## The checks, in the order to do them
+
+1. **Compare against the original**, properly. Not two thumbnails side by side — a tone correction is invisible at thumbnail size, which is exactly why people distrust and then over-apply auto-enhance. The enhancer puts a draggable split over a single image at a reasonable size so the two states occupy the same space.
+2. **Zoom to 100%.** Everything in the symptom list hides at fit-to-window.
+3. **Look at four places**, in this order: skin, sky, foliage, and any hard edge against a bright background. If all four survive, the edit is within bounds.
+4. **Check that both ends still exist.** Some genuine black, some genuine white, unless the photo is deliberately high key or low key.
+5. **Leave it, and come back.** Thirty seconds is enough to break the adaptation. The strength that felt right while you were working is usually about ten per cent too much.
+6. **Look at it somewhere else.** A phone, at arm's length. Delicate shadow work disappears on a small bright screen, and [a photo looks different on every screen](/blog/why-your-photo-looks-different-everywhere/) for reasons no amount of editing addresses.
+
+## When the automatic pass is the right call, and when it is not
+
+**Reach for it** on a flat scan, a phone photo taken in dull light, a picture with an obvious cast, or anything where the tonal range is plainly misallocated — the histogram piled in one place with nothing at either end. These are measurement problems and measurement fixes them.
+
+**Do not reach for it** when the thing you are being offered a correction for is the subject. Candlelight, fog, a silhouette, a snow scene, a night street, a deliberately high-key portrait: in every one of those the analysis will correctly report that the photo occupies an unusual part of the range and will offer to normalise it. Normalising it is how a photograph of an atmosphere becomes a photograph of a room.
+
+The useful middle path is to run the automatic pass as a *diagnosis* and then decide. A large shadow lift means the photo is backlit. A large exposure change means the whole frame was dark. Almost nothing means the photo was fine and your screen is dim. Reading the recommendation is informative even when you reject it — and a gentler setting exists precisely for photos that are nearly right.
+
+## Two process rules that prevent more damage than any slider
+
+**One pass, from the original.** JPEG is lossy, and every save-and-reopen cycle costs a generation: blocking in flat areas, halos around hard edges, a mottled look on skin. Editing yesterday's export is how a photo acquires damage that looks like over-processing but is actually [compression](/blog/compress-a-photo-without-losing-quality/). Keep the original, edit it once, export once.
+
+**Correct before you style.** Exposure and white balance first; the look afterwards. A filter applied to a photo with a cast compounds the cast rather than styling the picture, and the [filters](/photo/filters/) will faithfully do so. Every preset here is a bundle of ordinary adjustment values with a strength dial, so you can see what it did and pull it back.
+
+## Where this cluster lands
+
+The through-line of everything in this group is that the honest answer is usually smaller than the one being sold. Clipped highlights cannot be recovered, so [an overexposed photo](/blog/fix-an-overexposed-photo/) is a matter of making the rest of the frame good rather than filling in what is gone. A set of photographs needs to agree with each other more than any one of them needs to be perfect, which is why [making a set of product photos match](/blog/consistent-product-photos/) is mostly about not improving individual frames. And the vocabulary that makes all of it discussable — neutral, cast, temperature, tint — is in [what white balance actually is](/blog/what-is-white-balance/).
+
+The trade-off, finally, stated as plainly as it can be: the version of a photograph that looks most impressive at first glance is reliably not the version that looks best the second time, and the second time is when it matters. Edit for the second look.

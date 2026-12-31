@@ -2,7 +2,7 @@ const CLAIMS = ["No account to create", "No trial that runs out", "No feature be
 
 export default function FreeSection() {
   return (
-    <section id="pricing" aria-labelledby="pricing-heading" className="scroll-mt-20">
+    <section id="pricing" aria-labelledby="pricing-heading" className="scroll-mt-28">
       <div className="mx-auto w-full max-w-[1280px] px-5 py-6 sm:px-8 sm:py-10">
         <div className="relative overflow-hidden rounded-[26px] bg-violet px-7 py-12 sm:px-14 sm:py-16">
           {/* One ring, bled off the corner: the only ornament on the page. */}

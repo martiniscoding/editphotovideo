@@ -1,0 +1,108 @@
+---
+title: "Trimming a Video on a Phone, in the Browser"
+slug: trim-a-video-on-a-phone
+description: "Your phone's own trim is faster for the simple case. Here is what the browser does that it will not, and what to expect when a phone does the encoding."
+date: 2028-02-02
+author: epv-team
+category: Video guides
+tags: [video, trim, video editing, browser]
+cover:
+  path: /blog/video-trim.svg
+  alt: "A video trimmed on a phone screen, with two large touch handles on the clip bar"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/trim/
+  - /video/compress/
+howTo:
+  name: "Trim a video on a phone using a browser"
+  steps:
+    - name: "Open the trimmer in your phone's browser"
+      text: "Open the EPV video trimmer. It is an ordinary web page — there is nothing to install and no account to make."
+    - name: "Choose the video from your library"
+      text: "Tap the button and pick the clip. The picker is told about video file extensions explicitly, so it shows your videos rather than an empty folder."
+    - name: "Drag the two handles"
+      text: "The handles have a large touch target and dragging one will not scroll the page. The frame above follows whichever handle you are holding, so you are looking at the cut you are making."
+    - name: "Type the times if your thumb is not precise enough"
+      text: "The two boxes below the bar bring up a number keypad and accept 7, 7.5 or 0:07.5. On a small screen this is often quicker than dragging."
+    - name: "Decide whether the selection is what you keep or what goes"
+      text: "Keep this part trims to the handles. Cut this part out removes what is between them and closes the gap, which is the job a phone's gallery app will not do."
+    - name: "Keep the tab in front while it exports"
+      text: "The export runs on the phone. Leave the page in the foreground with the screen awake — a browser tab moved to the background may be throttled or suspended partway through."
+---
+
+The honest answer first, because it is the one most people need: **if all you want is to cut the start and end off a clip that is already on your phone, use the phone's own Photos or Gallery app.** It is right there, it is instant, and it does that job well.
+
+Everything below is about the cases where it is not enough, which turn out to be more common than you would expect — and about what actually happens when a phone, rather than a laptop, does the encoding.
+
+## What the built-in trim will not do
+
+Three gaps, in rough order of how often they send people looking.
+
+**It only cuts the ends.** Every stock gallery trimmer is two handles and a range. If what you need is a section taken out of the *middle* — a cough, a name, the forty seconds where you walked away — there is no gesture for it. That is a split, another split, a delete and a close-up, and gallery apps offer none of them.
+
+**It is often not a real trim.** On several platforms the built-in trim does not write a new file at all. It stores the in and out points alongside the original and applies them when the clip is played or shared. That is why it is instant. It is also why the full-length version sometimes reappears after the video travels to a computer, a cloud backup or somebody else's phone — which is a genuine problem when the reason you trimmed it was that the end of the recording contained something private.
+
+**It is inconsistent.** What your phone's trim can do depends on the manufacturer, the OS version and which gallery app happens to be the default. An article cannot tell you what your particular one does; you find out by trying.
+
+A browser tool sidesteps all three. It writes an actual new file, it behaves the same way on every phone, and it can take a piece out of the middle.
+
+## It genuinely works with a thumb
+
+Plenty of web tools technically load on a phone and are miserable to use on one. The things that make the difference here are small and deliberate, and they are worth naming so you know what to expect.
+
+The handles on the clip bar have a large touch target — considerably larger than the line you can see — because a handle sized for a mouse pointer is unhittable with a thumb. Dragging one does not scroll the page, which is the single most common failure of a draggable control on a touch screen.
+
+The preview above the bar follows **whichever handle you are currently dragging**, rather than a separate playhead. On a phone, where you cannot see much at once, this matters more than it does on a desktop: you are always looking at the exact frame your cut will land on.
+
+The two boxes under the bar take a typed time and bring up a number keypad rather than a full keyboard. They accept `7`, `7.5` or `0:07.5` and all three mean the same thing. For precise work on a small screen, typing beats dragging almost every time — play the clip in your gallery, note the time, type it in.
+
+And the file picker is told about video file extensions explicitly rather than relying on a generic filter, because some mobile pickers map an extension to no file type at all and then present you with an empty folder.
+
+You can [open the trimmer on your phone](/video/trim/) and try it now; it is an ordinary page, with nothing to install.
+
+## What to expect from the export
+
+This is where a phone is genuinely different from a laptop, and it is worth setting expectations honestly.
+
+The export is real work: every frame is decoded, composited and encoded again on the device. Before it starts, the page shows an estimate of how long that will take, based on what it has established your browser can actually do.
+
+That establishing step matters. The page asks the browser directly whether it can encode video at a representative size, rather than guessing from the user agent — browsers ship the encoder interface without a usable codec behind it often enough that the distinction decides whether an export works. If there is a real encoder, the export runs faster than real time and the progress bar is measured from the frame rate it is actually achieving. If there is not, it falls back to recording the canvas in real time, which means **a two-minute video takes about two minutes**, and the page says so in those words rather than leaving you to work it out. The background on where that cliff sits is in [why browser video editing is slow](/blog/why-browser-video-editing-is-slow/).
+
+Three practical notes for phones specifically:
+
+**Keep the tab in the foreground.** Browsers throttle or suspend background tabs. Switching to another app mid-export is the most likely way to end up with nothing.
+
+**Expect heat on long exports.** Sustained encoding warms a phone up, and phones respond to heat by slowing down. A thirty-second clip is nothing. A twenty-minute 4K file is where a laptop starts to win decisively.
+
+**Memory is the real ceiling.** The tool imposes no length limit, because there is no server to impose one — an hour-long recording trims the same way a ten-second one does. What limits you is the device. 1080p clips of ordinary length are comfortable on a current phone; very long 4K material is where it gets uncomfortable, and the honest advice there is to use a computer.
+
+## The file never leaves the phone
+
+The clip is read off your device and decoded in the page. There is no upload, and on a phone that has two separate benefits which are easy to conflate.
+
+The privacy one is familiar: a recording you trim here is not sitting on somebody else's server under a policy you did not read.
+
+The practical one is bigger day to day. Phone video is enormous — a minute of 4K from a recent handset runs to several hundred megabytes — and a mobile connection uploading that is both slow and, on a metered plan, expensive. Skipping the transfer entirely is most of why trimming on a phone in a browser is bearable at all.
+
+There is a consequence you can test for yourself: **once the page has loaded, you can put the phone into aeroplane mode and the trim still completes.** Nothing in the editing or the export touches the network. The page itself does have to load first — there is no offline install here, and a cold visit with no signal fails like any other website — but after that, everything happens on the device. On a train with no reception, that is the difference between doing the job and not.
+
+## When to use which
+
+**Use your phone's own app** for a plain top-and-tail of a clip you are about to send to one person. It is faster and the result is good enough.
+
+**Use the browser** when you need a section out of the middle, when the cut has to be at an exact time, when you want a file that is genuinely trimmed rather than a pair of markers stored next to the original, or when the gallery app's trim refuses to export at all.
+
+**Use a computer** for anything long, anything 4K, or anything where you are going to make more than three or four separate cuts.
+
+## The trade-off
+
+**On a phone you are trading the convenience of the built-in app for control, and paying for it in time and battery.**
+
+The gallery trim is one tap and costs nothing. The browser trim gives you the middle cut, the exact timecode and a real file — and it makes your phone do several minutes of encoding to produce them. For a thirty-second clip that is a fair exchange and you will barely notice. For a half-hour recording it is not, and the right move is to send the file to a computer and do it there.
+
+Once the clip is trimmed, the usual next questions apply. If it still will not upload because of its size, compress it to a target rather than cutting more content you wanted. And if the trimmed file came out *larger* than what you started with — which happens more often than anyone expects on phone footage — [there is a short explanation](/blog/why-trimming-made-the-file-bigger/), and it is not a bug.
+
+For the method itself, including where exactly to put the two cuts, see [topping and tailing a recording](/blog/top-and-tail-a-screen-recording/), and for the general background on cutting in the browser, [the trimming guide](/blog/trim-a-video-online/).

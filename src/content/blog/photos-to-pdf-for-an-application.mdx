@@ -1,0 +1,118 @@
+---
+title: "Turning Photos Into a PDF an Office Will Accept"
+slug: photos-to-pdf-for-an-application
+description: "The things that get a submitted PDF bounced are page size, page order, sideways pages and the size cap — and all four are decided before you build it."
+date: 2028-03-19
+author: epv-team
+category: Photo guides
+tags: [pdf, documents, upload forms, scanning]
+cover:
+  path: /blog/print-paper.svg
+  alt: "A stack of photographed document pages becoming one numbered PDF at a fixed page size"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/pdf/
+  - /photo/compress/
+howTo:
+  name: "Assemble photographed documents into a PDF for an application"
+  steps:
+    - name: "Photograph or scan every page first, and check you have them all"
+      text: "Count the pages against the original before you start assembling. A missing page is the one failure no setting in the builder can catch for you."
+    - name: "Add them all at once and fix the order in the list"
+      text: "File pickers return files in an order the operating system chose, not the order you clicked. Reorder the numbered thumbnails until the list reads like the document."
+    - name: "Set the page size to the one the office uses"
+      text: "A4 outside North America, Letter inside it. A fixed page size means every page prints the same, which is what someone printing your submission expects."
+    - name: "Force the orientation rather than leaving it automatic"
+      text: "On Auto, each page follows its own photo, so one landscape photo produces one landscape page in an otherwise portrait document. Set Portrait explicitly."
+    - name: "Use contain, and a margin of about 10 mm"
+      text: "Contain keeps the whole page image visible. Cover fills the sheet and crops the overflow, which on a document can remove the last line. A margin keeps content away from a printer's unprintable edge."
+    - name: "Apply a size limit only if the portal states one"
+      text: "A limit re-encodes every image smaller until the whole file fits, which costs detail. Leave it off when the portal does not demand it."
+    - name: "Open the finished PDF and read the smallest text on every page"
+      text: "Check the page count, the order, that nothing is sideways, and that reference numbers and signatures are legible at 100% zoom. Then submit."
+faq:
+  - q: "A4 or Letter for an application?"
+    a: "Match the office, not your own habit. A4 for anything outside North America, Letter inside it. The difference is small — Letter is 5.9 mm wider and 17.6 mm shorter — but printing an A4 document on Letter with fit-to-page shrinks everything by about 6%, which can push a cramped form past the point of being readable."
+  - q: "Why does the portal say my PDF is too big when it is exactly 2 MB?"
+    a: "Because 2 MB is ambiguous. Some systems mean 2,000,000 bytes and some mean 2,097,152. Our size field treats MB as 1024-based, so asking for 2 MB targets 2,097,152 bytes. Ask for a little under the stated cap and the ambiguity stops mattering."
+  - q: "Will the office be able to search the text in my PDF?"
+    a: "No. Every page is a photograph of a page. There is no selectable text, nothing to copy and nothing a screen reader can read aloud, because there is no OCR step here. If the form specifically demands a searchable PDF, a photo-based one will be rejected and you need scanning software that performs recognition."
+  - q: "Can I add a page to a PDF I already made?"
+    a: "Not here — this tool builds a PDF from photos and does not open an existing one. Keep the source images in a folder, add the extra photo to the set and rebuild. Rebuilding takes seconds and the result is one consistent document rather than a join."
+  - q: "Should I send separate files or one PDF?"
+    a: "One file, unless the portal asks for separate ones. Most systems accept a single upload per field, and a clerk who has to open eight files to read one document is a clerk who may ask you to send it again."
+---
+
+Nobody rejects a PDF for being ugly. They reject it because the pages are in the wrong order, one page is on its side, the file exceeds the cap, the text is too small to read, or a page is missing. All five are decided before you press build, and all five are cheap to prevent.
+
+This is the submission checklist, not a tour of the tool. If you want the general method — adding files, dragging thumbnails, what the controls do — [how to turn photos into one PDF](/blog/photos-to-one-pdf/) covers that. What follows is what an office actually checks.
+
+## Decide the page size by who opens it, not by what you have
+
+Pick **A4** (210 x 297 mm) for anything outside North America and **Letter** (215.9 x 279.4 mm) inside it. Legal exists for forms that explicitly ask for it. A5 is for booklets and is almost never right for a submission.
+
+There is a fifth option, **fit to image**, which gives every page the exact shape and pixel size of its own photo. It produces a document with no blank bands and pages that differ from each other — ideal for something read on a screen, wrong for a submission, because the first thing many offices do is print it. A page that is 1422 mm wide, which is what a 12-megapixel photo becomes under that setting, does not print usefully on anything. [PDF page sizes, and why yours is wrong](/blog/pdf-page-size-explained/) explains where that number comes from.
+
+The cost of a fixed page size is honest and worth stating: your photos are not A4-shaped, so each page gets bands of background colour where the photo does not reach. It is the same shape mismatch that [crops photographs at the print counter](/blog/why-your-print-came-out-cropped/), resolved the other way — a PDF page adds border rather than cutting, because losing the edge of a document is never acceptable. That is the correct trade for a document someone will print. For a document someone will only scroll, it is the wrong one.
+
+## Force the orientation
+
+This one surprises people, because it only goes wrong on mixed sets.
+
+The orientation control has three settings, and the default is **Auto** — each page follows its own photo, so a wide photo produces a landscape page and a tall one a portrait page. For a set of photographed A4 sheets that is exactly right. For a set where one page was shot in landscape, or where you included a photo of a card or a receipt, it produces a document that rotates under the reader halfway through.
+
+Set **Portrait** explicitly for a paperwork submission. Every page then comes out the same way up, the landscape items sit inside the portrait page with background around them, and nobody has to turn their head.
+
+## Fit: contain, always, for documents
+
+**Contain** scales the photo until the whole of it is inside the page, leaving background around the edges. **Cover** scales until the page is full and crops whatever hangs over. **Stretch** distorts.
+
+On a photograph, cover is often the better-looking choice. On a document it is a hazard: the overflow it crops is an edge of the page, and the edge of a page is where the last line, the signature or the date stamp lives. Use contain and accept the bands.
+
+A margin of around **10 mm** is worth adding on top. It guarantees the content is clear of the unprintable border every printer has, and it stops a photographed page that already runs close to its own edge from looking clipped.
+
+## Order, and the thing that scrambles it
+
+The order in the PDF is the order in the list on screen, and the order in the list is whatever your file picker handed over. That is rarely what you expect: phone galleries sort by capture time, file managers sort by name — which puts `IMG_10` before `IMG_9`, because `1` sorts before `9` — and download folders sort by arrival.
+
+Fix it in the list. Each thumbnail carries its page number, and you can drag one onto another or nudge it with the arrows. The one habit that makes this disappear permanently is renaming the source files with zero-padded numbers before you add them.
+
+Then count. The builder tells you how many pages it is about to make, and that number should equal the number of pages in the original document in your hand. A fourteen-page tenancy agreement submitted as thirteen pages is the most common fatal defect in this entire process, and no software can detect it.
+
+## The size cap, and what it costs
+
+If the portal states a maximum, tick the limit and type it. The builder then shrinks every image — fewer pixels and lower JPEG quality — repeatedly, measuring the whole file after each pass, until it fits.
+
+The arithmetic it uses is worth seeing, because it tells you when you are asking too much. The budget is for the whole file, so it is divided among the pages after subtracting the PDF's own overhead — about 760 bytes fixed and roughly 460 bytes per page. For an eight-page submission under a 2 MB cap:
+
+> 2,097,152 − 760 − (460 × 8) = 2,092,712 bytes of room
+> 2,092,712 ÷ 8 = **about 255 KB per page**
+
+255 KB is a comfortable budget for a photographed A4 page. The same cap over thirty pages gives 69 KB each, which is where small print starts to dissolve. If the tool reports that it scaled the images to a small percentage of their width, believe it and check the result rather than submitting on trust.
+
+Two consequences nobody mentions. First, switching the limit on re-encodes **everything**, including JPEGs that would otherwise have been copied into the PDF byte for byte with no loss at all — so leave it off whenever the portal does not demand it. Second, if you are over the cap it is nearly always better to compress the photographs first, as photographs, and then assemble. [Compressing a scanned document](/blog/compress-a-scanned-document/) explains why documents respond to completely different levers from photographs, and [why your PDF is enormous](/blog/why-your-pdf-is-huge/) covers where the bytes actually are.
+
+The ambiguity in the cap itself is worth ten minutes of nobody's time: aim 10–15% under whatever number the portal states and the kilobyte-versus-kibibyte question stops mattering.
+
+## Sideways pages
+
+A phone does not rotate pixels when you turn it. It records the image as the sensor saw it and attaches a flag saying which way up to display it. Viewers honour the flag, so the photo looks upright everywhere — and a PDF page has nowhere to put that flag, so the page comes out on its side.
+
+[The PDF builder](/photo/pdf/) reads the flag itself and marks each affected photo by name rather than rotating anything behind your back. The fix is to rotate the pixels for real, save, and add the rotated file. It is worth doing even when the office would probably not care, because a document that arrives sideways reads as carelessly prepared.
+
+## The last check
+
+Open the file you are about to upload. Not the preview — the actual downloaded PDF, in a reader.
+
+- Page count matches the original.
+- Pages in document order.
+- Nothing sideways.
+- Zoom to 100% and read the smallest thing on each page: a reference number, a date, a signature, the text in a stamp. If you cannot read it, neither can the person assessing it.
+- File size under the cap, with room to spare.
+
+That check takes two minutes and it is the difference between a submission that is processed and one that comes back in three weeks asking for page six.
+
+Everything happens in the browser: the PDF is assembled in the tab and saved through your normal download, so your payslips, passport pages and signed contracts are never sent anywhere. Given what this particular job usually involves, that is worth more than the convenience.

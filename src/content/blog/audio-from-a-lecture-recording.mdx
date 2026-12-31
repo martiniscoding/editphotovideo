@@ -1,0 +1,94 @@
+---
+title: "Getting the Audio Out of a Lecture Recording"
+slug: audio-from-a-lecture-recording
+description: "A two-hour lecture is a gigabyte of video and a hundred megabytes of sound. How to keep only the part you listen to, and why WAV is the wrong pick."
+date: 2027-11-04
+author: epv-team
+category: Video guides
+tags: [video, audio, m4a, wav, transcription, file size]
+cover:
+  path: /blog/video-audio.svg
+  alt: "A long lecture recording reduced to its soundtrack for listening back"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/audio/
+  - /video/trim/
+howTo:
+  name: "Extract the audio from a long lecture recording"
+  steps:
+    - name: "Open the audio tool and drop the recording in"
+      text: "Open the EPV audio extractor and drop the lecture file in. It is read from your disk and decoded in the tab — a two-hour recording is never uploaded anywhere."
+    - name: "Check the duration on the file card"
+      text: "The card that appears confirms the length. On a long recording this is worth reading, because the size of what you are about to produce scales directly with it."
+    - name: "Choose M4A, not WAV"
+      text: "M4A is roughly a megabyte a minute. WAV is 11.5 MB a minute, which is about 1.4 GB for a two-hour lecture and has to be assembled in memory in one piece. For speech, the compressed file is indistinguishable."
+    - name: "Read the size estimate"
+      text: "The panel on the right shows what you will get before you commit. On a long file this is the number that decides whether it will fit wherever you are sending it."
+    - name: "Export, then play the first few seconds"
+      text: "The extraction finishes in seconds because no picture is encoded. Play the start of the result — a file of the right length that plays nothing means the browser could not decode the audio codec in that recording."
+    - name: "Keep the original until you have listened to it"
+      text: "Do not delete the source video until you have checked the audio all the way through at least once at speed. The soundtrack only exists in the original until the extraction is verified."
+---
+
+A recorded lecture is mostly a picture of a person who is not moving, standing next to a slide you already have. The information is in the sound. The file, meanwhile, is ninety per cent picture — which is why a two-hour recording is a gigabyte or more and why it will not go anywhere useful without help.
+
+Pulling the audio out solves four problems at once: the file becomes small enough to keep, small enough to send, playable at 1.5× in anything, and listenable on a phone with the screen off. The procedure takes seconds. The only real decision is the format, and for this particular use case the obvious-sounding answer is the wrong one.
+
+## Why extracting is so fast here
+
+This surprises people with a two-hour file. Exporting video is slow because every frame has to be decoded, composited and encoded again — a hundred and eighty thousand frames for a two-hour recording at 25 fps. An audio-only export does none of that. It decodes the soundtrack, mixes it and writes it, and finishes in seconds on a recording that would take twenty minutes to re-encode as video.
+
+So [the audio tool](/video/audio/) is not a slow operation you need to plan around. Drop the file in, pick a format, press the button. The general procedure is in [how to extract the audio from a video](/blog/extract-the-audio-from-a-video/); the rest of this page is about the decision that is specific to long speech.
+
+## WAV is the better format and the wrong choice
+
+The tool offers M4A and WAV, and WAV is the one that sounds like the careful option. It is uncompressed. Nothing is thrown away. For a lecture, it is a mistake, for three reasons that stack.
+
+**The size.** WAV is 16-bit stereo at 48 kHz, which is exactly 192,000 bytes a second — 11.52 MB a minute, 691 MB an hour. A two-hour lecture is about 1.38 GB. The M4A of the same lecture is around 130 MB. That is not a rounding difference; it is the difference between a file you can email, upload to a transcription service or sync to a phone, and one you cannot.
+
+**The memory.** The WAV is built as a single block of samples in the tab before it is written to disk. Ten minutes of stereo is about 115 MB in one allocation; two hours is well over a gigabyte, all of it resident at once. On a laptop with other tabs open, that is the point at which a long extraction becomes a risk rather than a formality. The M4A is encoded in pieces and has no equivalent ceiling.
+
+**The source was already compressed.** Whatever recorded the lecture — a phone, a camera, a meeting platform, a lecture-capture system — wrote the soundtrack as AAC or something similar. WAV does not undo that. You get a perfect, uncompressed, ten-times-larger copy of audio that was already compressed once. The thing WAV protects against is a *second* generation of loss, and on 192 kbps AAC of a person talking, the second generation is inaudible.
+
+### The trade-off, stated plainly
+
+The higher-fidelity format is the worse choice, and it is worth knowing why rather than just being told. WAV genuinely is lossless, and on a music recording bound for an editor that would matter. On two hours of speech it buys you a theoretical quality difference that no listener and no transcription engine will detect, and charges you a gigabyte, a memory spike and an upload you cannot complete. Lossless is not free, and for speech you are paying full price for something you cannot hear.
+
+The one case where WAV is still right: the recording is going into an editor that will cut it up, noise-reduce it and export its own compressed version — a podcast edit of a lecture, for example. Then let the editor do the only compression. [M4A or WAV](/blog/m4a-vs-wav/) works through the other cases.
+
+## What you get back, besides the space
+
+The size is the obvious win and the smallest one. Three things change once a lecture is an audio file rather than a video file.
+
+**It becomes playable at speed.** Almost every audio player on every platform has a playback-rate control, and 1.5× is comfortable for most lecturers after about a minute of adjustment. A two-hour recording becomes eighty minutes. Video players have the same control and nobody uses it, because watching a sped-up picture is unpleasant in a way that listening to sped-up speech is not.
+
+**It becomes a background task.** An audio file plays with the screen off, over a car stereo, through headphones on a walk. A video file demands a screen it does not need, and on a phone it demands the screen stay on.
+
+**It becomes something you can actually keep.** A hundred lectures as video is a disk. A hundred lectures as M4A is a few gigabytes, which fits anywhere and backs up without thought.
+
+The thing you lose is the slides, and whether that matters depends entirely on the lecturer. If the slides are available separately — and they usually are — the video was carrying redundant information at ten times the price. If the lecture was worked examples on a board, extract the audio and keep the video too.
+
+## Mono would be better, and we do not offer it
+
+Worth saying plainly, because it is the obvious next question: a lecture is one person talking into one microphone, so the two channels are almost certainly carrying the same thing twice. A mono file would be half the size at the same quality.
+
+The extractor writes stereo. There is no channel option on it. If halving the file matters that much — an archive of two hundred lectures, say — a desktop tool will downmix to mono afterwards, and you would be re-encoding the M4A to do it, which costs a little quality for a file that is already small. For a handful of recordings it is not worth the trouble.
+
+## If you only want part of it
+
+The audio tool takes the whole file; there is no range selector. For the twelve minutes where the examinable material actually is, do it in two passes: [trim the recording](/video/trim/) to that range, save it, then extract the audio from the trimmed copy. The trim is the slower of the two because it re-encodes the picture, but on a short range it is still quick.
+
+This is usually worth doing for revision. A twelve-minute clip you will listen to four times is more useful than a two-hour file you will never open.
+
+## If the file will not open
+
+Lecture-capture systems and meeting platforms sometimes export into containers a browser cannot read. If the file refuses to open, or opens and reports no sound, the usual cause is a codec the browser does not ship rather than a corrupted file — and re-saving it as an MP4 with H.264 and AAC in whatever produced it is the quickest fix. [Why your video has no sound](/blog/why-your-video-has-no-sound/) covers the diagnosis, including the case where the file appears to have audio and the extraction comes out silent.
+
+## After the extraction
+
+If the audio is going to a transcription service, do not process it first. No noise reduction, no normalisation, no level changes — the extractor applies none of those and that is the correct behaviour for this purpose. [Preparing audio for transcription](/blog/audio-file-for-a-transcript/) explains why aggressive cleanup tends to cost accuracy rather than buy it.
+
+And nothing about this leaves your machine. A recorded lecture may be someone else's intellectual property, a recorded seminar may contain students' questions and names, and a recorded meeting may contain things that should not be on a stranger's server. The file is decoded in the tab; once the page has loaded you can disconnect from the network and the extraction still completes.

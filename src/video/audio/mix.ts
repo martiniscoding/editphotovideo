@@ -20,15 +20,18 @@
  */
 import {
   clipDuration,
+  clipRamp,
   projectDuration,
   type Clip,
   type Project,
   type Track,
 } from "../types";
+import { clipVoice, enhanceVoiceSync, voiceKey, voiceSettings } from "./clarity";
 import { decodeAt } from "./decode";
 import { denoiseBuffer, normalizeBuffer, timeStretch } from "./dsp";
 import { NEUTRAL_FX, buildClipGraph, type AudioFx } from "./graph";
 import { FFT, hann } from "./fft";
+import { rampKey, warpToRamp } from "./warp";
 import {
   abortError,
   clamp,
@@ -36,6 +39,7 @@ import {
   gainToDb,
   throwIfAborted,
   toMono,
+  yieldToUi,
 } from "./util";
 
 /** Web-standard target; the normalise button and the mixdown agree on it. */
@@ -96,6 +100,94 @@ export function fxForClip(clip: Clip, track: Track): AudioFx {
     normalize: fx.normalize ?? NEUTRAL_FX.normalize,
     pitchPreserved: fx.pitchPreserved ?? NEUTRAL_FX.pitchPreserved,
   };
+}
+
+/* ---------------------------------------------------------------------------
+   Speed ramps
+
+   The warp itself lives in `warp.ts`; what is here is the composition — slice,
+   reverse, denoise, normalise, then warp — because the mixdown and the
+   preview must do those five things in exactly the same order.
+--------------------------------------------------------------------------- */
+
+/**
+ * The clip's source slice, reversed if the clip is, with the sample-rewriting
+ * effects applied. Still in *source* time: the speed warp comes after.
+ *
+ * The order is slice, reverse, denoise, **voice**, normalise, and each step is
+ * where it is for a reason:
+ *
+ *  - Denoise before the voice chain. The chain's compressor and de-esser both
+ *    set their thresholds from percentiles of the signal they are handed, and
+ *    hiss raises those percentiles; on a noisy recording a chain fed the raw
+ *    signal compresses the noise up between words instead of the voice.
+ *  - The voice chain before an explicit normalise, so that a user who has
+ *    asked for the project's loudness target gets it: the chain finishes at
+ *    its own -16 LUFS, and `normalizeBuffer` then has the last word.
+ *  - All of it before `warpToRamp`. A speed ramp resamples time, so a 5 ms
+ *    compressor attack applied after the warp would be 2.5 ms of *source*
+ *    where the ramp runs at 2x and 10 ms where it runs at 0.5x — the chain
+ *    would behave differently depending on the speed curve drawn over it.
+ *    Running it in source time means the ramp changes when the voice is
+ *    heard, never how it was processed.
+ */
+export function prepareSegment(
+  source: AudioBuffer,
+  clip: Clip,
+  fx: AudioFx,
+  targetLufs: number,
+): AudioBuffer {
+  let segment = sliceBuffer(source, clip.inPoint, clip.outPoint);
+  if (clip.reversed) reverseBuffer(segment);
+  if (fx.denoise > 0) segment = denoiseBuffer(segment, fx.denoise);
+  // "Make the voice clear". The synchronous entry point is the same code the
+  // panel's "Check what it did" runs in slices, so the number the panel
+  // quotes is the number the file gets.
+  const voice = voiceSettings(clipVoice(clip));
+  if (voice) segment = enhanceVoiceSync(segment, voice);
+  if (fx.normalize) segment = normalizeBuffer(segment, targetLufs);
+  return segment;
+}
+
+/**
+ * Identifies the samples `prepareSegment` (plus the stretch or warp after it)
+ * will produce for a clip.
+ *
+ * One function, used by the mixdown's segment cache, by the preview's
+ * prepared-buffer cache and by its warp cache. Three hand-written keys is how
+ * the preview ends up playing yesterday's buffer after a setting changes —
+ * every input to the samples has to appear in every key, so there is one key.
+ */
+export function segmentKey(clip: Clip, fx: AudioFx): string {
+  return [
+    clip.assetId,
+    clip.inPoint.toFixed(4),
+    clip.outPoint.toFixed(4),
+    clip.reversed ? "r" : "f",
+    clip.speed.toFixed(4),
+    fx.pitchPreserved ? "p" : "s",
+    fx.denoise.toFixed(2),
+    fx.normalize ? "n" : "-",
+    voiceKey(clip),
+    rampKey(clipRamp(clip)),
+  ].join("|");
+}
+
+/**
+ * A ramped clip's audio, in output time and ready to schedule at rate 1.
+ *
+ * The single entry point for ramped sound. `mixdown` calls it; so does
+ * `AudioPreview`. If you are tempted to write a second one, read the note at
+ * the top of `warp.ts` first — preview/export disagreement is the most
+ * expensive bug class in this project.
+ */
+export function rampedClipAudio(
+  source: AudioBuffer,
+  clip: Clip,
+  fx: AudioFx,
+  targetLufs: number = DEFAULT_TARGET_LUFS,
+): AudioBuffer {
+  return warpToRamp(prepareSegment(source, clip, fx, targetLufs), clip, fx.pitchPreserved);
 }
 
 function audibleClips(project: Project): { clip: Clip; track: Track }[] {
@@ -177,35 +269,35 @@ export async function mixdown(
     if (!source) continue;
     const fx = options.fxFor ? options.fxFor(clip, track) : fxForClip(clip, track);
 
-    const key = [
-      clip.assetId,
-      clip.inPoint.toFixed(4),
-      clip.outPoint.toFixed(4),
-      clip.reversed ? "r" : "f",
-      clip.speed.toFixed(4),
-      fx.pitchPreserved ? "p" : "s",
-      fx.denoise.toFixed(2),
-      fx.normalize ? "n" : "-",
-    ].join("|");
+    const ramp = clipRamp(clip);
+    const key = segmentKey(clip, fx);
 
     let segment = segments.get(key);
     if (!segment) {
-      segment = sliceBuffer(source, clip.inPoint, clip.outPoint);
-      if (clip.reversed) reverseBuffer(segment);
-      if (fx.denoise > 0) segment = denoiseBuffer(segment, fx.denoise);
-      if (fx.normalize) segment = normalizeBuffer(segment, targetLufs);
-      if (fx.pitchPreserved && Math.abs(clip.speed - 1) > 1e-4) {
-        segment = timeStretch(segment, clip.speed, true);
+      if (ramp) {
+        // A ramped clip comes back already in output time, warped by the same
+        // integral that picks the picture's frames.
+        segment = rampedClipAudio(source, clip, fx, targetLufs);
+      } else {
+        segment = prepareSegment(source, clip, fx, targetLufs);
+        if (fx.pitchPreserved && Math.abs(clip.speed - 1) > 1e-4) {
+          segment = timeStretch(segment, clip.speed, true);
+        }
       }
       segments.set(key, segment);
+      // Warping a long clip is seconds of work; hand the main thread back
+      // between clips so a long mixdown never freezes the page.
+      await yieldToUi();
+      throwIfAborted(signal);
     }
 
     const node = ctx.createBufferSource();
     node.buffer = segment;
     // When the pitch is allowed to move, the rate change is free: the source
-    // node resamples for us and no buffer is rewritten.
+    // node resamples for us and no buffer is rewritten. A ramped clip is
+    // never rate-shifted here — its buffer already runs in output time.
     let rateUsed = 1;
-    if (!fx.pitchPreserved && Math.abs(clip.speed - 1) > 1e-4) {
+    if (!ramp && !fx.pitchPreserved && Math.abs(clip.speed - 1) > 1e-4) {
       rateUsed = clamp(clip.speed, 0.05, 16);
       node.playbackRate.value = rateUsed;
     }

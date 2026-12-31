@@ -1,5 +1,80 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   Printed surface
+
+   The palette came out of a darkroom, so the hero is lit like one: a lamp
+   above, two dichroic washes drifting under it, and a halftone that opens up
+   in the middle and closes toward the edges — the dots grow where the light
+   falls off, the way a screened print does. Nothing here is strong enough to
+   cast a tint on a photograph laid over it, so the palette's own rule holds:
+   the surface a photo is judged against stays white.
+--------------------------------------------------------------------------- */
+
+@keyframes epv-wash-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(3.5%, -4%, 0) scale(1.16); }
+}
+
+@keyframes epv-wash-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.08); }
+  50%      { transform: translate3d(-4%, 3.5%, 0) scale(1); }
+}
+
+.epv-wash-a { animation: epv-wash-a 19s ease-in-out infinite; }
+.epv-wash-b { animation: epv-wash-b 23s ease-in-out infinite; }
+
+/* Fine screen: absent where the headline sits, closing in toward the edges. */
+.epv-screen-fine {
+  background-image: radial-gradient(circle at center, rgb(22 16 28 / 0.08) 1px, transparent 1.7px);
+  background-size: 15px 15px;
+  mask-image: radial-gradient(74% 66% at 50% 36%, transparent 26%, #000 66%);
+  -webkit-mask-image: radial-gradient(74% 66% at 50% 36%, transparent 26%, #000 66%);
+}
+
+/* Coarse screen: larger dots, only out at the rim, so the screen reads as a
+   gradient of dot size rather than a flat tile. */
+.epv-screen-coarse {
+  background-image: radial-gradient(circle at center, rgb(22 16 28 / 0.07) 2.1px, transparent 2.9px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(92% 82% at 50% 40%, transparent 54%, #000 100%);
+  -webkit-mask-image: radial-gradient(92% 82% at 50% 40%, transparent 54%, #000 100%);
+}
+
+/* The cutting-room floor
+
+   Little stickers of the work itself — a crop mark, a clapper, a palette —
+   scattered through the hero the way cut frames and marker caps collect on a
+   bench. They say what the site does without spending a word of copy on it,
+   which is the one thing the headline cannot do twice.
+
+   They keep out of the middle on purpose. These are legible shapes, not the
+   abstract bubbles they replace, and a readable icon behind a headline gets
+   read. So the field lives in the gutters either side of the column, and
+   thins to a handful at the extreme edges on a phone.
+
+   --d is how far a sticker answers the pointer, roughly in proportion to its
+   size, which is what sorts them into near and far. */
+
+@keyframes epv-float-bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -16%, 0); }
+}
+
+.epv-float-bob { animation: epv-float-bob 18s ease-in-out infinite; }
+
+/* --px/--py are the smoothed pointer position, -1 to 1, written by the
+   component onto the field. They default to 0, so with no pointer — or no
+   JavaScript — every sticker simply sits where it was composed. */
+.epv-float-depth {
+  transform: translate3d(
+    calc(var(--px, 0) * var(--d, 10) * 1px),
+    calc(var(--py, 0) * var(--d, 10) * 0.78px),
+    0
+  );
+}
+
+
 @theme {
   /* Dichroic, printed.
 

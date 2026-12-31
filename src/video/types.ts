@@ -13,6 +13,16 @@
  * timeline unless the field says otherwise.
  */
 
+import {
+  clampRampSpeed,
+  rampAfter,
+  rampArea,
+  rampMedia,
+  rampTimeFor,
+  type Easing,
+  type SpeedRamp,
+} from "./curve";
+
 /* ---------------------------------------------------------------------------
    Media
 --------------------------------------------------------------------------- */
@@ -155,8 +165,6 @@ export type BlendMode =
    value on the clip".
 --------------------------------------------------------------------------- */
 
-export type Easing = "linear" | "hold" | "ease" | "easeIn" | "easeOut";
-
 export type Keyframe = { t: number; value: number; ease: Easing };
 
 /** Keys of ColorAdjust and Transform that may be animated, plus opacity. */
@@ -168,6 +176,42 @@ export type AnimatableKey =
   | `crop.${"x" | "y" | "w" | "h"}`;
 
 export type KeyframeTrack = { key: AnimatableKey; keys: Keyframe[] };
+
+/* ---------------------------------------------------------------------------
+   Speed ramps
+
+   A ramp is a speed curve over the clip, in clip-local *output* seconds. The
+   maths — the easing functions and the integral under the curve — lives in
+   `curve.ts`, a leaf module that imports nothing, so this file can use it
+   without a cycle and `anim.ts` can re-export it to the UI. There is exactly
+   one copy of that integral in the codebase; see the note at the top of
+   `curve.ts` for why that matters.
+
+   Re-exported here so that `Easing`, `SpeedRamp` and friends still come from
+   the model, which is where every other module already looks for them.
+--------------------------------------------------------------------------- */
+
+export type { Easing, RampPoint, SpeedRamp } from "./curve";
+export {
+  MAX_RAMP_SPEED,
+  MIN_RAMP_SPEED,
+  clampRampSpeed,
+  easeAt,
+  easeIntegral,
+  rampAfter,
+  rampArea,
+  rampMedia,
+  rampSpeedAt,
+  rampTimeFor,
+} from "./curve";
+
+/** The clip's ramp, or null when it has none. Never allocates: the object it
+ *  hands back is the one on the clip, so React memo dependencies stay stable. */
+export function clipRamp(c: Clip): SpeedRamp | null {
+  const r = c.ramp;
+  if (!r || !Array.isArray(r.points) || r.points.length === 0) return null;
+  return r;
+}
 
 /* ---------------------------------------------------------------------------
    Transitions
@@ -216,6 +260,8 @@ export type ClipAudioFx = {
   normalize?: boolean;
   /** When speed != 1, keep the pitch instead of resampling. */
   pitchPreserved?: boolean;
+  /** "Make the voice clear": the composed speech chain in `audio/clarity.ts`. */
+  voice?: { enabled: boolean; amount: number };
 };
 
 export type Clip = {
@@ -310,10 +356,9 @@ export type Clip = {
   /**
    * An optional speed curve over the clip, in clip-local output seconds.
    * `speed` above stays the clip's base rate; each point multiplies it.
-   * The maths lives in `anim.ts`, which cannot be imported here without a
-   * cycle, so the shape is written out structurally.
+   * A ramp changes how long the clip runs — see `clipDuration`.
    */
-  ramp?: { points: { t: number; speed: number; ease: Easing }[] };
+  ramp?: SpeedRamp;
 
   keyframes: KeyframeTrack[];
   locked: boolean;
@@ -392,7 +437,12 @@ export type TextOverlay = OverlayBase & {
 
 export type ShapeOverlay = OverlayBase & {
   kind: "shape";
-  shape: "rect" | "ellipse" | "line" | "arrow";
+  /**
+   * `corners` draws only the four right-angled brackets at the box's corners
+   * and nothing along the edges between them — a crop-mark frame rather than
+   * a border.
+   */
+  shape: "rect" | "ellipse" | "line" | "arrow" | "corners";
   /** Size as a fraction of the output frame. */
   w: number;
   h: number;
@@ -400,6 +450,15 @@ export type ShapeOverlay = OverlayBase & {
   stroke: string | null;
   strokeWidth: number; // fraction of frame height
   radius: number;
+  /**
+   * For `corners` only: how far each bracket arm runs from its corner, as a
+   * fraction of frame height. Every other shape ignores it.
+   *
+   * Its own field rather than a second meaning for `radius`, which corners
+   * has no use for: a reader should not have to know that one number means
+   * rounding on four shapes and length on a fifth.
+   */
+  armLength?: number;
 };
 
 export type ImageOverlay = OverlayBase & {
@@ -700,15 +759,110 @@ export function newClip(assetId: string, trackId: string, patch: Partial<Clip> =
   };
 }
 
-/** Length of a clip on the timeline, in seconds. */
+/**
+ * Length of a clip on the timeline *ignoring* its speed ramp — what it would
+ * run for if every point on the curve were 1x. The panel's "was" readout and
+ * the ramp presets want this; almost nothing else does.
+ */
+export function clipBaseDuration(c: Clip): number {
+  const span = c.outPoint - c.inPoint;
+  if (!Number.isFinite(span) || span <= 0) return 0;
+  const speed = Number.isFinite(c.speed) ? Math.max(0.01, c.speed) : 1;
+  return span / speed;
+}
+
+/**
+ * How many output seconds the clip needs in order to consume `media` seconds
+ * of its source. The inverse of `clipConsumed`; the primitive every trim is
+ * built from.
+ */
+export function clipOutputFor(c: Clip, media: number): number {
+  if (!(media > 0)) return 0; // zero, negative or NaN
+  // A still image reports an infinite media limit, and "as long as you like"
+  // has to survive the trip through here or every image clip trims to nothing.
+  if (!Number.isFinite(media)) return Number.POSITIVE_INFINITY;
+  const speed = Number.isFinite(c.speed) ? Math.max(0.01, c.speed) : 1;
+  const need = media / speed;
+  const ramp = clipRamp(c);
+  if (!ramp) return need;
+  // Snap off the solve's float dust. The bisection lands picoseconds above
+  // the true answer, and the exporter sizes its job with
+  // `Math.ceil(duration * fps)` — so a picosecond over sixteen seconds buys a
+  // whole extra frame of black at the end of the file. A nanosecond is four
+  // orders of magnitude below one audio sample, let alone one frame.
+  return Math.round(rampTimeFor(ramp, need) * 1e9) / 1e9;
+}
+
+/**
+ * Length of a clip on the timeline, in seconds: the output time at which the
+ * clip has consumed its whole in/out span.
+ *
+ * Without a ramp this is (out-in)/speed, exactly as it always was. With one
+ * it is the solve, which is why a half-speed stretch really does make the
+ * clip twice as long on the timeline and a freeze really does add its hold to
+ * the tail. Every consumer of length — the timeline block's width, `clipEnd`,
+ * `projectDuration`, collision and ripple, the export's frame count — goes
+ * through here, so they all agree by construction.
+ */
 export function clipDuration(c: Clip): number {
-  return Math.max(0, (c.outPoint - c.inPoint) / Math.max(0.01, c.speed));
+  return clipOutputFor(c, c.outPoint - c.inPoint);
+}
+
+/**
+ * Source seconds consumed by the first `tLocal` output seconds of the clip,
+ * clamped to the media it actually has. Clip-local: callers on the timeline
+ * pass `t - clip.start`.
+ */
+export function clipConsumed(c: Clip, tLocal: number): number {
+  const span = c.outPoint - c.inPoint;
+  if (!Number.isFinite(span) || span <= 0) return 0;
+  const used = rampMedia(c.speed, clipRamp(c), tLocal);
+  return used < span ? used : span;
+}
+
+/**
+ * The ramp the *tail* half of a razor at `cut` should carry.
+ *
+ * `rampAfter` rebases the curve onto the cut, which is exact everywhere the
+ * speed is constant but approximate inside a smooth ease — the remainder of a
+ * cubic is not a cubic, so it comes back as straight pieces. Left alone that
+ * approximation puts the tail half up to a tenth of a second out, and two
+ * halves of a razor that do not add back up to the whole shunt every clip
+ * after them along the timeline.
+ *
+ * So every speed on the rebased curve is nudged by the one factor that makes
+ * the tail land exactly. Multiplying every speed by m multiplies the whole
+ * area function by m, so the length the tail needs falls straight out:
+ * m = (media left) / (area the rebased curve covers over the length wanted).
+ * One multiply, no iteration, exact. The shape ends up a percent or two off
+ * the original's, which nobody can see; a cut that shunts the rest of the
+ * sequence along, everybody can.
+ */
+export function clipRampAfterSplit(c: Clip, cut: number): SpeedRamp | undefined {
+  const ramp = clipRamp(c);
+  if (!ramp) return undefined;
+  const rebased = rampAfter(ramp, cut);
+  const speed = Number.isFinite(c.speed) ? Math.max(0.01, c.speed) : 1;
+  const left = (c.outPoint - c.inPoint) - clipConsumed(c, cut);
+  const want = clipDuration(c) - cut;
+  if (!(left > 0) || !(want > 0)) return rebased;
+  const covers = rampArea(rebased, want);
+  if (!(covers > 0)) return rebased;
+  const m = left / speed / covers;
+  // A correction this large means the rebase did not do what it claims, and a
+  // mangled speed curve is worse than a few milliseconds of drift.
+  if (!Number.isFinite(m) || m < 0.8 || m > 1.25) return rebased;
+  if (Math.abs(m - 1) < 1e-12) return rebased;
+  // Clamped, because `migrateRamp` clamps on the way to disk: a speed that
+  // only fits in memory would change the clip's length the next time the
+  // project was opened.
+  return { points: rebased.points.map((p) => ({ ...p, speed: clampRampSpeed(p.speed * m) })) };
 }
 
 /** Timeline second -> media second inside the clip's asset. */
 export function clipMediaTime(c: Clip, t: number): number {
-  const local = (t - c.start) * c.speed;
-  return c.reversed ? c.outPoint - local : c.inPoint + local;
+  const used = clipConsumed(c, t - c.start);
+  return c.reversed ? c.outPoint - used : c.inPoint + used;
 }
 
 export function clipEnd(c: Clip): number {

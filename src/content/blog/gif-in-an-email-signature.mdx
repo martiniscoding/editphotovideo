@@ -1,0 +1,94 @@
+---
+title: "Putting a GIF in an Email Signature"
+slug: gif-in-an-email-signature
+description: "You can, and you probably should not. Whether it animates depends on settings inside the reader's computer that you cannot see, change or detect."
+date: 2027-08-11
+author: epv-team
+category: Video guides
+tags: [gif, video, file size, troubleshooting]
+cover:
+  path: /blog/gif-maker.svg
+  alt: "A looping GIF in an email signature showing only its first frame, because the reader's client is not animating it"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/gif/
+  - /video/edit/
+faq:
+  - q: "Does Outlook support animated GIFs?"
+    a: "Yes. Microsoft's own support page states that by default Outlook plays animated graphics in the body of email messages, and that if only the first frame appears, animations have been disabled — in Outlook's own Display options, or in Windows' animation settings. The question is not whether Outlook can; it is whether your particular reader has it switched on."
+  - q: "Why does my signature GIF show as a still picture?"
+    a: "The recipient has animations turned off somewhere. On Windows 11 that is Settings, then Accessibility, then Visual effects, where Animation effects can be off; older Outlook builds have a Play animated GIFs checkbox under File, Options, Advanced. You cannot see which, and you cannot change it from your end."
+  - q: "How big should a signature GIF be?"
+    a: "Small enough that nobody notices it — well under 100 KB, and ideally under 50. A signature travels on every message you send and on every reply in the thread, so the weight is multiplied by the length of the conversation rather than paid once."
+  - q: "Is there a way to test how it will look for everyone?"
+    a: "Not meaningfully. You can test the clients you have access to, which will not include whatever combination of operating system version, client version and accessibility setting your reader is running. Design for the still frame and treat any animation as a bonus."
+  - q: "What should I use instead?"
+    a: "A static image, and a link if there is something to show. Export a single frame as a PNG and put that in the signature; if the moving version genuinely adds something, host it and link to it with a line of text, so the reader chooses to watch it."
+---
+
+You can put a GIF in an email signature. Every major client will accept it, it will go out with your messages, and in some of the inboxes it lands in, it will move.
+
+That last clause is the problem, and it is worth being precise about it, because the usual version of this advice — "Outlook doesn't support GIFs" — is simply wrong and has been for years. The hard part here is not [making the GIF](/blog/how-to-make-a-gif-from-a-video/), which takes a minute. It is deciding whether one belongs in a signature at all.
+
+## What Outlook actually does
+
+Microsoft's own support page is unambiguous: by default, Outlook plays animated graphics in the body of email messages. If only the first frame appears, it says, animations have been disabled.
+
+Disabled where? In two places, neither of which is yours:
+
+- **In Outlook.** Older builds carry a *Play animated GIFs* checkbox under File → Options → Advanced, in the Display section.
+- **In Windows.** On Windows 11 the relevant switch is Settings → Accessibility → Visual effects → Animation effects. On Windows 10 it is the *Show animations in Windows* setting. When the operating system's animations are off, Outlook's follow.
+
+So the question was never whether the client supports it. The question is whether this particular reader, on this particular machine, has animation turned on — and the honest answer is that you have no way to know and no way to influence it.
+
+It is also not a rare setting to have off. People turn system animations off for motion sensitivity and vestibular conditions, for battery life, on older hardware, under corporate policy, and because they find moving things in a mail client distracting. The same is true in chat tools: Slack has a preference that stops animated images from playing, and [a meaningful share of readers have it on](/blog/make-a-gif-for-slack-or-discord/). A signature is seen by everybody you email, which guarantees you are hitting a slice of people for whom it is a still picture, permanently.
+
+## The second problem: the image may not load at all
+
+Email signatures carry their image one of two ways, and both have a cost.
+
+**Embedded**, where the file travels inside the message. It always appears, and it is added to every message you send — including every reply in a long thread, where it may be repeated a dozen times in one conversation. A 400 KB GIF in a twenty-message thread is eight megabytes of signature.
+
+**Remote**, where the signature references an image hosted somewhere and the client fetches it. That keeps the message small, and it means the picture only exists if the client decides to download remote images. Many clients do not, by default, for messages from senders the reader has not corresponded with before — which is exactly the first email, the one the signature was meant to work hardest on.
+
+Neither route gives you a guarantee. One is reliable and heavy; the other is light and conditional.
+
+## The third problem: nobody can stop it
+
+A GIF loops for ever. That is written into the file as a loop count of zero, there is no provision in the format for a stop button, and no email client offers the reader a way to pause an image.
+
+So a looping signature is motion in the reader's field of view, on every message from you, that they cannot turn off without turning off all animation everywhere. For someone who finds repetitive motion genuinely difficult, that is not a minor annoyance. It is the reason a lot of the people who would otherwise see your animation have switched it off, which closes the circle neatly: the readers most affected by it are the readers least likely to see it.
+
+## So the honest answer is usually no
+
+Not because of a technical limitation, but because of the arithmetic of the thing:
+
+- the animation reaches an unknown fraction of your readers
+- the file cost is paid by all of them, on every message
+- the subset who cannot see it get a still frame, which had better make sense on its own
+- the subset who can see it did not ask to, and cannot stop it
+
+**That is the trade-off, and it is lopsided: you pay the whole cost for a benefit that reaches an audience you cannot measure.** Almost nothing in a signature is important enough to justify it. A logo does not need to move. A job title does not need to move. "Book a call" does not need to move.
+
+## If you are going to do it anyway
+
+Fair enough — sometimes the request comes from above. Three rules make it as harmless as it can be.
+
+**Make the first frame the whole message.** Treat the signature as a still image that sometimes moves. Whatever has to be legible — the name, the logo, the wordmark, the call to action — must be readable in frame one, with no animation. If your first frame is a fade-in from white, half your readers get a blank rectangle for ever. In the [GIF maker](/video/gif/), that means dragging the start handle to a frame that means something, not to the beginning of the clip.
+
+**Keep it tiny.** Under 100 KB, and under 50 if you can. That means a narrow width — a signature image is rarely more than a few hundred pixels across — one to two seconds, and a low frame rate. The tool shows you the measured size before you export, so you can work down to a number instead of exporting repeatedly to find out. [Two to six seconds is the normal advice](/blog/how-long-should-a-gif-be/); for a signature, take the low end of it.
+
+**Make it subtle and make it short.** A single gentle movement that settles is tolerable. A flashing banner on a three-second loop, in the corner of every email in a thread, is the sort of thing people set up filters about.
+
+And test it on a phone before you commit. A signature is read on a small screen more often than a large one, where a 600-pixel-wide animation is either scaled down past legibility or forces the whole message to scroll sideways. If the GIF has to be readable at 300 pixels wide, that is the width to make it at, not a width to scale it to afterwards.
+
+## What to do instead
+
+**Use a still.** Export one frame of the clip as a PNG and use that. Our video editor exports a single frame at full quality, and [saving a frame from a video](/blog/save-a-frame-from-a-video/) covers it. A good still is better than a bad animation and infinitely better than an animation nobody sees.
+
+**Link to the moving version.** If the motion genuinely carries information — a product demonstration, a short showreel — host it and put a line of text under your name. The reader chooses to watch it, which means they are actually watching it, which is more than a signature GIF ever achieves.
+
+**Send the GIF in the body when it is relevant.** A GIF in the body of a specific email, where it illustrates the thing you are writing about, is a completely different proposition from one attached to everything you send for the next three years. [GIF or MP4](/blog/gif-vs-mp4-which-to-send/) covers which to reach for there, and in an email body the answer is usually the GIF, because a video in an email body generally does not play at all.

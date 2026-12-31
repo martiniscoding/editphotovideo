@@ -30,6 +30,8 @@ import ExportDialog from "./ExportDialog";
 import ProjectMenu from "./ProjectMenu";
 import RelinkDialog from "./RelinkDialog";
 import { Spinner, groupBodyId, setRemembered, useBrowserValue } from "./ui.video";
+import HistoryMenu from "./HistoryMenu";
+import { JOBS, JOB_IDS, type JobId } from "./jobs";
 import type { VideoTool } from "@/video/types";
 
 /**
@@ -109,13 +111,25 @@ export default function VideoEditor() {
     const q = new URLSearchParams(search);
     const tool = q.get("tool");
     const panel = q.get("panel");
+    const job = q.get("job");
     return {
       tool: tool && TOOL_IDS.has(tool) ? (tool as VideoTool) : null,
       panel,
+      // A tile on /video can now link straight at one of the three jobs,
+      // which is the same arming the first screen's cards do.
+      job: job && JOB_IDS.has(job) ? (job as JobId) : null,
       enhance: q.get("enhance") === "1",
     };
   }, [search]);
   const linked = useRef(false);
+
+  /* The job a card on the first screen was clicked for. `useEditor` holds
+     it until the first clip lands — every one of the three needs something
+     on the timeline to act on — and the banner below reads it back. */
+  const start = useCallback(
+    (files: FileList | File[], picked: JobId | null) => void api.startJob(files, picked),
+    [api],
+  );
 
   useEffect(() => {
     // Written before the inspector can mount the panel, so the panel opens on
@@ -129,7 +143,7 @@ export default function VideoEditor() {
 
   useEffect(() => {
     if (linked.current || !api.ready) return;
-    if (!deep.panel && !deep.tool) return;
+    if (!deep.panel && !deep.tool && !deep.job) return;
     const link = deep.panel ? DEEP_PANELS[deep.panel] : undefined;
     if (deep.panel && !link) {
       linked.current = true;
@@ -142,6 +156,9 @@ export default function VideoEditor() {
     const first = api.project.clips[0];
     if (!first) return;
     linked.current = true;
+    // A ?job= link does exactly what clicking that card on the first screen
+    // does, so a tile on /video can point at a whole job rather than a tool.
+    if (deep.job) api.applyJob(deep.job);
     if (api.selection.kind === "none") api.select({ kind: "clip", ids: [first.id] });
     if (deep.tool) api.setTool(deep.tool);
     if (link?.dialog) api.setDialog(link.dialog);
@@ -157,19 +174,29 @@ export default function VideoEditor() {
 
   /* Derived, not an effect: the strip is simply "there is something on the
      timeline, this is a first visit, and nothing else is already using the
-     banner row". Two banners stacked is a dialog, so `restored` wins. */
+     banner row". Two banners stacked is a dialog, so `restored` wins.
+
+     When a job card was used, the line is that job's line instead of the
+     generic one — someone who said "make it vertical" has already been told
+     what the timeline is, and what they need next is what to touch to pick
+     the framing. It shows even on a repeat visit, because it describes what
+     just happened rather than teaching the editor. */
   const coachSeen = useBrowserValue(readCoachSeen, true);
   const [coachDismissed, setCoachDismissed] = useState(false);
-  const coach = !coachSeen && !coachDismissed && !empty && !api.restored;
+  const jobCoach = api.armedJob
+    ? (JOBS.find((j) => j.id === api.armedJob)?.coach ?? null)
+    : null;
+  const coach = !coachDismissed && !empty && !api.restored && (jobCoach !== null || !coachSeen);
 
   const dismissCoach = useCallback(() => {
     setCoachDismissed(true);
+    api.clearArmedJob();
     try {
       window.localStorage.setItem(COACH_KEY, "1");
     } catch {
       /* ignore */
     }
-  }, []);
+  }, [api]);
 
   /* ---------------- misc shell ---------------- */
 
@@ -240,16 +267,35 @@ export default function VideoEditor() {
         <ProjectMenu api={api} />
 
         <div className="mx-auto flex min-w-0 items-center gap-1">
-          <IconButton label="Undo (Cmd+Z)" onClick={api.undo} disabled={!api.canUndo}>
+          {/* The label is the point. An undo arrow that does not say what it
+              will reverse is the thing people stop trusting; see
+              `historyLabels.ts` for the evidence. The word rides in the
+              tooltip and the accessible name, and the History list beside it
+              shows the whole trail. */}
+          <IconButton
+            label={api.undoLabel ? `Undo ${api.undoLabel.toLowerCase()} (Cmd+Z)` : "Undo (Cmd+Z)"}
+            onClick={api.undo}
+            disabled={!api.canUndo}
+          >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 9h11a5 5 0 0 1 0 10H9M4 9l4-4M4 9l4 4" />
             </svg>
           </IconButton>
-          <IconButton label="Redo (Shift+Cmd+Z)" onClick={api.redo} disabled={!api.canRedo}>
+          {api.undoLabel && (
+            <span className="hidden max-w-[12ch] truncate text-[0.75rem] text-shell-text xl:inline">
+              {api.undoLabel}
+            </span>
+          )}
+          <IconButton
+            label={api.redoLabel ? `Redo ${api.redoLabel.toLowerCase()} (Shift+Cmd+Z)` : "Redo (Shift+Cmd+Z)"}
+            onClick={api.redo}
+            disabled={!api.canRedo}
+          >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 9H9a5 5 0 0 0 0 10h6M20 9l-4-4M20 9l-4 4" />
             </svg>
           </IconButton>
+          <HistoryMenu api={api} />
 
           {/* One live region for everything the editor is busy with, so two
               jobs never shout over each other in a screen reader. */}
@@ -263,7 +309,7 @@ export default function VideoEditor() {
                 {api.exporting.stage} {Math.round(api.exporting.progress * 100)}%
               </HeaderBusy>
             ) : (
-              <SaveBadge state={api.saveState} />
+              <SaveBadge state={api.saveState} unkept={api.unkeptMedia} />
             )}
           </div>
         </div>
@@ -320,11 +366,15 @@ export default function VideoEditor() {
           no idea what to do with it. One line, once, then never again. */}
       {coach && !api.restored && (
         <Strip>
-          <span>
-            That is your clip on the timeline. Drag its ends to trim, press{" "}
-            <Cap>S</Cap> to split at the playhead, or pick <Cap>Crop</Cap> in the rail. Your
-            work saves itself on this device.
-          </span>
+          {jobCoach ? (
+            <span>{jobCoach}</span>
+          ) : (
+            <span>
+              That is your clip on the timeline. Drag its ends to trim, press{" "}
+              <Cap>S</Cap> to split at the playhead, or pick <Cap>Crop</Cap> in the rail. Your
+              work saves itself on this device.
+            </span>
+          )}
           <button
             type="button"
             onClick={dismissCoach}
@@ -371,7 +421,8 @@ export default function VideoEditor() {
             <Dropzone
               caps={api.caps}
               importing={api.importing}
-              onFiles={(f) => void api.importFiles(f)}
+              onCancelImport={api.cancelImport}
+              onStart={start}
               onError={(m) => api.toast(m, "bad")}
             />
           ) : (
@@ -511,8 +562,26 @@ function HeaderBusy({ children }: { children: React.ReactNode }) {
  * failed, because that is the one case where the user has to do something
  * (save a project file, or free some disk) before closing the tab.
  */
-function SaveBadge({ state }: { state: Editor["saveState"] }) {
+function SaveBadge({ state, unkept }: { state: Editor["saveState"]; unkept: string[] }) {
   if (state === "idle") return null;
+  if (state === "partial") {
+    // The edit decisions are on disk; one or more source files are not. The
+    // badge used to say "Saved on this device" here, which was the one place
+    // the editor displayed its central promise without keeping it.
+    return (
+      <span
+        title={`A reload will ask for ${unkept.join(", ")} again.`}
+        className="hidden items-center gap-1.5 text-[0.75rem] text-shell-text sm:flex"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <path d="M12 7v6M12 17h.01" />
+          <circle cx="12" cy="12" r="9" />
+        </svg>
+        Edit saved — {unkept.length === 1 ? "1 file" : `${unkept.length} files`} to re-add after a
+        reload
+      </span>
+    );
+  }
   if (state === "error") {
     return (
       <span className="flex items-center gap-1.5 text-[0.75rem] font-semibold text-coral">

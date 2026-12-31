@@ -1,0 +1,101 @@
+---
+title: "What Is a WebM File?"
+slug: what-is-webm
+description: "WebM is the web's own video container: smaller than MP4 at the same quality, played by every current browser, and opened by very little else. Here is why."
+date: 2027-10-14
+author: epv-team
+category: Video guides
+tags: [video, file formats, webm, codecs]
+cover:
+  path: /blog/video-formats.svg
+  alt: "A WebM file opened out to show the VP9 video track and Opus audio track inside it"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/convert/
+faq:
+  - q: "Is a WebM file safe to open?"
+    a: "It is an ordinary video container, no riskier than an MP4 from the same source. If your software refuses it, that is a missing format rather than a warning about the file."
+  - q: "Why did my screen recorder make a WebM?"
+    a: "Because it recorded through the browser. The media recording APIs browsers expose are built around WebM, so anything capturing video inside a tab — a browser-based recorder, a meeting tool's local recording, a web app using your camera — writes one by default."
+  - q: "Can Windows or macOS play a WebM?"
+    a: "Their browsers can. Their built-in media players generally cannot, and neither can most editors or slide software. That gap is the single thing that makes WebM annoying to receive."
+  - q: "Is WebM better than MP4?"
+    a: "More efficient and less compatible. VP9 in a WebM is commonly around a third smaller than H.264 in an MP4 at matched quality, and an MP4 opens in roughly everything while a WebM opens in browsers. Which is better depends entirely on where the file is going."
+  - q: "Does converting a WebM to MP4 lose quality?"
+    a: "A little, once. The two use different codecs, so the conversion has to decode every frame and compress it again, which costs one generation. Convert from the original rather than from a copy you converted last week and the loss stays at one generation."
+---
+
+A WebM file is a video, in a container Google published in 2010 to give the web a video format it could use without negotiating a patent licence. It holds the same kind of thing an MP4 holds — a video track, an audio track, timing — and it is built on a subset of the Matroska container, trimmed down to what a browser needs.
+
+You have one because something in a browser made it, or because a site served you one. Both are the whole story most of the time, and if the file is now refusing to open in anything you own, the practical answer is [converting it to MP4](/blog/convert-webm-to-mp4/), which takes a few seconds in a browser tab.
+
+## What is inside one
+
+WebM is a container, and like every container the name says nothing about the compression inside. [That distinction is the root of most video confusion](/blog/container-vs-codec/), and WebM is unusually well-behaved about it: the project defined a short list of permitted codecs rather than allowing anything, which is exactly the discipline Matroska lacks.
+
+In practice a WebM holds one of these:
+
+- **VP9 video**, which is the common case today. Comparable in efficiency to HEVC, royalty-free, and supported in every current browser.
+- **AV1 video**, the newer and more efficient option, increasingly used by large video sites and with hardware decoding only in relatively recent devices.
+- **VP8 video**, the original, now mostly seen in older files and in some real-time capture.
+
+Alongside **Opus** audio, which is royalty-free, very good at low bitrates, and the natural partner to both; older files may carry Vorbis instead.
+
+That list is the point of the format. Every codec in it is free of royalty obligations, which is why browser makers could all ship support without a licensing conversation, and why a video platform could serve better compression to a billion people without one either.
+
+## Why you ended up with one
+
+**A browser recorded it.** The recording APIs built into browsers are designed around WebM. Any screen recorder that runs in a tab, any meeting tool that saves a local copy, any web app that captures your camera, writes WebM unless it does extra work not to.
+
+**A site served it.** Video on the web is routinely offered as WebM to browsers that accept it and MP4 to those that do not, for the same bandwidth reasons that make the format exist. Right-click and save, and you save what was delivered to you rather than what the site holds.
+
+**Something was converted to it on purpose** — usually for a page, where the smaller file is worth having.
+
+## WebM is not WebP
+
+Worth clearing up, because the names are one letter apart and the confusion is constant.
+
+**WebP is an image format.** A single picture, or a short animation, in a file that replaces a JPEG or a PNG. If a site handed you one, [what a WebP file is](/blog/what-is-a-webp-file/) covers it.
+
+**WebM is a video container.** Pictures, sound, timing, the lot.
+
+They come from the same place and the same motivation — Google, around 2010, making the web lighter — and they share some lineage in the compression itself: WebP's lossy mode grew out of VP8, the video codec WebM launched with. That is a real family resemblance, and it is also the whole of it. The files are not interchangeable and no tool converts between them in any meaningful sense.
+
+## What it is good at
+
+Size, essentially. At matched quality a VP9 WebM is commonly around a third smaller than the equivalent H.264 MP4, though the gap swings a long way with the footage — flat, clean content like a screen recording gains most, heavy grain gains least.
+
+For a page serving the same clip repeatedly, that is a direct saving in bandwidth and load time. For a file you are sending to one person once, it is a few megabytes you will not notice, bought at a price you might.
+
+It is also a genuinely open format. The specification is public, the codecs carry no royalty obligation, and the reference implementations are open source. That mattered enormously to the people building browsers — it is the reason every browser could ship support at roughly the same time — and it matters to you not at all, except as an explanation for why the format exists when MP4 already did.
+
+The third thing it is good at is being produced. A browser can record WebM with no plugin, no installer and no permission beyond the one for your camera or screen, which is why so much web-based capture software exists at all. The file in your downloads folder is the evidence.
+
+## What it is bad at
+
+Being opened by anything that is not a browser.
+
+Editors mostly refuse to import it. PowerPoint will not place it. Televisions and set-top boxes do not play it. Phone galleries vary. Plenty of upload forms reject the extension before looking inside. Messaging apps often accept the file and then fail to preview it, which is arguably worse than refusing.
+
+None of that is likely to change, because the gap is not technical. WebM was built for the web, and the software ignoring it has no particular reason to start.
+
+There is also a quieter cost worth knowing about if you intend to edit one. Our own engine parses MP4 and MOV directly and hands compressed samples to a hardware decoder, which is exact and fast. WebM, like every other container, goes through a slower fallback path that plays the file in a hidden element and reads pictures out of it — it works, and seeks land near a frame rather than exactly on one. Converting a WebM to MP4 before a lot of fiddly trimming is sometimes worth the generation it costs.
+
+## Is AV1 replacing VP9?
+
+Gradually, and in the same shape as every codec transition before it. AV1 is more efficient and slower to encode; hardware decoding exists on recent devices and not on older ones. Large platforms serve it where they can and fall back where they cannot. For your own files, VP9 is the safer of the two and AV1 is the smaller.
+
+Our [converter](/video/convert/) writes VP9 when the browser has a VP9 encoder and falls back to AV1 when it does not. Where the browser has neither, the WebM option is greyed out with the reason attached rather than offering you something it cannot deliver.
+
+## What to do with the one you have
+
+**Watch it.** Drag it into a browser tab. That works today, on every machine, with nothing installed — which is a useful thing to remember before you convert anything.
+
+**Send it to someone, or upload it, or put it in a deck.** Convert to MP4 first. Drop it into [the converter](/video/convert/), leave the format on MP4 and the size on Same size, and you get an H.264 MP4 with AAC audio — the combination that assumes nothing about the machine opening it. It runs on your own device, nothing is uploaded, and once the page has loaded you can disconnect the network and it still works.
+
+**Put it on a page you control.** Keep the WebM and add an MP4 as a fallback source. [That case, and when it is worth the encoding time](/blog/convert-mp4-to-webm/), is the one situation where WebM is unambiguously the right file to be holding.
+
+And if the WebM itself will not open — not in a browser either — the cause is usually a truncated recording rather than a format problem. [Working through the symptoms](/blog/why-your-video-wont-play/) sorts that out faster than converting at random.

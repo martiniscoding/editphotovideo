@@ -1,0 +1,97 @@
+---
+title: "Why Your Logo Goes Blurry at Small Sizes"
+slug: why-your-logo-looks-blurry-small
+description: "A line one pixel wide cannot be made smaller. What happens to fine detail when a logo is reduced, and why the fix is to redraw, not to resize."
+date: 2028-02-24
+author: epv-team
+category: Photo guides
+tags: [logo, upscale, quality, pixels]
+cover:
+  path: /blog/icons-favicons.svg
+  alt: "A logo's thin strokes breaking up as it is reduced from 256 pixels down to 16"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/resize/
+  - /photo/upscale/
+  - /photo/convert/
+faq:
+  - q: "Can I sharpen a blurry small logo?"
+    a: "Sharpening increases local contrast at edges that still exist. It cannot rebuild an edge that has been averaged away, and at icon sizes it usually makes things worse by adding a visible light-and-dark rim around every shape."
+  - q: "Will an AI upscaler fix a blurry icon?"
+    a: "It will produce a larger, cleaner-looking image that is a plausible guess rather than your logo. For a photograph a guess can be acceptable; for a brand mark it means the proportions and the letterforms are now invented, which is the one thing a logo cannot survive."
+  - q: "Is SVG the answer?"
+    a: "For anywhere that accepts vectors, largely yes — the shapes are re-rasterised at the display size instead of being scaled. It does not help where the format is fixed as a raster, which includes app icons and most of the favicon set, and it does not fix a design that is too detailed to read small."
+  - q: "How thick should a stroke be in a 16-pixel icon?"
+    a: "At least two pixels. One-pixel strokes only look crisp when they land exactly on the pixel grid, which they will not after a scale, so they come out as grey half-lines. Two pixels survives alignment errors."
+---
+
+Your logo looks superb on the website header. In the browser tab it looks like a smudge. Nothing is wrong with your export settings, and no amount of re-exporting will fix it.
+
+**A line that is one pixel wide at the finished size cannot be drawn smaller.** When the reduction puts it at four tenths of a pixel, the only thing the software can do is make a whole pixel that is 40% dark — a grey mark where you wanted a black line. Do that to every edge in a detailed drawing and the whole thing turns to porridge. This is not a quality setting. It is arithmetic, and it is the same arithmetic in every program.
+
+The fix is not a better resize. The fix is a different drawing — which is also why the icon formats hold several sizes at once, as [how to make a favicon](/blog/how-to-make-a-favicon/) goes through.
+
+## What is actually happening
+
+A 256 × 256 version of your logo might have a 3-pixel outline, a 2-pixel gap between two shapes, and lettering whose stems are 4 pixels across. Reduce it to 16 × 16 — a factor of sixteen — and those become 0.19, 0.13 and 0.25 pixels.
+
+None of them can be drawn. The resampler does the only honest thing available: it averages. Where your outline was, it produces a pixel that is 19% of the outline's colour and 81% of the background. Where the 2-pixel gap was, it produces a pixel that is a blend of the two shapes it separated — so the gap disappears and the shapes merge.
+
+Three symptoms follow, and you will recognise all of them:
+
+- **Thin lines turn grey** instead of staying black. They have been averaged with their surroundings.
+- **Gaps close up.** The hole in a letter *e*, the space between two overlapping circles, the inner counter of an *a*.
+- **The whole mark loses contrast.** Everything moves towards the average of itself and its background, so a design that was black on white becomes a range of greys.
+
+This is the correct output. A resampler that produced a crisp black line where there was only enough information for a grey one would be inventing data.
+
+## Why a better filter only helps a little
+
+It does help, which is worth saying because the difference between a careless downscale and a careful one is visible. A single `drawImage` call in a browser aliases badly — it effectively samples rather than averages, so fine texture turns into a moiré pattern of arbitrary dots. A proper reconstruction filter averages over the right neighbourhood and gives you an accurate reduction.
+
+[Our resize tool](/photo/resize/) uses Lanczos3 with the kernel widened for minification, which is the right tool for the job and noticeably better than the naive route. [Resizing without losing quality](/blog/resize-without-losing-quality/) covers what that does and does not buy you.
+
+But "accurate" and "legible" are different goals. The accurate reduction of a 1-pixel line *is* a grey smear. The filter is not failing; it is correctly representing a drawing that no longer fits. **You can have fidelity to the original or you can have legibility at 16 pixels. You cannot have both, and at icon sizes you should want legibility.**
+
+## The upscaler is not the answer here, and here is what it is for
+
+People reach for an upscaler at this point, so it is worth being precise about what ours does. [The upscale tool](/photo/upscale/) is Lanczos3 resampling — classical filtering, applied in premultiplied alpha so cut-out edges do not pick up a dark fringe, with optional linear-light processing and unsharp masking afterwards. There is no model in it, nothing is downloaded, and its own source says plainly that it cannot invent detail the sensor never recorded.
+
+That makes it a good tool for enlarging a photograph you only have at a small size, where a faithful, correctly-filtered enlargement beats the mush most sites produce. It is the wrong tool for a blurry icon, for two reasons.
+
+First, the detail you want back was averaged away during the reduction. It is not recoverable by any amount of filtering, because the information is gone rather than hidden.
+
+Second — and this is the part that matters for a logo specifically — a tool that *did* invent plausible detail would be worse, not better. Invented detail in a photograph of a hedge is fine; nobody checks. Invented detail in a wordmark means your letterforms are now something a model guessed at, your stroke weights are wrong, and your brand's one fixed asset has been quietly redrawn. If you ever see an upscaler produce a crisp logo from a blurry one, look carefully at the letters.
+
+## What actually works: redraw at the target size
+
+Every icon that looks sharp at 16 pixels was drawn for 16 pixels. Not scaled to it.
+
+**Thicken the strokes.** A stroke needs at least two pixels at the finished size. One-pixel strokes only look crisp when they land exactly on the pixel grid, which they will not after any scale that is not a whole-number ratio.
+
+**Remove elements.** If the logo is a symbol plus a wordmark plus a tagline, the small version is the symbol. If the symbol is three shapes, the small version is one of them. Each reduction in size should be a reduction in element count, not a uniform shrink.
+
+**Close or widen the gaps.** A gap that reads at 256 needs to be two pixels at 16, which means it was eight times wider in the large version — or it needs to go.
+
+**Flatten the colours.** Gradients average out to a flat tone at small sizes anyway. Choose that tone deliberately instead of letting the resampler choose it.
+
+**Align to whole pixels.** Draw at the exact target size on a whole-pixel grid, so edges land on pixel boundaries rather than straddling them. This is why a purpose-drawn 16 px icon looks like a different design from a scaled one — it is.
+
+In practice that means three or four drawings, not one: a full version, a simplified one for medium sizes, and a drastically reduced one for 16 and 32. Packaging those together is what an `.ico` is for — one container, one request, a different drawing at each size.
+
+## Does SVG solve it?
+
+Partly, and less than people hope.
+
+A vector icon is re-rasterised at whatever size it is displayed, so there is no scaling step and no averaging of a fixed pixel grid. That genuinely helps, and where the format is yours to choose, vector is the right default for logo work.
+
+It does not help in two places. Where the format is fixed as a raster — app icons, the Apple touch icon, the manifest set, [and most of the favicon set](/blog/favicon-sizes-explained/) — you are shipping pixels whatever your source was. And where the design is simply too detailed to read at 16 pixels, vector renders that complexity faithfully and you still cannot tell what it is. The format is not the constraint. The drawing is.
+
+## The reverse problem
+
+If your complaint is the other direction — you only have a small logo and need a big one — that is the enlargement case, and it has its own honest answer. You cannot add detail, but a correct reconstruction filter stretches further than people assume, especially on flat-colour artwork where there is little high-frequency detail to lose. [Upscaling a small photo](/blog/upscale-a-small-photo/) covers how far that goes before it stops being worth it.
+
+For a logo specifically, there is usually a better move: ask whoever made it for the original. Logos are almost always drawn as vectors, and the 400-pixel PNG someone emailed you in 2019 is a export of a file that still exists somewhere.

@@ -1,0 +1,108 @@
+---
+title: "Why the Platform Cropped Your Video"
+slug: why-your-video-got-cropped-weirdly
+description: "Your export was fine and the upload still came out cut off. A symptom-by-symptom diagnosis of fit, fill, grid previews and automatic centre-cropping."
+date: 2027-12-09
+author: epv-team
+category: Video guides
+tags: [video, aspect ratio, troubleshooting, social media, instagram]
+cover:
+  path: /blog/video-ratio.svg
+  alt: "Four video frames of different shapes, illustrating a clip being cut down to fit a frame it does not match"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/vertical/
+  - /video/edit/
+faq:
+  - q: "Why is my video cropped in the profile grid but fine when I open it?"
+    a: "Because they are two different presentations of the same file. The grid shows a small preview in whatever shape the app has decided its grid should be, and it crops the frame to fit. The player shows the video. Nothing is wrong with your file, and re-exporting will not change it."
+  - q: "Can I stop a platform cropping my video?"
+    a: "Only by giving it a shape it already supports, so it has nothing to decide. If your ratio is in the accepted set, the app fits the video rather than cropping it. If it is not, the app falls back to a rule you do not control."
+  - q: "Why does the same video get cropped differently on different platforms?"
+    a: "Each app has its own list of shapes it supports and its own fallback for anything outside that list. Some fit and add bars, some fill and crop, and some reclassify the upload entirely based on its shape. The file is identical; the policies are not."
+  - q: "Does re-uploading at a higher resolution fix cropping?"
+    a: "No. Cropping is a response to the shape of your frame, not its size. A 4K vertical video and a 720p vertical video have the same ratio and get the same treatment. Changing the ratio is the only thing that changes the outcome."
+  - q: "My video is cropped and the subject is off to one side — why?"
+    a: "Because automatic cropping is centred on the frame, not on the subject. The app has no idea where the person is. If the important thing is not in the middle before upload, it will not be in the middle after."
+---
+
+The export looked right. You checked the preview, the dimensions were what you asked for, and the file plays correctly on your own machine. Then it went up, and in the app the top of someone's head is missing, or there are bars that were not there before, or the thumbnail in the grid shows a completely different part of the picture.
+
+Almost always, nothing is wrong with the file. The platform was handed a shape it did not expect and applied a rule to it, and the rule is not the one you would have picked. This is a diagnosis, by symptom.
+
+If the terms *fit*, *fill*, *letterbox* and *pillarbox* are not already clear, [the ratio article](/blog/video-aspect-ratios-explained/) defines them, and the rest of this is easier with them in hand.
+
+## First, the one distinction that resolves most cases
+
+Every app faced with a video whose shape does not match its frame does one of two things.
+
+**Fit.** Scale the picture until the whole of it is inside the frame, and leave the remainder empty. Nothing is lost; bars appear.
+
+**Fill.** Scale the picture until it covers the frame completely, and let whatever falls outside be cut off. Nothing is empty; the edges are lost.
+
+That is the entire mechanism. "The platform cropped my video" means it chose fill. "The platform added bars" means it chose fit. Neither is a bug and neither is reversible after the fact — what you can change is the shape you hand it, so that the decision never has to be made.
+
+## Symptom: the top and bottom are cut off
+
+The frame you uploaded was taller than the frame the app put it in, and the app chose fill.
+
+The commonest version is a 9:16 video appearing in a context the app treats as less tall — a feed preview, an embedded player, a cross-posted surface. Your 1080 × 1920 picture gets scaled until it covers that frame's width, and the extra height goes off the top and the bottom in equal measure.
+
+What to do: find out which shapes the destination actually supports, and export into one of them exactly. Exactly matters — a shape that is nearly 9:16 is not 9:16, and anything outside the supported set falls through to the fallback rule.
+
+## Symptom: bars appeared where there were none
+
+The reverse. Your frame was outside the accepted range in the other direction, so the app chose fit, and the gap is the bars.
+
+This is the one people find most surprising, because the file genuinely has no bars in it. Open it locally and it is clean. The bars are drawn by the player around a picture that does not fill it.
+
+If you would rather control what is in that space than let a player decide, build it into the file yourself — bars of a colour you chose, or a blurred bed, or a layout. [The reframing tool](/video/vertical/) does this in one pass: pick the output shape, pick what happens at the edges, export. The point is not that bars are better than bars, but that bars you designed look deliberate and bars a player added look like a failed upload.
+
+## Symptom: cropped in the grid, correct in the player
+
+This is not a cropping problem and no re-export will fix it.
+
+A profile grid, a search result and a recommendation rail each show a small preview, and the shape of that preview is the app's design decision, not yours. It crops your frame to fit the tile. Apps change the shape of these tiles periodically and without announcement, which is why the figure you find in a guide from two years ago no longer matches what you see.
+
+What to do: compose so that the centre of your frame is a usable picture on its own. The grid preview is almost always a centred crop, so a subject in the middle survives it, and a subject at the edge does not. That is the same discipline that the [image sizing article](/blog/instagram-image-sizes/) applies to stills, for the same reason.
+
+## Symptom: the subject is off to one side after cropping
+
+Automatic cropping is geometric. It takes the middle of your frame, because the middle is the only part it can identify without knowing anything about the content.
+
+It does not find the face. It does not follow the action. If your subject was framed left of centre — which is a perfectly good compositional choice in a wide frame — then a centre crop puts them at the edge or outside it.
+
+What to do: centre the subject before upload, or crop it yourself so the decision is yours. Doing it yourself also lets you split the clip where the subject moves and crop each piece separately, which an automatic crop can never do; [the cropping article](/blog/crop-a-video-for-reels-or-tiktok/) covers that technique.
+
+## Symptom: the cover image is cropped but the video is not
+
+They are separate assets with separate shapes. A cover or thumbnail is a still, often in a different ratio from the video, and whatever frame you nominated for it is cropped to the thumbnail's shape independently.
+
+What to do: treat the cover as its own deliverable. Export the still, check it at the shape the destination uses, and accept that the frame that makes the best thumbnail is frequently not the frame that happens to be at the timestamp you chose.
+
+## Symptom: the whole upload was treated as something else
+
+Not a crop, but it is often what people mean when they say the platform changed their video.
+
+YouTube's help page on three-minute Shorts, read on 31 December 2026, says that videos uploaded with "a square or vertical aspect ratio up to three minutes in length" are categorised as Shorts — for standard channels, anything uploaded after 15 October 2024. The same page tells creators who do not want that to "use a wider aspect ratio such as 16:9 for long-form videos".
+
+So a shape decision can decide which product your video lands in, not merely how it is framed. If a square two-minute clip appeared somewhere you did not expect, that is the mechanism, and the [full set of requirements](/blog/youtube-shorts-requirements/) is worth reading before the next upload rather than after.
+
+## The thing that prevents all of it
+
+Export into a shape the destination already supports, and put the important content in the middle.
+
+Those two sentences cover every symptom above. A supported shape means the app has no decision to make. A centred subject means that when some other surface — a grid, an embed, a repost — makes a decision anyway, the centred crop it takes is still a usable picture.
+
+The second half of that is also an argument for leaving margin at the edges rather than filling the frame, which is a composition habit more than an editing one, and it is worth building in [at the camera](/blog/shoot-video-so-it-reframes-well/). The part of the frame you do not use is the part that absorbs other people's cropping.
+
+## The trade-off
+
+**A video that is safe everywhere is optimised nowhere.**
+
+Centre the subject, leave margin, pick a middling shape, and no platform will ever mangle it — but you have also given up the tight, edge-to-edge framing that makes a vertical clip feel like it was made for the screen it is on. Filling the frame deliberately is a better video and a more fragile one.
+
+The resolution is not a compromise ratio but a decision about how many destinations you are serving. One destination: fill the frame, match its shape exactly, and ignore everything above. Several destinations: compose for the crop, and expect each of them to take a different bite. Trying to do both from one export is how videos end up looking slightly wrong in every place at once.

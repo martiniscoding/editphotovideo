@@ -1,0 +1,129 @@
+---
+title: "Making a Profile Picture From a Photo"
+slug: make-a-profile-picture-from-a-photo
+description: "Crop square, put the face where the circle is, and export big. The three decisions that make a profile picture read at 40 pixels across."
+date: 2028-02-21
+author: epv-team
+category: Photo guides
+tags: [crop, profile photo, social media, dimensions]
+cover:
+  path: /blog/icons-favicons.svg
+  alt: "A photo being cropped square with a circular mask showing which part of the frame survives"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+  - /photo/resize/
+  - /photo/enhance/
+howTo:
+  name: "Make a profile picture from a photo"
+  steps:
+    - name: "Pick the photo on how it reads small"
+      text: "Shrink each candidate to about the size of a fingernail and choose the one you can still recognise. Sharpness and expression matter less than contrast against the background."
+    - name: "Crop to 1:1"
+      text: "Open the crop tool, choose the 1:1 ratio chip, and drag the square over the head and shoulders. Keep the eyes slightly above the centre line."
+    - name: "Check what the circle leaves"
+      text: "Imagine a circle touching the four edges of your square. Everything outside it may be cut. Nothing you need should be in a corner."
+    - name: "Set an exact output size"
+      text: "Tick the exact-output-size box and ask for 1000 × 1000, or at least 512 × 512. Upload a large square and let the platform make the small versions."
+    - name: "Export as JPG at high quality"
+      text: "Most platforms re-encode anyway, so give them the cleanest input you can rather than a pre-compressed one."
+faq:
+  - q: "What size should a profile picture be?"
+    a: "Square, and bigger than the display size — 1000 × 1000 is a safe upload almost everywhere. Platforms generate their own small versions from what you give them, so a large clean square gives their resizer the best material to work from."
+  - q: "Why does my profile picture look cropped?"
+    a: "Nearly every platform masks a square into a circle, which removes the corners. If your head was near an edge, part of it is now outside the circle. Re-crop with the face centred and more space around it."
+  - q: "Should a profile picture be JPG or PNG?"
+    a: "JPG for a photograph of a person — it is what the platform will convert it to anyway. PNG only if the image is flat-colour artwork such as a logo, where JPEG's ringing around hard edges would show."
+  - q: "Can I use a group photo cropped down to just me?"
+    a: "You can, and it usually looks it. Cropping hard into a group shot means enlarging a small region, so the result is soft at exactly the size where sharpness is scarce. Use a photo where you already fill a reasonable part of the frame."
+---
+
+A profile picture is looked at between 32 and 100 pixels across, in a list of other profile pictures, by someone who is scrolling. That single fact decides everything about how to make one, and it is the opposite of how people choose a photo — which is by looking at it full size on a laptop and judging whether they like their own face in it.
+
+There are three decisions: which photo, where the crop sits, and how big to export. The editing part is quick.
+
+One check before you start. If the thing going into the circle is a logo rather than a face, this is the wrong page — that is the icon problem, where the rules are about margins and masks instead of composition. [How to make a favicon](/blog/how-to-make-a-favicon/) is the entry point to that side of it, and [fitting a wide logo into a square avatar](/blog/make-a-logo-fit-a-square-avatar/) is the specific case.
+
+## Choosing the photo: shrink it first
+
+Before any cropping, put your candidates side by side and shrink them until each is about the size of a fingernail. Then pick.
+
+What survives at that size is not what you expect. Expression survives. Silhouette survives. Strong contrast between you and the background survives. What does not survive: fine detail in clothing, a subtle smile, the sharpness you were worried about, anything happening behind you, and whether you blinked.
+
+The most common failure is a photo where your hair, your jacket and the background are all mid-tone. Full size it looks fine. At 40 pixels it is a grey blob with eyes.
+
+So the criteria, in order:
+
+1. **Can you tell it is you?** From across a room, from a thumbnail.
+2. **Do you separate from the background?** Light subject on dark, or dark on light.
+3. **Is your face large in the frame?** Head and shoulders, not a half-body shot.
+4. **Is it recent?** A photo that does not match the person who turns up to the meeting is a small, avoidable embarrassment.
+
+Sharpness is further down this list than people think. A slightly soft photo at the right scale looks fine. A sharp photo of a tiny distant head does not.
+
+## The crop
+
+Open [the crop tool](/photo/crop/) and pick the **1:1** chip, which locks the selection square so you cannot drift. Then place the square.
+
+**Fill it with head and shoulders.** The top of your head should sit a little below the top edge — not touching it, not halfway down the frame. Shoulders at the bottom edge. If you can see your waist, the crop is too wide.
+
+**Put the eyes a little above the centre.** This is the one piece of composition advice worth following. Eyes on the horizontal centre line makes a portrait look like a passport photo; eyes a bit above it looks like a person. Roughly the upper third is a good target, and anything between that and the centre works.
+
+**Leave even space left and right,** unless you are turned to one side, in which case leave a little more room in the direction you are facing.
+
+If you are cropping an identity-document photo instead, stop: the rules there are far stricter, head height is measured, and none of the advice on this page applies.
+
+## The circle takes the corners
+
+Almost every platform displays a square profile picture as a circle. The geometry is simple and worth knowing precisely: a circle inscribed in a square covers about **79% of its area**. The missing 21% is in the four corners, and that is the part you may never see.
+
+Practically:
+
+- **Nothing important in a corner.** Not the top of your head, not a shoulder you were fond of, not the edge of the background you carefully chose.
+- **Centre tighter than feels right.** A composition that looks slightly over-centred as a square looks correct as a circle.
+- **Check the corners for surprises.** A doorframe, half a stranger, the corner of a laptop. Square-crop blindness is real — you look at the face and not at what is round the outside.
+
+Where the circle gets specific, the platform-level articles have the details: [LinkedIn's profile photo and circle crop](/blog/linkedin-profile-photo-size/) and [why your WhatsApp DP looks cropped](/blog/whatsapp-dp-size/) both work through what happens to a square after upload on those two services.
+
+## Export big
+
+This is the decision that most people get backwards. They find out that a platform shows the avatar at 128 pixels, so they upload a 128-pixel file, and it looks terrible.
+
+Upload a large square — **1000 × 1000** is safe almost everywhere, and 512 × 512 is the practical minimum. The platform will generate its own set of small versions from your file. The better the file you give it, the better those versions are, because its resizer is working from real information rather than from a file that has already thrown most of it away.
+
+The crop tool will do this in one pass: tick **"give me an exact output size"** and type 1000 in both boxes. Whatever rectangle you selected is scaled to exactly that, so you get a clean square without a second resizing step. If you have a batch of staff photos to do rather than one, [the resize tool](/photo/resize/) takes several files at once and returns them as a ZIP — crop each one, then size them all together.
+
+**The trade-off here is upload size against output quality**, and it is not close. A 1000 px JPEG is a few hundred kilobytes, which no platform minds, and it gives every downstream size something to work with. Shrinking first saves bytes you were not short of and costs quality you cannot get back.
+
+## Format and the re-encode you cannot prevent
+
+Export **JPG at high quality** for a photograph. Nearly every platform re-encodes what you upload, so the realistic goal is to hand over the cleanest possible input rather than to control the final file. A JPEG you have already compressed hard gets compressed again on top, and the damage compounds.
+
+PNG is the right choice only when the avatar is flat-colour artwork — a logo or an illustrated mark — where JPEG's ringing shows around hard edges.
+
+## What to do about the background
+
+The background of a profile picture does more work than people expect, because at thumbnail size it is most of the image. Three situations come up.
+
+**A busy background.** A bookshelf, a street, a room full of people. Full size it is context; at 40 pixels it is noise competing with your face for the same handful of pixels. Crop tighter until the background is mostly out of frame — this is usually enough on its own.
+
+**A background the same tone as you.** The quiet killer. If your hair, your shoulders and the wall behind you are all mid-grey, there is nothing for the eye to separate, and the thumbnail reads as a smudge. Either re-crop to find a lighter or darker region, or accept that this photo will not work.
+
+**A flat background.** The safest, and what most studio headshots give you. Nothing to fix.
+
+Replacing the background entirely is possible but rarely worth it for an avatar: a cutout at these sizes shows its seams around hair, and a clean crop costs nothing and fails less often.
+
+## Last pass before uploading
+
+Two quick fixes are worth making and a third is not.
+
+**Worth it: exposure.** Faces photographed indoors are usually a little dark, and a dark face at thumbnail size loses all its contrast. A modest lift buys real legibility.
+
+**Worth it: straightening.** A horizon or a doorframe tilting two degrees reads as carelessness.
+
+**Not worth it: sharpening.** At the sizes a profile picture is shown, platform downscaling applies its own sharpening, and anything you added beforehand turns into crunchy edges. Leave it.
+
+Then look at it small one more time, next to the other pictures it will sit among. That is the only test that matters.

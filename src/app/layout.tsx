@@ -100,9 +100,10 @@ const jsonLd = {
       description:
         "EPV builds free, browser-based photo and video editing tools that keep your files on your own device.",
       /* publisher.logo is recommended on Article, and every BlogPosting on the
-         site references this node rather than restating it. PNG, not the
-         site's SVG icon: Google does not accept SVG for structured-data
-         images, so an SVG here would be silently inert. */
+         site references this node rather than restating it. This is the cat
+         on a white ground at exactly the 600x600 declared below — Google
+         rejects SVG for structured-data images, and a transparent PNG is
+         composited on whatever ground the consumer picks. */
       logo: {
         "@type": "ImageObject",
         "@id": `${SITE}/#logo`,

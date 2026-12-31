@@ -1,0 +1,112 @@
+---
+title: "Making a Photo Black and White Properly"
+slug: make-a-photo-black-and-white
+description: "Removing the colour is one keystroke and almost never enough. Why two different colours become the same grey, and what carries a mono photo instead."
+date: 2028-05-29
+author: epv-team
+category: Photo guides
+tags: [filters, contrast, colour, enhance]
+cover:
+  path: /blog/colour-light.svg
+  alt: "A colour photograph and its grey version side by side, with two different colours collapsing to the same tone"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/filters/
+  - /photo/edit/
+howTo:
+  name: "Convert a photo to black and white properly"
+  steps:
+    - name: "Correct the colour photo first"
+      text: "Set the exposure and the white balance before converting. A conversion is a measurement of brightness, and a photo with a cast has its brightness distributed wrongly across the channels."
+    - name: "Convert and then look for merged areas"
+      text: "Apply the black-and-white conversion and immediately hunt for places where two things that were clearly different colours have become the same grey. Those are the areas the conversion has flattened."
+    - name: "Separate them with a hue shift before the conversion"
+      text: "In the full editor the hue shift is applied before the colour is removed, so rotating the hues changes which colours land on which greys. It moves everything at once, so use it in small amounts and watch the whole frame."
+    - name: "Rebuild the picture with contrast, not saturation"
+      text: "Set a true black point and a true white point, then add contrast and a little clarity. Tonal separation is the only separation a monochrome image has."
+    - name: "Decide whether grain belongs"
+      text: "Grain reads as film in a black-and-white image where it would read as noise in colour, so a noisy source often converts better than it cleans up. Add it deliberately or leave it alone, but do not fight it."
+---
+
+Taking the colour out of a photograph takes one click, and the result is usually disappointing in a way that is hard to name. The picture looks grey rather than black and white: soft, undifferentiated, with areas that were obviously separate in colour now merged into one tone.
+
+That is not a failure of the button. It is what the operation does, and once you know why, the repair is obvious and takes about a minute.
+
+## What a conversion actually computes
+
+Removing colour replaces three numbers with one. The one is a weighted sum of the three, and the weights are not equal:
+
+- red counts for roughly a fifth
+- green counts for nearly three quarters
+- blue counts for well under a tenth
+
+Those proportions are not arbitrary. They approximate how much each primary contributes to perceived brightness, and every sensible conversion in every application uses something close to them — including this one, in both its engine paths.
+
+Now run the consequence. A mid red and a mid green that look equally bright to you are not equally bright by that formula; the green comes out much lighter. A deep blue that looks rich and strong comes out nearly black, because blue contributes almost nothing. And — the one that causes the trouble — any two colours whose weighted sums happen to land on the same number become **exactly the same grey**, however different they were.
+
+A red tomato on green leaves. A blue sign against a grey sky. A rust-coloured door in a brick wall. In colour these are obvious; in grey they can be a single flat shape.
+
+## So look for the merges, first
+
+The useful habit is not to judge a conversion by whether you like it. It is to convert and then go looking for the places where the picture has lost a boundary.
+
+Convert, then scan the frame for:
+
+- two adjacent objects that have become one tone
+- a subject that no longer separates from its background
+- a sky that has gone the same grey as the clouds in it
+- a face that no longer separates from the wall behind it
+
+Each of those is a decision the conversion made for you, and each is fixable, in one of two ways.
+
+## Fix one: change the colours before you remove them
+
+Here is a detail of how the pipeline is built that turns out to be genuinely useful. The hue shift is applied **before** the black-and-white conversion in the render chain, not after. So rotating the hues of the colour image changes which colours arrive at the conversion, and therefore changes which greys they become.
+
+This is the browser's nearest equivalent to the coloured glass filters that film photographers screwed onto a lens for exactly this reason: a red filter darkens a blue sky so the clouds stand out, a green filter lightens foliage. The hue shift lives in the full [photo editor](/photo/edit/), in the colour group, alongside warmth and tint.
+
+Be honest about what it is, though: it is a blunt instrument. It rotates every hue in the frame at once, so separating your tomato from your leaves also shifts the skin, the sky and the wall. Small amounts, and check the whole picture rather than the one area you were trying to fix.
+
+What is **not** available here — and no article should pretend otherwise — is a channel mixer: a panel of per-colour sliders that lets you darken the reds while leaving the greens alone. Desktop packages have one, this does not. If the separation you need is between two specific colours and nothing else may move, that is the tool for the job and this is not it.
+
+## Fix two: rebuild the picture with tone
+
+This is the bigger half, and it is where a mono conversion is won.
+
+A colour photograph can be flat and still work, because hue is doing some of the job of telling things apart. Take the hue away and tonal separation is the *only* separation left. A black-and-white image therefore needs more contrast than the colour version it came from — not as a stylistic preference but as a structural requirement.
+
+The working order:
+
+1. **Set a true black point and a true white point.** Nearly every weak mono conversion is weak because its darkest tone is dark grey and its brightest is light grey. Fix those two ends and most of the problem goes.
+2. **Add contrast**, more than you would in colour.
+3. **Add clarity**, which raises contrast at a mid scale — the structure of a wall, the texture of cloth, the modelling of a face — rather than at the fine scale that sharpening works on. Monochrome responds to clarity especially well, because texture is most of what is left.
+4. **Check the shadows and the highlights last.** Heavy contrast crushes both ends. A photo with large areas of pure black and pure white has traded its tonal range for impact, which is sometimes exactly right and often not.
+
+## Which preset, and why they differ
+
+The [photo filters](/photo/filters/) carry four black-and-white treatments, and each is a different answer to the question above rather than a different shade of grey. Every one of them is a bundle of ordinary adjustment values, so whatever a preset does, you can see it in the sliders afterwards and change it.
+
+**Mono** is the straight conversion with a modest contrast and clarity lift — the sensible default, and the one to start from.
+
+**Noir** goes hard: heavy contrast, blacks pulled well down, whites pushed up, grain and a vignette. It is a look, not a correction, and it destroys shadow detail on purpose.
+
+**High Key Mono** goes the other way — brighter, flatter, blacks deliberately lifted off zero. This is the one for a portrait on a white background, and it is also the best rescue for a photograph with a blown-out window in it, since [a clipped highlight](/blog/fix-an-overexposed-photo/) reads as a deliberate high-key choice in monochrome and as a mistake in colour.
+
+**Street Mono** adds clarity, sharpening and a lot of grain, for documentary frames where texture is the subject.
+
+Each has a strength dial rather than an on/off switch, and the strength is a real interpolation of the underlying values rather than a crossfade. On a black-and-white conversion, full strength is more often right than it is with a colour look — there is no hue left to push too far, so the dial is mostly governing contrast. [Applying a film look without overdoing it](/blog/apply-a-film-look-to-a-photo/) covers the colour case, where the answer is usually much lower.
+
+## Two things worth knowing before you convert
+
+**Correct the colour photo first.** It feels pointless to fix a cast on a photo you are about to desaturate, and it is not: the conversion weights the channels unequally, so an orange cast — high red values, low blue ones — produces a different set of greys than the corrected version would. The vocabulary for that is in [what white balance actually is](/blog/what-is-white-balance/), and the practical point is one line: balance, then convert.
+
+**Noise becomes grain, and grain is fine.** Colour noise in a lifted shadow is the ugliest artefact in digital photography, and it vanishes completely in monochrome. What is left is luminance grain, which reads as film. A noisy photograph that cannot be saved in colour is frequently excellent in black and white, and this is the most reliable rescue in the whole toolbox.
+
+## The trade-off, stated plainly
+
+A monochrome conversion buys you unity and abstraction — all the attention goes to light, shape and texture — and it costs you one entire channel of information, permanently, in a file you cannot un-convert.
+
+So keep the colour original. Convert a copy. If the picture's subject is colour, the answer is no amount of contrast; and if the picture works better without it, nothing in this article will persuade you otherwise after the first glance. Where the judgement gets genuinely difficult is everything in between, which is really a question of restraint rather than of technique — [making a photo better without overcooking it](/blog/enhance-without-overdoing-it/) is the other half of that argument.

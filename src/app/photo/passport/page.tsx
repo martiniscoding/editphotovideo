@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import IdPhoto from "../../../components/tools/IdPhoto";
 import ToolGuides from "../../../components/tools/ToolGuides";
+import ToolJsonLd from "../../../components/tools/ToolJsonLd";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
   title: "Passport, Visa & Exam Form Photo Maker",
   description:
-    "Crop a photo to passport, visa or exam-form size, check it against the usual head-size and eye-line rules, meet the upload size limit and print a sheet. Free, in your browser, nothing uploaded. The measurements are the commonly used ones — check the official notification before you submit.",
+    "Crop a photo to passport, visa or exam-form size, check it against the usual head-size and eye-line rules, meet the upload limit and print a sheet.",
   alternates: { canonical: "/photo/passport/" },
   // Relative on purpose: metadataBase in the root layout resolves it. An
   // absolute URL here would be used as-is and silently ignore the base, so
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function PassportPhotoPage() {
   return (
     <>
+      <ToolJsonLd path="/photo/passport/" />
       <IdPhoto />
       <ToolGuides path="/photo/passport/" />
     </>

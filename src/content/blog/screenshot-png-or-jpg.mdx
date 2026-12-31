@@ -1,0 +1,99 @@
+---
+title: "Should a Screenshot Be PNG or JPG?"
+slug: screenshot-png-or-jpg
+description: "PNG. Screens are flat colour and hard-edged text, which is the content JPEG handles worst — and for most interfaces the PNG is the smaller file anyway."
+date: 2028-05-02
+author: epv-team
+category: File formats
+tags: [screenshot, png, jpg, file formats]
+cover:
+  path: /blog/screenshots-docs.svg
+  alt: "Interface text shown twice, crisp in PNG and fringed with compression artefacts in JPEG"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/convert/
+  - /photo/compress/
+faq:
+  - q: "Is a PNG always bigger than a JPEG?"
+    a: "No, and for screenshots it is routinely smaller. PNG compresses runs of identical pixels extremely well, and an interface is mostly identical pixels — flat panels, flat buttons, flat backgrounds. A JPEG has to spend data describing the noise its own encoder introduced into those flat areas. The 'PNG is huge' intuition comes from photographs, where it is true."
+  - q: "My screenshot is too big to attach. Should I convert it to JPG?"
+    a: "Not first. Crop it, which usually removes more bytes than any format change and improves the image. Then reduce the pixel dimensions if it is still too big. Only after both of those is the format worth changing, and WebP is a better next step than JPEG because it can be lossless."
+  - q: "Will converting a JPEG screenshot back to PNG fix the fuzzy text?"
+    a: "No. The detail was discarded when the JPEG was written and nothing puts it back — the PNG will faithfully preserve the artefacts, in a larger file. The only fix is to take the screenshot again and save it as PNG this time."
+  - q: "What about screenshots that are mostly a photograph?"
+    a: "Then the rule flips, because the content is a photograph. A grab of a photo gallery, a video frame or a map is better off as JPEG or WebP. Judge by what is in the frame, not by the fact that it came from a screen."
+---
+
+PNG.
+
+That is the answer, it is the answer almost every time, and this subject is one of the few places where "it depends" is a cop-out rather than a nuance. Screens are made of flat colour and hard-edged text. JPEG was designed for photographs and is specifically bad at both of those things. The damage is visible, it is permanent, and in most cases the JPEG is not even the smaller file.
+
+The general rule for all images — photographs to JPEG, flat colour and text to PNG — is covered in [JPEG or PNG: how to choose in ten seconds](/blog/jpeg-or-png-which-to-use/). What follows is why a screenshot sits so firmly on the PNG side of it, and the handful of cases that genuinely flip. It is the last decision in the sequence that starts with [taking a screenshot that explains something](/blog/screenshots-that-explain-something/), and much the easiest of them.
+
+## What JPEG does to a letterform
+
+JPEG works by cutting the image into 8 × 8 pixel blocks and describing each block as a sum of smooth wave patterns, dropping the patterns that contribute least. For a photograph that is a brilliant trade: skin, sky and foliage are smooth, so the discarded patterns were carrying almost nothing.
+
+A letter is the opposite kind of content. The edge of a character is an instantaneous jump from black to white, and no finite sum of smooth waves reproduces a step exactly. The encoder gets close and leaves a ripple on both sides of the edge — slightly light just outside the stroke, slightly dark just inside it. That is **ringing**, and on text it looks like a faint grey mist clinging to every character. At small sizes it reads as blur; at a higher zoom it is clearly structured.
+
+Two further mechanisms make it worse on interfaces specifically:
+
+**Chroma subsampling.** Most JPEG encoders store colour at half resolution, because human vision is far less sensitive to colour detail than to brightness detail. In a photograph nobody notices. In a screenshot of coloured text on a coloured background — a link, a syntax-highlighted code block, a red error message — the colour boundaries land in the wrong place, and the text develops a smeared, slightly wrong-coloured halo.
+
+**Flat areas are where blocking shows.** The 8 × 8 grid becomes visible as faint rectangular patches in exactly the places an interface has most of: large panels of a single colour. A photograph's texture hides the grid. A settings page has nothing to hide it with.
+
+The practical result is that a JPEG screenshot is a screenshot that looks slightly dirty. People read it as "low quality image" without being able to say why, and it is the single most common reason a documentation screenshot looks unprofessional.
+
+## The size argument runs the other way
+
+The usual reason people choose JPEG is file size, and for screenshots the assumption is often simply wrong.
+
+PNG is lossless, but it is not naive. Before compressing, it predicts each pixel from its neighbours and stores only the difference, then compresses the result. Across a flat panel every difference is zero, and long runs of zeros compress to almost nothing. An interface is mostly flat panels.
+
+Meanwhile the JPEG of the same screenshot has to encode the ringing and blocking its own encoder introduced into those flat regions, because to the encoder that noise is now image content. It is not unusual for a quality-90 JPEG of a user interface to be *larger* than the lossless PNG, and worse-looking.
+
+Where PNG genuinely balloons is photographic content — continuous gradients, texture, noise. Which is the exception below.
+
+## The cases that actually flip
+
+**The screenshot is mostly a photograph.** A grab of an image gallery, a video player, a map with satellite imagery, a 3D game. The content is photographic, so photographic rules apply: JPEG or WebP, and PNG will be several megabytes for no benefit.
+
+**A hard upload limit you cannot meet any other way.** Some systems cap attachments at a size a PNG screenshot will not reach. The order of operations matters here, and format is the last step, not the first:
+
+1. **Crop.** Almost always the biggest single saving, and it makes the image better rather than worse — [crop it](/photo/crop/) before you consider anything else, and [cropping a screenshot down to what matters](/blog/crop-a-screenshot-to-what-matters/) covers how far to go.
+2. **Reduce the dimensions.** A 3,000-pixel-wide grab displayed at 800 pixels is carrying four times the data anyone will see, and file size tracks pixel count closely.
+3. **Then change format**, and prefer WebP, which has a lossless mode that typically beats PNG on the same image.
+4. **JPEG at high quality**, only if the destination will not take anything else.
+
+**The destination will not accept PNG.** Rare, but some older upload forms accept JPEG only. Do what the form wants — a rejected perfect file is worth nothing.
+
+Notice that "I want a smaller file" on its own is not on that list. It is a reason to crop.
+
+## Transparency, which screenshots sometimes have
+
+A screenshot of a window with rounded corners, or of a menu with a drop shadow, can carry an alpha channel where the capture tool kept the background transparent. JPEG has no alpha channel at all, so saving as JPEG fills those areas — usually with white or black, depending on the tool.
+
+If you have ever saved a window grab and found a hard black triangle in each corner, that is what happened. PNG keeps the alpha. So does WebP.
+
+## Converting the wrong way does not help
+
+Converting an existing JPEG screenshot to PNG recovers nothing. The detail was thrown away when the JPEG was written, and the PNG will preserve the ringing perfectly, in a file several times larger. [JPG to PNG: when it helps, when it's pointless](/blog/jpg-to-png-when-it-helps/) covers the two situations where the conversion is genuinely worth doing, and this is not one of them.
+
+The fix for a fuzzy JPEG screenshot is to take the screenshot again.
+
+## Set the default once
+
+Most built-in capture tools write PNG out of the box, but not all of them do, and a tool configured once years ago may be quietly producing JPEGs. It is worth opening a recent screenshot and checking the extension — if it says `.jpg`, find the setting and change it, because this is a decision you want to make once rather than per image.
+
+For anything already on disk in the wrong format, the [image converter](/photo/convert/) will re-encode it in the browser. Converting a JPEG to PNG will not repair it, as above, but converting a PNG to WebP to fit an upload limit is a reasonable move and the conversion happens on your machine, which matters when the picture is of your own screen.
+
+## The trade-off, stated honestly
+
+**PNG's cost is that nothing about it is adjustable.** There is no quality slider to turn down when a file is too big. You get the exact pixels, at whatever size that takes, and your only levers are the dimensions and the content.
+
+JPEG's quality slider is a real convenience, and for a photograph it is the right tool. For a screenshot, every notch you turn it down is paid for by the legibility of the text you were trying to show someone — which was the entire reason you took the screenshot.
+
+Crop instead. Then save it as a PNG.

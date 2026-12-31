@@ -1,0 +1,111 @@
+---
+title: "Why Trimming a Video Re-encodes It"
+slug: why-trimming-re-encodes-here
+description: "A true stream copy cuts without touching a pixel, and it can only cut on a keyframe. Here is what we do instead, why, and what it buys you."
+date: 2028-01-13
+author: epv-team
+category: Video guides
+tags: [video, trim, export, quality]
+cover:
+  path: /blog/video-trim.svg
+  alt: "A compressed video stream shown as keyframes and predicted frames, with a cut landing between them"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/trim/
+  - /video/convert/
+faq:
+  - q: "Can I trim a video without re-encoding it?"
+    a: "Not in the trimmer, the converter or the editor — each of those decodes, composites and encodes again on every export. A command-line tool with a stream-copy mode can do it, and the catch is that the cut lands on the nearest keyframe rather than on the frame you chose, which can be seconds away."
+  - q: "How much quality does one re-encode cost?"
+    a: "On ordinary footage at a sensible bitrate, little enough that you will struggle to see it on a single generation. It shows first on fast motion, fine texture like foliage or gravel, and anything that still carries film grain. What you must not do is export, re-import and export again — the loss accumulates, and five rounds is visible to anybody."
+  - q: "Why does my phone's Photos app trim instantly and this does not?"
+    a: "Because a phone's built-in trim often does not write a new file at all. It stores the in and out points alongside the original and applies them when the video is played or shared. That is why trimming on a phone is instant and why the full-length version sometimes reappears when the clip travels to another device."
+  - q: "Would a stream copy give me a smaller file?"
+    a: "It gives you exactly the bytes of the section you kept, which is usually smaller than a re-encode of the same section — and occasionally the re-encode is larger than the whole original. That is a real outcome with a dull explanation, and it has its own article."
+---
+
+Search for how to trim a video and a large number of pages promise a cut "without re-encoding" or "without quality loss". Some of them are describing something real. Most are describing something that does not do what the phrase implies, and a few are simply repeating a phrase that tests well.
+
+The trimmer here does not do it. Neither does the converter, nor the full editor: all three run the same export pipeline, which decodes every frame, composites it and encodes it again. That is worth explaining rather than burying, because the explanation tells you something useful about which tool to reach for — including, sometimes, a different one.
+
+It is also a choice rather than a limitation, and the rest of this article is the argument for it.
+
+## What a stream copy actually is
+
+A video file has two layers. The **container** — MP4, MOV, WebM, MKV — is an index: it holds the timestamps, the track list, the metadata about what is inside. The **streams** are the compressed video and audio themselves, and they are the overwhelming majority of the bytes.
+
+A stream copy, sometimes called a remux, opens the container, reads out the compressed packets without decoding them, writes a new container around the ones you asked to keep, and rewrites the timestamps so the result starts at zero. The compressed picture data is copied through byte for byte. Nothing is decoded, nothing is encoded, and the output is pixel-identical to the input because it is, quite literally, the same bits.
+
+It is fast — limited by how quickly the disk can move the data, so seconds rather than minutes — and it is genuinely lossless. When somebody says "trim without re-encoding", this is the thing they are describing, and it is a real and valuable operation.
+
+## Why it can only cut where the file lets it
+
+Here is the catch that most pages promising a lossless trim do not state.
+
+Video is not stored as a sequence of complete pictures. It is stored as occasional complete frames — **keyframes**, or I-frames — followed by long runs of frames that describe only what has changed since the frame before. A keyframe every two seconds is a reasonable default; phone and screen-recording footage often goes considerably longer, because keyframes are expensive and nobody is planning to seek around inside your clip.
+
+A predicted frame is meaningless on its own. Hand a decoder a run of frames that starts in the middle of one of those runs and it has nothing to predict from, so it produces either grey mush or nothing at all until the next keyframe arrives.
+
+Which means a stream copy can only begin at a keyframe. So a tool offering a lossless trim does one of three things:
+
+1. **It moves your cut.** Silently, usually, to the nearest keyframe at or before the time you asked for — which can be anything from a few frames to several seconds away. You asked for 1:12.0 and you got 1:09.4.
+2. **It re-encodes a short head section and copies the rest.** This is the clever approach, sometimes marketed as "smart cut", and it is genuinely good. It is also considerably more work to build than either of the other two and it still re-encodes part of your file.
+3. **It writes a file that starts on a broken frame.** You have probably received one of these. It opens with a half-second of coloured smearing before the picture resolves.
+
+None of that is an argument against stream copies. It is an argument for knowing which one you are being sold.
+
+## We have written one, which is how we know what it costs
+
+This is not an article about something that could not be built. There is a working remuxer in this codebase: it converts between MP4 and MOV by reading the compressed samples out of one container and writing the same bytes into the other, with no decoder involved anywhere. A two-gigabyte file converts in about the time it takes to read it, and the picture and sound in the output are bit-identical to the input.
+
+Writing it is also what taught us how narrow the operation is. Two details carry the whole correctness of that module, and neither has anything to do with pictures:
+
+- **Edit lists.** A container can carry a correction that shifts presentation times. A demuxer folds it into the timestamps it reports so a decoder gets usable numbers; a remuxer that then hands those corrected timestamps to a muxer which writes an edit list of its own has applied the correction twice.
+- **Encoder priming.** AAC encoders emit a few silent frames before the real audio and hide them with an edit list. Apple's encoder primes 2,112 samples and Chrome's bundled one 1,024, so assuming the local figure for a file made elsewhere shifts the sound by about 22 milliseconds against the picture.
+
+That is the character of a stream copy: it is bookkeeping about containers, done very carefully, and it never looks at a pixel. It is also why the remuxer copies **every** sample in the file. It changes what the file is wrapped in; it does not change what is in it. Trimming is a different problem, and the next section is why.
+
+## Why the trimmer does not take that path
+
+The export pipeline behind the trimmer, the converter and the full editor is a single function. It walks the output timebase frame by frame, composites each frame through the same renderer that drew the preview, encodes it and hands it to a muxer. There is no branch anywhere in it that says "this clip is untouched, copy its packets through".
+
+That is a design decision, and three things motivated it.
+
+**One path means the preview cannot lie.** The frame you are looking at while you drag a handle is produced by the same code as the frame that gets written. A copy path would be a second engine, and two engines eventually disagree about something — a rotation flag, a colour range, the exact frame a cut lands on — in a way that only shows up after you have saved the file.
+
+**A copy path would need a bit-exact remuxer for every container.** The file picker here accepts MP4, M4V, MOV, WebM, MKV, AVI, OGV, 3GP and several flavours of transport stream. A browser can decode most of those through the codecs it already ships. Our remuxer handles one family — the ISO base media format that MP4 and MOV are both dialects of — and that one took the edit-list and priming work described above to get right. Doing it for the rest, correctly, is a different product.
+
+**The moment you do anything else, the copy is off the table anyway.** Crop the frame, burn in a caption, change the speed, drop a second clip on the end, fix the exposure — each of those requires actual pixels, and the whole file has to be encoded. A copy path would be available only for the narrowest possible edit, and unavailable the instant anybody did something interesting.
+
+## What the re-encode buys
+
+It is not only a cost. Four things come back.
+
+**The cut lands exactly where you put it.** Not at the nearest keyframe. If you typed `0:12.0`, the result starts at twelve seconds. For [cutting a section out of the middle](/blog/cut-the-middle-out-of-a-video/), where the join has to land on a specific silence, this is the whole game — a cut dragged 1.8 seconds to the nearest keyframe would land in the middle of a word.
+
+**It joins clips that do not match, which is the common case.** Two clips from different cameras, or a phone clip and a screen recording, have different codecs, different resolutions and often different frame rates. A stream copy cannot concatenate those: the container declares one configuration and the second half is a different one, and the result is the file that [goes black halfway through](/blog/join-two-video-clips/). Re-encoding makes every frame genuinely the same kind of frame, so the join simply works.
+
+**The file is clean.** The output is a freshly written container whose first frame is a keyframe, so it plays everywhere rather than starting on a smear. This is a real advantage when the destination is an upload form that will reject a file it cannot parse.
+
+**Everything else happens in the same pass.** Crop, reframe, captions, colour, audio — one decode and one encode covers all of it. Doing those operations in separate tools, each one re-encoding, is where generation loss actually hurts.
+
+## When you should use something else
+
+Plainly: if what you need is the original bytes preserved and you can live with the cut landing on a keyframe, a stream-copy trimmer is the right tool and the browser trimmer is not it.
+
+That applies to archival footage you intend to edit properly later, to very long files where a full re-encode would take an hour, and to any machine where encoding is slow. A command-line tool with a copy mode will do that trim in seconds, losslessly, at whatever keyframe is nearest. Use it, and do not feel talked out of it by an article on a website that does something different.
+
+Use the [browser trimmer](/video/trim/) when the cut has to be in a particular place, when the clip is going straight to a platform that will re-encode it again anyway, when you want it done in a tab without installing anything, or when you want the file to stay on your machine.
+
+## The trade-off, stated plainly
+
+**You can have the original bytes, or you can have the cut where you want it. Not both.**
+
+A stream copy keeps every bit of quality and gives up control of where the cut lands. A re-encode gives you the frame you chose, the ability to join mismatched material, and one generation of lossy compression as the price. On a single pass, at a sensible bitrate, that generation is hard to see. Stacked five deep it is obvious — so if you are going to trim, crop and caption, do it all in one project and export once.
+
+There is one more consequence of re-encoding that nobody expects, and it is the single most confusing thing about editing video anywhere: the trimmed file can come out **larger** than the original. [That has its own article](/blog/why-trimming-made-the-file-bigger/), because the explanation is short and almost nothing on the web states it plainly.
+
+For the general introduction to cutting in the browser, start with [the trimming guide](/blog/trim-a-video-online/).

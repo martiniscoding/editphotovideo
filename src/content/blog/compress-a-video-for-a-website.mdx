@@ -1,0 +1,108 @@
+---
+title: "Compressing Video for a Web Page"
+slug: compress-a-video-for-a-website
+description: "No upload cap here — the constraint is how long someone waits. What a page can afford, and why a muted background loop is the one case for a tiny bitrate."
+date: 2027-09-08
+author: epv-team
+category: Video guides
+tags: [video, compression, file size, web performance]
+cover:
+  path: /blog/video-size.svg
+  alt: "A bitrate-by-duration diagram applied to video on a web page, where the limit is loading time rather than an upload cap"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/compress/
+  - /video/convert/
+faq:
+  - q: "How big should a video on a web page be?"
+    a: "Work from time rather than bytes. Divide the file size in megabytes by the viewer's connection speed in megabytes per second: a 6 MB file on a modest 5 Mbit/s mobile connection is about ten seconds of waiting. For a decorative background loop, aim under 2 MB; for content people deliberately clicked, a few megabytes is fine because they have chosen to wait."
+  - q: "Should I use WebM or MP4?"
+    a: "MP4 with H.264 is the safe single file: every browser plays it. WebM with VP9 is roughly 25–30% smaller at the same quality and is supported by every current browser, so offering both — WebM first, MP4 as the fallback source — gets most visitors the smaller file with no risk to the rest."
+  - q: "Does a background video hurt page performance?"
+    a: "It competes for bandwidth with everything else the page needs, including the text and images people actually came for. The cost is not just its own loading time; it is the delay it adds to everything downloading alongside it."
+  - q: "Why does my background video look terrible at a low bitrate?"
+    a: "Probably because it is at too high a resolution for the bits available. A background loop displayed at full width is usually blurred or dimmed by an overlay anyway, so 1280 wide at a low rate will look better than 1920 wide at the same rate."
+---
+
+Every other article in this cluster works backwards from a hard number: 25 MB, an upload cap, an attachment limit. A web page has no such number. Nothing refuses your file. The constraint is softer and harsher at the same time — **how long someone will wait before they leave.**
+
+That changes the arithmetic. The question is not "how do I get under X megabytes" but "how many seconds of someone else's time is this video worth".
+
+## Turn megabytes into seconds
+
+The conversion that matters:
+
+**seconds of waiting ≈ file size in megabytes × 8 ÷ connection speed in Mbit/s**
+
+A 6 MB file on a 5 Mbit/s mobile connection — not a bad connection, just an ordinary one on a train — takes about ten seconds to arrive. A 25 MB hero video takes forty. Those numbers are the real specification, and they look very different from "25 MB, that's small".
+
+Then there are two kinds of video on a page, and they get completely different budgets.
+
+**Video somebody chose.** They clicked play, or they scrolled to a demo they want to see. They have consented to wait, the browser can stream it progressively, and a few megabytes is entirely reasonable. Treat this like any other video: pick a sensible bitrate for the resolution and move on.
+
+**Video nobody asked for.** A muted loop behind a headline, an ambient clip in a hero section. This downloads whether or not anyone looks at it, competes for bandwidth with the text and images people actually came for, and on a metered connection it spends someone else's money. The budget here is brutal and should be: **under 2 MB, and ideally under 1.**
+
+If you only take one thing from this article, take the distinction. Most pages that are slow because of video are slow because of the second kind treated like the first. The underlying mechanics are the same in both cases and are set out in [why video files are so big](/blog/why-is-my-video-file-so-big/).
+
+## The background loop, which is a special case
+
+A decorative background video is the one situation where a very low bitrate is genuinely the right answer, and it is worth understanding why rather than just accepting it.
+
+It is almost always **displayed small, then covered.** A hero video sits behind text, which means it carries a dark overlay, a blur, a gradient, or all three. Detail you paid for in bitrate is being deliberately destroyed by CSS before anyone sees it.
+
+It is **short and looping.** Six to ten seconds is plenty. Duration is strictly proportional to file size, so this is the single biggest decision you make about it, and the temptation to use a thirty-second clip because it feels less repetitive costs you three to five times the bytes.
+
+It is **muted**, by necessity — browsers will not autoplay with sound. So remove the audio track entirely rather than muting it in the player. A muted track is still a track, still downloading, still costing 64–128 kbit/s of nothing.
+
+And it is **ambient**: slow movement, soft focus, often out-of-focus lights or water. That content compresses well, and it hides compression artefacts better than almost anything else. You can push it far below the thresholds in [bitrate explained](/blog/video-bitrate-explained/) and get away with it.
+
+Put those together and a hero loop should be something like 1280 wide, 6–10 seconds, no audio, at a rate that lands the file around a megabyte. Then serve a **poster image** so the first frame appears instantly while the video loads, and set `preload="none"` or `preload="metadata"` on anything below the fold so it does not compete with the content above it.
+
+## Doing it
+
+Open the [video compressor](/video/compress/), drop the clip in, choose **A number I was given**, and type the budget you decided on — `1.5 MB` for a hero loop, something larger for a demo people will click. It accepts megabytes, kilobytes and gigabytes, so `900 KB` works if you are being strict.
+
+Read the predicted size and the frame it intends to use before starting. For a background loop, a resolution drop is good news rather than a warning: it means the planner has worked out that your budget buys a better-looking picture at 1280 than at 1920, which for a clip that is about to be blurred and dimmed is unambiguously correct.
+
+Trim the loop to its best six seconds first. On a background video this is worth more than every other decision combined.
+
+## Formats: offer both, in the right order
+
+Our exports are **MP4 with H.264** or **WebM**, and for the web that pair is exactly what you want.
+
+H.264 in an MP4 plays in every browser, on every device, including things nobody has updated in a decade. WebM with VP9 is roughly 25–30% smaller for the same quality and is supported by every current browser.
+
+The standard answer is to offer both and let the browser pick, listing the smaller one first:
+
+```html
+<video autoplay muted loop playsinline poster="/hero.jpg">
+  <source src="/hero.webm" type="video/webm" />
+  <source src="/hero.mp4" type="video/mp4" />
+</video>
+```
+
+The browser takes the first source it can play, so most visitors get the WebM and the rest fall back silently. [Converting between the two](/video/convert/) is a re-encode rather than a repackage, so export each from the original rather than converting one into the other — each conversion is a fresh generation of loss. The container-versus-codec distinction behind all of this is covered in [video formats explained](/blog/video-formats-explained/).
+
+## A size the page can afford
+
+Some rough targets, as a starting point rather than a rule:
+
+| Use | Length | Width | Target file |
+| --- | --- | --- | --- |
+| Hero background loop | 6–10 s | 1280 | under 1.5 MB |
+| Product demo, autoplaying in view | 10–20 s | 1280 | 2–3 MB |
+| Explainer the visitor clicks | any | 1920 | normal bitrate; stream it |
+| Anything over two minutes | — | — | host it elsewhere and embed |
+
+That last row is not a dodge. Past a couple of minutes you want adaptive streaming — several renditions at different bitrates, with the player switching between them — and that is not something a single file served from your own origin can do. A video host gives you that for free, at the cost of their player and their tracking. For a short loop, self-hosting one small file is both faster and cleaner; for a long video, it is neither.
+
+## The trade-off
+
+**Every byte of video is a byte the rest of the page waits for.**
+
+That is the real cost, and it is easy to miss because the video is usually the thing you are most pleased with. A hero loop makes the page feel considered. It also delays the headline, the first image and the button, on exactly the connections where that delay matters most — and the people on those connections are the ones least likely to wait and find out whether it was worth it.
+
+So the honest position is not "compress the background video harder". It is to ask whether the page needs one. If it does, a one-megabyte six-second loop behind a poster image costs almost nothing and looks the same as a six-megabyte one. If the answer is that it needs to be long, sharp and unmissable, the page probably wants a still image and a play button. For the opposite instinct — keeping quality and accepting a bigger file — [compressing without losing quality](/blog/compress-a-video-without-losing-quality/) sets out how little is genuinely free.

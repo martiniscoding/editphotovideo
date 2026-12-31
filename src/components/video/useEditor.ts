@@ -38,8 +38,11 @@ import {
 import { snapToFrame } from "@/video/frames";
 import { probeFile } from "@/video/probe";
 import * as T from "@/video/timeline";
-import { importAssetAsClip } from "@/video/project";
-import { useHistory } from "@/video/history";
+import { fitProjectTo, importAssetAsClip } from "@/video/project";
+import { COALESCE_MS, useHistory } from "@/video/history";
+import { humanLabel } from "./historyLabels";
+import { VERTICAL_FRAME, type JobId } from "./jobs";
+import { groupBodyId, setRemembered } from "./ui.video";
 import {
   PROJECT_FILE_EXT,
   clearProject,
@@ -70,7 +73,15 @@ import {
 import { downloadBlob } from "./util";
 import { AudioPreview } from "@/video/audio/preview";
 import { waveformFor } from "@/video/audio/waveform";
-import { downloadResult, exportProject } from "@/video/export";
+import {
+  DEFAULT_GIF,
+  downloadResult,
+  exportAudioOnly,
+  exportGif,
+  exportProject,
+  exportStill,
+  type GifSettings,
+} from "@/video/export";
 import { capabilities, recommendedSettings } from "@/video/quality";
 import { useToasts, type Toast } from "../editor/Toasts";
 
@@ -116,6 +127,18 @@ export type EditorApi = {
   redo(): void;
   canUndo: boolean;
   canRedo: boolean;
+  /**
+   * What Cmd+Z would reverse, in words — "Split", "Crop ratio", "Add media".
+   * Null when there is nothing to undo. See `historyLabels.ts` for why the
+   * raw labels need translating and `trailRef` below for how this is kept.
+   */
+  undoLabel: string | null;
+  /** The same for Shift+Cmd+Z. */
+  redoLabel: string | null;
+  /** Every undoable step, most recent first, for the History list. */
+  undoTrail: string[];
+  /** Steps back through the trail in one go; `n` is 1-based. */
+  undoSteps(n: number): void;
 
   /* transport */
   time: number;
@@ -157,6 +180,8 @@ export type EditorApi = {
   blobs: Map<string, Blob>;
   importFiles(files: FileList | File[]): Promise<void>;
   importing: { done: number; total: number; name: string } | null;
+  /** Stops an import in flight; what has already landed on the timeline stays. */
+  cancelImport: () => void;
   waveforms: Map<string, Float32Array>;
 
   /* export */
@@ -169,8 +194,20 @@ export type EditorApi = {
    */
   exportResult: ExportResult | null;
   clearExportResult(): void;
-  startExport(s: ExportSettings): Promise<void>;
+  /**
+   * Runs one of the three finishing paths. `kind` defaults to "video" so
+   * every existing caller is unchanged; "audio" and "gif" route to the
+   * pipelines in `export-extras.ts`, which until now were written, tested and
+   * never reachable from the interface.
+   */
+  startExport(s: ExportSettings, kind?: ExportKind): Promise<void>;
   cancelExport(): void;
+  /**
+   * One frame as a PNG, at the export's size and with the clean-up pass
+   * applied. Separate from `startExport` because it finishes in well under a
+   * second and a progress bar for it would be theatre.
+   */
+  exportFrame(s: ExportSettings, at: number): Promise<void>;
 
   /* clipboard */
   /** Copies the selection. Resolves once the system clipboard has it too. */
@@ -207,6 +244,9 @@ export type EditorApi = {
 };
 
 export type DialogId = "none" | "export" | "shortcuts" | "relink";
+
+/** Which finishing path `startExport` should run. */
+export type ExportKind = "video" | "audio" | "gif";
 
 /**
  * Everything the shell and the preview need that the panel contract does not
@@ -257,10 +297,30 @@ export type EditorInternals = {
    * the work is safe on this device, and a promise with no visible evidence
    * is indistinguishable from no promise, so the shell shows this.
    * "dirty" = edited and not yet written; "saving" = write in flight;
-   * "saved" = on disk; "error" = the last write failed (full disk, private
-   * mode) and the user needs to save a project file by hand.
+   * "saved" = on disk; "partial" = the edit decisions are on disk but at
+   * least one source file was too big to keep, so a reload will ask for it
+   * again; "error" = the last write failed (full disk, private mode) and the
+   * user needs to save a project file by hand.
+   *
+   * "partial" exists because the badge used to say "Saved on this device"
+   * while `saveAssetBlob`'s refusal was thrown away unread — the one case
+   * where the editor's central promise was displayed and not kept.
    */
-  saveState: "idle" | "dirty" | "saving" | "saved" | "error";
+  saveState: "idle" | "dirty" | "saving" | "saved" | "partial" | "error";
+  /** Names of source files the browser refused to keep offline. */
+  unkeptMedia: string[];
+
+  /**
+   * Opens files *for* one of the three jobs on the first screen, and sets the
+   * editor up for that job the moment the first clip lands. `null` is the
+   * plain import — what the sample clip and "Just open the editor" use.
+   */
+  startJob(files: FileList | File[], job: JobId | null): Promise<void>;
+  /** Sets up for a job against the clips already on the timeline. */
+  applyJob(job: JobId): void;
+  /** The job the current session was set up for, for the one-line banner. */
+  armedJob: JobId | null;
+  clearArmedJob(): void;
 };
 
 export type Editor = EditorApi & EditorInternals;
@@ -344,6 +404,51 @@ function sameCrop(a: Crop | null, b: Crop | null): boolean {
 
 const AUTOSAVE_MS = 1200;
 
+/**
+ * GIF options derived from the export settings, so no dialog has to ask.
+ * 15 fps is the usual ceiling before a GIF's per-frame palette makes the file
+ * unusable; `export-extras.ts` additionally caps the frame's long edge.
+ */
+function gifSettings(s: ExportSettings): GifSettings {
+  return { ...DEFAULT_GIF, frameRate: Math.max(5, Math.min(15, Math.round(s.frameRate))) };
+}
+
+/* ---------------------------------------------------------------------------
+   The undo trail
+
+   `useHistory` exposes `labels`, which is the label of every entry *behind*
+   the present. What a user needs to read off the Undo button is the label of
+   the present entry — the action Cmd+Z would reverse — and that one is not
+   exposed. Rather than reach into `src/video/history.ts` (owned elsewhere),
+   the same three-stack shape is mirrored here from the calls we make.
+
+   The mirror has to agree with `history.push` on exactly one thing: when two
+   pushes coalesce into one entry. That rule is `label === present.label &&
+   within COALESCE_MS`, and `COALESCE_MS` is imported rather than copied so
+   the two cannot drift apart by a number.
+--------------------------------------------------------------------------- */
+
+/** `useHistory`'s own default entry limit, mirrored so the trail trims with it. */
+const HISTORY_LIMIT = 120;
+
+type Trail = { past: string[]; present: string; at: number; future: string[] };
+
+const FRESH_TRAIL: Trail = { past: [], present: "open", at: 0, future: [] };
+
+/** What a render needs from the trail. Recomputed only when it changes. */
+type TrailView = { undoLabel: string | null; redoLabel: string | null; trail: string[] };
+
+function viewOf(t: Trail): TrailView {
+  // past[0] is the label of the state the editor opened in, which is not an
+  // action anybody performed, so it never appears in the list.
+  const actions = t.past.length > 0 ? [t.present, ...t.past.slice(1).reverse()] : [];
+  return {
+    undoLabel: t.past.length > 0 ? humanLabel(t.present) : null,
+    redoLabel: t.future.length > 0 ? humanLabel(t.future[0]) : null,
+    trail: actions.map((l) => humanLabel(l) ?? "Change"),
+  };
+}
+
 /* ---------------------------------------------------------------------------
    The hook
 --------------------------------------------------------------------------- */
@@ -354,6 +459,11 @@ export function useEditor(): Editor {
   const projectRef = useRef(project);
 
   const { toasts, push, dismiss } = useToasts();
+
+  /* The mirror of the undo stack's labels; see the note above `Trail`. */
+  const trailRef = useRef<Trail>(FRESH_TRAIL);
+  const [trailView, setTrailView] = useState<TrailView>(() => viewOf(FRESH_TRAIL));
+  const syncTrail = useCallback(() => setTrailView(viewOf(trailRef.current)), []);
 
   /* transport */
   const [time, setTime] = useState(0);
@@ -388,6 +498,11 @@ export function useEditor(): Editor {
   const [blobs, setBlobs] = useState<Map<string, Blob>>(() => new Map());
   const [waveforms, setWaveforms] = useState<Map<string, Float32Array>>(() => new Map());
   const [importing, setImporting] = useState<EditorApi["importing"]>(null);
+  const importAbort = useRef<AbortController | null>(null);
+  /* The job the first screen was opened for. A ref because it is written by
+     an event handler and read once by the import that handler started. */
+  const pendingJob = useRef<JobId | null>(null);
+  const [armedJob, setArmedJob] = useState<JobId | null>(null);
   const blobsRef = useRef(blobs);
 
   /* export */
@@ -411,6 +526,12 @@ export function useEditor(): Editor {
   const [savedDoc, setSavedDoc] = useState<Project | null>(null);
   const [savingNow, setSavingNow] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
+  /* Files whose bytes the browser would not keep — over our 2 GB cache cap,
+     or out of origin quota. The edit decisions are still saved, so this is
+     not a failure, but the badge must not say "Saved on this device" when a
+     reload will ask for the file again. Before this the refusal was returned
+     by `saveAssetBlob`, never read, and never shown. */
+  const [unkeptMedia, setUnkeptMedia] = useState<string[]>([]);
   const restoring = useRef(true);
   /** When a file was last dropped on us through the system paste event. */
   const filePasteAt = useRef(0);
@@ -453,6 +574,32 @@ export function useEditor(): Editor {
    */
   const gesture = useRef(false);
 
+  /**
+   * Record one push in the label mirror, applying the same coalescing rule
+   * `history.push` applies to the entries themselves. Called immediately
+   * after every `history.set`, never on its own.
+   */
+  const notePush = useCallback(
+    (label: string) => {
+      const t = trailRef.current;
+      const at = typeof performance !== "undefined" ? performance.now() : Date.now();
+      const coalesce = label !== "" && label === t.present && at - t.at < COALESCE_MS;
+      const grown = coalesce ? t.past : [...t.past, t.present];
+      trailRef.current = {
+        // `createHistory` drops the oldest entries past its limit. Without
+        // the same trim here the mirror would claim an undo was available
+        // after the real stack had forgotten it.
+        past: grown.length > HISTORY_LIMIT ? grown.slice(grown.length - HISTORY_LIMIT) : grown,
+        present: label,
+        at,
+        // Any new edit abandons the redo branch, exactly as `history.push` does.
+        future: [],
+      };
+      syncTrail();
+    },
+    [syncTrail],
+  );
+
   const edit = useCallback(
     (fn: (p: Project) => Project, label: string) => {
       const prev = projectRef.current;
@@ -462,8 +609,9 @@ export function useEditor(): Editor {
       projectRef.current = next;
       // The history coalesces by label within its own 500ms window.
       history.set(next, label);
+      notePush(label);
     },
-    [history],
+    [history, notePush],
   );
 
   const preview = useCallback(
@@ -474,10 +622,12 @@ export function useEditor(): Editor {
         history.replace(next);
       } else {
         gesture.current = true;
-        history.set(next, `drag-${Date.now()}`);
+        const label = `drag-${Date.now()}`;
+        history.set(next, label);
+        notePush(label);
       }
     },
-    [history],
+    [history, notePush],
   );
 
   // The label is part of the EditorApi contract, but the history layer has
@@ -485,14 +635,23 @@ export function useEditor(): Editor {
   // with it here beyond closing the run.
   const commit = useCallback(
     (label: string) => {
-      // The label is part of the EditorApi contract, but the undo entry was
-      // already written and named when the gesture opened, so closing the run
-      // is all that is left to do with it.
-      void label;
       gesture.current = false;
       history.commit();
+      // The gesture opened under a machine-unique `drag-<time>` label so that
+      // sixty pointer moves stayed one undo step. This is the first moment
+      // anybody has given that step a name, so the mirror takes it: without
+      // this the History list reads "Change" for every drag in the editor.
+      const t = trailRef.current;
+      if (label && t.present.startsWith("drag-")) {
+        trailRef.current = { ...t, present: label, at: -Infinity };
+      } else {
+        // `seal()` ends the coalescing window; -Infinity is how the mirror
+        // says "nothing may merge with this entry" without losing its name.
+        trailRef.current = { ...t, at: -Infinity };
+      }
+      syncTrail();
     },
-    [history],
+    [history, syncTrail],
   );
 
   /**
@@ -510,29 +669,107 @@ export function useEditor(): Editor {
     [history],
   );
 
+  /**
+   * Move the label mirror one entry back, and say which action that reversed.
+   * Mirrors `history.undo` exactly: the present entry goes to the redo
+   * branch and the newest past entry becomes the present.
+   */
+  const noteUndo = useCallback((): string | null => {
+    const t = trailRef.current;
+    if (!t.past.length) return null;
+    const undone = t.present;
+    trailRef.current = {
+      past: t.past.slice(0, -1),
+      present: t.past[t.past.length - 1],
+      at: -Infinity,
+      future: [undone, ...t.future],
+    };
+    syncTrail();
+    return undone;
+  }, [syncTrail]);
+
+  const noteRedo = useCallback((): string | null => {
+    const t = trailRef.current;
+    if (!t.future.length) return null;
+    const redone = t.future[0];
+    trailRef.current = {
+      past: [...t.past, t.present],
+      present: redone,
+      at: -Infinity,
+      future: t.future.slice(1),
+    };
+    syncTrail();
+    return redone;
+  }, [syncTrail]);
+
   /** Throw away an open gesture and put the document back as it was. */
   const abandonGesture = useCallback(() => {
     if (!gesture.current) return false;
     gesture.current = false;
     history.undo();
+    noteUndo();
     return true;
-  }, [history]);
+  }, [history, noteUndo]);
 
   /**
    * Undo and redo close any open gesture. Without that, a Ctrl-Z pressed in
    * the middle of a drag leaves `gesture.current` true, so the next pointer
    * move takes the `replace` branch and silently overwrites the state the
    * undo just restored.
+   *
+   * They also *say what they did*. The user research found the deepest
+   * failure in this category is not confusion about a feature but loss of
+   * trust in state — "the undo button completely restarts" — and an undo that
+   * names what it reversed is the cheapest answer to that there is.
    */
   const undo = useCallback(() => {
     gesture.current = false;
+    if (!history.canUndo) {
+      push("Nothing left to undo");
+      return;
+    }
     history.undo();
-  }, [history]);
+    const label = noteUndo();
+    const name = label ? humanLabel(label) : null;
+    push(name ? `Undid ${name.toLowerCase()}` : "Undone");
+  }, [history, noteUndo, push]);
 
   const redo = useCallback(() => {
     gesture.current = false;
+    if (!history.canRedo) return;
     history.redo();
-  }, [history]);
+    const label = noteRedo();
+    const name = label ? humanLabel(label) : null;
+    push(name ? `Redid ${name.toLowerCase()}` : "Redone");
+  }, [history, noteRedo, push]);
+
+  /**
+   * Steps back `n` entries in one gesture, for the History list. Undoing
+   * repeatedly rather than jumping is deliberate: the document stack and the
+   * label mirror advance together, so the two can never end up describing
+   * different states.
+   */
+  const undoSteps = useCallback(
+    (n: number) => {
+      gesture.current = false;
+      let done = 0;
+      let last: string | null = null;
+      for (let i = 0; i < n; i++) {
+        // The mirror runs out at exactly the same point the real stack does,
+        // so it is what decides when to stop. `history.undo` on an exhausted
+        // stack is a no-op, so the order of these two lines does not matter.
+        history.undo();
+        const label = noteUndo();
+        if (label === null) break;
+        last = label;
+        done += 1;
+      }
+      if (!done) return;
+      const name = last ? humanLabel(last) : null;
+      push(done === 1 && name ? `Undid ${name.toLowerCase()}` : `Stepped back ${done} changes`);
+    },
+    [history, noteUndo, push],
+  );
 
   /* ---------- transport ---------- */
 
@@ -907,9 +1144,9 @@ export function useEditor(): Editor {
 
   /* ---------- import ---------- */
 
-  const computeWaveform = useCallback(async (assetId: string, blob: Blob) => {
+  const computeWaveform = useCallback(async (assetId: string, blob: Blob, signal?: AbortSignal) => {
     try {
-      const data = await waveformFor(blob, 2048);
+      const data = await waveformFor(blob, 2048, { signal });
       setWaveforms((cur) => new Map(cur).set(assetId, data));
     } catch {
       // A missing waveform is cosmetic; the clip still plays and exports.
@@ -920,30 +1157,143 @@ export function useEditor(): Editor {
     async (files: FileList | File[]) => {
       const list = Array.from(files).filter((f) => f.size > 0);
       if (!list.length) return;
+
+      // Dropping twenty files used to commit you to all twenty. The probe
+      // honours an AbortSignal at every await, so Cancel stops between files
+      // and part-way through the current one.
+      importAbort.current?.abort();
+      const ac = new AbortController();
+      importAbort.current = ac;
+
       let done = 0;
+      let added = 0;
+      let failed = 0;
       setImporting({ done: 0, total: list.length, name: list[0].name });
       for (const file of list) {
+        if (ac.signal.aborted) break;
         setImporting({ done, total: list.length, name: file.name });
         try {
-          const asset: MediaAsset = await probeFile(file);
+          const asset: MediaAsset = await probeFile(file, ac.signal);
           setBlobs((cur) => new Map(cur).set(asset.id, file));
           // `importAssetAsClip` adopts the frame format itself on an empty
           // project, which is why nothing here touches width/height/fps.
           edit((p) => importAssetAsClip(p, asset), `import-${asset.id}`);
-          void saveAssetBlob(asset.id, file).catch(() => {
-            /* a restore without this file simply asks for it again */
-          });
-          if (asset.hasAudio) void computeWaveform(asset.id, file);
-        } catch {
+          // The outcome matters: a refusal here is the difference between
+          // "your work is safe" and "your work is safe but this file is not",
+          // and the user can only act on it (save a project file, clear space)
+          // if they are told. Not awaited — a 2 GB write must not hold up the
+          // next file landing on the timeline.
+          void saveAssetBlob(asset.id, file).then(
+            (outcome) => {
+              if (outcome.ok) return;
+              setUnkeptMedia((cur) => (cur.includes(file.name) ? cur : [...cur, file.name]));
+              toast(outcome.message, "bad");
+            },
+            () => {
+              setUnkeptMedia((cur) => (cur.includes(file.name) ? cur : [...cur, file.name]));
+            },
+          );
+          if (asset.hasAudio) void computeWaveform(asset.id, file, ac.signal);
+          added += 1;
+        } catch (err) {
+          if ((err as DOMException | undefined)?.name === "AbortError") break;
+          failed += 1;
           toast(`Could not read ${file.name}`, "bad");
         }
         done += 1;
       }
       setImporting(null);
-      toast(list.length === 1 ? `Added ${list[0].name}` : `Added ${list.length} files`);
+      if (importAbort.current === ac) importAbort.current = null;
+
+      // Saying "Added 3 files" after three failures is a lie the user acts on.
+      if (ac.signal.aborted) {
+        toast(added ? `Stopped — kept ${added} of ${list.length}` : "Import cancelled");
+      } else if (added === 0) {
+        if (failed > 1) toast(`Could not read any of those ${failed} files`, "bad");
+      } else if (added === 1 && list.length === 1) {
+        toast(`Added ${list[0].name}`);
+      } else {
+        toast(failed ? `Added ${added} of ${list.length} files` : `Added ${added} files`);
+      }
     },
     [computeWaveform, edit, toast],
   );
+
+  /** Stops an import in flight; what has already landed on the timeline stays. */
+  const cancelImport = useCallback(() => importAbort.current?.abort(), []);
+
+  /* ---------- the three jobs ---------- */
+
+  /**
+   * Put the editor into the state one of the first screen's three jobs needs.
+   *
+   * Each job is "select the clip, arm the tool, open the panel" — the same
+   * thing the `?tool=` and `?panel=` deep links from `/video` do, which is
+   * why none of this needed new machinery. The one that does real work is
+   * *Make it vertical*: `fitProjectTo(..., "fill")` is the engine's own
+   * reframe-for-social path, changing the frame **and** rescaling every clip
+   * to cover it. Writing the frame alone is what used to turn "9:16" into a
+   * letterboxed strip inside a vertical box.
+   */
+  const applyJob = useCallback(
+    (job: JobId) => {
+      const p = projectRef.current;
+      const first = [...p.clips].sort((a, b) => a.start - b.start)[0];
+      if (!first) return;
+      setSelection({ kind: "clip", ids: [first.id] });
+
+      if (job === "vertical") {
+        // One `edit`, so it is one undo step and the History list names it.
+        edit((q) => fitProjectTo(q, VERTICAL_FRAME, "fill"), "Make it vertical");
+        setToolState("select");
+        // Position and Scale live in the Transform panel, collapsed by
+        // default. Writing its remembered state before the inspector renders
+        // means it is already open on the first paint.
+        setRemembered("clip.transform", true);
+        // Two frames: one for React to render the newly-open panel, one for
+        // the browser to lay it out. A missed scroll costs nothing, so this
+        // is deliberately not worth an observer.
+        const id = groupBodyId("clip.transform");
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() =>
+            document.getElementById(id)?.scrollIntoView({ block: "center" }),
+          ),
+        );
+      } else if (job === "captions") {
+        // The captions tool takes over the whole inspector, which is right:
+        // the job is writing subtitles, not adjusting a clip.
+        setToolState("captions");
+      } else {
+        // Trim needs nothing armed — the handles are on the clip and the
+        // select tool is what grabs them. Putting the playhead at zero is
+        // the one thing that helps, because the first thing anybody trims is
+        // the dead air before they started talking.
+        setToolState("select");
+        seek(0);
+      }
+      setArmedJob(job);
+    },
+    [edit, seek],
+  );
+
+  /**
+   * Import, then arm. Done here rather than in the shell because the shell
+   * would have to watch for the clip appearing, and a React effect that
+   * reacts to its own state is both a cascading render and a lint error.
+   */
+  const startJob = useCallback(
+    async (files: FileList | File[], job: JobId | null) => {
+      pendingJob.current = job;
+      setArmedJob(null);
+      await importFiles(files);
+      const want = pendingJob.current;
+      pendingJob.current = null;
+      if (want) applyJob(want);
+    },
+    [applyJob, importFiles],
+  );
+
+  const clearArmedJob = useCallback(() => setArmedJob(null), []);
 
   /* ---------- clipboard ---------- */
 
@@ -1068,6 +1418,11 @@ export function useEditor(): Editor {
       cropOrigin.current = null;
       projectRef.current = fresh;
       history.reset(fresh);
+      // A new document means a new trail: undo must never be able to reach
+      // back into the project that was open before, and the labels must not
+      // describe edits to a file that is no longer here.
+      trailRef.current = FRESH_TRAIL;
+      syncTrail();
       if (nextBlobs) {
         blobsRef.current = new Map(nextBlobs);
         setBlobs(new Map(nextBlobs));
@@ -1075,6 +1430,7 @@ export function useEditor(): Editor {
       setSelection({ kind: "none" });
       setToolState("select");
       setCropDraftState(null);
+      setUnkeptMedia([]);
       setPlaying(false);
       setLoopState(null);
       setInPoint(null);
@@ -1090,7 +1446,7 @@ export function useEditor(): Editor {
         if (blob && a.hasAudio) void computeWaveform(a.id, blob);
       }
     },
-    [computeWaveform, history],
+    [computeWaveform, history, syncTrail],
   );
 
   const saveProjectFile = useCallback(
@@ -1214,6 +1570,8 @@ export function useEditor(): Editor {
         const saved = await loadProject();
         if (live && saved && saved.project.clips.length > 0) {
           history.reset(normalise(saved.project));
+          trailRef.current = FRESH_TRAIL;
+          syncTrail();
           projectRef.current = normalise(saved.project);
           if (saved.blobs.size) setBlobs(new Map(saved.blobs));
           setRestored(true);
@@ -1246,43 +1604,87 @@ export function useEditor(): Editor {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /**
+   * One write, shared by the debounce below and by the flush on hide.
+   *
+   * `saveProject` resolves with an outcome rather than throwing on a refusal,
+   * so both have to be read: the rejection path is for a database that will
+   * not open at all, and `ok: false` is for a disk that is full.
+   */
+  const writeNow = useCallback(async () => {
+    const doc = projectRef.current;
+    if (doc.clips.length === 0 && doc.assets.length === 0) return;
+    setSavingNow(true);
+    try {
+      const outcome = await saveProject(doc);
+      setSavingNow(false);
+      if (outcome.ok) {
+        setSaveFailed(false);
+        setSavedDoc(doc);
+      } else {
+        setSaveFailed(true);
+      }
+    } catch {
+      // A full disk is not worth a dialog, but it is worth a word: the
+      // user is about to close the tab believing their edit is kept.
+      setSavingNow(false);
+      setSaveFailed(true);
+    }
+  }, []);
+
   useEffect(() => {
     if (restoring.current || exporting) return;
     // Nothing worth saving yet, and nothing worth claiming to have saved.
     if (project.clips.length === 0 && project.assets.length === 0) return;
-    const handle = window.setTimeout(() => {
-      const doc = projectRef.current;
-      setSavingNow(true);
-      void saveProject(doc).then(
-        () => {
-          setSavingNow(false);
-          setSaveFailed(false);
-          setSavedDoc(doc);
-        },
-        () => {
-          // A full disk is not worth a dialog, but it is worth a word: the
-          // user is about to close the tab believing their edit is kept.
-          setSavingNow(false);
-          setSaveFailed(true);
-        },
-      );
-    }, AUTOSAVE_MS);
+    const handle = window.setTimeout(() => void writeNow(), AUTOSAVE_MS);
     return () => window.clearTimeout(handle);
-  }, [project, exporting]);
+  }, [project, exporting, writeNow]);
+
+  /**
+   * The debounce leaves a 1.2-second hole: edit, then reload inside it, and
+   * the edit is gone. On a desktop that is a rare race; on iOS Safari, which
+   * the research says *"does not warn you, it reloads the page"* when a tab
+   * gets expensive, it is the normal case. So the moment the page is hidden
+   * — which is the last event a killed tab reliably gets, and the only one
+   * the back/forward cache does not skip — the pending write happens at once.
+   *
+   * This is best-effort by nature: IndexedDB is asynchronous and the browser
+   * may not let the transaction finish. It closes the common hole, it does
+   * not make the promise absolute, and the badge never claims otherwise.
+   */
+  useEffect(() => {
+    const flush = () => {
+      if (restoring.current || savedDoc === projectRef.current) return;
+      void writeNow();
+    };
+    const onHide = () => {
+      if (document.visibilityState === "hidden") flush();
+    };
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", onHide);
+    };
+  }, [savedDoc, writeNow]);
 
   const hasContent = project.clips.length > 0 || project.assets.length > 0;
-  const saveState: "idle" | "dirty" | "saving" | "saved" | "error" = saveFailed
+  const saveState: "idle" | "dirty" | "saving" | "saved" | "partial" | "error" = saveFailed
     ? "error"
     : savingNow
       ? "saving"
       : !hasContent
         ? "idle"
         : savedDoc === project
-          ? "saved"
+          ? unkeptMedia.length > 0
+            ? "partial"
+            : "saved"
           : "dirty";
 
   const discardRestored = useCallback(() => {
     history.reset(emptyProject("Untitled video"));
+    trailRef.current = FRESH_TRAIL;
+    syncTrail();
     projectRef.current = emptyProject("Untitled video");
     setBlobs(new Map());
     setWaveforms(new Map());
@@ -1290,12 +1692,12 @@ export function useEditor(): Editor {
     setRestored(false);
     seek(0);
     toast("Started a new project");
-  }, [history, seek, toast]);
+  }, [history, seek, syncTrail, toast]);
 
   /* ---------- export ---------- */
 
   const startExport = useCallback(
-    async (settings: ExportSettings) => {
+    async (settings: ExportSettings, kind: ExportKind = "video") => {
       if (abortRef.current) {
         toast("An export is already running", "bad");
         return;
@@ -1314,13 +1716,26 @@ export function useEditor(): Editor {
         message: "Preparing…",
       });
       try {
-        const result = await exportProject(
-          projectRef.current,
-          settings,
-          { blobs: blobsRef.current },
-          (p) => setExporting(p),
-          controller.signal,
-        );
+        /* All three paths share the progress record, the cancel token and
+           the result slot, so the dialog does not need to know which one
+           ran. The audio and GIF pipelines have existed in
+           `export-extras.ts` since round 2 and nothing in the interface
+           could reach them until now. */
+        const deps = { blobs: blobsRef.current };
+        const onProgress = (p: ExportProgress) => setExporting(p);
+        const result =
+          kind === "audio"
+            ? await exportAudioOnly(projectRef.current, settings, deps, onProgress, controller.signal)
+            : kind === "gif"
+              ? await exportGif(
+                  projectRef.current,
+                  settings,
+                  deps,
+                  gifSettings(settings),
+                  onProgress,
+                  controller.signal,
+                )
+              : await exportProject(projectRef.current, settings, deps, onProgress, controller.signal);
         // The exporter reports a cancel or a failure through the result as
         // well as through a throw, so both paths have to be read.
         if (result.stage === "cancelled") {
@@ -1344,6 +1759,31 @@ export function useEditor(): Editor {
       }
     },
     [pause, toast],
+  );
+
+  /**
+   * A single frame. No progress record: it is one decode and one draw, and a
+   * bar that appears and vanishes inside 300 ms is worse than none. It goes
+   * through the same `exportStill` the rest of the pipeline uses, so the
+   * picture it saves is the picture the export would have written — the old
+   * dialog re-implemented this against its own canvas and the two could
+   * drift.
+   */
+  const exportFrame = useCallback(
+    async (settings: ExportSettings, at: number) => {
+      try {
+        const blob = await exportStill(projectRef.current, at, settings, { blobs: blobsRef.current });
+        if (!blob) {
+          toast("That frame could not be rendered here", "bad");
+          return;
+        }
+        downloadBlob(blob, `${settings.fileName || "frame"}.png`);
+        toast(`Saved ${settings.fileName || "frame"}.png`);
+      } catch {
+        toast("That frame could not be rendered", "bad");
+      }
+    },
+    [toast],
   );
 
   const cancelExport = useCallback(() => {
@@ -1403,6 +1843,44 @@ export function useEditor(): Editor {
     };
   }, []);
 
+  /**
+   * Keeps the audio engine's copy of the document in step, and warms the
+   * buffers it cannot play without.
+   *
+   * Some clips have to have their samples rewritten before a single one can
+   * be scheduled — reversed, denoised, normalised, speed-ramped, or with
+   * "Make the voice clear" on. Until that buffer exists the preview plays
+   * the raw recording, which is in sync but is *not what the export will
+   * contain*. `prime` builds them, off the scheduling path, through the same
+   * `prepareSegment` the mixdown calls, so what is heard and what is written
+   * are the same samples rather than two versions that agree by inspection.
+   *
+   * Two details that are easy to get wrong:
+   *
+   * - **It settles first.** `preview()` writes a new project on every
+   *   pointer move of a drag, and `setProject` tears down and rebuilds
+   *   everything scheduled ahead of the playhead. Sixty of those a second is
+   *   an audible stutter; one, 150 ms after the gesture ends, is not.
+   * - **Repeats are nearly free.** Decoded assets, warps and rewritten
+   *   segments are all cached by content key, so an edit elsewhere in the
+   *   timeline re-primes to a handful of map lookups.
+   */
+  useEffect(() => {
+    if (!ready) return;
+    const audio = audioRef.current;
+    if (!audio) return;
+    const ctl = new AbortController();
+    const timer = window.setTimeout(() => {
+      audio.setMedia(blobsRef.current);
+      audio.setProject(projectRef.current);
+      void audio.prime(ctl.signal);
+    }, 150);
+    return () => {
+      window.clearTimeout(timer);
+      ctl.abort();
+    };
+  }, [project, blobs, ready]);
+
   /* ---------- unmount: hand every byte back ---------- */
 
   useEffect(() => {
@@ -1426,6 +1904,10 @@ export function useEditor(): Editor {
     redo,
     canUndo: history.canUndo,
     canRedo: history.canRedo,
+    undoLabel: trailView.undoLabel,
+    redoLabel: trailView.redoLabel,
+    undoTrail: trailView.trail,
+    undoSteps,
 
     time,
     playing,
@@ -1462,6 +1944,7 @@ export function useEditor(): Editor {
     blobs,
     importFiles,
     importing,
+    cancelImport,
     waveforms,
 
     caps,
@@ -1470,6 +1953,7 @@ export function useEditor(): Editor {
     clearExportResult,
     startExport,
     cancelExport,
+    exportFrame,
 
     copySelection,
     pasteAtPlayhead,
@@ -1517,6 +2001,11 @@ export function useEditor(): Editor {
     dismissToast: dismiss,
     ready,
     saveState,
+    unkeptMedia,
+    startJob,
+    applyJob,
+    armedJob,
+    clearArmedJob,
   };
 }
 

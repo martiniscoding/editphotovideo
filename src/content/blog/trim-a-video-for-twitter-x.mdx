@@ -1,0 +1,95 @@
+---
+title: "Trimming a Video to Fit X's Limit"
+slug: trim-a-video-for-twitter-x
+description: "The limit depends on your account and on where you post from, and it moves. How to find the number that applies to you, then cut to it with margin."
+date: 2028-01-23
+author: epv-team
+category: Video guides
+tags: [video, trim, social media, upload forms]
+cover:
+  path: /blog/video-trim.svg
+  alt: "A clip measured against a platform upload limit, with the overrun trimmed off and margin left"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/trim/
+  - /video/convert/
+faq:
+  - q: "How long can a video be on X?"
+    a: "It depends on whether you pay for the platform and on whether you are posting from the web, from iOS or from Android, and the figures have changed repeatedly. Read it off X's own help centre while signed in, or attach your full-length file to the composer and read the error — both of those tell you the limit that applies to your account, which no article can."
+  - q: "Why was my video rejected when it was under the length limit?"
+    a: "Length is only one of the limits. File size, resolution, frame rate, aspect ratio and the codec inside the container all have their own thresholds, and the error message often says only that the upload failed. An MP4 holding H.264 video and AAC audio is the combination least likely to be refused."
+  - q: "Should I trim it or split it into a thread?"
+    a: "Trim if the overrun is small enough that you can lose it without losing content, which is usually true up to about a fifth of the length. Split if the material genuinely needs the time — but write the first part so it stands on its own, because a good proportion of viewers never reach the second."
+  - q: "Does the length limit apply to the original file or the version the platform makes?"
+    a: "To what you upload. The platform re-encodes everything it accepts, so there is no point exporting at a high bitrate to protect quality that is about to be thrown away — but it does check your file before that happens."
+---
+
+Let us start with the thing this article is not going to do, and why.
+
+It is not going to tell you how many seconds your video can be. X's own help page refused an automated request on the day this was written, the figures published by third-party sites disagree with each other, and — more importantly than either — **there is no single number.** The limit depends on whether you pay for the platform, and it has differed by whether you post from the web, from an iPhone or from an Android phone. Those figures have also changed more than once.
+
+A number copied out of a blog post is how somebody spends four minutes uploading a file that is then refused. So the useful thing is not the number. It is the method for finding yours, and then cutting to it properly.
+
+## Find the limit that actually applies to you
+
+Three ways, in order of reliability.
+
+**1. X's own help centre, while signed in.** It is the only authority, and signing in matters because the limits differ by account type. Search it for video upload limits rather than trusting a search result that summarises it.
+
+**2. Attach the full-length file to the composer and read what it says.** This is the fastest and in practice the most accurate check, because it is the actual system applying the actual rule to your actual account. Attach the video without posting anything. If it is too long you will get an error, and the error usually states the limit. Write that number down. If it is accepted, you did not need to trim at all.
+
+**3. Post a short test from the same account and device.** Only worth doing when the composer is being unhelpful. Keep it to a few seconds, and delete it afterwards.
+
+What not to do: assume the limit you remember from last year, and assume the limit you have on your laptop is the limit you have on your phone.
+
+It is worth being deliberate about this even when you are fairly sure, because the cost of being wrong is asymmetric. Trimming thirty seconds more than you needed to costs you thirty seconds of content. Uploading a file that is refused costs you the upload, the diagnosis, the re-edit and a second upload — and if you are posting something time-sensitive, it may cost you the moment. Spending ninety seconds confirming the number is the cheapest insurance available.
+
+## Length is not the only limit
+
+A video rejected for being too *long* is easy to diagnose. A video rejected for everything else is where people lose an evening, because the error is frequently just "something went wrong".
+
+The other thresholds worth knowing about, in rough order of how often they bite:
+
+- **File size.** A long video at a high bitrate can exceed a size cap while being comfortably under the length cap.
+- **Container and codec.** MP4 holding H.264 video and AAC audio is the combination that nothing refuses. MKV, AVI and WMV are refused by most platforms outright, and a MOV from a camera may hold a codec the platform will not take.
+- **Frame rate and resolution.** Unusually high frame rates and very large frames are sometimes rejected rather than downscaled.
+- **Aspect ratio.** Not usually a hard rejection, but an extreme ratio can be cropped or letterboxed into something you did not intend.
+
+The practical upshot: if the upload fails and the video is clearly short enough, convert it to MP4 before you investigate anything else. The [video converter](/video/convert/) re-encodes to MP4 or WebM in the browser, and MP4 is the one you want for a platform upload.
+
+## Cutting to the number, with margin
+
+Once you have the limit, subtract.
+
+**Aim under it, not at it.** If the cap is two minutes, aim for 1:55. Re-encoding does not reproduce a source length to the millisecond, and some platforms measure the container's declared duration rather than the stream's. Being rejected at the end of an upload costs far more than five seconds of content.
+
+**Cut the slack before you cut the content.** The opening seconds before you started talking, the trailing seconds while you reached for the stop button, the restart you left in. [Cutting a video down to a time limit](/blog/shorten-a-video-to-a-time-limit/) goes through the order properly, and the short version is that most unedited recordings carry 10–20% of their length in material nobody wants, which is usually enough.
+
+**Make the first second count.** This is platform-specific advice that happens to also be good editing advice. Video in a feed autoplays, silently, next to other things, and the opening frame is doing the work a thumbnail does elsewhere. Starting on a settled, legible frame rather than mid-motion is worth more than the two seconds of content it costs.
+
+For the cut itself, the [browser video trimmer](/video/trim/) is the shortest route: drop the file in, drag the two handles or type the two times, and the resulting length is shown before you export — so you can watch the number come down to your target rather than exporting to find out. Nothing is uploaded on the way, which on a video you are about to publish anyway is less about privacy than about not waiting through two transfers.
+
+If the part you need to lose is in the middle rather than at the ends, that is [one pass, not two](/blog/cut-the-middle-out-of-a-video/).
+
+One behaviour of the export to know about before you aim at a size cap as well as a length one: a shorter video is not automatically a smaller file. The export chooses its own bitrate from the frame size, the frame rate and a quality setting rather than from whatever the source happened to use, so a thirty-second cut of a heavily compressed clip can come out larger than the full-length original. The predicted size is shown before anything runs, so you will see it rather than discover it — and if it is over, compressing to a target is the fix, not trimming further.
+
+## When it genuinely will not fit
+
+Two options, and they are not equally good.
+
+**Split it into a thread.** [Dividing the video into parts](/blog/split-a-video-into-parts/) and posting them in sequence works, with one rule that decides whether it works well: **the first part has to stand on its own.** A meaningful number of people will watch part one and never tap through, so part one ending on a cliffhanger is a worse outcome than part one ending on a complete thought. Put the boundary on a structural joint, not at the arithmetic midpoint.
+
+**Post a short cut and link the full version.** Often better. Ninety seconds of the best part, with the whole thing elsewhere, outperforms a four-part thread in most circumstances — and it is much less work.
+
+## The trade-off
+
+**A hard cap does not negotiate, so something has to give, and your only choice is what.**
+
+Trim and you keep one coherent video and lose some of what was in it. Split and you keep everything and lose part of the audience at every boundary. Speed it up and you keep both at the cost of how it sounds — tolerable up to about 1.15× with pitch preserved, obvious above that.
+
+For most overruns the answer is trim, because the first chunk you remove is not content at all. It is only when the limit is asking you to lose a quarter of the running time or more that the decision gets genuinely difficult, and at that point it is an editorial question rather than a technical one.
+
+The general background on cutting in the browser, including what the export costs you in quality, is in [the trimming guide](/blog/trim-a-video-online/).

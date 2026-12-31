@@ -1,0 +1,90 @@
+---
+title: "How to Split a Video Into Parts"
+slug: split-a-video-into-parts
+description: "Splitting is not trimming — you are keeping all of it. How to cut a long video into parts that upload, and where to put the boundaries."
+date: 2028-01-02
+author: epv-team
+category: Video guides
+tags: [video, trim, file size, export]
+cover:
+  path: /blog/video-trim.svg
+  alt: "A long clip divided into numbered sections, each one exported as its own file"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/trim/
+  - /video/compress/
+howTo:
+  name: "Split a video into several parts"
+  steps:
+    - name: "Work out the boundaries before you cut anything"
+      text: "Play the video once and write down the times where each part should end. Doing this first means you never have to re-open the file to check where you were."
+    - name: "Open the trimmer and drop the file in"
+      text: "Open the EPV video trimmer and drag the clip in. It is read from your disk, so a two-hour recording is ready in about as long as the disk takes to read the header."
+    - name: "Select part one and export it"
+      text: "Leave the selection on 'Keep this part', put the left handle at zero and the right handle at your first boundary, and export. Rename it part-1 when you save it."
+    - name: "Choose 'Trim another piece' and do part two"
+      text: "The file stays loaded, so there is nothing to re-import. Drag the left handle to where part one ended, the right handle to your second boundary, and export again."
+    - name: "Repeat to the end of the file"
+      text: "Each export only has to process the range you selected, so later parts take about as long as they are, not as long as the whole recording."
+    - name: "Check the first and last second of each part"
+      text: "Play the end of one part and the start of the next back to back. A word cut in half across two files is the one mistake nobody notices until it is published."
+---
+
+Trimming and splitting look like the same operation and are not. When you trim, you have decided that most of the footage is not worth keeping. When you split, you are keeping every second of it — you just cannot deliver it as one file.
+
+That changes almost every decision. There is no "good bit" to find. The boundaries are forced on you by something external, usually an upload limit, and the only real question is where to put them so that each part still makes sense on its own.
+
+## What is actually forcing the split
+
+Three different limits send people here, and they want different answers.
+
+**A length cap.** A platform that will not accept anything over a set number of minutes. The split is arithmetic: divide and round down, leaving margin. This is the easy case.
+
+**A file size cap.** An email attachment limit, a chat app, an upload form with a megabyte figure on it. This is the case where splitting is often the *wrong* tool. File size is roughly bitrate times duration, and halving the duration halves the size — but so does halving the bitrate, and that gets you one file instead of two. Before you split for size, try [compressing to the limit](/video/compress/) instead: you name the number, it works out the bitrate and, if it has to, steps the resolution down, and it tells you the predicted size before it starts. Splitting a presentation into three emails is a worse experience for the person receiving it than one slightly softer file.
+
+**Nothing technical at all.** You want chapters, or episodes, or one clip per topic so people can find the bit they need. This is the case where the boundaries matter most and the arithmetic matters least.
+
+## Doing it, one part at a time
+
+The [browser trimmer](/video/trim/) works on one range at a time, and that is the honest shape of the job here: splitting a video into four parts is four exports.
+
+What makes it bearable is that the file stays loaded between them. Export part one, choose **Trim another piece**, and the source is still there with the filmstrip drawn and the handles where you left them. You drag the left handle to where the last part ended, drag the right one to the next boundary, and go again. There is no re-import, no second upload, no waiting.
+
+Two practical notes, both from the way the export actually runs:
+
+**Each export only processes its own range.** Selecting 40:00–50:00 of an hour-long recording does not decode the first forty minutes to get there. The timeline is reduced to the part you kept before any work starts, so part five costs roughly what part five is long. This is why splitting a long recording in the browser is far less painful than it sounds.
+
+**Name each file as you save it.** The downloads folder is where split jobs go wrong. Four files called `recording-trimmed.mp4`, `recording-trimmed (1).mp4` and so on, in whatever order your browser finished them, is a puzzle you will have to solve by watching all four. Rename at the save dialog, while you still know which is which.
+
+The timecode boxes under the bar earn their keep here more than anywhere else. Type the boundary you wrote down rather than hunting for it with a handle, and part two starts at exactly the frame part one ended on — not two frames later, which is where a dragged handle lands and where a syllable goes missing.
+
+## Where to put the boundaries
+
+The technical limit tells you the maximum length of a part. It does not tell you where the cut goes, and the difference between a competent split and a bad one is entirely in that choice.
+
+**Never split on speech.** The obvious rule and the one most often broken, because people divide the total length by three and cut at the arithmetic answer. Move the boundary to the nearest pause, even if that is twenty seconds away from where the maths put it. A part that ends on a completed sentence sounds deliberate; a part that ends mid-clause sounds broken.
+
+**Split on the structure, if there is any.** A recorded talk has slide changes. A tutorial has steps. A match has periods. If the material has its own joints, use them — the viewer already understands the division and does not experience the split as damage.
+
+**End each part on something that resolves, and start the next on something that re-establishes.** Two seconds of the speaker being visible and quiet at the top of part two is worth more than two seconds of extra content. If you can, overlap: let part two start a second or two before part one ended. The duplicated moment costs almost nothing and means nobody loses a word to the boundary.
+
+**Leave real margin against the limit.** If the cap is ten minutes, aim for nine. Re-encoding does not reproduce the source's length to the millisecond, platforms sometimes measure the container duration rather than the stream duration, and being rejected at the end of an upload is a much more expensive mistake than making a part slightly shorter.
+
+## The thing that surprises people: the parts are not proportional
+
+Split a 60 MB, ten-minute video into two five-minute parts and you will not get two 30 MB files. You may well get two files that are *larger* than 30 MB each, and together larger than the original.
+
+The reason is that the parts are re-encoded rather than copied, and the new encode chooses its own bitrate from the frame size, the frame rate and a quality setting — not from whatever the source happened to use. If the original was compressed hard, the new one may spend considerably more bits per second on the same pictures. [Why a trimmed file can get bigger](/blog/why-trimming-made-the-file-bigger/) goes through that arithmetic properly, and it is the article to read before you split anything against a size limit rather than a length one.
+
+The practical version: the trimmer shows the predicted size for each part before you export it. Read that number. If part one is predicted at 18 MB against a 10 MB cap, splitting further will not save you — compressing will.
+
+## The trade-off
+
+Splitting costs you one generation of compression per part, and that is all — each part is encoded once, from the original file, so the damage does not stack up the way it would if you exported, re-imported and exported again. That is the good news.
+
+The bad news is the one you cannot engineer around: **a split video is a worse video.** Every boundary is a place where somebody has to go and find the next file, and some of them will not. If the only thing forcing the split is file size, spend the effort on [getting it under the limit in one piece](/blog/compress-a-video-for-whatsapp/) before you spend it on cutting it up. If you are splitting because the material genuinely has parts, then the boundaries are doing work, and the job is worth doing well.
+
+For the general background on cutting in the browser — in and out points, what re-encoding costs, why there is no upload — [the trimming guide](/blog/trim-a-video-online/) is the place to start. And if what you actually want is one section *gone* rather than the whole thing divided up, that is [cutting the middle out](/blog/cut-the-middle-out-of-a-video/), which is a single pass.

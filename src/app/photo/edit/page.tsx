@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import PhotoEditor from "../../../components/editor/PhotoEditor";
+import ToolJsonLd from "../../../components/tools/ToolJsonLd";
 
 export const metadata: Metadata = {
-  title: "Photo Editor — Crop, Retouch and Export With No Watermark",
+  title: "Photo Editor — Crop, Retouch, Export, No Watermark",
   description:
-    "Crop a photo to any shape, hide text with a colour-matched brush, adjust colour and export at full resolution. Free, no sign-up, no watermark, and nothing is uploaded.",
+    "Crop a photo to any shape, hide text with a colour-matched brush, adjust colour and export at full resolution. Free, no watermark, nothing uploaded.",
   alternates: { canonical: "/photo/edit/" },
   // Relative on purpose: metadataBase in the root layout resolves it. An
   // absolute URL here would be used as-is and silently ignore the base, so
@@ -20,5 +21,10 @@ export const metadata: Metadata = {
 };
 
 export default function PhotoEditPage() {
-  return <PhotoEditor />;
+  return (
+    <>
+      <ToolJsonLd path="/photo/edit/" />
+      <PhotoEditor />
+    </>
+  );
 }

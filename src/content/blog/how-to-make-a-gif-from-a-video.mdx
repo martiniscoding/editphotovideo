@@ -1,0 +1,112 @@
+---
+title: "How to Make a GIF From a Video"
+slug: how-to-make-a-gif-from-a-video
+description: "Pick the seconds, pick the width, check the size before you export. The whole procedure, and why file size is the only part that ever goes wrong."
+date: 2027-07-08
+author: epv-team
+category: Video guides
+tags: [gif, video, file size, export]
+cover:
+  path: /blog/gif-maker.svg
+  alt: "Six GIF frames each costing the same number of bytes, beside an MP4 that stores one frame and then the differences"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/gif/
+  - /video/trim/
+  - /video/compress/
+howTo:
+  name: "Make a GIF from a video file"
+  steps:
+    - name: "Open the GIF maker and drop the video in"
+      text: "Drag an MP4, MOV or WebM onto the page. The file is read off your disk and decoded in the tab, so nothing is uploaded and a 2 GB source opens immediately."
+    - name: "Drag the two handles to the seconds you want"
+      text: "The tool starts you at the first five seconds. Drag the start and end handles along the bar underneath the preview, or type exact timecodes into the fields below it. The preview loops the range you have chosen."
+    - name: "Choose a width"
+      text: "480 px is the default and the usual right answer. 320 px is fine inside a chat window; 640 px costs about four times what 320 px does for the same length."
+    - name: "Choose how smooth it should be"
+      text: "15 frames a second is the default. 12 is what most GIFs on the internet run at. 8 is visibly stuttery and roughly half the size."
+    - name: "Read the measured size"
+      text: "The panel on the right shows what the finished GIF will weigh, measured by encoding three real frames of your own clip rather than estimating. If it is too big, press one of the 'Make it fit' buttons."
+    - name: "Export and save"
+      text: "Press Make the GIF. The file is written in the tab and downloads with no watermark and no sign-up. It loops for ever."
+faq:
+  - q: "Can I make a GIF with sound?"
+    a: "No, and not because of the tool. The GIF format has no audio track at all — it was designed in 1987 to carry still images and the animation was bolted on two years later. If the sound matters, what you want is a short muted-autoplay MP4, not a GIF."
+  - q: "How long can a GIF be?"
+    a: "There is no limit in the format, only in what anyone will tolerate downloading. Past about 600 frames the tool warns you, because GIF stores every frame nearly whole and a 40-second clip at 15 frames a second is six hundred full pictures in one file."
+  - q: "Why is my GIF bigger than the video it came from?"
+    a: "Because the video used inter-frame compression and the GIF cannot. An MP4 stores one full picture and then only what changed; a GIF stores every frame as its own image with its own palette. The same five seconds routinely goes from 300 KB to 5 MB."
+  - q: "Does the GIF get uploaded anywhere?"
+    a: "No. The decoding, the palette quantisation and the GIF byte-writing all run in your browser. Open the Network tab, let the page finish loading, clear the list, then make a GIF — your video generates no requests."
+---
+
+A GIF is six seconds of something, playing on a loop, with no sound. Making one is not difficult, and almost every guide to it is written as though it were. The procedure takes a minute. The thing that actually goes wrong — the only thing, really — is that the file comes out at eleven megabytes and the place you wanted to put it refuses it.
+
+So this guide is the procedure, and then it is a long look at size, because that is where the minute turns into twenty.
+
+## Pick the seconds before you touch anything else
+
+Open the [GIF maker](/video/gif/) and drag a video onto it. MP4, MOV, WebM, and anything else the browser can play — the file is read straight off your disk rather than uploaded, so a two-gigabyte source is ready about as fast as your disk can read it.
+
+The tool opens on the first five seconds of the clip and shows you that range looping before it asks you anything. Drag the handles on the bar until the loop is the bit you meant. If you know the timecodes, type them into the fields underneath instead; dragging to a precise frame on a trackpad is a bad time.
+
+Do this first because every other decision depends on it. Length is the single biggest multiplier on file size, and nothing you do with width or colours recovers from choosing eleven seconds when you needed four. If the clip needs real surgery before it becomes a GIF — a cut in the middle, two pieces joined — [trim it first](/video/trim/) and bring the result back here.
+
+## The four things you can change
+
+**How wide.** 240, 320, 480, 640 or 960 pixels. The height follows your video's own shape; you are not cropping. 480 px is the default and is right for most things: readable in a chat window, still sendable. Width is the expensive dimension — doubling it quadruples the pixel count and roughly quadruples the file.
+
+**How smooth.** Eight, twelve, fifteen or twenty frames a second. Fifteen is the default and looks noticeably nicer on movement than twelve. Twenty is a third bigger again for a difference most people do not consciously see. Eight is obviously stuttery and about half the size of fifteen — which sounds like a bad trade until you are two megabytes over a limit, at which point it is the cheapest one available.
+
+**Colours.** 256, 128 or 64 per frame. 256 is the most GIF can hold and is the default. Dropping to 128 saves perhaps a fifth and costs a little banding; 64 is visibly posterised and much smaller. This control does more damage on camera footage than on anything flat, which is why [screen recordings are a different conversation](/blog/screen-recording-to-gif/).
+
+**The range**, which you already set. Seconds multiply directly into frames.
+
+There is no dithering switch, because there is nothing useful to decide: Floyd–Steinberg dithering is applied at full strength on every export. It trades visible banding for visible speckle, and on an animated image, speckle is the better of the two. There is no loop count either. Every GIF the tool writes loops for ever.
+
+## The number that stops the guessing
+
+The panel on the right says what the GIF will weigh, in megabytes, before you export it. That readout is the reason to use this tool rather than a different one.
+
+It is not a formula. Every bytes-per-pixel estimate we tried was out by a factor of three on real footage, because how well a frame quantises depends entirely on what is in it. So instead the tool renders three frames spread across your actual clip, runs them through the same encoder the real export uses, at the same palette size and the same dither, and multiplies. The finished file lands within a few per cent.
+
+That works for a slightly unusual reason, and it is worth knowing. Our encoder writes a *local* palette for each frame instead of one shared palette for the whole animation, and it never diffs a frame against the one before it. So each frame genuinely costs about the same as any other frame, and three samples extrapolate honestly. An encoder that shared one global palette would be smaller — and would not be measurable this way.
+
+The measurement re-runs whenever a control settles, not while you are dragging, so you can try 640 px, see 9 MB, and go back to 480 px without encoding anything twice.
+
+## When it does not fit
+
+Underneath the readout are three buttons — under 8 MB, under 2 MB, under 25 MB — greyed out when the GIF already fits. Pressing one changes your settings until the measured size is under the number.
+
+It does that in a specific order, and the order is the advice:
+
+1. **Frame rate comes down first**, to 12, then to 8. Losing frames hurts a GIF far less than losing resolution. A stuttery GIF you can read is better than a smooth one you cannot.
+2. **Then width steps down the ladder** — 640, 480, 320, 240 — because halving the width quarters the file, which is the biggest single lever there is.
+3. **Colours drop to 64 only as a last resort**, when the first two have run out of room.
+
+What the buttons cannot do is shorten your clip, because it does not know which seconds you were attached to. If a target is still out of reach after all three steps, that is the format telling you the clip is too long, and the fix is the handles. [How long a GIF should be](/blog/how-long-should-a-gif-be/) is a shorter article than this one and the answer is two to six seconds.
+
+## The trade-off nobody states plainly
+
+You cannot have a GIF that is sharp, smooth, long and small. Pick three, and in practice pick two.
+
+The specific shape of the compromise is this: **width is what makes a GIF legible, frame rate is what makes it feel alive, and only one of them is affordable at a size a chat app will take.** If the GIF contains text, words on a slide, a UI, a number — keep the width and spend the frame rate. If it contains a person, a gesture, a reaction, something that reads as motion — keep the frame rate and spend the width. Making both decisions by reflex is why most GIFs are 320 px of mush at twenty frames a second.
+
+And the larger version of the same trade: GIF itself is the compromise. It is an inefficient 1987 image format doing a job video codecs do twenty times better, and it survives because it autoplays silently everywhere and needs no player. That is a real advantage in a chat window and a bad joke anywhere else. [Which one to send, and when](/blog/gif-vs-mp4-which-to-send/) is worth five minutes before you commit to the format at all.
+
+## Three things that go wrong after export
+
+**It will not upload.** Read the limit off the error message rather than guessing — the caps on chat platforms move, sometimes more than once a year. Then come back and press the fit button nearest that number.
+
+**It looks grainy.** That is the 256-colour palette meeting a gradient or a skin tone, and it is the format, not the encode. There are things that help, and they are mostly about what is in the frame rather than what settings you chose.
+
+**It plays once and stops.** It does not — the file loops for ever, and what you are looking at is a preview or a client that shows the first frame until you hover it. Some email clients do this permanently and on purpose.
+
+## Where this runs
+
+Everything above happens on your own machine. The video is decoded in the tab, every frame is quantised by your CPU, the GIF's bytes are assembled in memory and handed to your downloads folder. No part of the file is sent anywhere, there is no account, and nothing is stamped on the output.
+
+You do not have to believe that. Open your browser's Network tab, let the page finish loading, clear the list, and then make a GIF. Once the page has loaded you can disconnect from the network entirely and the tool keeps working, which is the shortest proof available that the work is happening where we say it is.

@@ -496,6 +496,11 @@ export const EXPORT_PRESETS: ExportPreset[] = [
       audioBitrate: 192_000,
       sampleRate: 48000,
       channels: 2,
+      // No picture, so no video bits. Without this `estimateSize` still
+      // charged the full video rate and the card advertised the size of a
+      // video — it read identically to "Same as source" and tracked whatever
+      // preset had been clicked last.
+      bitrate: 0,
     }),
   },
 ];

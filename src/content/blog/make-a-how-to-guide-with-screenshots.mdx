@@ -1,0 +1,114 @@
+---
+title: "Building a How-To Guide Out of Screenshots"
+slug: make-a-how-to-guide-with-screenshots
+description: "A guide is a set, not ten pictures. How to decide which steps get an image, keep every shot the same width, and survive the next interface redesign."
+date: 2028-04-20
+author: epv-team
+category: Photo guides
+tags: [screenshot, documentation, markup, crop]
+cover:
+  path: /blog/screenshots-docs.svg
+  alt: "A row of matching step images at the same width, each cropped to one control"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+  - /photo/resize/
+  - /photo/annotate/
+howTo:
+  name: "Build a how-to guide out of screenshots"
+  steps:
+    - name: "Write the steps before you capture anything"
+      text: "List the steps in words first. Each step is a decision the reader has to make, not every click along the way. The list tells you how many images you need."
+    - name: "Fix the window size and theme, then do the whole run in one sitting"
+      text: "Resize the application window to a width you will keep, choose light or dark, and capture every step without changing either. Mismatched window widths are the thing readers notice."
+    - name: "Capture the whole window at each step"
+      text: "Take a wide grab at every step, including states you are not sure you need. Cropping later is free; re-running the flow to catch a missed state is not."
+    - name: "Crop every image to the same region and shape"
+      text: "Crop each shot to the part of the interface the step concerns, keeping one landmark for orientation. Use the same aspect ratio throughout so the images sit in a tidy column."
+    - name: "Resize every image to one output width"
+      text: "Pick a single width — commonly 1200 or 1600 pixels — and resize every image to it, so the interface renders at the same apparent scale in every picture."
+    - name: "Annotate last, with one mark per step"
+      text: "Add the arrow, box or number after the crop is final. A mark drawn before cropping lands in the wrong place or gets cut in half."
+    - name: "Save as PNG and name the files in order"
+      text: "Export PNG so the interface text stays crisp, and name the files with a zero-padded step number so they sort correctly everywhere."
+---
+
+Ten good screenshots do not make a good guide. A guide is a *set*, and sets are judged on whether the parts agree with each other — same width, same crop, same style of mark, same level of zoom. Readers do not consciously notice consistency. They notice its absence, as a vague sense that the document is amateurish, and they cannot tell you why.
+
+The good news is that almost all of the consistency is decided in the first five minutes, before the first capture. The bad news is that if you skip those five minutes, no amount of editing afterwards fully repairs it.
+
+This page assumes the single-image decisions from [taking a screenshot that explains something](/blog/screenshots-that-explain-something/) and is about what changes when there are twelve of them.
+
+## Write the words first
+
+Draft the steps as plain sentences before you open the app. Three reasons, all practical.
+
+It tells you how many images you need, which is almost always fewer than you think. It exposes the steps that need no image at all — "click Save" does not need a picture of a Save button. And it stops the most common structural failure, which is a guide that documents the interface instead of the task: a page that walks through every field on a form, rather than the three that the reader has to get right.
+
+**A step is a decision, not a click.** If the reader has no choice to make and no way to go wrong, it belongs in the same step as the thing before it. A guide with four well-chosen steps is read; a guide with eleven mechanical ones is skimmed and then abandoned halfway.
+
+## Set the stage once
+
+Before the first capture, fix these and do not touch them again:
+
+- **Window width.** Resize the application window to something that will crop nicely — not maximised on a wide monitor, which gives you an interface stretched across 3,000 pixels with a column of content in the middle.
+- **Theme.** Light or dark. Pick the one your readers are most likely to see.
+- **Zoom.** One level, throughout.
+- **Account and data.** Use an account whose name, avatar and content you are happy to publish, and ideally one with tidy sample data. Swapping accounts halfway through a guide is visible and confusing.
+- **Notifications off.** A banner sliding in during step six means re-running step six.
+
+Then do the whole capture run in one sitting. Interfaces change, your window gets resized by a meeting, and a set captured across two weeks looks it.
+
+## Capture generously, crop deliberately
+
+Take a wide grab at every step, including the ones you suspect you will not use — the state before you click, the confirmation after it, the dialog in its open position. Storage is cheap and reproducing a flow is not.
+
+Then crop, and here the set has a requirement a single screenshot does not: **the crops should rhyme.** If step two is cropped to the settings panel, step three should be cropped to the same panel at the same size, not zoomed into one toggle. When consecutive images jump between scales, the reader loses their place and has to re-orient at every step — which is exactly the work the guide was supposed to save them.
+
+A simple rule that works for most interfaces: crop to the largest region that any step needs, and use that same region for every step in that part of the guide. You lose a little tightness on the simpler steps and you gain a set that reads as one continuous view of one screen. [Crop the images](/photo/crop/) with the ratio locked so this is automatic rather than something you are eyeballing twelve times.
+
+When the guide moves to a genuinely different screen — a new page, a different dialog — that is the moment to change crop region, and it helps if it changes visibly, because the jump tells the reader they have moved.
+
+## One output width, applied to all of them
+
+Crops will come out at different pixel sizes even when they cover the same region, because you dragged the handles slightly differently. Fix this by resizing everything to one width at the end.
+
+Pick a number and use it everywhere: 1200 px and 1600 px are both sensible for a document or a web page. Then every image renders at the same apparent scale, the interface text is the same size in every picture, and the column of images down the page has a straight edge.
+
+Two notes on the arithmetic. Resizing *down* from a generous capture is lossless in the sense that matters — you are discarding pixels you had, not inventing ones you did not. Resizing *up* to reach your target width means a softer image than the ones around it, which is visible precisely because the others are sharp. If one crop is too small to reach the width, crop it looser rather than enlarging it; [resizing to exact pixel dimensions](/blog/resize-an-image-to-exact-pixels/) covers the mechanics and the limits.
+
+## Annotate after the crop, never before
+
+Marks are placed in the image's own coordinates. Crop afterwards and your arrow is pointing at the wrong thing or hanging off the edge.
+
+Keep the marking vocabulary small and apply it identically:
+
+- **One mark per image.** If two things need marking, you probably have two steps.
+- **One colour** for the whole guide, chosen so it does not appear in the interface.
+- **One stroke weight**, scaled to the image — a mark that reads well on a 2,400 px capture is a hairline once the image is shown at 600 px in a document.
+- **Numbers only if the numbers do something.** A badge reading "1" on an image that already sits under a heading saying "Step 1" is noise. Numbers earn their place when several things are marked inside one image, and [numbered steps on a screenshot](/blog/numbered-steps-on-a-screenshot/) is about exactly that case, including keeping the sequence correct when you delete an image in the middle.
+
+## Export as PNG, and name the files so they sort
+
+Screenshots are flat colour and text. That is the content JPEG is worst at, and the damage shows as a faint fringe around letters — see [should a screenshot be PNG or JPG?](/blog/screenshot-png-or-jpg/) for why this is one of the few format questions with a straight answer.
+
+Name files `step-01.png`, `step-02.png`, and so on. The zero padding matters: without it, `step-10` sorts before `step-2` in most file listings, which is how guides end up with their steps shuffled when someone bulk-imports the folder a year later.
+
+## The trade-off: tight crops age badly
+
+Here is the cost nobody mentions until the second edition.
+
+**The tighter and more annotated your screenshots, the more of them break when the interface changes.** A wide screenshot of a settings page survives a button moving by twenty pixels. A tight crop of that button with an arrow on it does not survive anything: the button moved, the label changed, the colour is now different, and the image is actively wrong rather than merely dated.
+
+A wrong screenshot is worse than no screenshot, because the reader trusts it and concludes the product is broken.
+
+So the decision is real, and it depends on how often the thing you are documenting changes:
+
+- **Stable interface, high-stakes task** — crop tight, annotate fully, accept the maintenance.
+- **Interface under active development** — crop wider, annotate lightly, carry more of the instruction in the words. Words are cheaper to edit than images.
+- **Either way**, keep the uncropped originals in a folder next to the guide. Re-cropping an original takes a minute; re-running the flow to recapture takes an afternoon, and in six months you may not have the account or the data any more.
+
+That last habit is the one that separates a guide you can update from a guide you have to rewrite.

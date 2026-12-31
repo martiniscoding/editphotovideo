@@ -15,6 +15,7 @@
  * shape. Everything is buffered until `finish()` anyway, so nothing is lost.
  */
 
+import { knownAudioPriming } from "../priming";
 import type { AudioCodecId } from "../types";
 import { type Part, flatten, partLength } from "./boxes";
 import { av1CFromString } from "./codecs";
@@ -352,6 +353,10 @@ export class WebmMuxer {
 
     if (this.opts.audio) {
       const isOpus = this.audioCodec.toLowerCase().startsWith("opus");
+      const priming = isOpus
+        ? opusPreSkip(this.audioDescription)
+        : knownAudioPriming(this.audioCodec, this.sampleRate, this.channels);
+      const delayNs = Math.round((priming / Math.max(1, this.sampleRate)) * 1_000_000_000);
       entries.push(
         el(
           ID.TrackEntry,
@@ -362,11 +367,21 @@ export class WebmMuxer {
           strEl(ID.Language, "und"),
           strEl(ID.CodecID, isOpus ? "A_OPUS" : "A_AAC"),
           ...(this.audioDescription ? [el(ID.CodecPrivate, this.audioDescription)] : []),
-          // Opus needs these two or players clip the first frames and
-          // mis-handle seeks; the values are libopus' defaults at 48 kHz.
-          ...(isOpus
-            ? [uintEl(ID.CodecDelay, 6_500_000), uintEl(ID.SeekPreRoll, 80_000_000)]
-            : []),
+          // CodecDelay is the encoder's lead-in, in nanoseconds: the span a
+          // player must throw away before the real sound starts. Without it
+          // the whole track plays late against the picture.
+          //
+          // Opus states its own pre-skip in the OpusHead it hands us, so the
+          // number is read from there rather than assumed — it is 312
+          // samples (6.5 ms at 48 kHz) in every browser so far, but it is a
+          // field for a reason. Anything else has to be measured, and
+          // `priming.ts` has already done so by the time a chunk exists.
+          //
+          // SeekPreRoll is Opus-only and fixed by RFC 7845: 80 ms of audio
+          // must be decoded and discarded after a seek for the state to have
+          // converged.
+          ...(delayNs > 0 ? [uintEl(ID.CodecDelay, delayNs)] : []),
+          ...(isOpus ? [uintEl(ID.SeekPreRoll, 80_000_000)] : []),
           el(
             ID.Audio,
             floatEl(ID.SamplingFrequency, this.sampleRate),
@@ -469,6 +484,19 @@ function buildSeekHead(infoPos: number, tracksPos: number, cuesPos: number): Par
     seek(ID.Tracks, tracksPos),
     seek(ID.Cues, cuesPos),
   );
+}
+
+/**
+ * The pre-skip field of an OpusHead, in samples at 48 kHz.
+ *
+ * Layout is RFC 7845 §5.1: "OpusHead", version, channel count, then the
+ * 16-bit little-endian pre-skip at byte 10. 312 is what every browser's
+ * encoder has reported so far and is the right answer when there is no head
+ * to read.
+ */
+function opusPreSkip(head: Uint8Array | null): number {
+  if (!head || head.length < 12) return 312;
+  return head[10] | (head[11] << 8);
 }
 
 function matroskaVideoCodec(codec: string): string {

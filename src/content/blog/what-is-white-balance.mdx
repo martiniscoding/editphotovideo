@@ -1,0 +1,100 @@
+---
+title: "What White Balance Actually Is"
+slug: what-is-white-balance
+description: "White is a property of light, not of surfaces. The two axes every editor gives you, what automatic correction is guessing at, and why your eyes hide it."
+date: 2028-05-18
+author: epv-team
+category: Photo guides
+tags: [white balance, colour, lighting, enhance]
+cover:
+  path: /blog/colour-light.svg
+  alt: "A grey card shown under three different light sources, each one tinting it a different colour"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/enhance/
+  - /photo/palette/
+faq:
+  - q: "What does white balance actually do to the file?"
+    a: "At bottom it changes the relative strength of the red, green and blue channels. Light that is too orange means the red values are high relative to blue, so correction scales red down and blue up until a surface you believe is neutral has three roughly equal numbers."
+  - q: "Is white balance the same as colour temperature?"
+    a: "Colour temperature is one of the two axes white balance runs on. It describes how orange or blue a light is, in Kelvin. The second axis, green to magenta, has no temperature equivalent, and it is the one fluorescent and LED lighting needs."
+  - q: "Why do photographers carry a grey card?"
+    a: "Because correction needs a reference, and a surface you know is neutral turns an opinion into a measurement. Photograph the card under the light you are shooting in, correct until the card reads neutral, and the rest of the frame follows."
+  - q: "Can white balance be fixed after the fact?"
+    a: "Mostly, and better than any other colour decision, because it is close to a per-channel gain. The limits are that a channel already clipped to its maximum holds no value to scale, and that a big correction on an 8-bit JPEG stretches a coarse set of levels into visible banding."
+---
+
+A photograph of a white sheet of paper is almost never white. Under a filament bulb it is orange. Under office strip lights it leans green. In the shade of a building on a clear day it is blue. The paper did not change — the light hitting it did, and a camera records light rather than the idea of paper.
+
+White balance is the correction that puts the paper back. Everything else in this part of an editor is a consequence of that one idea, so it is worth having the vocabulary straight before reaching for any slider.
+
+## White is a property of the light, not of the surface
+
+There is no such thing as a white object in a dark room. What we call a white surface is one that reflects nearly all the light that lands on it, in nearly the same proportions it arrived in. If the arriving light is orange, the reflected light is orange, and a sensor that counts photons per channel counts an orange surface.
+
+So "what colour is this wall?" is an incomplete question. The complete one is "what colour is this wall, under this light?" — and the camera can only answer the second, while you are usually asking the first.
+
+## Your eyes solve this and do not tell you
+
+Walk from daylight into a lamp-lit room and for a second or two everything looks yellow. Then it stops. Your visual system renormalises against the dominant illumination and goes on reporting the page as white, the shirt as white, the wall as white. The effect is called chromatic adaptation, and it is extremely good.
+
+Two consequences, and both cause trouble.
+
+The first is that you cannot see the cast while you are standing in it, which is why the photo surprises you later. The second is that your eyes do the same thing to a *photograph*. Stare at a strongly orange image for thirty seconds and it starts to look normal — so the longer you spend correcting a cast by eye, the worse your judgement of it becomes. This is the single best argument for working from a reference surface rather than from an impression, and for stopping to look at something else before deciding you are finished.
+
+## The first axis: colour temperature, named backwards
+
+Colour temperature describes where a light sits on the orange-to-blue scale, and it is measured in Kelvin because the scale was built from the colour of a heated object: as a black body gets hotter it glows red, then orange, then white, then blue.
+
+This produces the naming inversion that confuses everyone. The lights we call *warm* — candle flame, a filament bulb, the amber glow printed on the side of a bulb box — have **low** numbers. The lights we call *cool* — overcast sky, open shade — have **high** ones. Daylight sits between. The feeling and the figure run in opposite directions, and if you ever find yourself correcting the wrong way, this is usually why.
+
+In an editor, the control that moves a photo along this axis is normally labelled Warmth or Temperature. In the [photo enhancer](/photo/enhance/) it is **Warmth**, running from cool blue to warm orange. It is not calibrated in Kelvin — nothing in a browser is — but the panel reports each move as an approximate Kelvin equivalent, because "about 300 K cooler" is a sentence a photographer can picture and "−10" is not.
+
+## The second axis: tint, which temperature cannot describe
+
+Not every bad light is too orange or too blue. Fluorescent tubes and cheap LEDs emit light in spikes rather than in the smooth curve a hot object produces, and their characteristic failure is a green cast with no temperature at all.
+
+That is what the second control is for. **Tint** runs green to magenta, perpendicular to warmth, and it exists because the two-dimensional problem cannot be solved with a one-dimensional slider. A green cast pushed along the warmth axis becomes an orange-green cast, which is how people conclude that strip-lit photos are unfixable.
+
+Every usable white balance control is these two numbers. A camera's Kelvin setting is the first with the second left at zero. A grey-card correction sets both at once.
+
+## What "automatic" is guessing at
+
+Nothing in the file says what colour the light was. Automatic white balance is a guess, and the guess has a name: the grey-world assumption — that if you averaged every pixel in a normal photograph, the result would be a neutral grey, so whatever the average actually is reveals the cast.
+
+It is a reasonable assumption about scenes in general and a terrible one about any particular photo with a lot of one colour in it. A blue sky drags the average blue, so a grey-world correction warms a picture that was already correct. A red jumper, a green field, a sunset: same failure, different direction.
+
+The estimator in the enhancer takes the average only over pixels that are already close to neutral — ones whose three channels are near each other relative to their brightness — because those are the surfaces whose true colour can be reasoned about at all. Sky and jumper drop out of the calculation; wall, pavement, cloud, paper and skin stay in. It also reports what it found, as two numbers for the two axes, so the guess is legible rather than silent. And where the frame is chromatic everywhere, with no neutral surface to reason from, it reports no cast rather than inventing one.
+
+That is the honest shape of the problem: automatic white balance is not a measurement of the light, it is an inference from the subject, and it fails exactly when the subject is unusual.
+
+## The trade-off nobody states
+
+Correcting a photo until its neutrals are perfectly neutral is not the same as correcting it until it is right.
+
+The warmth of late sun, the blue of a snow scene, the amber of a restaurant — those casts are information about where you were. Strip them out completely and you get a technically neutral photograph that has lost the reason it was taken. The enhancer's automatic correction deliberately stops short of a perfect grey world, moving most of the way and no further, for exactly this reason.
+
+So: neutral is a reference point, not a destination. Correct until you can tell how far from neutral the photo is, then decide how much of the original light to keep. You cannot have both a technically neutral file and the atmosphere of the room, and which one you want depends on the picture rather than on the histogram.
+
+## Where it stops working
+
+**Mixed light.** A room with a window on one side and a lamp on the other contains two different illuminants. There is no single correction, because there is no single light. You pick the one that matters — usually whichever is falling on a face — and accept the other.
+
+**Clipped channels.** White balance is close to a per-channel gain, and a channel already pinned at its maximum has no value left to scale. A blown highlight is white whatever lit it.
+
+**Eight bits of JPEG.** The camera's guess is baked into the file, and the levels left behind are coarse. A gentle correction is invisible; a drastic one stretches a small number of steps into visible banding. Raw files keep the sensor's own data with the white balance stored alongside as a note rather than as a change, which is why photographers who shoot raw treat it as free and everyone else does not.
+
+## The words, collected
+
+- **Illuminant** — the light actually falling on the scene.
+- **Colour temperature** — where that light sits on the orange-blue axis, in Kelvin, named backwards.
+- **Tint** — the green-magenta axis, which temperature cannot express.
+- **Cast** — the resulting colour error in the file.
+- **Neutral** — a surface whose red, green and blue values are equal; the reference everything is measured from.
+- **Chromatic adaptation** — your visual system quietly doing this correction for you, in real time, without asking.
+- **Grey-world assumption** — the guess behind most automatic correction, and the source of most of its mistakes.
+
+With those in hand, the rest of the subject is procedure. [Fixing a photo with the wrong colour cast](/blog/fix-a-colour-cast/) is the diagnosis-and-repair version for a single photograph; [making a set of product photos match](/blog/consistent-product-photos/) is the same idea applied to twelve at once, where consistency matters more than any individual correction; and [why your photo looks different on every screen](/blog/why-your-photo-looks-different-everywhere/) covers the part that happens after the file leaves you, which no amount of balancing controls.

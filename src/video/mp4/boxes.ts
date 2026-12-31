@@ -465,6 +465,34 @@ export const IDENTITY_MATRIX: Uint8Array = flatten([
   u32(0), u32(0), u32(0x4000_0000),
 ]);
 
+/**
+ * The `tkhd` display matrix for a quarter-turn rotation.
+ *
+ * Nine values laid out as `a b u / c d v / x y w`, the first six in 16.16 and
+ * the last three in 2.30. Rotation only touches `a b c d`, which hold
+ * `cos sin -sin cos`, so each quarter turn is one of four exact integer sets
+ * and there is no trigonometry to round.
+ *
+ * The coded width and height in `tkhd` stay as they are: a portrait phone
+ * video is a landscape frame plus a quarter turn, and that is how every
+ * player expects to be told. Rewriting the dimensions instead would describe
+ * a frame the samples do not contain.
+ */
+export function displayMatrix(rotation: 0 | 90 | 180 | 270): Uint8Array {
+  const ONE = 0x0001_0000;
+  const W = 0x4000_0000;
+  if (rotation === 90) {
+    return flatten([i32(0), i32(ONE), u32(0), i32(-ONE), i32(0), u32(0), u32(0), u32(0), u32(W)]);
+  }
+  if (rotation === 180) {
+    return flatten([i32(-ONE), i32(0), u32(0), i32(0), i32(-ONE), u32(0), u32(0), u32(0), u32(W)]);
+  }
+  if (rotation === 270) {
+    return flatten([i32(0), i32(-ONE), u32(0), i32(ONE), i32(0), u32(0), u32(0), u32(0), u32(W)]);
+  }
+  return IDENTITY_MATRIX;
+}
+
 /** `size type payload…`, with largesize when the payload needs it. */
 export function box(type: string, ...parts: Part[]): Part {
   let len = 8;

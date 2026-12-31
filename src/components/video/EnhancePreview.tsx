@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { openFrameSource, type FrameSource } from "@/video/frames";
 import { Renderer, type RenderLayer } from "@/video/gl/renderer";
 import type { Clip, Enhance, MediaAsset, Project, ScaleKernel } from "@/video/types";
-import { NEUTRAL_COLOR, NEUTRAL_ENHANCE, NEUTRAL_TRANSFORM, clipEnd, clipMediaTime } from "@/video/types";
+import { NEUTRAL_COLOR, NEUTRAL_ENHANCE, NEUTRAL_TRANSFORM, clipEnd } from "@/video/types";
+// The export warps time through the ramp, so the A/B must sample the same frame.
+import { rampedMediaTime } from "@/video/anim";
 import type { EditorApi } from "./useEditor";
 import { clamp } from "./util";
 
@@ -90,7 +92,7 @@ export default function EnhancePreview({
           source.close();
           return;
         }
-        const mediaTime = clamp(clipMediaTime(clip, api.time), 0, Math.max(0, asset.duration - 0.05));
+        const mediaTime = clamp(rampedMediaTime(clip, api.time), 0, Math.max(0, asset.duration - 0.05));
         const frame = await source.frameAt(mediaTime);
         if (cancelled || !frame) {
           source.close();

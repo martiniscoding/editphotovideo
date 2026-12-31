@@ -1,0 +1,98 @@
+---
+title: "Turn a Screen Recording Into a GIF"
+slug: screen-recording-to-gif
+description: "Screen content is the one thing GIF is genuinely good at — flat colour and sharp text. Why it works, and the one setting you must not touch."
+date: 2027-07-29
+author: epv-team
+category: Video guides
+tags: [gif, video, screenshot, quality]
+cover:
+  path: /blog/gif-maker.svg
+  alt: "A screen recording becoming a GIF, with flat interface colours surviving the palette unchanged"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/gif/
+  - /video/trim/
+howTo:
+  name: "Turn a screen recording into a GIF"
+  steps:
+    - name: "Record a window, not the whole screen"
+      text: "Capture only the region you are demonstrating. Every pixel you record is a pixel you will either pay for or scale away, and scaling is what ruins a screen GIF."
+    - name: "Drop the recording into the GIF maker"
+      text: "Drag the MP4, MOV or WebM onto the page. Nothing is uploaded; the file is read off your disk and decoded in the tab."
+    - name: "Trim to the action"
+      text: "Drag the handles so the GIF starts a beat before the click and ends a beat after the result appears. Cut the hunting-for-the-menu part."
+    - name: "Set the width to keep the text readable, and leave it there"
+      text: "Pick the largest width whose text you can still read — often 640 px, sometimes 960 px for a dense interface. If the source was 1920 px wide, 960 px is an exact half and scales cleanly."
+    - name: "Drop the frame rate rather than the width"
+      text: "8 or 12 frames a second is plenty for a cursor and a menu opening. This is where the file size comes from on screen content, and it costs almost nothing to give up."
+    - name: "Try 64 colours and look at the result"
+      text: "A flat interface often has fewer than 64 distinct colours in it, in which case the smaller palette discards nothing at all and the file gets much smaller. Check gradients and any photograph in the window before accepting it."
+    - name: "Read the measured size, then export"
+      text: "The panel shows what the finished GIF will weigh before you commit. Press Make the GIF and it downloads with no watermark."
+---
+
+Nearly everything written about GIF quality is a warning: 256 colours, banding on skin, speckle across a sky, don't use it for photographs. All of that is true, and almost none of it applies to a screen recording. Screen content is the case GIF was actually designed for, and it is worth understanding why, because it inverts most of the usual advice.
+
+## Why a screen recording is the easy case
+
+**There are hardly any colours in it.** A window full of interface is made of flat fills, a few greys, some brand colour and black text. Count the distinct colours in a typical application screenshot and you will often find a few hundred, sometimes fewer than a hundred. The GIF palette holds 256 per frame, so quantisation does not have to discard anything. The frame that comes out is the frame that went in.
+
+Compare that with camera footage, where a single frame holds tens of thousands of distinct values and [the quantiser has to throw most of them away](/blog/why-gifs-look-grainy/), producing the bands and dither-speckle that give GIF its reputation. Same format, same encoder, completely different outcome, entirely because of what is in the picture.
+
+**Dithering has nothing to do.** Floyd–Steinberg dithering exists to spread the error from rounding a colour to the nearest palette entry. When there is no error — when every colour in the frame is already in the palette — nothing gets dithered, so none of the characteristic speckle appears, and neither does the frame-to-frame crawl you see on flat camera footage.
+
+**Flat regions compress enormously.** GIF's LZW compression works along rows of pixels and collapses runs of identical values. A toolbar that is four hundred pixels of exactly one grey compresses to almost nothing. A four-hundred-pixel strip of sky, where every pixel differs slightly from its neighbour, does not. This is why a 10-second screen GIF can be smaller than a 3-second clip of someone waving.
+
+So screen recordings produce GIFs that are smaller *and* look better. If you only ever make one kind of GIF, this is the kind to make. The procedure is the same as for any other clip — [drop the video in, pick the seconds, read the measured size](/blog/how-to-make-a-gif-from-a-video/) — but almost every judgement call about the settings goes the other way.
+
+## The one setting you must not touch
+
+Width.
+
+Everything else in [the usual size-reduction ladder](/blog/why-your-gif-is-too-big/) is cheap here, and width is the exception, because width is where legibility lives. Scale a 1920-pixel window down to 480 pixels and the 13-pixel body text becomes three pixels tall. It does not become slightly harder to read; it stops being text and becomes grey smear. A GIF of a workflow in which nobody can read the button labels has failed completely, and no amount of smoothness compensates.
+
+There is a second, subtler cost. Scaling resamples, and resampling takes the format's whole advantage away. A crisp one-pixel border becomes a soft two-pixel gradient; a sharp black letterform picks up a dozen intermediate greys along every edge. Those new in-between colours are exactly the ones the palette did not have to carry before. Scaling a screen recording turns clean flat content into something that quantises more like a photograph — larger file, worse picture, both at once.
+
+Two practical consequences:
+
+**Record at the size you want to publish, if you can.** Resize the window before you hit record. Capture a region rather than the whole display. This is the only genuinely free improvement available.
+
+**If you must scale, scale by a simple fraction.** A 1920-pixel-wide source going to 960 is an exact half and survives the resample far better than an awkward ratio does. The [GIF maker](/video/gif/) offers 960, 640, 480, 320 and 240; pick the one that divides your source most cleanly, and if the tool reports your output width is 960 or 640 and the text is still sharp in the preview, stop there.
+
+## Where to spend instead
+
+**Frame rate.** A cursor crossing a window and a menu opening do not need fifteen frames a second. Eight is fine, and twelve is comfortable. Dropping from 15 fps to 8 fps is close to halving the file, and on screen content it reads as a slightly deliberate pace rather than as stuttering. [What a frame rate actually buys you](/blog/gif-frame-rate-explained/) goes further into why this is the cheapest lever on this kind of footage.
+
+**Length.** Be ruthless. The useful part of a screen demonstration is the two seconds around the click. The twelve seconds where you were finding the menu is where the file size went.
+
+**Colours.** Try 64. On a flat interface it frequently costs nothing visible, because there were not 64 distinct colours in the frame to begin with, and it makes the file significantly smaller. Check before accepting it: a photograph in a sidebar, a gradient header or an antialiased logo will show the difference immediately.
+
+## The trade-off
+
+**On a screen recording you can give up frames and colours almost for free, and you cannot give up pixels at all.** That is the inverse of camera footage, where width is the first thing to spend and the viewer barely notices.
+
+It matters because the instinct runs the other way. Faced with a file that is too big, most people reach straight for a smaller width — it is the biggest single lever and it is right there. On screen content it is the one move that destroys the thing you were recording. Take the frame rate down to 8, cut two seconds off each end, try 64 colours, and only then, if you are still over, consider a narrower frame and accept that the result may no longer be readable.
+
+If you reach that point, it is usually a sign that the recording covers too much. Re-record a smaller region, or split it into two shorter GIFs.
+
+## A few things that make screen GIFs better
+
+**Stop the cursor moving when nothing is happening.** A drifting pointer adds motion in every frame for no information, and motion is the only thing in a screen recording that costs anything.
+
+**Avoid scrolling if you can.** Scrolling changes every pixel in the window at once — it is the single most expensive thing a screen recording can contain, and it undoes the flat-content advantage completely. Jump to the section instead.
+
+**Watch out for video and photographs in the window.** A product page with a hero image, a video player, or a dark-mode gradient brings the usual quantisation problems back into an otherwise easy frame.
+
+**Start on something meaningful.** Some clients and some accessibility settings show the first frame of a GIF and never animate it. If the first frame is a blank screen or a loading state, that is what those readers get.
+
+**Consider whether it should be a still at all.** A great many screen GIFs are really one screenshot with an arrow on it, animated at great expense. If the point is "this button, here", a [numbered, annotated screenshot](/blog/numbered-steps-on-a-screenshot/) is smaller, clearer and readable at a glance. Use motion when the motion is the information.
+
+## Before you post it
+
+Make the GIF, then look at it at full size in a browser window before it goes anywhere. The two failures to check for are text you cannot read and a first frame that says nothing — both are invisible in a small preview and obvious in the place you are about to publish.
+
+If the recording needs more than a trim before it becomes a GIF — a section cut out of the middle, two takes joined — edit it as video first and bring the result back here. All of it runs in your browser: the recording is decoded, quantised and written to a GIF on your own machine, which matters more than usual when the thing on screen is an internal tool or a customer's data.

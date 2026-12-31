@@ -1,0 +1,76 @@
+---
+title: "How Long Should a GIF Be?"
+slug: how-long-should-a-gif-be
+description: "Two to six seconds, and the reason is file size rather than anyone's attention span. What each extra second costs, and when to break the rule."
+date: 2027-07-18
+author: epv-team
+category: Video guides
+tags: [gif, video, file size]
+cover:
+  path: /blog/gif-maker.svg
+  alt: "Frames of a GIF laid out in a row, showing how each added second adds another full picture to the file"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/gif/
+  - /video/trim/
+faq:
+  - q: "Is there a maximum length for a GIF?"
+    a: "Not in the format. The practical ceiling is whatever the place you are sending it to accepts, and whatever a reader will wait for. Past about 600 frames — 40 seconds at 15 frames a second — the GIF maker warns you, because that is six hundred complete pictures in one file."
+  - q: "Does a longer GIF need a lower frame rate?"
+    a: "It needs something lower, and frame rate is usually the cheapest thing to give up. Ten seconds at 8 frames a second is the same number of frames as five seconds at 15, and therefore roughly the same file size."
+  - q: "How long is a reaction GIF?"
+    a: "One to three seconds, nearly always. A reaction is a single beat — an expression arriving, a gesture completing — and anything after the beat is dead weight that still costs full price per frame."
+  - q: "Should a GIF loop or stop?"
+    a: "Loop. Every GIF this tool writes loops for ever, and the format's looping behaviour is most of why it still exists. If a loop is wrong for your content, that is a sign the content wanted to be a video."
+---
+
+Two to six seconds. If you want the whole answer in one line, that is it, and the reason is not attention spans — it is that GIF has no compression between frames, so every second you add costs full price.
+
+## The arithmetic, briefly
+
+A GIF stores each frame as a complete picture with its own colour table. There is no "and then this bit changed" the way there is in a video file. So the file size is essentially the cost of one frame times the number of frames, and the number of frames is seconds times frame rate.
+
+At the default 15 frames a second, that means:
+
+| Length | Frames | Relative size |
+| --- | --- | --- |
+| 2 seconds | 30 | ×1 |
+| 4 seconds | 60 | ×2 |
+| 6 seconds | 90 | ×3 |
+| 10 seconds | 150 | ×5 |
+| 20 seconds | 300 | ×10 |
+
+The relationship is exactly linear, which is unusual and useful. A twenty-second GIF is not "a bit heavier" than a two-second one. It is ten times the file, every time, with no tuning setting that changes the shape of that line. [Why your GIF is too big](/blog/why-your-gif-is-too-big/) covers the other three levers, but length is the only one that is this predictable.
+
+That predictability is why length is worth settling before you open the settings panel at all. Width, frame rate and palette size all depend on what is in the picture, so their effect has to be measured; seconds can be worked out in your head. If a limit is 8 MB and the readout says 14 MB for ten seconds, you need about six — and you know that before touching anything else. The rest of [the procedure](/blog/how-to-make-a-gif-from-a-video/) is quick once the range is right.
+
+## Why six seconds is the practical edge
+
+At 480 pixels wide and 15 frames a second — the defaults in the [GIF maker](/video/gif/), and a reasonable-looking GIF — ordinary camera footage lands somewhere around half a megabyte to a megabyte per second of content. The exact number depends entirely on what is in the frame, which is why the tool measures your actual clip rather than quoting you a figure.
+
+Work from that and the bands fall out on their own. Two seconds is comfortably under a megabyte and goes anywhere. Six seconds is in the low megabytes and still fits the limit on most chat platforms. Ten seconds is where you start having to choose between width and smoothness to get it through the door. Twenty seconds at full quality is not a GIF anybody is going to receive.
+
+## What to do when the content is genuinely longer
+
+Three options, in the order worth trying.
+
+**Cut it to the part that matters.** Most GIFs that run long are three seconds of payoff with four seconds of setup in front and two of nothing behind. Drag the start handle to just before the thing happens. If the clip needs a real edit first — a section removed from the middle, two takes joined — [trim it properly](/video/trim/) and bring the result back.
+
+**Spend the frame rate instead of the seconds.** Ten seconds at 8 frames a second is 80 frames, almost exactly the same file as five seconds at 15. Stuttery and complete beats smooth and truncated for anything instructional, where the viewer needs to see each step land. This is the right trade for screen recordings and the wrong one for a gesture or an expression.
+
+**Accept that it wanted to be a video.** Past about fifteen seconds you are using an image format to distribute a film, and every property that made GIF attractive — small, instant, pastes anywhere — has already been given up. [Which to send](/blog/gif-vs-mp4-which-to-send/) is the five-minute version of that argument.
+
+## The trade-off
+
+**Seconds and pixels are the same currency, and you only have so much of it.** A six-second GIF at 320 pixels wide and a three-second GIF at 480 pixels wide weigh about the same. You are not choosing how long the GIF is; you are choosing how to spend a fixed budget between duration and legibility.
+
+Which way to spend it depends on one question: does the reader need to *read* anything? Text, a UI, a diagram, a number on a dashboard — keep the width and cut the seconds, because an illegible GIF communicates nothing however long it runs. A face, a gesture, a reaction, an animation — keep the seconds up to about four and let the width fall, because the subject reads fine at 320 pixels.
+
+## One more reason to stay short
+
+A GIF loops, immediately and for ever, and a loop is a different kind of thing from a clip. Two seconds repeating is a gesture the reader absorbs without effort. Twelve seconds repeating is a demand: they have to find the beginning, follow it, and then watch it restart over the top of itself. The short one gets watched three times; the long one gets watched half once.
+
+If the loop is the point, [making it loop cleanly](/blog/make-a-gif-that-loops-cleanly/) matters more than any length rule — a well-chosen two seconds that ends where it started reads as a single moving object, and that is a GIF doing the one thing it is genuinely good at.

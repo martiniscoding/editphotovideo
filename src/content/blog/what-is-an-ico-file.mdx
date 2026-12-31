@@ -1,0 +1,92 @@
+---
+title: "What Is an ICO File? One File, Many Sizes"
+slug: what-is-an-ico-file
+description: "An ICO is not an image. It is a tiny container holding several complete images at several sizes, and that is the thing nobody explains."
+date: 2028-02-10
+author: epv-team
+category: File formats
+tags: [ico, icons, file formats, favicon]
+cover:
+  path: /blog/icons-favicons.svg
+  alt: "The inside of an ICO file: a small directory header pointing at several complete images"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/convert/
+---
+
+An ICO file is not an image. That single sentence clears up most of the confusion around it.
+
+A JPEG holds one picture. A PNG holds one picture. An ICO holds a *list* of pictures — the same drawing at 16 pixels, at 32, at 48, at 256 — and leaves it to whatever is displaying the icon to pick the one it needs. It is a container, closer in spirit to a ZIP than to a photograph, and almost every strange thing about the format follows from that.
+
+If you landed here because you need to make one, [how to make a favicon](/blog/how-to-make-a-favicon/) is the procedure. This page is about what the file is.
+
+## Why a container instead of one image
+
+Icons are the one kind of artwork where the display size is decided by somebody else and changes constantly. A browser tab wants 16 pixels. A bookmark list wants 32. A Windows taskbar wants 48. A large-icon file listing wants 256.
+
+You could ship one big picture and let the system scale it. People do, and it looks bad, because scaling a detailed 256 px drawing down to 16 px is a destructive operation that no filter rescues: the shapes that carried the design were several pixels wide and are now fractions of a pixel. [Why a logo goes blurry at small sizes](/blog/why-your-logo-looks-blurry-small/) goes into the arithmetic.
+
+The alternative is to draw each size deliberately — thicker strokes at 16, more detail at 48, full fidelity at 256 — and ship all of them. Once you are shipping four files, you want one file, because a tab icon that requires four separate HTTP requests is absurd. So: a container.
+
+Microsoft made that decision in 1985 for the first version of Windows. The format is a decade older than JPEG and it is still what sits at `/favicon.ico` on a large share of the web.
+
+## What is actually inside one
+
+An ICO is unusually simple to read, which is part of why it survived. Three parts:
+
+**A six-byte header.** Two bytes reserved and always zero; two bytes saying what kind of thing this is — `1` for an icon, `2` for a cursor, which is why `.cur` files are the same format with a different number; and two bytes giving the count of images in the file.
+
+**A sixteen-byte directory entry per image.** Width, height, palette size, a reserved byte, colour planes, bits per pixel, the byte length of the image data, and the byte offset where that data starts. That is the whole index.
+
+**The images themselves,** concatenated one after another at the offsets the directory gave.
+
+That is it. A four-size icon has a 6-byte header, 64 bytes of directory and then four complete images. A reader does not have to decode anything to find out what is in the file; it reads 70 bytes and knows the sizes on offer.
+
+### The 256-pixel quirk
+
+Width and height in a directory entry are each **one byte**, which can hold 0 to 255. The largest icon size anyone wants is 256. These facts are incompatible, and the fix is a hack that has become a standard: a width byte of **0 means 256**.
+
+So an ICO containing one 256 px image has `00 00` where you would expect the dimensions, and every correct reader knows to interpret that as 256 rather than as a zero-sized image. If you ever hexdump an icon file and see zeroes where the size should be, nothing is corrupt.
+
+### What the image data actually is
+
+Two possibilities, and this is where the format quietly modernised.
+
+**Originally, a DIB** — a device-independent bitmap, which is the pixel layout from a BMP file without the BMP's own file header, plus a one-bit transparency mask tacked on the end. Uncompressed, so a 256 × 256 entry alone is around 256 KB. ([What a BMP file is](/blog/what-is-a-bmp-file/) covers that layout, since it is the same one.)
+
+**Since Windows Vista, a PNG.** An entry is allowed to be a complete PNG file, embedded whole, with its own signature and chunks. This is legal, far smaller, carries a real 8-bit alpha channel instead of a 1-bit mask, and it is what every current icon toolchain writes — including [our converter](/photo/convert/), which embeds one PNG per size you tick.
+
+A single `.ico` can mix the two. Older readers that predate Vista only understand the DIB entries and ignore the rest; this is not a problem anyone has had in a long time.
+
+## Nobody's browser can write one
+
+Here is a detail that explains a lot about the icon-tool landscape. Browsers can decode an ICO — they have to, it is the favicon format — but **no browser ships an ICO encoder.** The canvas API will give you a PNG, a JPEG, usually a WebP, sometimes an AVIF. Ask it for `image/x-icon` and you silently get a PNG with the wrong name on it.
+
+That is why almost every "favicon generator" on the web is a server: you upload your logo, their machine runs a native library, and you download a ZIP. It is also why the tools that do work in your browser are rarer than you would expect.
+
+The way out is to write the bytes yourself, which is what this site does. Our encoder builds the six-byte header, lays out one sixteen-byte directory entry per size, encodes each size as a PNG through the canvas — which browsers *can* do — and concatenates the lot. It is about eighty lines of code and it means an icon never leaves your machine. The same is true of our BMP support, for exactly the same reason: no encoder exists, so we hand-roll the format.
+
+## What ICO cannot do
+
+**It is not a vector format.** Every entry is a fixed grid of pixels. If a system asks for a size you did not include, it scales the nearest one and you get the mush you were trying to avoid. This is the one genuine argument for SVG favicons.
+
+**It has no animation.** Animated favicons are done with JavaScript swapping the icon, not by the format.
+
+**It has no colour management.** No embedded profile, no wide gamut. Icons are sRGB and that is all.
+
+**It is not compressed as a whole.** The file is the sum of its entries plus 70-odd bytes. Ticking every size produces a file several times larger than ticking three, and the 256 entry alone is usually bigger than 16, 32 and 48 combined.
+
+## When it is still the right answer
+
+For a favicon, the case is narrower than it used to be and it is not zero. Every browser in use reads PNG icons declared in your markup, so a modern site can ship PNGs and nothing else — [this one does](/blog/favicon-sizes-explained/). But the path `/favicon.ico` is requested by browsers with no markup involved at all, and by a long tail of things that fetch a site without parsing it: feed readers, link preview services, chat clients expanding a URL. An `.ico` at the root costs one file and answers all of them.
+
+For a Windows desktop application or a shortcut, an `.ico` is not optional. That is what the operating system wants.
+
+## Opening one
+
+Any browser will display an ICO if you drag the file onto a tab, and will show you the largest entry in it. Windows previews them natively. macOS Preview opens them, showing one size at a time.
+
+To *edit* one, get the pixels out as a PNG, work on those, and build a fresh `.ico` from the result. Our converter's file picker takes `.ico` as well as writing it, so the round trip can happen on one page — whether a given `.ico` opens depends on the browser's own decoder, and the page says so plainly if it cannot read the file rather than failing quietly. Either way you get one image out, not four. That is the container's nature: pulling a picture out of it is easy, and reassembling the group is the part that needs a tool.

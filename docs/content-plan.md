@@ -1269,3 +1269,41 @@ rule stated more absolutely than the truth makes correct work look like a
 defect, and if I had acted on the consensus I would have deleted an accurate,
 verifiable claim from the best-performing article on the site. Agreement
 between agents is not evidence; the measurement is.
+
+---
+
+## G.4 item 3 — CORRECTION, verified in source 2026-12-31
+
+**"There is no stream-copy path in the codebase" is no longer true, and the
+articles written under it need their claims scoped, not reversed.**
+
+`src/video/mp4/remux.ts` exists. It converts between MP4 and MOV by reading the
+compressed samples out of one container and writing the same bytes into the
+other — no decoder, no encoder, bit-identical picture and sound, no generational
+loss. Its header documents the two details that carry its correctness: edit
+lists (the demuxer folds `elst` into every `cts`, so a remuxer must undo that or
+the correction lands twice) and AAC priming (Apple primes 2112 samples, Chrome's
+encoder 1024, so taking the local answer for a foreign file shifts the audio by
+about 22 ms).
+
+It is imported by `src/components/videotools/RebuildVideo.tsx` and by nothing
+else, so it is reachable only at `/video/rebuild/` — the unlisted, `noindex`
+workbench that is not in the nav and not in `sitemap.ts`.
+
+**So both of these are true at once:**
+
+- `/video/trim/`, `/video/convert/` and `/video/edit/` re-encode. `export.ts`
+  decodes, composites and re-encodes every time. Every article that says so
+  about those tools is correct and stays as written.
+- The codebase as a whole *can* stream-copy. An article that says "nothing here
+  can do this" is falsifiable by anyone who finds `/video/rebuild/`.
+
+**Rule:** scope every re-encoding claim to the tool being discussed. Never
+generalise it to the site. Do not link `/video/rebuild/` from an article — it is
+unlisted on purpose, and pointing search engines at a workbench is not what that
+page is for.
+
+This was found by the agent doing the structural SEO fixes, which read the
+module while relinking the video articles, and re-verified by the session that
+had already handed two writers the wrong version of the fact. It is the fourth
+blocker resolution in this document to be corrected by someone opening the file.

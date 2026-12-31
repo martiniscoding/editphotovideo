@@ -1,0 +1,120 @@
+---
+title: "Printing ID Photos Several to a Sheet"
+slug: make-an-id-card-print-sheet
+description: "Staff badges, club cards and student IDs use sizes no passport preset covers. The packing arithmetic, and why turning the paper changes the count."
+date: 2028-03-22
+author: epv-team
+category: Photo guides
+tags: [printing, id photo, layout, dimensions]
+cover:
+  path: /blog/print-paper.svg
+  alt: "A sheet of paper tiled with identical small ID photographs, with cutting gaps between them"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/passport/
+  - /photo/collage/
+howTo:
+  name: "Lay out a sheet of identically sized ID photos"
+  steps:
+    - name: "Get the required size in millimetres"
+      text: "Ask the issuer for the photo's physical size, or measure the window on an existing card with a steel rule. Do not infer it from a pixel count on a web page."
+    - name: "Crop one photo to that size before you multiply it"
+      text: "Set the custom width, height and density, and crop a single frame correctly. Every error you leave in is about to be printed thirty times."
+    - name: "Let the sheet layout try the paper both ways round"
+      text: "A 30 x 40 mm photo fits eight to a landscape 4x6 and nine to a portrait one. The sheet builder tries both orientations and keeps whichever packs more."
+    - name: "Check the count against the arithmetic"
+      text: "Columns = floor((paper width − 2 × margin + gap) ÷ (photo width + gap)), and the same down the page. If the count looks wrong, one of the measurements is."
+    - name: "Print at actual size on photo paper and measure before cutting"
+      text: "Scaling off, borderless off, correct paper size. Put a rule across one frame: if a 40 mm edge reads 38 mm, the whole sheet is out of specification."
+---
+
+Passport photos are the well-documented case. Everything else — a staff badge, a student card, a gun licence, a diving qualification, a season ticket, a visa form that wants something fractionally different from the national standard — uses a size that appears in no preset list, and the person asking for it usually quotes it in millimetres with no further explanation.
+
+Two separate pieces of geometry are at work, and it is worth keeping them apart. The first is the crop: a fixed frame size is a fixed ratio, and forcing a 4:3 phone photo into a 35 x 45 mm frame means losing part of the width, which is the same arithmetic that [crops photographs at the print counter](/blog/why-your-print-came-out-cropped/). The second is the packing, and that is what this page is about.
+
+The good news is that the packing does not care what the photo is for. A rectangle of a known size is packed onto a sheet of a known size, and the arithmetic is the same whether the frame is a British passport photo or a 30 x 40 mm badge. [Printing passport photos at home](/blog/print-passport-photos-at-home/) covers the standard national sizes and the paper question; this page is the custom case.
+
+## Get the size from a physical object, not a web page
+
+Before any of the arithmetic: be sure of the number.
+
+Ask the issuer for the size in millimetres. If they will not give you one, measure the photo window on an existing card with a steel rule. What you should not do is work backwards from a pixel figure on a sign-up page, because a pixel count is not a size — it becomes one only when a density is attached, and [what 300 DPI actually means](/blog/what-300-dpi-actually-means/) is the short version of why that distinction keeps catching people out.
+
+Then build one frame correctly before you multiply it. The [ID photo tool](/photo/passport/) has a **Custom size** mode that takes a width in millimetres, a height in millimetres and a density, and reports the pixel figure it works out to. At 300 DPI, which is the sensible floor for something examined at arm's length:
+
+| Photo | Millimetres | Pixels at 300 DPI |
+| --- | --- | --- |
+| Common badge | 30 x 40 | 354 x 472 |
+| Small badge | 25 x 35 | 295 x 413 |
+| Standard ID | 35 x 45 | 413 x 531 |
+| Square ID | 40 x 40 | 472 x 472 |
+| Large card photo | 45 x 55 | 531 x 650 |
+
+The arithmetic, so you can do a size that is not listed: 30 ÷ 25.4 = 1.1811 inches, × 300 = 354.3, which rounds to **354** pixels. If the photo you are starting from has fewer pixels than the row demands, it is too small to print at specification and enlarging it will not help — a resample cannot recover detail the camera never recorded.
+
+## How many fit, and why turning the paper matters
+
+Two measurements decide the packing besides the photo and the paper: a **margin** at the edges, because no printer lays ink reliably to the paper edge, and a **gap** between frames, so a blade has somewhere to go that is not the edge of a face. The sheet builder uses 3 mm and 2 mm.
+
+> columns = floor( (paper width − 2 × margin + gap) ÷ (photo width + gap) )
+
+and the same arithmetic down the page for rows. Worked through for a 30 x 40 mm photo on a 4 x 6 inch sheet, which is 101.6 x 152.4 mm:
+
+**Landscape** — 152.4 mm across, 101.6 mm down:
+- columns = floor((152.4 − 6 + 2) ÷ 32) = floor(148.4 ÷ 32) = floor(4.64) = **4**
+- rows = floor((101.6 − 6 + 2) ÷ 42) = floor(97.6 ÷ 42) = floor(2.32) = **2**
+- 4 × 2 = **8 photos**
+
+**Portrait** — 101.6 mm across, 152.4 mm down:
+- columns = floor((101.6 − 6 + 2) ÷ 32) = floor(97.6 ÷ 32) = floor(3.05) = **3**
+- rows = floor((152.4 − 6 + 2) ÷ 42) = floor(148.4 ÷ 42) = floor(3.53) = **3**
+- 3 × 3 = **9 photos**
+
+Same paper, same photo, one extra print for turning the sheet. The builder tries both ways round and keeps whichever packs more, which is why a sheet sometimes comes out in an orientation you did not expect. It is not a bug and it is not a preference; it is one more photo.
+
+Those floors are where the whole subject lives. A 3.05 becomes a 3, and the 0.05 of a column — 1.6 mm of paper — is simply wasted. Shaving the margin from 3 mm to 2 mm would turn 97.6 into 99.6 and still give 3, so it buys nothing there; it buys a column on a different pair of numbers entirely. This is why guessing the count is pointless and running the arithmetic takes ten seconds.
+
+A reference for the three sheets the builder offers, at a 3 mm margin and a 2 mm gap:
+
+| Photo | 4 x 6 in | 5 x 7 in | A4 |
+| --- | --- | --- | --- |
+| 25 x 35 mm | 12 | 18 | 50 |
+| 30 x 40 mm | 9 | 12 | 36 |
+| 35 x 45 mm | 8 | 9 | 30 |
+| 40 x 40 mm | 6 | 8 | 24 |
+| 45 x 55 mm | 4 | 6 | 20 |
+
+Check one of them yourself with the formula above before you trust the row — that is the point of showing the formula.
+
+## When the sheet is not all the same photo
+
+The sheet builder tiles one frame. The moment you need two different things on one sheet — a photo and a signature, two sizes for two different applications, a badge photo next to a specimen signature strip — it is the wrong tool and [the collage maker](/photo/collage/) is the right one, because it lays several different images onto one canvas of a shape and a size you choose.
+
+The trade is real and worth knowing before you start. The collage maker works in **pixels and proportions**, not millimetres: you choose a canvas ratio and a longest edge from a list, which means you control the layout exactly and the physical size only indirectly. To land on a sheet that measures a specific number of millimetres, set the canvas to the paper's ratio, export at the largest size offered, and then put the result through the resizer to hit the pixel figure the paper needs — A4 at 300 DPI is 2480 x 3508, and [print sizes in pixels](/blog/print-sizes-in-pixels/) has the rest.
+
+For one repeated frame at an exact physical size, use the sheet builder. For a mixed sheet, use the collage maker and check the result with a ruler.
+
+## Cutting gaps are not decoration
+
+Two millimetres of gap between frames exists so that a millimetre of wobble in your cutting takes paper rather than photograph. Set it to zero and every frame needs a perfect cut on all four sides, which does not happen with a scalpel and happens only sometimes with a guillotine.
+
+Cut down the middle of the gap, not along the edge of a frame. If the sheet has faint guide lines in the gaps, line the blade up on those. And cut after you have measured, not before — an uncut sheet that came out scaled can be reprinted, and a cut one cannot.
+
+## The setting that ruins the whole sheet at once
+
+Everything above produces a file whose dimensions are exactly right, and a print dialogue can undo all of it in one click.
+
+**Fit to page**, **Scale to fit**, **Shrink oversized pages** and **borderless** all resize the image on its way to the paper. Borderless is the sneaky one: it enlarges the image slightly so ink definitely reaches every edge even if the sheet feeds crooked, which is sensible for a photograph and fatal for a sheet of frames that have to measure 30 x 40 mm.
+
+Set the dialogue to **actual size, 100%, no scaling, borderless off**, and select the correct paper size. Then print one sheet, put a steel rule across one frame, and check. A scaled sheet looks completely normal — every frame is the wrong size by the same proportion, so nothing looks out of place — and the only way to catch it is to measure.
+
+The same caution as for passport photos applies to the paper: ordinary office paper has the wrong surface, the wrong weight and the wrong white, and an issuer who inspects the photo will see it immediately. Photographic paper, or export the sheet and have it printed as an ordinary 6 x 4 at a kiosk, which also removes the scaling question entirely because the lab maps the file to the paper.
+
+## One frame, thirty times
+
+The last word is the obvious one that still catches people. Everything on a tiled sheet is the same photograph, so every flaw is multiplied by the count: a shadow on the background, a head that sits a few millimetres low, a crop that cut into the shoulders. Look at the single frame at full size, on a screen, before you tile it. Fixing one frame costs a minute; discovering the problem after you have cut thirty of them costs a sheet of photo paper and the trip.
+
+The crop, the sheet and the export all run in your browser on your own machine. Nothing is uploaded and no third-party request is made, which for a page of identical photographs of someone's face is not a small thing.

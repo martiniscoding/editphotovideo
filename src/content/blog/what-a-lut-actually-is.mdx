@@ -1,0 +1,83 @@
+---
+title: "What a LUT Actually Is"
+slug: what-a-lut-actually-is
+description: "A lookup table is a list of answers: this colour becomes that colour. What that buys you, what it rules out, and how it differs from a preset."
+date: 2028-06-01
+author: epv-team
+category: Photo guides
+tags: [filters, colour, design]
+cover:
+  path: /blog/colour-light.svg
+  alt: "A cube of colour samples with arrows mapping each input colour to a different output colour"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/filters/
+  - /photo/edit/
+---
+
+A LUT is a lookup table. That is the entire thing: a file containing answers to one question, asked once per pixel — *when a pixel is this colour, what colour should it become?*
+
+There is no intelligence in it, no analysis of your photograph, nothing that can be described as learning or understanding. It is a list. Knowing that it is a list explains every surprising thing a LUT does, and most of the disappointments people have with them.
+
+## The list cannot hold every colour
+
+An eight-bit image can contain about 16.7 million distinct colours. A file with 16.7 million entries in it would be absurd, so a LUT samples.
+
+A **3D LUT** divides the colour space into a cube of evenly spaced points — a lattice — and stores an output colour for each one. The side length is the LUT's size, and real-world tables are usually 17, 25, 33 or 64 points per side. A size of 33 means 33 × 33 × 33 entries, which is a shade under thirty-six thousand colours: enough to describe a grade, small enough to be a text file you could email.
+
+Input colours that fall between lattice points are interpolated from the eight entries surrounding them, which is why a smooth gradient in your photo stays smooth after the table is applied rather than stepping between the sampled values. Input colours outside the table's declared range clamp to its edge instead of reading past it, which is what every grading application does with an under-ranged table.
+
+A **1D LUT** is a simpler animal: one list per channel, mapping each input level of red to an output level of red, and the same for green and blue independently. It can do anything a curve can do — brighten, add contrast, crush the blacks — and it fundamentally cannot do anything that requires knowing what the *other* channels were. "Make the greens more cyan" is a 3D operation. A 1D table has no way to express it.
+
+## Open one and look at it
+
+`.cube` files are plain text. If you have one, open it in any text editor: a couple of header lines declaring the size and the domain, then one row of three decimal numbers per lattice point, with red varying fastest, then green, then blue.
+
+That is worth doing once, because it demystifies the format completely. A film look you paid for is a few thousand lines of numbers between zero and one.
+
+When you load one into the [photo filters](/photo/filters/), the page reports what it found — whether the table is 1D or 3D, how many entries it holds, and the title the file declares — and it rejects a malformed file with a sentence you can read rather than producing a quietly wrong picture. That reporting exists because "it looked wrong but I could not tell you why" is the worst failure mode for a colour tool.
+
+## What a lookup table cannot do, by construction
+
+The output depends on the input colour and on nothing else. Not on where the pixel is in the frame, not on its neighbours, not on the rest of the photograph. Every limit follows from that one sentence:
+
+- **No grain.** Grain is noise that varies per pixel independently of colour. A table maps equal colours to equal results, always.
+- **No vignette.** A vignette depends on distance from the centre. A table does not know where the pixel is.
+- **No sharpening, no blur, no clarity, no halation.** All of those read neighbouring pixels. A table sees one pixel at a time.
+- **No "only the sky" or "only the skin".** A table has no notion of regions. It can shift all the blues, which affects the sky *and* the blue jumper.
+- **No adaptation.** The same input colour produces the same output colour whatever photo it came from. A table cannot notice that your picture is already warm and ease off.
+
+This is the useful half of knowing what a LUT is. When someone says a film look "has beautiful grain and halation", those are not in the LUT — they are separate effects applied alongside it, and the table is doing only the colour part. If what you like about a reference image is its texture, no lookup table will give it to you.
+
+It is also why the same LUT behaves inconsistently across a set of photographs. It is behaving with perfect consistency; the photographs contain different colours. A table that lifts and tints shadows transforms a contrasty image dramatically and a flat one barely at all.
+
+## A table assumes something about its input
+
+Because the mapping is absolute, a LUT carries an unstated assumption about what it will be fed.
+
+Tables built for footage from a camera's flat, low-contrast recording mode expect that flatness as input; the contrast they appear to add is the contrast they were designed to restore. Apply one to an ordinary, already-contrasty photograph and you get a crushed, oversaturated mess — not because the table is bad but because you handed it an input it was never written for.
+
+The practical rule that follows: correct the photo first, apply the table second. A table applied to a photo with a colour cast compounds the cast, since it has no way to know the warmth was an accident. [Applying a film look without overdoing it](/blog/apply-a-film-look-to-a-photo/) is the long version of that argument, with the strengths to use on each kind of photo.
+
+## Our presets are not LUTs, and the difference matters
+
+This site's twenty-nine built-in looks are **not** lookup tables. Each one is a named bundle of ordinary adjustment values — some exposure, some contrast, a warmth shift, a little grain — applied through the same pipeline as the sliders. Anything a preset does, you can see afterwards in the controls and change.
+
+That makes them behave differently from a table in a way worth understanding:
+
+**A preset is relative; a table is absolute.** "Contrast +20" is computed from each pixel's own value, so it does something sensible to a flat photo and something milder to a contrasty one. A table says "this exact colour becomes that exact colour" regardless.
+
+**Their strength dials are different operations.** Dialling a preset to 40% interpolates the *adjustment values* toward neutral — it is a weaker edit. Dialling an uploaded LUT to 40% blends the *output pixel* back toward the original pixel — it is a partial application of the same edit. The results are close on gentle looks and visibly different on extreme ones, and the latter is what every grading app means by LUT intensity.
+
+**They stack differently.** A loaded table is applied underneath whichever preset is selected, so the table runs first and the preset's adjustments operate on its output. Two colour transformations in sequence, not a blend of two opinions — which is the reason stacking looks rarely produces the average of them.
+
+## When a LUT is the right tool
+
+For matching: a camera manufacturer's table, a house style shared across a team, a grade you built once and need to apply identically a hundred times, or a look that has to survive being handed to someone using different software. A `.cube` file is portable in a way a preset never is.
+
+For anything adaptive — a photo that is already warm, a set shot under three different lights, a picture where one area needs work and the rest does not — a table is the wrong shape of tool, and the sliders will get you there faster. Removing the colour entirely is its own case with its own rules, covered in [making a photo black and white properly](/blog/make-a-photo-black-and-white/).
+
+The vocabulary underneath all of this — neutral, cast, temperature, tint — is in [what white balance actually is](/blog/what-is-white-balance/), and it is worth having straight before you grade anything, because a table applied to an uncorrected photo is a grade of somebody else's mistake.

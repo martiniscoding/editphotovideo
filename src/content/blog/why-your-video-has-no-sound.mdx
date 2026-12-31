@@ -1,0 +1,103 @@
+---
+title: "Why Your Video Has No Sound"
+slug: why-your-video-has-no-sound
+description: "Five reasons a video has no sound, in the order worth checking — including the one where the track is there and your browser cannot read it."
+date: 2027-11-14
+author: epv-team
+category: Video guides
+tags: [video, audio, troubleshooting, codecs, mute]
+cover:
+  path: /blog/video-audio.svg
+  alt: "A video file being checked for a missing or unreadable audio track"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/audio/
+  - /video/convert/
+faq:
+  - q: "How do I tell whether a video has an audio track at all?"
+    a: "Open it in any tool that reports the file's properties. The EPV audio extractor lists it on the card it shows after you drop a file in, and switches off the audio options when there is nothing there. A player's volume slider is not evidence either way — many show one whether or not there is a track."
+  - q: "My screen recording has no sound. Why?"
+    a: "Screen recorders usually capture system audio and microphone audio as separate, separately permitted things, and both are commonly off by default. The recording was made exactly as configured; the configuration was the problem, and the audio was never captured."
+  - q: "The audio file I extracted is the right length but silent. What happened?"
+    a: "The container said there was an audio track, the browser's decoder could not read its codec, and the mixer wrote silence of the matching duration. Re-save the video as an MP4 with AAC audio in whatever produced it and extract again."
+  - q: "Can I recover audio that was never recorded?"
+    a: "No. If the microphone was off or muted at the source, there is nothing in the file. No tool recovers it, because there is nothing to recover."
+  - q: "Why did my video lose its sound after I uploaded it?"
+    a: "Most often an automated copyright match on music in the soundtrack, which some platforms resolve by muting rather than removing. Re-encoding for the platform can also drop an audio track the platform could not read."
+---
+
+A video with no sound is five different problems wearing the same symptom, and they have nothing in common except the silence. Working through them in order takes about two minutes and saves you from the usual failure, which is spending an hour fixing a problem the file does not have.
+
+Check in this order.
+
+## 1. Does the file have an audio track at all?
+
+Everything else depends on this answer, so get it first and get it from the file rather than from a player.
+
+Drop the video into [the audio tool](/video/audio/). It reads the container's track list and shows you a card: duration, dimensions, frame rate, and whether there is sound. If there is not, the two audio options are switched off and the page says so directly — the picture track is the only thing in the file.
+
+A player's volume slider is not evidence. Many show one regardless of what is in the file, so a greyed-out speaker icon tells you something and a normal-looking one tells you nothing. The same page will [pull the soundtrack out as a separate file](/blog/extract-the-audio-from-a-video/) if the answer turns out to be yes, which is the fastest way to confirm there is really audio in there.
+
+**If the file genuinely has no audio track**, the sound was never recorded, and the usual causes are mundane:
+
+- A **screen recorder** that captured neither system audio nor the microphone. Both are typically separate options and both are commonly off. On some systems system-audio capture requires an extra permission or an extra component, and recording quietly succeeds without it.
+- A **microphone that was muted** at the operating system, on a headset's inline switch, or by another application holding exclusive use of it.
+- A **recorder that wrote audio to a separate file**. Some cameras, dictation apps and capture tools do this deliberately. Look in the same folder for a file of the same name with an audio extension.
+- An earlier **export that stripped the track**, deliberately or otherwise.
+
+None of these are recoverable. There is nothing in the file to recover.
+
+## 2. Is it the file, or is it the playback?
+
+If the file does have an audio track, rule out the boring causes before the interesting ones. Play it in a second, different player. Check the system volume and the output device — a laptop that has silently chosen a monitor's speakers over its own, or is still connected to headphones in another room, accounts for a surprising share of these.
+
+If it plays with sound anywhere at all, the file is fine and the problem is on the playback side.
+
+## 3. The track is there and your browser cannot read it
+
+This is the case nobody explains, and it is the reason this article exists.
+
+A container stores a list of what is in it. That list can say "there is an audio track, here is its codec" while the browser has no decoder for the codec named. Containers and codecs are separate layers, and an `.mp4` or an `.mkv` is only a box — it does not tell you whether its contents are readable.
+
+The codecs that cause it are predictable. **AC-3 and E-AC-3** — the audio in recorded broadcast television, many DVD and Blu-ray rips, and some camera and set-top recordings — are not decoded by most browsers. **DTS** likewise. MKV and AVI files in particular tend to hold whatever the original source had, including codecs that never had a browser decoder.
+
+Here is how it surfaces in practice, and it is worth knowing because the result looks like success:
+
+- The tool reads the track table, sees an audio track, and enables the audio options.
+- You extract. The decoder is handed the file and returns nothing.
+- The mixer has no samples to mix, so it writes **silence of exactly the right duration**.
+
+You get a file with the correct length, the correct format and nothing in it. **A silent file of exactly the right length is the signature of this problem**, which is why it is worth playing the first few seconds of any extraction before you close the tab.
+
+If the file will not open at all, you get a clearer version of the same message: files with `.mkv`, `.avi`, `.wmv` or `.flv` extensions get told directly that those containers often hold a codec browsers do not ship, and that re-saving as an MP4 in whatever produced the file is the quickest fix.
+
+**The fix is the same in both cases.** Re-encode the file to MP4 with H.264 video and AAC audio, in a tool that has the decoder — the application that produced it, a desktop converter, or any media tool that ships its own codecs. Then the browser can read it. Our own [video converter](/video/convert/) cannot help here, because it runs on the same browser decoders that are already failing; this is one of the places where a local desktop tool is genuinely the right answer, and saying so is more useful than pretending otherwise.
+
+## 4. The sound was removed after you uploaded it
+
+If the file plays correctly on your machine and silently on a platform, the platform did it.
+
+The common cause is an automated copyright match on music in the soundtrack. Depending on the platform and the rights holder, the response may be muting, blocking in some regions, or a claim — and muting is frequently the quietest of those, in both senses. Removing the music before you upload turns an unpredictable outcome into a predictable one, which is the argument made in [posting a video with the sound removed](/blog/mute-a-video-before-posting/).
+
+The less common cause is re-encoding. Platforms transcode what you give them, and a track they cannot decode may simply be dropped — which is really case 3 again, happening on someone else's server.
+
+## 5. It is playing, muted, and you have not noticed
+
+Browsers block autoplay with sound. A video that starts playing on its own is being played muted by policy, and the unmute control is sometimes nearly invisible. Before concluding that a file is broken, click it.
+
+## A note on screen recordings specifically
+
+WebM screen recordings are the hardest case for any tool to report on, because the browser does not always expose a track list for them. When the container will not say, the only honest way to find out whether there is audio is to attempt a decode and see what comes back — which is what happens here, and why the answer for a WebM is occasionally slower to appear than for an MP4.
+
+If you record screencasts regularly, the one habit worth building is to record five seconds, stop, and play it back before you record the real thing. Every other check happens after the session you cannot repeat.
+
+## If the audio is fine and you want it on its own
+
+Then this was never your problem, and the format decision is the only thing left: [M4A or WAV](/blog/m4a-vs-wav/) covers which of the two to save, and the short answer is M4A unless something downstream is going to re-encode it.
+
+### The trade-off, stated plainly
+
+The only real protection against four of these five cases is checking at the moment of recording, and that is the one moment nobody wants to spend time on. You cannot have both a fast setup and a guarantee that the sound is being captured. Thirty seconds of test recording before an interview, a lecture or a one-off event costs almost nothing; discovering afterwards that the microphone was off costs the entire recording, and no tool on this site or anywhere else can give it back.

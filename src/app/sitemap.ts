@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import path from "node:path";
-import { SITE, POSTS_PER_PAGE, abs } from "../lib/site";
+import { POSTS_PER_PAGE, abs } from "../lib/site";
 import {
   MIN_INDEXABLE_TAG_POSTS,
   getAllPosts,
@@ -41,6 +41,14 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: "weekly"
   { path: "/photo/edit/", priority: 0.8, changeFrequency: "weekly" },
   { path: "/video/", priority: 0.9, changeFrequency: "weekly" },
   { path: "/video/edit/", priority: 0.8, changeFrequency: "weekly" },
+  /* The single-task video pages. Same priority as the photo tools, because
+     they take search traffic for the same reason: one page, one job. */
+  { path: "/video/gif/", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/video/compress/", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/video/trim/", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/video/convert/", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/video/audio/", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/video/vertical/", priority: 0.8, changeFrequency: "weekly" },
   // An attribution page, not a landing page: real, indexable, and low value.
   { path: "/licences/", priority: 0.3, changeFrequency: "monthly" },
   { path: "/photo/compress/", priority: 0.8, changeFrequency: "weekly" },

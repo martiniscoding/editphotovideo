@@ -1,0 +1,100 @@
+---
+title: "How to Blur a Video Background (and When You Cannot)"
+slug: blur-a-video-background
+description: "Blurring everything behind a person needs a cut-out of them in every frame. What a browser editor can genuinely blur, and what it honestly cannot."
+date: 2027-12-16
+author: epv-team
+category: Video guides
+tags: [video, blur, privacy, video editing, troubleshooting]
+cover:
+  path: /blog/video-ratio.svg
+  alt: "Four video frames of different shapes, representing a clip whose background is being treated separately from its subject"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/edit/
+  - /video/vertical/
+faq:
+  - q: "Why can a tool remove the background from a photo but not from a video?"
+    a: "Because a video is not one photo. A still needs one cut-out; thirty seconds of video at 30 frames a second needs 900 of them, each consistent with the one before it or the edges visibly crawl. The per-frame problem is solvable and the consistency problem is what makes it hard, which is why the feature is rare outside dedicated software."
+  - q: "Can I blur just a face or a screen in the background?"
+    a: "Yes. That is a region, not a subject, and a rectangular or elliptical blur patch handles it. In the editor it is the Mask tool, and it can be set to follow something that moves rather than staying in one place."
+  - q: "Is a blurred background the same as the blurred bars behind a reframed video?"
+    a: "No, and the phrase covers both, which is why this is confusing. The bars are a blown-up, blurred copy of your own footage filling the empty space when a clip does not match the frame shape. A blurred background is the room behind the subject, blurred while the subject stays sharp. Different problems, different solutions."
+  - q: "Does blurring a background make the file smaller?"
+    a: "Slightly, and not usefully. Blurred areas hold little fine detail and fine detail is what costs a codec bits, so the encoder spends less there. But the bitrate you set is still the bitrate you get, so the file size is decided by your export settings rather than by the blur."
+  - q: "What about privacy — is blurring enough to hide something?"
+    a: "For a background object, a strong blur or a pixelate patch is usually adequate, but treat it with the same scepticism you would apply to a still image. Check every frame rather than one, because a mask that drifts for half a second exposes exactly what you were hiding."
+---
+
+Start with the part that saves you an hour: "blur the background of a video" describes three different jobs, and only two of them can be done after the fact in a browser.
+
+The third — the one most people mean, where the room behind a person goes soft while the person stays sharp — requires the editor to know, in every single frame, which pixels are the person. That is a cut-out, and a cut-out per frame, each consistent with the last. No browser editor here does it, and this article says so rather than selling you a route to a feature that does not exist.
+
+What follows is which job you actually have, and what to do about each.
+
+## Job one: the blurred bed behind a reframed clip
+
+If your clip is the wrong shape for where it is going — a widescreen video heading into a vertical feed, which is [a mismatch of aspect ratios](/blog/video-aspect-ratios-explained/) and nothing else — the empty space can be filled with a blown-up, blurred copy of the footage itself, so the sharp picture floats on a soft field of its own colours.
+
+That is a one-click feature, it exists, and it is not what this article is about. Pick the output shape in [the reframing tool](/video/vertical/), choose **Keep everything, blurred edges**, and export. The decision about whether that is the right choice at all — against cropping, or against plain bars — is [covered properly elsewhere](/blog/horizontal-video-to-vertical/) and that article is the better answer if this is your problem.
+
+Worth knowing: the bed is blurred *footage*, not a blurred background. The subject in the middle is as sharp as it ever was, and nothing behind them has changed. If someone has asked you to blur the background of your video and you give them this, they will be looking at the same room they were before.
+
+## Job two: blurring one thing in the background
+
+Far commoner than people expect, and entirely solvable: there is a specific thing in shot that should not be in shot. A whiteboard with a client's name on it. A screen showing an inbox. A door number. Someone walking past who did not consent to being filmed. A badge.
+
+That is a *region*, not a subject, and a region can be covered.
+
+The editor's **Mask** tool — keyboard `M` — draws a rectangle or an ellipse over part of the frame and fills it with a blur, a pixelation, or solid black, with an adjustable strength. You drag a box over what you want gone.
+
+Two things make it genuinely usable rather than a toy:
+
+**It can follow.** A static patch is useless over anything that moves, and most things in a background move relative to the camera. The editor's motion tracking can attach a mask to something in the shot so the patch travels with it, which is the difference between a feature and a tedious frame-by-frame exercise.
+
+**It is part of the export, not an overlay on the preview.** The blur is composited by the same pipeline that writes the file, so what the preview shows is what the viewer gets.
+
+The honest caution, and it matters: verify it frame by frame at the moments the camera moves fastest. A mask that slips for a quarter of a second has revealed the thing you were hiding, and nobody notices this in a preview played at full speed. The same scepticism that applies to [redaction in a still image](/blog/pixelation-is-not-redaction/) applies here with thirty times as many opportunities to fail.
+
+## Job three: the one that does not work here
+
+Now the actual question. You are on camera, the room behind you is untidy, and you want it blurred the way a video call does it.
+
+A video call does it because it is running a segmentation model on every frame, live, deciding per pixel whether it is looking at you or at the wall. Doing that after the fact is the same problem without the advantages: no depth data, no live feedback, and the additional requirement that the matte be stable from frame to frame or the edges of your shoulders crawl and shimmer in a way that is far more distracting than an untidy room.
+
+This site cuts a subject out of a **still photograph** with a real model — [the background remover](/photo/remove-background/) downloads a segmentation network and runs it on your device. There is no equivalent for video, and claiming otherwise would be the kind of promise that sends someone hunting for a button that is not there.
+
+So there are three honest routes, in descending order of how good the result looks.
+
+**Do it at the camera.** Your phone, your webcam software or your meeting application almost certainly offers background blur while recording. This is better than any post-production version, not merely more convenient: the live system often has depth information from a second lens or a sensor, it has the original plate rather than a compressed copy of it, and it is making the decision while the scene is in front of it. Record it blurred and the problem never reaches an editor.
+
+**Do it optically, which is the best-looking option by a distance.** A shallow depth of field is real blur made by a lens, and no matte produces anything like it. Three moves, no equipment:
+
+- **Move the subject away from the background.** Doubling the distance between a person and the wall behind them does more than any setting. This is the single highest-leverage change and it is free.
+- **Get closer with a longer lens.** On a phone, use the telephoto camera and step back, rather than the wide camera up close. Longer focal lengths compress depth and soften backgrounds.
+- **Open the aperture if you have one.** On a camera with manual control, a wider aperture is the direct lever. On a phone, the "portrait" or "cinematic" mode is the software approximation of it, with the same caveats as any synthetic matte.
+
+**Shoot against a screen and key it.** If the background genuinely has to be replaced rather than softened, the editor has a chroma keyer with an eyedropper for sampling the screen colour, presets for green and blue, and controls for the soft band where hair lives. Key the screen out and put whatever you like behind — including a deliberately blurred plate. This is a real feature and it is also a real commitment: it needs a screen, even lighting on it, and the subject standing far enough forward not to pick up a green cast.
+
+## Why this is hard, briefly
+
+Worth understanding so the limitation stops feeling arbitrary.
+
+Cutting a person out of one photograph is a per-pixel classification problem, and a good model solves it well enough that the edges look clean. Cutting the same person out of 900 consecutive photographs introduces a second problem that is harder than the first: each frame's answer must agree with the last one. A model run independently per frame produces a matte that is slightly different each time, and the eye is extremely sensitive to an edge that wobbles — far more sensitive than it is to an edge that is slightly wrong but stable.
+
+Then add motion blur, which smears the boundary so that pixels at the edge of a moving arm are genuinely a mixture of arm and wall, and hair, where the honest answer at any given pixel is "40% hair". A still can afford to get these slightly wrong. A video cannot, because the error moves.
+
+That is why the feature is rare, why it is usually live rather than post-hoc, and why a tool that does not have it should say so.
+
+## The trade-off
+
+**Optical blur is free, perfect and permanent. Synthetic blur is adjustable and always slightly wrong at the edges.**
+
+If you blur at the lens, you cannot change your mind — the background is soft in the recording and no amount of editing sharpens it. In exchange it is real, it handles hair and motion correctly because it is not deciding anything, and it costs nothing but standing somewhere else.
+
+If you blur in software, you can dial it back, turn it off, or change what is behind. In exchange, something is making a per-pixel guess thirty times a second, and the places where it guesses wrong are the places a viewer looks: the outline of a head, the gap between an arm and a body, a hand crossing the frame.
+
+Given the choice, move two metres forward and point the camera somewhere better. It is the only version of this that is genuinely free, and it is the same instinct that makes [shooting with the edit in mind](/blog/shoot-video-so-it-reframes-well/) cheaper than fixing things afterwards.

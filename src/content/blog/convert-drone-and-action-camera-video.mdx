@@ -1,0 +1,112 @@
+---
+title: "Converting Drone and Action Camera Footage"
+slug: convert-drone-and-action-camera-video
+description: "GoPro and drone files are enormous, often split in two, and sometimes HEVC. Why the first step is usually trimming rather than converting the whole thing."
+date: 2027-10-20
+author: epv-team
+category: Video guides
+tags: [video, conversion, file size, codecs]
+cover:
+  path: /blog/video-formats.svg
+  alt: "A long high-bitrate action camera recording being trimmed down before it is converted"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/trim/
+  - /video/convert/
+  - /video/compress/
+faq:
+  - q: "Why did my GoPro split one recording into several files?"
+    a: "Because a memory card formatted as FAT32 cannot hold a single file larger than 4 GB, and at action-camera bitrates that is a few minutes. The camera starts a new file and keeps recording. Many cameras chapter long recordings this way even on cards that would allow a larger file."
+  - q: "Why will my drone file not open in the browser?"
+    a: "Most often because it is HEVC and your browser has no HEVC decoder. High-resolution and high-frame-rate modes default to HEVC on a lot of recent cameras, and support for decoding it varies by browser and machine in a way nothing can work around from inside a web page."
+  - q: "Should I convert the whole file or trim it first?"
+    a: "Trim first, almost always. Converting decodes and re-encodes every frame you keep, so the cost is proportional to how much you keep. Cutting twenty minutes down to forty seconds before converting turns a long wait into a short one and produces a smaller file."
+  - q: "Does converting lose the GPS and gyro data?"
+    a: "Yes. The exporter writes a video track and an audio track; the telemetry an action camera stores alongside them does not come across. If you intend to use that data for stabilisation or for a map overlay later, keep the original file as well as the converted one."
+  - q: "What is the right format to convert to?"
+    a: "H.264 in an MP4 at 1080p for anything you are sending, uploading or putting in a deck. Keep the camera original untouched as the master — it is the only copy with all the detail and all the metadata."
+---
+
+Footage from a GoPro, an Insta360 or a drone behaves differently from footage from a phone, and almost every frustration with it comes from the same place: these cameras are built to capture detail, and nothing downstream is built to receive that much of it.
+
+Before converting anything, it is worth knowing what you are holding.
+
+## Why the file is so large
+
+Take the file's size in megabytes, multiply by eight to get megabits, and divide by its length in seconds. That is roughly the bitrate the camera was writing at, and on an action camera or a drone at a high-quality setting it is commonly several times what a phone writes for a similar-looking clip.
+
+That is not waste. These cameras point at moving water, grass, gravel and tree canopy — fine detail in constant motion, which is the most expensive possible content to compress. A high bitrate is the camera refusing to turn that into mush.
+
+Two other multipliers stack on top:
+
+**Resolution.** 4K has four times the pixels of 1080p, and the 5.3K and larger modes more again.
+
+**Frame rate.** A 120 fps clip carries four times the frames of a 30 fps one. If you shot for slow motion, you are carrying that cost for every second of footage, including the parts you will not slow down.
+
+Together these are why a short flight or a single run fills a card, and why the file refuses to go anywhere afterwards.
+
+None of that is visible in the filename. A `.mp4` from a drone and a `.mp4` from a phone are the same kind of box holding wildly different things, which is worth keeping in mind before you assume the file will behave like every other MP4 you have handled — [the extension names the container, not what is inside it](/blog/container-vs-codec/).
+
+## Why there are several files
+
+A memory card formatted as FAT32 cannot hold a single file larger than 4 GB. At action-camera bitrates that is a few minutes, so the camera closes the file and opens another, seamlessly from its point of view and confusingly from yours. Many cameras chapter long recordings this way regardless of the card.
+
+The parts are a continuous recording split at an arbitrary byte boundary, not separate takes. If you need them as one clip, [joining them](/blog/join-two-video-clips/) is the job, and it is worth doing before trimming rather than after so that a moment landing on the seam is not lost.
+
+## MTS, m2ts and the other extensions
+
+Camcorder footage frequently arrives as `.MTS` or `.m2ts`. These are AVCHD recordings: H.264 video in an MPEG transport stream, which is a container designed for broadcast rather than for files. The extensions are in our file picker, along with `.ts`, `.3gp` and `.ogv`.
+
+Being in the picker means you are allowed to choose the file. It does not mean it will open. **Whether a file opens is decided by your browser, not by us** — the engine parses MP4 and MOV itself and hands everything else to the browser to play. Transport streams are a coin toss on that path.
+
+If an `.MTS` refuses, convert it with a desktop tool and come back. The same is true of anything else the browser will not take, and [the reasons are the same ones that stop MKV and AVI working](/blog/why-your-mkv-or-avi-wont-convert/).
+
+## 360 cameras are a different problem
+
+If the footage came from a 360 camera rather than a conventional action camera, the file on the card is often not a video in any useful sense. Several manufacturers write a proprietary format holding two or more fisheye images side by side, plus the orientation data needed to stitch them into a sphere.
+
+Nothing general-purpose reads those, and converting one is not a format question — the stitching has to happen first, in the manufacturer's own desktop application, and what comes out of that is an ordinary MP4. Only then are the tools here any use.
+
+If you have a file with an unfamiliar extension from a 360 camera and no software will touch it, that is the reason, and there is no browser-based route around it.
+
+## The HEVC question
+
+Recent action cameras and drones default to HEVC for their higher-resolution and higher-frame-rate modes, because at those bitrates the saving is worth having.
+
+If your browser has an HEVC decoder, the file opens and converting it to H.264 is exactly the right move for sharing. If it does not, the file will not open at all, and no web tool can change that — a browser cannot decode what it does not ship. Most cameras have a setting to record H.264 instead, usually labelled something like compatibility or AVC, and turning it on before the trip is a great deal easier than converting afterwards.
+
+[H.264 or H.265](/blog/h264-vs-h265/) covers the trade in full. The short version for footage you intend to share: record H.264 if you can, convert to H.264 if you cannot.
+
+## Trim first, then convert
+
+This is the actual advice and it is the opposite of what most people do.
+
+Converting re-encodes every frame it keeps. The work is proportional to the footage that survives, not to the footage you started with. So:
+
+1. **Cut it down first.** Open [the trimmer](/video/trim/), find the part worth keeping, and export that. Twenty minutes of flight becomes forty seconds of the bit where something happens.
+2. **Then convert or compress what is left.** [The converter](/video/convert/) will write an H.264 MP4 of it, and dropping the size to 1080p at the same time is nearly always right for anything being shared or uploaded.
+
+Doing it the other way round means waiting while your machine carefully re-encodes nineteen minutes you are about to delete. On this kind of footage that is not a small difference — a browser decodes and re-encodes every frame on your own CPU and GPU, and the wait scales with resolution, frame rate and duration all at once. The time goes into decoding and re-encoding, frame by frame, and there is no version of that which is cheap.
+
+The same ordering applies to compression. If the target is a size cap rather than a format, cut first and then give the compressor the number it has to hit.
+
+## What does not survive the trip
+
+Worth knowing before you delete the originals.
+
+**Telemetry.** GPS tracks, gyro data, accelerometer logs — the things that make map overlays and post-hoc stabilisation possible — are stored alongside the video by the camera. A re-encode writes a video track and an audio track and nothing else. That data is gone from the converted file.
+
+**The extra detail.** The conversion is lossy and the loss is permanent. A 1080p H.264 copy is a delivery version, not a master.
+
+**A flat colour profile stays flat.** If the camera was set to a log or flat picture profile, the footage looks grey and washed out by design and expects a grade. Converting the format does not grade it, and nothing about a container change will. That is a colour job, and it is a different article.
+
+So keep the camera originals. Convert copies. The trade-off here is storage against convenience, and storage is cheap in a way that a deleted original is not.
+
+## The order that works
+
+Record H.264 where you have the choice. Keep the camera file as the master. Join the chapters if the moment crosses a split, trim hard, then convert to a 1080p H.264 MP4 for whatever is receiving it.
+
+All of it runs in your browser on your own machine — no upload, no queue and no file size limit, which on a 12 GB flight log is the difference between a tool you can use and a progress bar you abandon. Once the page has loaded you can disconnect the network and the work carries on. And if a file refuses to open at any stage, read the symptom before reaching for another tool: nothing at all usually means the codec, a stall partway usually means the recording was cut short.

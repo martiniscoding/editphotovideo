@@ -18,7 +18,7 @@ export default function CtaBand() {
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
-              href="/photo"
+              href="/photo/"
               className="inline-flex w-full items-center justify-center rounded-full bg-coral px-7 py-3.5 text-[1rem] font-bold text-on-coral transition-transform hover:scale-[1.03] sm:w-auto"
             >
               Edit a photo

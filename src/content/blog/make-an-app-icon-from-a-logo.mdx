@@ -1,0 +1,95 @@
+---
+title: "Turning a Logo Into an App Icon"
+slug: make-an-app-icon-from-a-logo
+description: "An app icon is not a favicon. The launcher masks it, composites it and scales it, so the margins and the background matter more than the drawing."
+date: 2028-02-14
+author: epv-team
+category: File formats
+tags: [icons, logo, png, dimensions]
+cover:
+  path: /blog/icons-favicons.svg
+  alt: "A logo placed inside an app icon square, with the corners marked as the area a launcher mask removes"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+  - /photo/resize/
+  - /photo/convert/
+howTo:
+  name: "Make an app icon from a logo"
+  steps:
+    - name: "Decide what survives at thumb size"
+      text: "An app icon is looked at from arm's length among thirty others. Reduce the logo to the one element someone would recognise — usually the mark, not the wordmark."
+    - name: "Build a square canvas at 512 × 512"
+      text: "Work at the largest size you will ship and reduce from there. Never enlarge a small icon to fill a big square."
+    - name: "Give it a solid background"
+      text: "Fill the square with a colour from your palette. Transparency is composited by the launcher onto whatever it chooses, which is usually not what you want."
+    - name: "Keep the artwork inside the inscribed circle"
+      text: "Draw a circle touching the four edges of the square. Anything that must survive goes inside it, because launcher masks cut the corners off."
+    - name: "Export the sizes you need"
+      text: "Save a 512 PNG, then resize to 192 for the manifest and 180 for the Apple touch icon. Three files from one master."
+    - name: "Check it on a real home screen"
+      text: "Add the page to a phone home screen and look at it beside other apps. Problems with contrast and crowding only appear in that context."
+---
+
+A favicon and an app icon are both small squares with your logo in them, which is why people make one file and use it for both. They are different jobs with different rules, and the rules conflict: the thing that makes a good favicon — transparent background, artwork filling the frame, detail tuned for 16 pixels — is close to the worst possible app icon.
+
+[How to make a favicon](/blog/how-to-make-a-favicon/) covers the browser side. This is the other one.
+
+## What the launcher does to your icon
+
+You are not shipping a picture. You are shipping raw material that an operating system is going to process, and three things happen to it before anyone sees it.
+
+**It gets masked.** iOS applies a rounded-square mask. Android launchers apply a mask of their own choosing — circle, squircle, rounded square, teardrop, depending on the launcher and the user's theme. You do not control which. What you do control is whether anything important is sitting in a corner that is about to be cut off.
+
+**It gets composited.** Transparent pixels are not transparent on a home screen; they are filled with whatever the system puts behind them. Often that is black, sometimes white, occasionally a theme colour. A logo exported as a transparent PNG and dropped into a manifest shows up on home screens as a dark square with your mark floating in it.
+
+**It gets scaled.** The same file is drawn at a dozen sizes: the home screen grid, the task switcher, settings lists, notification badges, search results. Some of those are genuinely small.
+
+Those three facts generate every rule below.
+
+## Give it a solid background
+
+This is the one that matters most and the one most often got wrong. **Fill the square.** Pick a colour — a flat brand colour is ideal, a very simple gradient is acceptable — and make the icon opaque.
+
+If your logo is a dark mark that only works on white, the background is white. If it is a light mark, the background is your brand colour. If the mark only works on a photograph, you need a different mark for this purpose.
+
+This site's own manifest says exactly this in its source, and the comment next to it gives the reason: the icons are raster rather than vector *and* both sit on white, "because an installed icon with a transparent ground is composited on whatever the launcher picks." That is the whole rule in one sentence.
+
+If your artwork is a transparent PNG and you need a solid version, the converter will flatten it for you: convert to **JPG** and a colour picker appears for the background behind transparent areas. Pick your colour, convert, and you have an opaque square — then convert that back to PNG if you need alpha-capable output for the manifest. It is a two-step because the colour control only shows up for formats that have no transparency to begin with, which is also what makes it honest: the tool asks the question exactly when the answer changes a pixel. Be aware that the round trip costs you one JPEG generation, and the converter will say so — for flat-colour artwork at high quality that is invisible, but if you have the original drawing it is cleaner to put the background in there.
+
+## Keep the artwork inside the circle
+
+Since you cannot know which mask will be applied, design for the most aggressive one. Draw a circle that touches all four edges of your square. That circle is about 79% of the square's area — the four corners are the other 21%, and they are the part you may lose.
+
+So:
+
+- **Nothing load-bearing in a corner.** No part of a letterform, no edge of the mark, no small icon tucked into the top right.
+- **The background extends to the edges anyway.** The corners should be filled with your background colour, not left empty. They are bleed, not margin.
+- **Give yourself more room than feels right.** An icon that looks slightly small and well-spaced in isolation looks correct on a home screen. An icon whose mark touches the frame looks cramped next to apps that all left breathing room.
+
+Here is the trade-off, and it is real: **a mark that fills the square reads bigger at thumbnail size, and a mark with generous margin survives every mask.** You cannot have both. Choose the margin. The size you lose is a few percent of apparent scale; the thing you avoid is your logo getting a slice taken out of it on half your users' phones.
+
+## Use the mark, not the wordmark
+
+Most logos are a symbol plus a name set in type. On a home screen, the name is already printed underneath the icon by the operating system, so putting it inside the icon as well wastes the space twice — once by repeating information, and once by shrinking the only part that was going to be legible.
+
+Use the symbol. If your brand has no symbol, use the first letter at a weight heavy enough to hold up small. [Fitting a wide logo into a square](/blog/make-a-logo-fit-a-square-avatar/) works through the same problem in the avatar case, where the geometry is identical and the answer is the same.
+
+## Build it at 512 and work down
+
+Make the master at 512 × 512. Everything else is a reduction, which is the direction that preserves quality; enlarging a 192 px icon to 512 gives you a soft square and there is no filter that fixes it. [Why a logo goes blurry at small sizes](/blog/why-your-logo-looks-blurry-small/) explains what is actually being lost in each direction.
+
+If your source artwork is not square, crop it to 1:1 rather than squashing it — [the crop tool](/photo/crop/) has a 1:1 chip and an exact-output-size field, so you can select the region and get a clean 512 × 512 in one pass. Then run the master through [the resize tool](/photo/resize/) for each size you need. It takes several files at once, so if you are doing this for more than one product you can do all the masters in one go and download a ZIP.
+
+The sizes themselves are short: **512** and **192** for a web app manifest, **180** for the Apple touch icon. [Which favicon sizes you actually need](/blog/favicon-sizes-explained/) lists the full set and what each one is consumed by.
+
+Export PNG, not JPEG. App icons are flat colour with hard edges, which is exactly the content JPEG handles worst — you get faint rings around every edge, and at icon sizes those rings are a visible percentage of the artwork.
+
+## Check it where it will live
+
+Every problem with an app icon is a problem of context. On its own, at 512 px, in a design tool, almost anything looks fine. The failures appear when it is 60 pixels wide, sitting between two apps that both chose a bright flat background, under a label in the system font, on a wallpaper you did not pick.
+
+So add the page to a phone home screen and look. Ten seconds of that is worth more than any amount of inspection at full size. What you are checking for is whether you can find it without reading the label — which is the only thing an app icon is for.

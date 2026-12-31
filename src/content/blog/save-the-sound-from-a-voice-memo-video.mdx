@@ -1,0 +1,96 @@
+---
+title: "Saving the Sound From a Phone Video"
+slug: save-the-sound-from-a-voice-memo-video
+description: "A phone video caught something worth keeping and the picture is not the point. How to get the audio out of it, in seconds, without uploading it."
+date: 2027-11-24
+author: epv-team
+category: Video guides
+tags: [video, audio, m4a, transcription]
+cover:
+  path: /blog/video-audio.svg
+  alt: "The soundtrack of a phone video saved on its own as an audio file"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/audio/
+  - /video/trim/
+howTo:
+  name: "Save the audio from a phone video"
+  steps:
+    - name: "Get the video file onto the machine you are working on"
+      text: "Transfer it with a cable, a shared folder, a cloud drive or a message to yourself. What you need is the file itself, not a link to it in a gallery app."
+    - name: "Open the EPV audio extractor and drop the video in"
+      text: "The file is read from your disk and decoded in the tab. It is not uploaded, which matters if the recording has a conversation in it."
+    - name: "Choose M4A"
+      text: "M4A holds AAC, which is what the phone recorded in to begin with, so it is the closest thing to keeping what was already there. It is about a megabyte a minute."
+    - name: "Export and play it back"
+      text: "The extraction takes seconds because no picture is encoded. A player appears with the result loaded — listen to the first few seconds before you close the tab."
+    - name: "Rename the file to something you will recognise"
+      text: "It arrives named after the video, which for a phone recording is usually a date stamp. Rename it now, while you still remember what it is."
+---
+
+Someone sang at a birthday. A child said a complete sentence for the first time. A grandparent told a story you had not heard. The phone was recording video because that is what phones do, and the picture is a ceiling, a shoulder and a table — but the sound is the thing you want to keep.
+
+Getting the audio out of a phone video takes about ten seconds once you have the file in front of you, and the result is small enough to email, back up, and keep somewhere that is not a phone.
+
+## Start with the file, not the gallery
+
+The one step that trips people up is not the extraction. It is getting the actual file.
+
+A phone's gallery shows you videos but does not always hand you the underlying file in a usable form — a share link is not a file, and some sharing routes re-encode what they send. What you want is the original: transfer it over a cable, drop it in a shared or cloud folder, or send it to yourself and download the attachment. Check the size when it arrives. If a two-minute video shows up as 3 MB, something compressed it on the way and you are extracting from a copy rather than from the original.
+
+Then drop it into [the audio tool](/video/audio/) and the rest is a formality. The general version of this is written up in [how to extract the audio from a video](/blog/extract-the-audio-from-a-video/); this page is about the phone-video case specifically, because the answers are narrower.
+
+## M4A is the right answer here, and not for the usual reason
+
+The tool offers M4A or WAV. For a phone video, M4A, and the argument is unusually clean.
+
+Phones record their video soundtracks as AAC. That is already what is inside your file. Saving as M4A keeps the audio in the same codec family it was born in, at a bitrate high enough that the re-encode is inaudible on a recording made by a phone microphone in a room with people in it.
+
+Saving as WAV instead gives you a file about ten times larger — 11.5 MB a minute against roughly 1 MB — containing exactly the same sound, uncompressed. It does not improve anything. The compression that would be worth avoiding already happened inside the phone, months ago, and nothing undoes it. [M4A or WAV](/blog/m4a-vs-wav/) goes through the cases where WAV is genuinely the right pick, and a phone video of a family moment is not one of them.
+
+### The trade-off, stated plainly
+
+There is no version of this where you get the original untouched. A browser cannot copy an audio track out of a container without decoding it, so both options decode the sound and write it again: one re-compresses it slightly, the other stores the decoded version at ten times the size. You are choosing between a second, inaudible generation of compression and a file that is large enough to be annoying forever. For a two-minute recording of someone's voice, take the small one — and keep the original video, which is the real archive copy.
+
+## If you only want twenty seconds of it
+
+The audio tool takes the whole file. There is no range selector on it, which is deliberate — it does one thing.
+
+For the twenty seconds that matter out of a four-minute clip, do it in two passes. [Trim the video](/video/trim/) down to the part you want, save that, then open the trimmed copy here and extract. The trim is the slower step because it re-encodes the picture, but on twenty seconds it is still quick, and what you end up with is a clip you will actually play again rather than a four-minute file you have to scrub through.
+
+## If the file will not open
+
+Phone video is not always in a form a browser can read. A recent iPhone may record HEVC, and whether a given browser on a given machine can decode it varies. Some Android handsets and some third-party camera apps produce containers with the same problem.
+
+If the file refuses to open, or opens and extracts to silence, the cause is almost always a codec the browser does not ship. The fix is to re-save it as an MP4 with H.264 video and AAC audio — the phone's own settings often have a "most compatible" option that does this at the point of recording, and any desktop converter will do it after the fact. [Why your video has no sound](/blog/why-your-video-has-no-sound/) works through the diagnosis, including the specific case where you get a file of the right length that plays nothing.
+
+A note if you are doing this on a phone browser rather than a computer: the limitation, if you hit one, is the browser's audio encoder rather than your file. Moving the video to a laptop and trying again is the quickest test.
+
+## Where to put it so it survives
+
+This is the part that actually matters for a recording you want to keep, and it has nothing to do with formats.
+
+A phone is not an archive. It is a device that gets lost, dropped, stolen, replaced and factory-reset, and its backups are tied to an account you might one day lose access to. A moment that exists only in a gallery app is a moment with a single point of failure.
+
+Once you have the audio file, give it a name a human can read — `2019-grandad-telling-the-canal-story.m4a` rather than `IMG_4471.m4a` — and put a copy somewhere that is not the phone. A megabyte a minute means the whole thing fits in an email to yourself, which is a perfectly respectable backup strategy for something this small and is more than most such recordings ever get.
+
+Keep the original video as well, in the same place. It is the only copy of the picture, and extracting the audio took nothing away from it.
+
+## What extraction cannot fix
+
+Worth saying plainly, because the recordings people most want to keep are often the worst ones.
+
+If the phone was in a pocket, across a room, in wind, or next to a louder conversation, that is what the file contains. Extracting the audio does not improve it; it isolates it, which sometimes makes the problems easier to hear. There is no setting here that recovers a voice the microphone did not capture, and anything promising otherwise is generating a plausible voice rather than recovering a real one.
+
+What does help, mildly: listening on headphones rather than a phone speaker, and playing it at normal speed rather than through a video player's compressed preview. What helps enormously, for next time: putting the phone within a metre of whoever is talking.
+
+## Why it matters that nothing is uploaded
+
+Phone videos are where the private things are. A recording of a child includes whatever the adults in the room were saying. A video taken in a hospital corridor, a solicitor's office or a family argument contains information that nobody consented to publish.
+
+The extraction happens in the tab: the file is read from your disk, decoded, and written back to your downloads folder, with no upload and no copy on anyone's server. Once the page has loaded you can disconnect from the network and it still completes — which is a claim you can test in about a minute rather than take on trust.
+
+Most free "video to MP3" sites work the other way round, by uploading your file to a server that does the conversion. That is a reasonable engineering choice and a poor fit for a recording of your own family. [Video to MP3: what you actually get](/blog/video-to-mp3-the-honest-answer/) explains how to tell the difference from the outside, in about forty seconds, using tools already in your browser.

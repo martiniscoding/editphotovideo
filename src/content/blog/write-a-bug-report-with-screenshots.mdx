@@ -1,0 +1,111 @@
+---
+title: "Screenshots That Make a Bug Report Useful"
+slug: write-a-bug-report-with-screenshots
+description: "What a developer needs to see in a bug screenshot: the URL, the console, the whole error, and the state just before it. Plus what to cover before sending."
+date: 2028-04-17
+author: epv-team
+category: Photo guides
+tags: [screenshot, documentation, annotation, troubleshooting]
+cover:
+  path: /blog/screenshots-docs.svg
+  alt: "A browser window grabbed with its address bar and an error message, marked up for a bug report"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/annotate/
+  - /photo/crop/
+faq:
+  - q: "Should I send a screenshot or a screen recording?"
+    a: "A screenshot for a state, a recording for a sequence. If the bug is 'this number is wrong', a still picture is faster to read and easier to quote in a ticket. If the bug is 'it works the first time and fails the second', a recording carries information a still cannot. Sending a recording of a static error wastes everyone's time, because someone has to scrub through it to find the one frame that mattered."
+  - q: "Do I need to include the browser console?"
+    a: "If the bug is in a web page and you can open the console without much trouble, yes — one screenshot of a red error line often saves a day of guessing. If you cannot, say so rather than omitting it silently. 'I could not get the console open' is useful information; a report with no console and no explanation looks like one where nothing was logged."
+  - q: "How many screenshots should a bug report have?"
+    a: "Usually two or three: the state just before the problem, the problem itself, and anything the system logged. More than about five and the reader stops looking at them individually. If you have ten, the report is probably two bugs."
+  - q: "Is it a problem that my screenshot shows test data?"
+    a: "Test data is still data. Staging environments are routinely loaded with a copy of production, and a screenshot pasted into a public issue tracker is published. Treat a screenshot of a record as a screenshot of that record, whichever environment it came from."
+---
+
+A bug report with a screenshot gets fixed faster than one without. A bug report with the *wrong* screenshot gets a reply asking for a different screenshot, and the loop costs a day.
+
+The difference is not photographic quality. It is that the reader of a bug report is trying to reproduce a state on their own machine, and they need specific evidence of what your machine was doing. Most screenshots attached to bug reports are a picture of the symptom with all the identifying detail cropped away — which is exactly backwards.
+
+Start from the composition rules in [taking a screenshot that explains something](/blog/screenshots-that-explain-something/), then add what this particular audience needs.
+
+## What the developer is actually looking for
+
+Four things, in this order of usefulness:
+
+**1. Which build, on which page, in which account.** Almost every "cannot reproduce" is one of these. The page you were on is in the URL bar. The account you were in is usually in a corner of the interface. The build is in a footer, an about dialog or a response header. These are the pixels that let somebody else stand where you were standing, and they are the first things people crop out because they do not look like part of the bug.
+
+**2. The complete error, not the readable part of it.** Error messages get truncated by the layout, and the interesting half is often the truncated half. If a toast says "Something went wrong (req_8f…" then the full request id is the single most valuable string in your report, and it lives in the network tab or the console rather than in the toast.
+
+**3. What the system logged at the same moment.** A browser console with one red line in it will usually name the file and the line. That turns "the page is broken" into a stack trace.
+
+**4. The state just before it broke.** The form as you filled it in, the item in the basket, the file you selected. Reproducing a bug means re-creating the inputs, and the inputs are gone from the error screen.
+
+Notice that only one of these four is the thing you noticed. That is the whole lesson.
+
+## Capture the window, not the region
+
+Use a full-window or full-screen capture, then crop. For a bug this matters more than usual, because you do not yet know which part of the screen is relevant — if you did, you would have fixed it. The thing that turns out to matter is regularly something you did not look at: a stale filter chip, a second notification, a flag in the corner that says you are in the wrong environment.
+
+Capturing wide keeps those in the file. You can always crop later; you can never uncrop.
+
+## Do not retype what the screen already says
+
+Two habits waste time in roughly equal measure.
+
+**Transcribing the error into the ticket body and not attaching the screenshot.** Transcription introduces typos in exactly the strings — ids, hashes, file paths — where a typo is fatal.
+
+**Attaching the screenshot and writing nothing.** An image is not searchable. Six months later nobody will find this ticket by searching for the error text, because the error text exists only as pixels.
+
+Do both: paste the error as text *and* attach the picture. The text makes the ticket findable; the picture proves the text is what was really on screen and carries the surrounding state.
+
+## Marking up a bug screenshot
+
+Less than you think. A bug screenshot has a reader who is already looking for something wrong, so you are pointing, not teaching.
+
+- **One arrow at the thing you noticed.** Not three arrows at three things that bother you.
+- **A box around the value that is wrong**, if the wrongness is a number or a label rather than a visible failure. "This says 14 and should say 12" is invisible without the box, because the screen looks fine.
+- **A number sequence only when the bug is a sequence.** If the report is "it breaks on the second save", numbered markers across two or three images carry that better than prose; [numbered steps on a screenshot](/blog/numbered-steps-on-a-screenshot/) covers keeping the numbering straight across a set.
+- **Nothing else.** No circles around the obvious, no highlighter on the error text that is already red.
+
+The [annotate tool](/photo/annotate/) does this in the browser — paste a fresh grab straight from the clipboard with Ctrl/⌘ + V, draw the arrow, download the PNG. Nothing is uploaded, which for a screenshot of an internal admin panel is less of a slogan than it sounds.
+
+Keep the colour away from the interface's own palette. Error states are red, which is the first colour most people reach for, and a red arrow on a red banner is an invisible arrow. On a red-and-white page use violet or green instead.
+
+## Before you attach it: the privacy pass
+
+A bug report is often the least controlled distribution path in a company. It lands in a public issue tracker, a shared channel, a vendor's support desk, an automated email that goes to a list. Then it is indexed, backed up and never deleted.
+
+Three things to check every time:
+
+- **Tokens and keys.** A console screenshot can contain an Authorization header, a session cookie or an API key in a request. These are not sensitive-ish; they are credentials, and a screenshot of one is a copy of one.
+- **Other people's records.** Customer names, email addresses, order details sitting in the table behind your error.
+- **Your own surroundings.** Open tabs, bookmark titles, the message that popped up while you were capturing.
+
+Crop first, because cutting a region removes it completely and costs nothing. Only cover what cropping cannot reach — and when you do, understand that drawing a dark rectangle in an annotation tool leaves the original pixels in the file underneath the rectangle unless the tool flattens them away. That is a genuinely different operation from drawing a mark, and [redacting a screenshot so it stays redacted](/blog/redact-a-screenshot-safely/) is the page for it.
+
+If the question in your head is "is this site even allowed to see my screenshot" — that is a good instinct and it is answerable rather than something to take on trust. [Check in DevTools whether a site uploads your file](/blog/check-in-devtools-whether-a-site-uploads/) shows how to watch the network tab and see for yourself.
+
+## The trade-off nobody states
+
+**A thorough bug report costs you the fifteen minutes that the bug just cost you, and you have already lost your temper.**
+
+That is the real reason reports are thin. You hit a wall, you want to move on, and the screenshot is a gesture at the problem rather than a case about it. Meanwhile the thorough report costs the developer three minutes instead of a day.
+
+The honest answer is to size the report to the bug. A cosmetic misalignment deserves one cropped image and a sentence. A data-corruption bug deserves the console, the network tab, the inputs and the version — and deserves them from you, now, while the broken state is still on your screen, because that state is about to be gone.
+
+## A minimum viable bug screenshot set
+
+For anything you actually want fixed:
+
+1. **The wide shot.** Full window, URL bar visible, the error present. Cropped only to remove your desktop.
+2. **The detail.** The specific wrong value or broken element, cropped tight, with one arrow or box.
+3. **The console or the network row**, if the product is a web page and you can reach it. Expanded, not collapsed — a collapsed row shows a status code and hides the message.
+
+Three PNGs. Error text pasted as text as well. Steps written as a numbered list even if they feel obvious, because "obvious" is doing a lot of work when the reader has never used your data.
+
+That is a report someone can act on without replying first, which is the only metric that matters.

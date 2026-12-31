@@ -1,0 +1,102 @@
+---
+title: "Preparing Audio for Transcription"
+slug: audio-file-for-a-transcript
+description: "What a transcription service actually does with your file, why the biggest one is not the best one, and the cleanup you should not do beforehand."
+date: 2027-11-11
+author: epv-team
+category: Video guides
+tags: [video, audio, wav, m4a, transcription, file size]
+cover:
+  path: /blog/video-audio.svg
+  alt: "A soundtrack extracted from a video and prepared for a transcription service"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/audio/
+  - /video/trim/
+faq:
+  - q: "Does a higher bitrate give a better transcript?"
+    a: "Above a fairly low threshold, no. Speech recognition works from a low-rate mono version of whatever you send, so anything from about 96 kbps upward is already more than the model will use. Accuracy is governed by the recording, not by the encoding."
+  - q: "Should I send WAV or M4A?"
+    a: "M4A, unless the service specifically asks for uncompressed audio. It is a tenth of the size, uploads in a tenth of the time, and the difference is discarded during the service's own preprocessing. WAV is worth it only when the source was itself uncompressed."
+  - q: "Should I remove background noise before uploading?"
+    a: "Usually not. Noise reduction removes parts of the signal, and the parts it removes first are the quiet high-frequency ones that distinguish consonants. Modern recognition models are trained on noisy audio and handle it better than a cleanup pass does."
+  - q: "Can I send the video file instead of extracting the audio?"
+    a: "Many services accept video, and they throw the picture away on arrival. Extracting first means uploading a tenth of the data, which on a long recording is the difference between a quick upload and a failed one."
+  - q: "Does it help to split a long recording into pieces?"
+    a: "Only if you are hitting a duration or size limit. Splitting adds a risk of cutting mid-sentence, and the words either side of the cut are the ones most likely to come back wrong."
+---
+
+The audio you hand to a transcription service goes through a preprocessing step before any recognition happens. It is resampled to a low rate, usually around 16 kHz, mixed down to a single channel, and normalised. Everything you were careful about above that line is discarded in the first second.
+
+That one fact reorganises the whole question. The things people worry about — bitrate, format, file size, whether to clean it up — matter much less than they think, and the things that actually determine whether the transcript is usable were decided when the recording was made.
+
+## What actually limits accuracy
+
+In rough order of impact:
+
+**Microphone distance.** A microphone two metres from a speaker in an ordinary room picks up roughly as much reflected sound as direct sound. Recognition degrades sharply with that ratio, and nothing downstream fixes it. A phone on the table in front of someone beats a phone across the room by more than any setting ever will.
+
+**Overlapping speech.** Two people talking at once is the single hardest case. Services that separate speakers do better, but the words spoken simultaneously are frequently lost by every system.
+
+**Room reverberation.** Hard floors, bare walls, high ceilings. A recording made in a kitchen transcribes better than the same conversation in a hall.
+
+**Accents, names and jargon.** Proper nouns, technical vocabulary and unfamiliar accents produce most of the remaining errors. Some services let you supply a vocabulary list, and where that is available it is usually the highest-value thing you can do.
+
+**Encoding quality.** Last, and distantly. At any sane bitrate this contributes nothing.
+
+If a recording is bad for the first four reasons, no file preparation rescues it. That is worth knowing before you spend an hour converting formats.
+
+## Getting the audio out of the video
+
+Most transcription jobs start with a video — a meeting recording, an interview, a lecture, a filmed conversation. Many services accept video files directly and simply discard the picture on arrival, so extracting first is not strictly required. It is still worth doing, because the picture is ninety per cent of the file, and a two-hour recording that would take twenty minutes to upload takes two as audio.
+
+[The audio tool](/video/audio/) does this in seconds — no picture is encoded, so the length of the recording barely affects how long the extraction takes. The procedure is in [how to extract the audio from a video](/blog/extract-the-audio-from-a-video/).
+
+## Which format to send
+
+M4A, in almost every case.
+
+It holds AAC at 192 kbps, which is far above the threshold at which encoding affects recognition, and it is about a megabyte a minute. The alternative, WAV, is uncompressed at 11.5 MB a minute — ten times the size for a difference that is removed during the service's own preprocessing.
+
+Send WAV when one of two things is true. The service's documentation asks for uncompressed PCM, in which case do what it says. Or your source recording was itself uncompressed — a field recorder's WAV, say — in which case there is a first generation of loss to avoid rather than a second one to worry about. [M4A or WAV](/blog/m4a-vs-wav/) goes through the full comparison; for a soundtrack lifted out of a video, the source was already compressed and the argument is over.
+
+### The trade-off, stated plainly
+
+WAV protects you against something theoretical; M4A protects you against something real. The theoretical risk is a second generation of lossy encoding, which a speech model will not notice. The real risk is a 1.4 GB upload that times out, hits a file-size cap, or takes an hour on a hotel connection. You cannot have both the uncompressed file and the fast, reliable upload — and for transcription, the one worth having is the upload that completes.
+
+## The cleanup you should not do
+
+This is the counterintuitive part, and it is where well-meaning preparation does damage.
+
+**Do not noise-reduce.** Noise reduction works by identifying what it believes to be noise and removing it. What it removes first is quiet, high-frequency, broadband material — which is also an exact description of consonants. Fricatives and plosives are the sounds that distinguish "fifteen" from "sixteen" and "can" from "can't". Recognition models are trained on noisy recordings and cope with hiss far better than they cope with a recording whose consonants have been shaved off.
+
+**Do not normalise or compress the dynamics.** Services normalise on arrival. Doing it twice can push quiet background speech up to the level of the foreground, which makes the hard case harder.
+
+**Do not apply equalisation.** You are optimising for a human ear that is not going to listen.
+
+The extraction done here applies none of these. The soundtrack is decoded, mixed and written — no gain change, no noise reduction, no levelling. For transcription that is the correct behaviour, and it is worth knowing that nothing is happening to your audio silently on the way out.
+
+The one preparation worth doing is **trimming**. If the first eleven minutes are people joining a call and discussing the weather, [cut them off](/video/trim/) before you upload. Services that bill by the minute charge for that eleven minutes, and the transcript is more useful without it.
+
+## Mono, stereo and the two-microphone case
+
+Extraction here produces stereo, always. For a recording made with a single microphone the two channels carry the same thing and the service downmixes them anyway, so this costs you nothing but file size.
+
+It matters in one situation: a recording where each speaker was captured on a separate channel. Some interview setups and some call-recording systems do this, and it is genuinely useful because a service can treat the channels separately and attribute speech perfectly. If you have such a recording, check whether your service supports per-channel processing before you do anything that might collapse the channels — and do not downmix it to mono to save space.
+
+## Long recordings
+
+For anything over about an hour, two practical notes.
+
+Size estimates matter. The panel in the tool shows what you are about to produce before you commit, and on a three-hour recording the difference between the two formats is a couple of gigabytes. [Where those numbers come from](/blog/how-big-is-an-audio-file/) explains the arithmetic if you would rather work it out in advance.
+
+And memory matters for WAV specifically — it is assembled in one piece before it is written, which on a very long file is a large allocation in a browser tab. [Getting the audio out of a lecture recording](/blog/audio-from-a-lecture-recording/) covers the long-file case in detail, and the conclusion there is the same as here.
+
+## The confidentiality part
+
+Transcription is the job where this matters most. The recordings people transcribe are interviews, medical consultations, legal meetings, HR conversations and research sessions involving people who consented to one use of their voice and not to another.
+
+The extraction itself is local: your file is decoded in the tab and written back to your downloads folder, with no upload and no server copy. Once the page has loaded you can disconnect from the network and it still works. The service you send the result to is a separate decision, and a much more consequential one — that is the organisation whose retention policy, training-data policy and jurisdiction you should actually be reading.

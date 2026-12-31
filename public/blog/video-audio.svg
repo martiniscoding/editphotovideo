@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="A video file separating into a soundtrack and a silent picture">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="1" y="1" width="1198" height="628" fill="none" stroke="#e6e1ee" stroke-width="2"/>
+
+  <text x="72" y="96" font-family="Verdana,DejaVu Sans,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#1f8a5b">AUDIO FROM VIDEO</text>
+  <text x="72" y="170" font-family="Verdana,DejaVu Sans,sans-serif" font-size="46" font-weight="700" fill="#16101c">One file in, two things out</text>
+
+  <!-- the source video -->
+  <rect x="72" y="248" width="268" height="168" rx="14" fill="#f7f5fa" stroke="#e6e1ee" stroke-width="2"/>
+  <polygon points="178,306 236,332 178,358" fill="#16101c"/>
+  <rect x="104" y="380" width="204" height="10" rx="5" fill="#e6e1ee"/>
+  <rect x="104" y="380" width="92" height="10" rx="5" fill="#5a46d6"/>
+  <text x="72" y="452" font-family="Verdana,DejaVu Sans,sans-serif" font-size="20" fill="#564d64">video.mp4</text>
+
+  <!-- the split -->
+  <path d="M356 332 H 436 V 232 H 516" fill="none" stroke="#1f8a5b" stroke-width="3"/>
+  <path d="M356 332 H 436 V 432 H 516" fill="none" stroke="#c75429" stroke-width="3"/>
+  <polygon points="516,222 536,232 516,242" fill="#1f8a5b"/>
+  <polygon points="516,422 536,432 516,442" fill="#c75429"/>
+
+  <!-- output one: the soundtrack -->
+  <rect x="556" y="182" width="572" height="100" rx="14" fill="#f7f5fa" stroke="#e6e1ee" stroke-width="2"/>
+  <g fill="#1f8a5b">
+    <rect x="588" y="222" width="6" height="20" rx="3"/>
+    <rect x="602" y="208" width="6" height="48" rx="3"/>
+    <rect x="616" y="196" width="6" height="72" rx="3"/>
+    <rect x="630" y="214" width="6" height="36" rx="3"/>
+    <rect x="644" y="202" width="6" height="60" rx="3"/>
+    <rect x="658" y="222" width="6" height="20" rx="3"/>
+    <rect x="672" y="190" width="6" height="84" rx="3"/>
+    <rect x="686" y="212" width="6" height="40" rx="3"/>
+    <rect x="700" y="200" width="6" height="64" rx="3"/>
+    <rect x="714" y="218" width="6" height="28" rx="3"/>
+    <rect x="728" y="206" width="6" height="52" rx="3"/>
+    <rect x="742" y="224" width="6" height="16" rx="3"/>
+    <rect x="756" y="198" width="6" height="68" rx="3"/>
+    <rect x="770" y="214" width="6" height="36" rx="3"/>
+    <rect x="784" y="204" width="6" height="56" rx="3"/>
+    <rect x="798" y="220" width="6" height="24" rx="3"/>
+  </g>
+  <text x="840" y="224" font-family="Verdana,DejaVu Sans,sans-serif" font-size="26" font-weight="700" fill="#16101c">M4A · AAC</text>
+  <text x="840" y="256" font-family="Verdana,DejaVu Sans,sans-serif" font-size="20" fill="#564d64">or WAV, uncompressed</text>
+
+  <!-- output two: the silent picture -->
+  <rect x="556" y="382" width="572" height="100" rx="14" fill="#f7f5fa" stroke="#e6e1ee" stroke-width="2"/>
+  <polygon points="590,414 606,414 626,398 626,466 606,450 590,450" fill="#c75429"/>
+  <path d="M646 414 L 678 446 M 678 414 L 646 446" stroke="#c75429" stroke-width="5" stroke-linecap="round"/>
+  <text x="840" y="424" font-family="Verdana,DejaVu Sans,sans-serif" font-size="26" font-weight="700" fill="#16101c">MP4, silent</text>
+  <text x="840" y="456" font-family="Verdana,DejaVu Sans,sans-serif" font-size="20" fill="#564d64">picture kept, sound gone</text>
+
+  <text x="72" y="562" font-family="Verdana,DejaVu Sans,sans-serif" font-size="22" fill="#655c74">editphotovideo.com — decoded in your browser, nothing uploaded</text>
+  <rect x="0" y="606" width="1200" height="24" fill="#5a46d6"/>
+</svg>

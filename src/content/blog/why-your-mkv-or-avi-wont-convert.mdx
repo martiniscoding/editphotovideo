@@ -1,0 +1,99 @@
+---
+title: "Why Your MKV or AVI Will Not Convert in a Browser"
+slug: why-your-mkv-or-avi-wont-convert
+description: "Browsers ship a short list of decoders, and MKV and AVI files routinely hold things that are not on it. Why the import fails, and what to do instead."
+date: 2027-09-27
+author: epv-team
+category: Video guides
+tags: [video, conversion, codecs, troubleshooting]
+cover:
+  path: /blog/video-formats.svg
+  alt: "An MKV file refused at the edge of a browser, with the codec inside it named as the reason"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/convert/
+faq:
+  - q: "Why can a browser play MP4 but not MKV?"
+    a: "Because playing a file needs two separate things: the ability to read the container, and a decoder for the codec inside it. Browsers are built around a short, deliberately small set of both. MKV is a general-purpose box that routinely holds codecs outside that set, so the odds of a miss are high even when the container itself is readable."
+  - q: "Will renaming the .mkv to .mp4 help?"
+    a: "No. The extension is a label; the bytes are unchanged. A player opening the renamed file reads the actual structure, finds Matroska where it expected an ISO base media file, and refuses — usually with a worse error message than before."
+  - q: "Is there any web tool that converts MKV reliably?"
+    a: "Only ones that upload your file to a server and convert it there with desktop software. That works, and it means a copy of your video sits on somebody else's machine under a policy you have not read. For a holiday video that may be fine. For anything private it is a real decision, not a formality."
+  - q: "What should I convert it to?"
+    a: "H.264 video with AAC audio in an MP4. That is the most widely playable combination there is, and once you have it, every browser tool here will open it without complaint."
+  - q: "My MKV did open. Why was it so slow?"
+    a: "Because it took the fallback path. The engine parses MP4 and MOV itself and hands compressed samples straight to a hardware decoder, which is exact and fast. Anything else is played through a hidden video element and read frame by frame, which works on whatever your browser can play and is considerably slower, with seeks that land near a frame rather than on it."
+---
+
+If you have landed here after dropping an MKV or an AVI into a browser-based converter and getting an error, the honest answer is the one nothing else on this subject wants to give: **this may not be fixable in a browser at all, and the thing to do is use a desktop tool.**
+
+That is not a limitation of one website. It is a property of what a browser is, and understanding it takes about two minutes and saves you trying four more sites that will fail the same way.
+
+## What the error actually said
+
+Drop an MKV or AVI into [our converter](/video/convert/) and, when it fails, the message is specific rather than generic:
+
+> MKV files often hold a codec browsers do not ship. Re-saving it as an MP4 in whatever recorded it is usually the quickest fix.
+
+The word doing the work there is **codec**. The problem is almost never the `.mkv` or `.avi` part of the name. [The extension names the container, not what is inside it](/blog/container-vs-codec/), and the thing your browser cannot handle is what is inside.
+
+## Why a browser's list is short
+
+Playing a video needs two separate capabilities, and either one can be missing.
+
+First, something has to **read the container** — find the tracks, read the timing, build an index. Second, something has to **decode the codec** — turn compressed data back into pictures and sound.
+
+Browsers do both, for a small and carefully chosen list. The list is small on purpose: every decoder is attack surface, maintenance, and in some cases a licence. A browser is not trying to be a media centre, and the formats it supports are the ones the web actually uses.
+
+MKV and AVI are not those formats.
+
+**MKV (Matroska)** is the most flexible container in common use, which is exactly the problem. It will hold anything: H.264, HEVC, VP9, AV1, and plenty of things older than all of them, next to AC-3, E-AC-3, DTS or FLAC audio and any number of subtitle tracks. "It is an MKV" tells you nothing about whether it will play. In practice, files that arrive as MKV are disproportionately likely to hold HEVC video or AC-3 and DTS audio — the formats that came from discs and broadcast, which browsers generally do not decode.
+
+**AVI** is from 1992 and you meet it in old archives. The video inside is usually MPEG-4 Part 2, which you will see branded DivX or Xvid, and the audio is usually MP3 or AC-3. Browsers do not ship an MPEG-4 Part 2 decoder. There is no version of the web where they were going to.
+
+So the failure is not one broken thing. It is a stack of small odds: the container has to be readable, the video codec has to be on the list, and the audio codec has to be on the list too. MP4 files usually clear all three because the things producing them are aiming at wide playback. MKV and AVI files frequently clear none.
+
+## What our converter does, and where it stops
+
+Worth saying plainly, because it explains why there is no clever workaround here.
+
+The engine parses **MP4, MOV, M4V and M4A** itself. For those it reads the sample tables directly and hands the compressed data to a hardware decoder — exact, frame-accurate, fast.
+
+For everything else, including MKV, AVI, WebM and Ogg, it falls back to playing the file in a hidden video element and reading pictures out of it. That path works on **anything your browser can play at all**, and not one thing more. There is no second engine behind it and no software decoder bundled in to fill the gaps.
+
+That is a deliberate choice rather than an unfinished feature. Shipping a general-purpose decoder library into a web page means a multi-megabyte download before anything happens, for a case that is not most people's. The cost would land on every visitor to pay for a minority of files, and the files it would rescue are better served by a tool that already lives on the machine.
+
+So when the browser says no, the tool has nothing left to try, and it tells you rather than spinning.
+
+## Convert it where the codecs live
+
+The fix is a desktop application, and the good ones are free.
+
+**[HandBrake](https://handbrake.fr/)** is the usual recommendation. Free, open source, Windows, macOS and Linux, and built for exactly this. Open the MKV or AVI, pick a preset in the Fast 1080p family, make sure the format is MP4, and press Start. It bundles its own decoders, so the codecs your browser never had are not a problem.
+
+**[VLC](https://www.videolan.org/vlc/)** will do it too, under Media → Convert / Save, with a Video for profile list that includes H.264 and MP4. It is less pleasant for batch work and perfectly fine for one file.
+
+**ffmpeg** is the command-line answer if you are comfortable there, and it is what most of the others are built on.
+
+Whichever you use, ask for the same thing: **H.264 video, AAC audio, MP4 container.** Not HEVC, which puts you back in the same compatibility problem one step later. The reasoning behind that choice is in [H.264 or H.265](/blog/h264-vs-h265/).
+
+If the file came out of something you still have — a camera, a recorder, a capture program — re-exporting it from there as MP4 is faster than converting it afterwards and avoids a generation of quality loss.
+
+## The thing people try that does not work
+
+**Renaming the file.** Changing `.mkv` to `.mp4` changes the label and nothing else. The player reads the first few bytes, finds a Matroska header where it expected an ISO base media file, and gives up. Occasionally this appears to work for MOV and MP4, because those two really are nearly the same structure. MKV and AVI are not related to MP4 at all.
+
+**Trying a different web converter.** The ones that genuinely handle MKV do it by uploading your file to a server and running desktop software there. That is a working solution and it is a different deal: your video, complete, on a machine you do not own, for as long as their retention policy says. It is worth making that choice deliberately rather than by clicking through.
+
+**Waiting for browser support.** AC-3, DTS and MPEG-4 Part 2 are not arriving in browsers. The direction of travel is the opposite one.
+
+## Once it is an MP4
+
+Come back. [The converter](/video/convert/) will open an H.264 MP4 immediately and on the fast path, and so will the trimmer and the compressor. Everything the tools here do runs on your own machine with no upload, and once the page has loaded you can disconnect the network and keep working.
+
+If the file opened but something else was wrong — no sound, no picture, a stutter — the problem is a different one, and [the symptom-by-symptom guide](/blog/why-your-video-wont-play/) will get you there faster than this page will. For the wider map of which container holds what, [video formats explained](/blog/video-formats-explained/) is the tour.
+
+The trade-off, stated honestly: a browser tool gives you no upload, no queue, no account and no file size limit, and the price is that it can only ever read what the browser reads. For MP4 and MOV that price is zero. For MKV and AVI it is occasionally the whole thing, and when it is, nothing on this site will pretend otherwise.

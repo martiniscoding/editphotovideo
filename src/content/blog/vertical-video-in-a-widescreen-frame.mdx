@@ -1,0 +1,88 @@
+---
+title: "Putting a Vertical Clip in a Widescreen Frame"
+slug: vertical-video-in-a-widescreen-frame
+description: "Phone footage on YouTube, a website or a slide. Why you cannot crop your way out of this direction, and why it is the one reframe that costs no sharpness."
+date: 2027-12-05
+author: epv-team
+category: Video guides
+tags: [video, aspect ratio, vertical, youtube, export]
+cover:
+  path: /blog/video-ratio.svg
+  alt: "Four video frames of the same width, with a tall 9:16 clip shown against the wide 16:9 frame it has to fit"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/vertical/
+  - /video/edit/
+faq:
+  - q: "Can I crop a vertical video to 16:9?"
+    a: "Geometrically yes, practically almost never. Cropping a 1080 x 1920 clip to 16:9 keeps a band 1080 x 608 out of a frame 1920 tall — you discard 68% of the height, which on a shot of a person means everything above the chin or below the waist. The sides you would need in a widescreen frame were never recorded, so there is nothing to crop to."
+  - q: "Why does my vertical video have black bars on YouTube?"
+    a: "Because the player is 16:9 and the video is 9:16, so the picture is fitted into the middle and the rest of the player is empty. The bars are added by the player, not by your file. Building them into the file instead lets you decide what is in them."
+  - q: "Will fitting a vertical clip into a widescreen frame make it blurry?"
+    a: "No — this is the one reframing direction that does not cost sharpness. A 1080-wide vertical clip placed in a 1920 x 1080 frame is displayed about 608 pixels wide, which is a reduction rather than an enlargement. The picture is being scaled down, and scaling down never invents anything."
+  - q: "How do I stop YouTube treating my video as a Short?"
+    a: "Use a wider frame. YouTube's own help page on three-minute Shorts says that videos uploaded with a square or vertical aspect ratio up to three minutes in length are categorised as Shorts, and advises using a wider aspect ratio such as 16:9 for long-form content. Exporting into a 16:9 frame is the direct way to do that."
+---
+
+Almost everything written about reframing goes one way: a landscape clip that needs to become vertical. The opposite journey gets almost no coverage and happens constantly — phone footage going onto a main YouTube channel, into a website, onto a slide, into a video call recording, or to a client who will watch it on a laptop.
+
+It is the same geometry mirrored, with one genuinely different conclusion at the end: in this direction, cropping is almost never available to you.
+
+The shapes are reciprocals, as [the ratio article](/blog/video-aspect-ratios-explained/) sets out — 16:9 is 1.78 times wider than tall, 9:16 is 1.78 times taller than wide. Place a 1080 × 1920 clip at full height in a 1920 × 1080 frame and the picture occupies 608 × 1080 pixels. That is **32% of the frame's width**, and the other 68% is empty. The identical figure, on the other axis.
+
+## Why you cannot crop your way out
+
+In the landscape-to-vertical direction, cropping is the default advice, and it works because a widescreen frame has a lot of width to spare — you keep a tall strip through the middle and the subject is usually still in it.
+
+Going the other way, cropping means taking a wide band out of a tall frame. From 1080 × 1920 you would keep 1080 × 608: the middle third of the height, discarding everything above and below. On a shot of a person standing up, that band is somewhere between the shoulders and the hips. On a shot of a person sitting, you lose the top of the head or the hands. On almost any phone video, the composition assumed the full height and does not survive losing two thirds of it.
+
+There is one exception worth naming, because it is real: if the source is a high-resolution vertical clip and the subject genuinely occupies only a horizontal band — a close-up of hands on a keyboard, a product on a table, a face in tight close-up — then a crop works and is the best answer. Check it on a frame before assuming it. Everywhere else, the realistic choice is between what goes in the empty 68%.
+
+## Which means this is a decision about the sides
+
+Three things can occupy the space either side of the picture, and unlike the vertical direction, there is a fourth that is genuinely better than all of them.
+
+**Flat bars.** The honest default. Black, or a colour taken from the footage or a brand palette. On a page you control, in a slide deck, or in a player with a dark surround, this is clean and nobody notices it. It is also the only option with no risk of looking like an artefact.
+
+**A blurred bed of the clip itself.** The same picture blown up to cover the frame and heavily blurred, so the sharp shot floats on a field of its own colours. Phone footage is usually a good candidate for this because it tends to be well-lit and reasonably clean; it fails on dark, noisy or grainy material, where blurring produces a smear with noise crawling through it.
+
+**A crop.** Covered above. Rarely available.
+
+**Something useful.** This is the option the vertical direction never offers, and it is why reframing upward can actually improve a video rather than merely rescuing it. You have two columns, each about a third of the frame's width and the full height of it. That is enough room for a title, a name and role, a running transcript, a logo, a chapter list, a second camera angle, or a still of whatever is being discussed. A talking-head phone clip presented this way does not read as a phone clip that has been padded; it reads as a layout. Building it takes a multi-track timeline, which is what [the full editor](/video/edit/) is for.
+
+## The sharpness point, which runs the other way
+
+Here is the thing that makes this direction less painful than its mirror, and it is almost never mentioned.
+
+Cropping landscape footage to vertical is an *enlargement*. You take a 608-pixel-wide strip out of a 1920-wide frame and stretch it to fill a 1080-wide output. That is a 1.78× scale-up, and no resampling filter invents the detail it needs; the result is softer than the source and you simply accept it.
+
+Fitting a vertical clip into a widescreen frame is a *reduction*. A 1080-wide clip is drawn at about 608 pixels wide in a 1920 × 1080 output. Scaling down discards information rather than needing information it does not have, and a downscaled picture is sharp — often sharper-looking than the original, because downscaling averages away sensor noise.
+
+So the thing people worry about here is the thing that does not happen. You lose screen area, not picture quality. That is a much better trade than the other direction offers, and it is worth knowing before you decide that phone footage is unusable on a widescreen channel.
+
+## The deliberate version: avoiding Shorts classification
+
+There is a concrete, documented reason to do this on purpose rather than as damage control.
+
+YouTube's help page on three-minute Shorts, read on 31 December 2026, states that videos uploaded with "a square or vertical aspect ratio up to three minutes in length" are categorised as Shorts — for standard channels, for anything uploaded after 15 October 2024. The same page's advice to creators who do not want that: "If you don't want your content to be classified as Shorts, use a wider aspect ratio such as 16:9 for long-form videos."
+
+That is not a style preference. It decides which surface your video lives on, how it is measured and who sees it. If you shot a two-minute piece on a phone and you want it on your main channel as a normal video rather than as a Short, the frame shape is the lever, and putting the vertical picture inside a 16:9 frame is how you pull it. The arithmetic of what else that triggers is [worth reading properly](/blog/youtube-shorts-requirements/) before you decide which way you want it.
+
+## Doing it
+
+[The reframing tool](/video/vertical/) takes a vertical clip and a 16:9 output at 1920 × 1080, with three choices for the edges: fill the frame and lose what falls outside it, keep everything on a blurred bed, or keep everything on plain bars. The preview it draws is a real frame from the export pipeline rather than an impression of one, so the version you approve is the version you get. One pass, no timeline.
+
+If you want columns with something in them, that is a layered composition and belongs in the editor, where you can put a second track beside the clip.
+
+Set the output to 1920 × 1080 rather than something larger. The source is 1080 pixels wide and will be drawn narrower than that; a 4K output frame would be scaling a small picture up into a big empty space and paying for the pixels in file size.
+
+## The trade-off
+
+**You keep the whole picture and all of its sharpness, and you give up two thirds of the screen.**
+
+A vertical clip in a widescreen frame is, in the end, a small picture in a large frame. Whatever you put at the sides, the subject is a third of the width of the display, and on a television across a room that is genuinely a worse viewing experience than a video that was shot wide.
+
+The alternative is the same decision in reverse, which has [its own costs](/blog/horizontal-video-to-vertical/) and is not cheaper. And the real resolution, as usual, is upstream: if a video has a widescreen destination, it wants a widescreen camera position. When the destination is genuinely both, the shape that loses least in either direction is [square](/blog/square-video-for-a-feed-post/) — a compromise, but a cheap one.

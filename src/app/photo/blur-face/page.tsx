@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Redact from "../../../components/tools/Redact";
 import ToolGuides from "../../../components/tools/ToolGuides";
+import ToolJsonLd from "../../../components/tools/ToolJsonLd";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function BlurFacePage() {
   return (
     <>
+      <ToolJsonLd path="/photo/blur-face/" />
       <Redact />
       <ToolGuides path="/photo/blur-face/" />
     </>

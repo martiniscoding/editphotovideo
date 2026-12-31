@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="1" y="1" width="1198" height="628" fill="none" stroke="#e6e1ee" stroke-width="2"/>
+
+  <text x="80" y="88" font-family="Verdana,DejaVu Sans,sans-serif" font-size="20" font-weight="700" letter-spacing="3" fill="#5a46d6">VIDEO GUIDE</text>
+  <text x="80" y="162" font-family="Verdana,DejaVu Sans,sans-serif" font-size="46" font-weight="700" fill="#16101c">A GIF stores every frame</text>
+  <text x="80" y="220" font-family="Verdana,DejaVu Sans,sans-serif" font-size="46" font-weight="700" fill="#16101c">almost whole.</text>
+
+  <line x1="600" y1="280" x2="600" y2="540" stroke="#e6e1ee" stroke-width="2"/>
+
+  <!-- GIF: six frames, six equal costs -->
+  <text x="80" y="300" font-family="Verdana,DejaVu Sans,sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#c75429">GIF</text>
+  <g fill="#e6e1ee">
+    <rect x="80" y="320" width="56" height="40" rx="4"/>
+    <rect x="152" y="320" width="56" height="40" rx="4"/>
+    <rect x="224" y="320" width="56" height="40" rx="4"/>
+    <rect x="296" y="320" width="56" height="40" rx="4"/>
+    <rect x="368" y="320" width="56" height="40" rx="4"/>
+    <rect x="440" y="320" width="56" height="40" rx="4"/>
+  </g>
+  <g fill="#c75429">
+    <rect x="80" y="380" width="56" height="120" rx="4"/>
+    <rect x="152" y="380" width="56" height="120" rx="4"/>
+    <rect x="224" y="380" width="56" height="120" rx="4"/>
+    <rect x="296" y="380" width="56" height="120" rx="4"/>
+    <rect x="368" y="380" width="56" height="120" rx="4"/>
+    <rect x="440" y="380" width="56" height="120" rx="4"/>
+  </g>
+  <text x="80" y="534" font-family="Verdana,DejaVu Sans,sans-serif" font-size="19" fill="#16101c">six frames, six full pictures</text>
+
+  <!-- MP4: one frame, then the differences -->
+  <text x="664" y="300" font-family="Verdana,DejaVu Sans,sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#1f8a5b">MP4</text>
+  <g fill="#e6e1ee">
+    <rect x="664" y="320" width="56" height="40" rx="4"/>
+    <rect x="736" y="320" width="56" height="40" rx="4"/>
+    <rect x="808" y="320" width="56" height="40" rx="4"/>
+    <rect x="880" y="320" width="56" height="40" rx="4"/>
+    <rect x="952" y="320" width="56" height="40" rx="4"/>
+    <rect x="1024" y="320" width="56" height="40" rx="4"/>
+  </g>
+  <g fill="#1f8a5b">
+    <rect x="664" y="380" width="56" height="120" rx="4"/>
+    <rect x="736" y="486" width="56" height="14" rx="4"/>
+    <rect x="808" y="486" width="56" height="14" rx="4"/>
+    <rect x="880" y="486" width="56" height="14" rx="4"/>
+    <rect x="952" y="486" width="56" height="14" rx="4"/>
+    <rect x="1024" y="486" width="56" height="14" rx="4"/>
+  </g>
+  <text x="664" y="534" font-family="Verdana,DejaVu Sans,sans-serif" font-size="19" fill="#16101c">one picture, then what changed</text>
+
+  <rect x="0" y="606" width="1200" height="24" fill="#5a46d6"/>
+  <text x="80" y="586" font-family="Verdana,DejaVu Sans,sans-serif" font-size="19" fill="#655c74">editphotovideo.com — free, no sign-up, nothing uploaded</text>
+</svg>

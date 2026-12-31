@@ -1,0 +1,88 @@
+---
+title: "Fitting a Wide Logo Into a Square Avatar"
+slug: make-a-logo-fit-a-square-avatar
+description: "A wordmark in a circle gives you letters five pixels tall. The arithmetic, and the four ways out — only one of which is actually any good."
+date: 2028-02-28
+author: epv-team
+category: Photo guides
+tags: [logo, profile photo, crop, transparency]
+cover:
+  path: /blog/icons-favicons.svg
+  alt: "A wide wordmark shrunk to fit inside a circular avatar, next to the single mark that replaces it"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+  - /photo/convert/
+  - /photo/resize/
+---
+
+Your logo is a word. The avatar slot is a square, displayed as a circle, about 40 pixels across. You have been asked to put the first thing inside the second, and every attempt has looked bad.
+
+It has looked bad because it is bad, and the honest answer is the one nobody wants: **do not put the wordmark in the circle.** Use a mark, or a letter, or a shape. The wordmark belongs on a page header where there is room for it.
+
+Everything below is why, and what to do instead. For the related problem of a site's own tab icon, [how to make a favicon](/blog/how-to-make-a-favicon/) is the starting point — the constraints are the same family and the conclusion is the same.
+
+## The arithmetic, since it is more convincing than the opinion
+
+Take a typical wordmark at 5:1 — five times as wide as it is tall, which is a short name in a normal weight. Fit it as large as possible inside a circle of diameter *d*.
+
+The widest 5:1 rectangle that fits inside that circle is about 0.98*d* wide and 0.196*d* tall. So the lockup takes up roughly a quarter of the circle's area, which already sounds worse than it looks on a slide. But the number that matters is the letter height, not the box: the capitals inside that band are maybe 60% of its height, so about 0.12*d*.
+
+In a 40-pixel avatar, that is **letters under five pixels tall.**
+
+Body text on this page is around sixteen pixels. Five-pixel letters are not small text; they are not text. They are a grey ribbon. And this is the *best case* — it assumes perfect fitting, a short name and a heavy weight. A longer name at 8:1 gives you three pixels.
+
+That is the refusal, and it does not depend on your export settings, your file format or your resampler. [Why your logo goes blurry at small sizes](/blog/why-your-logo-looks-blurry-small/) covers what happens to the strokes on the way down, but the geometry above kills it before the resampling does.
+
+## Option one: use the mark
+
+If your brand has a symbol as well as a name, the symbol is the avatar. This is what every large brand does, and it is why you can recognise a dozen companies from a circle with no words in it.
+
+Crop to the symbol alone, square, with the symbol roughly 70–80% of the frame. Not touching the edges — the circular mask removes the corners, so anything near an edge is at risk. [The crop tool](/photo/crop/) has a 1:1 ratio chip and an exact-output-size field, so you can take the symbol out of a full lockup and get a clean 1000 × 1000 in one pass.
+
+The objection is always the same: *but then people will not know the name.* They will. The name is printed next to the avatar by every platform that shows one. The avatar's job is recognition, not identification, and those are different tasks.
+
+## Option two: one or two letters
+
+No symbol? Use the initial. Set it large — the letter should fill most of the inner circle — in the heaviest weight your brand type has, on a flat brand-colour ground.
+
+Two letters work if they are a genuine abbreviation people already use. Three is the limit and three is usually a mistake. The test is whether the letters are still distinct at 40 pixels, and the way to run that test is to look at it at 40 pixels, not at 400.
+
+A monogram made this way often ends up as the best icon a small brand has, for a reason worth noticing: it is designed for the size it will be seen at, which almost nothing else in a brand package is.
+
+## Option three: stack it
+
+Occasionally a wordmark survives being set on two or three lines instead of one. "North Coast Supply" stacked three deep is roughly square, and three deep means each line gets a third of the height rather than a fifth.
+
+This works when the name has natural break points and short words. It fails when a single long word forces the line length, because now your longest line sets the type size and you are back where you started.
+
+It also produces a second asset to maintain, which is a real cost. If you go this way, make it properly — a stacked lockup with its own spacing — rather than hyphenating the horizontal one.
+
+## Option four: pad it, and why this is the bad one
+
+The reflex is to keep the wordmark whole and add space above and below until the canvas is square. It is one step in a converter and it requires no design decisions, which is exactly its appeal.
+
+It gives you the five-pixel letters from the arithmetic above, plus two bands of empty colour taking up three quarters of the frame. At thumbnail size the result reads as a coloured circle with a horizontal scratch in it, which is worse than a plain coloured circle because the scratch looks like a defect.
+
+There is one case where padding is right: when the "avatar" is actually a wide banner slot that happens to accept a square, or when a specific platform shows the image uncropped at a readable size. Check what the slot does before assuming it is a circle.
+
+## The background question
+
+Whichever option you choose, decide the background deliberately.
+
+**For a round avatar:** a solid fill, extending to all four corners of the square. The corners will be masked away, so they are bleed rather than margin — but they must be filled, because an avatar with transparent corners gets composited onto whatever colour the platform's background happens to be, and that colour changes with the user's theme.
+
+**Contrast against both themes.** A white mark on a transparent ground vanishes on a light interface. A dark mark vanishes on a dark one. A solid background of your own fixes both at once, and it is the main reason brand avatars are usually a coloured disc rather than a floating symbol.
+
+If your artwork is a transparent PNG and you need it flattened onto a colour, [the converter](/photo/convert/) will do it: converting to JPG reveals a colour picker for the background behind transparent areas, because JPEG has nowhere to put alpha. If instead you have a logo on a white rectangle and you need the transparency, that is the opposite job — [making a logo into a transparent PNG](/blog/make-a-logo-a-transparent-png/) covers it, and a colour keyer is the right tool rather than an AI cutout.
+
+## What to export
+
+Square, large, PNG. 1000 × 1000 is comfortable everywhere; 512 × 512 is the floor. Platforms generate their own small versions from what you upload, so a large clean square gives their resizer good material. PNG rather than JPG, because flat-colour artwork with hard edges is precisely where JPEG puts faint rings around every boundary — and at avatar sizes those rings are a visible fraction of the image.
+
+If the same mark is also going to be an app icon, the rules diverge slightly: app icons get masked by the operating system in ways you do not control, and [turning a logo into an app icon](/blog/make-an-app-icon-from-a-logo/) covers the extra margin that needs.
+
+Then do the only check that counts. Put the result next to the other avatars it will appear among, at the size it will appear, and see whether you can pick it out without reading the label. If you can, the wordmark was not what people were using to find you anyway.

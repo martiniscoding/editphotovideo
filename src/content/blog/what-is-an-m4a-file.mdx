@@ -1,0 +1,99 @@
+---
+title: "What Is an M4A File?"
+slug: what-is-an-m4a-file
+description: "An M4A is an MP4 box with sound in it and no picture. What is inside one, why it is not a lesser MP3, and what opens it."
+date: 2027-11-07
+author: epv-team
+category: Video guides
+tags: [video, audio, m4a, aac, codecs, file formats]
+cover:
+  path: /blog/video-audio.svg
+  alt: "An M4A container shown as a box holding an AAC audio track"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/audio/
+  - /video/convert/
+faq:
+  - q: "Is an M4A better or worse than an MP3?"
+    a: "Better, at the same bitrate. AAC was designed as MP3's successor and is more efficient, with the gap widening at lower bitrates. An M4A at 128 kbps is roughly comparable to an MP3 at 160–192 kbps, though the exact comparison depends on the material and the encoder."
+  - q: "Can I convert an M4A to an MP3?"
+    a: "With desktop software, yes — FFmpeg, Audacity or anything similar will do it. It is a lossy-to-lossy conversion, so it costs a little quality, and it is only worth doing if something is genuinely refusing the M4A. No browser can do it, because no browser ships an MP3 encoder."
+  - q: "Why did my phone give me an M4A when I expected an MP3?"
+    a: "Because phones record AAC. They have done for years: it is more efficient than MP3, it is what their own video soundtracks use, and the hardware encoder is already there for video. The M4A is the native output, not a conversion of anything."
+  - q: "What opens an M4A?"
+    a: "Windows, macOS, Linux, Android and iOS all play them with no extra software, as does every mainstream browser, media player and audio editor. If one will not open, the file is more likely to be damaged than unsupported."
+  - q: "Is M4A lossless?"
+    a: "Usually not. Most M4A files hold AAC, which is lossy. Some hold Apple Lossless (ALAC), which is not. The extension does not tell you which, which is the whole point of the distinction between a container and a codec."
+---
+
+An M4A is an audio file in an MPEG-4 container. That is the complete answer, and it is unsatisfying for one reason: most people meet the format when something hands them one instead of the MP3 they expected, and what they want to know is whether it is a real audio file or a problem.
+
+It is a real audio file. It is, in several measurable ways, a better one than the MP3 they were hoping for. Most people meet it after [extracting the audio from a video](/blog/extract-the-audio-from-a-video/), which is where the question usually starts.
+
+## The box and what is in it
+
+File formats come in two layers and the extension only ever names one of them.
+
+The **container** is the box. It decides how the data is laid out, where the duration and the track list live, how a player seeks to the middle without reading the start. MPEG-4 Part 14 is a container; so are MKV, WebM and AVI.
+
+The **codec** is the compression inside. AAC, MP3, Opus, FLAC and ALAC are codecs. They decide how the sound was turned into bytes.
+
+`.mp4` and `.m4a` are the same container. The difference is convention: an `.mp4` is expected to carry a picture track, and an `.m4a` is an audio-only one, labelled so that your operating system opens it in a music player rather than a video player. Nothing in the file format enforces it. Rename an `.m4a` to `.mp4` and most players will still open it, because the box is unchanged — which is a fact about containers, not a trick worth relying on.
+
+Inside an M4A you will usually find **AAC**, which is lossy. Occasionally you will find **ALAC**, Apple's lossless codec, which is not. Both are legal in the box and the extension does not distinguish them, which is the clearest everyday illustration of why "what format is it" is two questions rather than one.
+
+## Why it is called that
+
+The name is a compression of what it is: **M**PEG-**4** **A**udio. MPEG-4 is the specification family; Part 14 is the container; `.mp4` is the registered extension for files made to it. When audio-only MPEG-4 files started appearing in quantity, there was a practical problem — operating systems route files to applications by extension, and an audio-only `.mp4` would open in a video player showing a black rectangle.
+
+So `.m4a` was adopted as a convention: identical files, a different label, so that the music player gets them. That is the whole origin, and it explains why the format feels like it is hiding something. It is not a variant, a subset or a proprietary fork. It is the same box with a note on the outside saying what is in it.
+
+This also explains a behaviour that confuses people: some tools report an M4A's type as `audio/mp4` rather than `audio/m4a`. That is correct, and it is the format telling you the truth about itself.
+
+## The related extensions
+
+Four extensions share the container and cause most of the confusion:
+
+- **`.m4a`** — audio, the general case.
+- **`.m4b`** — audiobooks. Technically the same file, flagged so that players remember your position and respect chapter marks.
+- **`.m4r`** — ringtones. Again the same file, with a different name so a phone offers it in the right list.
+- **`.m4p`** — purchased audio protected by DRM from the era when that was common. These will not play without the matching account.
+
+If something hands you an `.m4b` and you want it in an ordinary player, renaming it to `.m4a` usually works, for the same reason as above: the bytes did not change.
+
+## It is not a lesser MP3
+
+The persistent misconception is that M4A is a proprietary or second-class format and MP3 is the real one. It is the other way round by date and by design. AAC is the successor to MP3, standardised in the same family of specifications, and it is more efficient at equivalent quality — noticeably so below about 128 kbps, where MP3 starts to sound watery and AAC does not.
+
+M4A also feels less familiar than it is. The soundtrack of nearly every video file you own is AAC. Streaming services deliver AAC. Phones record AAC. Digital television broadcasts carry it. You have been listening to it continuously for years without the filename ever telling you.
+
+What MP3 has is thirty years of hardware. An MP3 player from 2005, a car stereo from before AAC support, a piece of industrial or telephony equipment with a fixed list of formats — those read MP3 and may read nothing else. That is the real remaining advantage, and it is a compatibility argument rather than a quality one.
+
+### The trade-off, stated plainly
+
+Choosing M4A over MP3 means choosing efficiency over the longest compatibility tail in audio. For anything made this decade, that is an easy trade: AAC sounds better at the same size and is accepted everywhere software is involved. For a file going onto a fifteen-year-old device, the old format is the one that works, and the best codec in the world is useless to a machine that cannot read it.
+
+## Where M4As come from
+
+Three main sources:
+
+- **Phones and cameras**, recording voice memos and the soundtracks of videos.
+- **Music purchases and downloads**, where AAC in an M4A has been a standard delivery format for a long time.
+- **Audio pulled out of a video**, which is how most people reading this got theirs.
+
+That last one is what [the audio tool](/video/audio/) does. It decodes the soundtrack of a video and writes it out as AAC at 48 kHz in stereo, requested at 192 kbps — a rate at which the encoding is transparent for anything that came off a camera. The result is an `.m4a`, and the reason it is not an `.mp3` is that no browser ships an MP3 encoder. That is explained properly, along with what the sites that do give you MP3s are doing, in [video to MP3: what you actually get](/blog/video-to-mp3-the-honest-answer/).
+
+If you are weighing it against the uncompressed option, [M4A or WAV](/blog/m4a-vs-wav/) is the comparison worth reading before you commit to anything long.
+
+## What reads an M4A
+
+Practically everything. Windows, macOS, Linux, Android and iOS play them without extra software. Every mainstream browser decodes AAC. Every audio editor, every video editor, every transcription service and every podcast host accepts them.
+
+The failures are at the edges and they are predictable: hardware MP3 players, car systems from before AAC support, and upload forms that check the file extension against a list someone wrote a decade ago rather than looking inside the file. In the last case the file is perfectly readable and the form simply refuses to look, which is infuriating and not fixable from your side except by converting.
+
+## One last practical note
+
+If you have an M4A and you are not sure what is inside it — AAC or ALAC, what bitrate, how many channels — the fastest check is to open it in any media player with a properties or information panel. The container stores all of that in its header, which is one of the things the box is for. The file size will tell you a lot too: ALAC runs roughly half the size of the equivalent WAV, where AAC runs about a tenth. [The arithmetic behind those numbers](/blog/how-big-is-an-audio-file/) makes the difference easy to spot from the file listing alone.

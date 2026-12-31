@@ -1,0 +1,92 @@
+---
+title: "GIF Frame Rate: What 15 fps Actually Buys You"
+slug: gif-frame-rate-explained
+description: "GIF measures time in hundredths of a second, which makes some frame rates possible and others only approximate. What to pick, and why 30 fps is not an option."
+date: 2027-08-01
+author: epv-team
+category: Video guides
+tags: [gif, video, export, quality]
+cover:
+  path: /blog/gif-maker.svg
+  alt: "GIF frame timing shown in hundredths of a second, with the delays that each frame rate rounds to"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/gif/
+  - /video/compress/
+---
+
+A GIF does not have a frame rate. It has a list of frames, and each frame carries its own delay — how long to show it before moving on. Frame rate is something you calculate from those delays rather than something written in the file.
+
+That sounds like a pedantic distinction and it has two consequences you can see. The first is that a GIF's cost is exactly linear in the number of frames, with none of the diminishing returns you get from a video codec. The second is that some frame rates are expressible and some are not, because the delay is stored in a unit that is coarser than people expect.
+
+Both of them bear on the one chip in the settings panel that people change without thinking. If you have not met the panel yet, [making a GIF from a video](/blog/how-to-make-a-gif-from-a-video/) is the whole procedure; this article is the single control.
+
+## The unit is a hundredth of a second
+
+Each frame's delay is a whole number of centiseconds. Not milliseconds — hundredths. That is the resolution the format offers, and everything about GIF timing follows from it.
+
+So the rates a GIF can express exactly are 100 divided by a whole number:
+
+| Delay | Frames a second |
+| --- | --- |
+| 2 cs | 50 |
+| 4 cs | 25 |
+| 5 cs | 20 |
+| 7 cs | 14.3 |
+| 8 cs | 12.5 |
+| 10 cs | 10 |
+| 12 cs | 8.3 |
+| 20 cs | 5 |
+
+Look at what is missing. **There is no 30 frames a second in GIF.** A 30 fps frame would want a delay of 3.33 centiseconds; the format offers 3 (33.3 fps) or 4 (25 fps) and nothing in between. There is no 24 either — that wants 4.17 cs. The two rates most of video runs at simply do not exist here.
+
+Neither does 15, which is the default in most GIF tools including ours: 100 ÷ 15 is 6.67 centiseconds.
+
+## What an encoder does about the rates that do not fit
+
+The naive approach is to round every delay the same way. Take 15 fps, round 6.67 up to 7, write 7 for every frame — and now each frame is shown for 7 cs instead of 6.67, which is 5% slow. Over five seconds that is a quarter of a second of drift, and a loop that was cut to land on a beat no longer does.
+
+The approach our encoder takes instead is to work from cumulative time. Each frame's delay is the difference between the rounded total elapsed time at that frame and at the one before. At 15 fps that produces a repeating pattern of 7, 6, 7, 7, 6, 7 — individual frames are a hundredth of a second early or late, and the total stays correct. A five-second clip comes out as a five-second GIF rather than a five-point-two-second one, which is what the fixed-rounding version produced before this was fixed.
+
+The practical upshot: you do not need to pick a rate that divides cleanly into 100. 15 fps works, and the clip ends where it should. It is simply worth knowing that the smoothness you are asking for is being approximated at a resolution of a hundredth of a second, which is one more reason the top of the range is not worth chasing.
+
+The encoder also never writes a delay below 2 centiseconds, which caps the format at 50 frames a second regardless of what anything asks for.
+
+## Why 15 is a sensible default
+
+The [GIF maker](/video/gif/) offers four rates — 8, 12, 15 and 20 — and starts at 15. The reasoning is straightforward once you know that file size is linear in frame count:
+
+**8 fps** is obviously stuttery on anything that moves fast, and completely fine on anything that does not. It is also about half the size of 15 fps, which makes it the cheapest rescue available when a file is over a limit.
+
+**12 fps** is what a great many GIFs on the internet run at, and it is the point where motion reads as motion rather than as a sequence of pictures. Twenty per cent smaller than 15.
+
+**15 fps** is noticeably nicer than 12 on a gesture, a face, or anything with real movement in it. It is the default because the improvement is visible and the cost — a quarter more than 12 — is modest.
+
+**20 fps** is a third bigger again than 15 for a difference most people do not consciously register. It is worth it for fast, continuous motion: a sport, a whip pan, an animation that was authored at a high rate. For a reaction or a demonstration it is money spent on nothing.
+
+Above 20 the argument collapses entirely. A 25 fps GIF costs two thirds more than 15 fps, and the only thing it buys is motion smoothness in a format that shows 256 colours, bands every gradient and has no sound. If the smoothness matters that much, the clip wanted to be a video.
+
+## Why screen recordings should go lower
+
+Ten frames a second — or eight, which is what the tool offers — is genuinely enough for a cursor crossing a window, a menu opening, a dialog appearing. Interface motion is mostly discrete: things are in one state, then another. The in-between frames carry very little.
+
+This is the opposite of how frame rate behaves on camera footage, where the smoothness of continuous motion is the whole impression. The difference matters because the size lever you can afford is different in each case. On a screen recording, [frame rate is the thing to spend and width is the thing to protect](/blog/screen-recording-to-gif/), because legibility lives in the pixels. On camera footage it is the other way around.
+
+## The arithmetic, and the trade-off
+
+GIF stores each frame as a complete picture, so the file is the per-frame cost times the frame count, and the frame count is seconds times frame rate. Doubling the rate doubles the file. Exactly doubles it — there is no point at which extra frames become cheaper, because nothing in the format compresses between frames. [Why your GIF is too big](/blog/why-your-gif-is-too-big/) works through the rest of the levers.
+
+**Which gives the trade-off in a single sentence: smoothness is the one quality in a GIF that costs exactly what it is worth, with no bulk discount.** Width has a curve to it — a face still reads at 320 pixels, so the first step down is nearly free and the fourth is ruinous. Colours have a curve — 128 is often invisible and 64 is not. Frame rate has no curve at all. Every frame costs the same as the last one, for ever.
+
+The useful consequence is that frame rate is the right lever when you need a *predictable* reduction. If the measured size says 11 MB and you need 8, going from 15 fps to 12 gets you most of the way there and you can calculate that in advance. The other controls depend on what is in the picture; this one does not.
+
+And the useful corollary: when you are choosing between a longer GIF at a low frame rate and a shorter one at a high rate, those are the same file size. Ten seconds at 8 fps is 80 frames; five seconds at 15 fps is 75. [Which of them to prefer](/blog/how-long-should-a-gif-be/) depends entirely on whether the reader needs to follow a sequence or absorb a moment.
+
+## In short
+
+Pick 15 for people and movement. Pick 12 when the file is tight and the motion is ordinary. Pick 8 for anything from a screen. Pick 20 only for genuinely fast continuous motion, and know that you are paying a third more for it.
+
+And do not go looking for 24 or 30. The format cannot express them, the nearest neighbours are 25 and 20, and nothing you would have gained from the extra frames was going to survive 256 colours anyway.

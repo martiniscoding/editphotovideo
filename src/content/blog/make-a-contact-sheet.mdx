@@ -1,0 +1,102 @@
+---
+title: "How to Make a Contact Sheet"
+slug: make-a-contact-sheet
+description: "A contact sheet is for judging photos, not showing them — which changes every setting. How big a thumbnail has to be before it tells you anything."
+date: 2028-03-15
+author: epv-team
+category: Photo guides
+tags: [collage, printing, layout, dimensions]
+cover:
+  path: /blog/print-paper.svg
+  alt: "A grid of evenly spaced photo thumbnails filling a single sheet, with white gaps between them"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/collage/
+  - /photo/resize/
+howTo:
+  name: "Make a contact sheet for reviewing photographs"
+  steps:
+    - name: "Decide how many frames go on one sheet"
+      text: "Divide the sheet width by the smallest thumbnail you can still judge. On A4, twelve to twenty frames is the useful range; thirty is a catalogue you cannot read."
+    - name: "Set the canvas to the paper's shape"
+      text: "Choose the A4 preset in the collage maker, or type the paper's two measurements as a custom ratio. Only the proportion matters at this stage."
+    - name: "Choose the grid layout, not a decorative one"
+      text: "A contact sheet needs even cells in a predictable reading order. Feature and mosaic layouts are for display; they make two frames incomparable."
+    - name: "Set every photo to whole photo rather than fill"
+      text: "Fill crops each thumbnail to the cell shape, which hides exactly the framing you are trying to judge. Whole photo shows the entire frame and leaves background around it."
+    - name: "Keep the gaps small and the background plain"
+      text: "A few pixels of gap is enough to separate frames. White or mid-grey; a coloured background changes how every photo on the sheet looks."
+    - name: "Export at the largest size and print at actual size"
+      text: "Export at 3000 pixels on the long edge and print it on A4 with scaling off. That lands at roughly 257 DPI, which is more than a review sheet needs."
+---
+
+A contact sheet looks like a collage and is the opposite of one. A collage is made to be looked at; a contact sheet is made to be looked *through*. The job is to see thirty-odd frames at once and decide which three are worth working on — which means every setting that makes a collage attractive makes a contact sheet worse.
+
+If a print of the result is the goal, the paper's shape governs the whole layout, and [why your print came out cropped](/blog/why-your-print-came-out-cropped/) is the short version of why that is the first decision rather than the last.
+
+The name is literal. It comes from laying strips of developed negatives directly onto a sheet of photographic paper, glass on top, and exposing them in contact with it. You got the whole roll at negative size, in order, on one sheet, and you marked it up with a chinagraph pencil. The digital version has the same purpose: a flat, honest, comparable view of everything you shot.
+
+## The only number that matters: how small is too small
+
+A contact sheet is useless if the frames are too small to judge, and tedious if they are so large that you need four sheets. There is a floor, and it depends on what you are judging.
+
+Work it from the paper backwards. A4 is 210 mm wide. Allowing a 10 mm margin each side and a 3 mm gap between frames:
+
+| Columns | Thumbnail width | What you can still judge |
+| --- | --- | --- |
+| 3 | 61 mm | Expression, focus, almost everything |
+| 4 | 45 mm | Composition, eyes open or shut, gross focus |
+| 5 | 35.6 mm | Composition and framing; focus is a guess |
+| 6 | 29.2 mm | Which frame is which, and little else |
+| 8 | 21.1 mm | An index, not a review |
+
+The arithmetic for the five-column row: 210 − 20 = 190 mm usable, minus four 3 mm gaps = 178 mm, divided by 5 = **35.6 mm** per frame. A 35 mm-wide thumbnail is, not coincidentally, about the size of a 35 mm negative, which is what photographers judged from for seventy years with a loupe. Without a loupe, five columns is about the limit for anything but composition.
+
+So: **four or five columns.** On A4 that gives a sheet of twelve to twenty frames if the rows are in proportion. Beyond that you are making an index — useful for knowing what is in a folder, useless for choosing.
+
+That is the trade-off, and it does not go away: **the more frames you fit, the less each one tells you.** Two sheets of sixteen beat one sheet of thirty-two every time, and they cost one extra piece of paper.
+
+## Settings that are the reverse of a display collage
+
+The [collage maker](/photo/collage/) builds this, but almost every default needs turning around.
+
+**Grid, not feature or mosaic.** Even cells in reading order is the entire point. The moment one frame is bigger than another you have started making an argument instead of a comparison, and the mosaic layout — which keeps every photo's own shape — produces rows of different heights that make two frames impossible to weigh against each other.
+
+**Whole photo, not fill.** This is the big one. Fill crops each image to its cell, so a portrait frame in a square cell loses its top and bottom. On a contact sheet that is self-defeating: you are trying to decide whether the framing works, and the sheet has reframed it for you. Whole photo shows the entire frame with background around it, so a portrait shot reads as a portrait shot. The sheet looks less tidy. That is correct.
+
+**Small gaps, plain background.** Three or four millimetres of gap is enough to tell frames apart. White is the honest background for print; mid-grey is kinder to judge against if you are reviewing on screen, because a white surround makes every photograph look darker than it is. Black is the one to avoid — it flatters everything, which is not what a review sheet is for.
+
+**No corner rounding.** It softens the frame edges, and the frame edge is a thing you are judging.
+
+## Getting it onto paper
+
+Set the canvas shape first. The collage maker has an A4 preset, and a custom ratio field for anything else — type the paper's two measurements and only the proportion is used, so 210 and 297 works, and so does 8.5 and 11 for US Letter.
+
+Then the output size. The longest edge is chosen from a list — 1080, 1440, 2048 or 3000 pixels — so pick 3000 and print that. An A4-shaped canvas at 3000 pixels on the long edge is 2121 x 3000 pixels, and on A4 paper that works out at:
+
+> 3000 pixels ÷ 11.693 inches = **257 DPI**
+
+which is well above anything a review sheet needs. Chasing the full 2480 x 3508 that A4 at exactly 300 DPI would require means enlarging a 3000-pixel file to 3508, and an enlargement cannot add detail that was not exported — you would be paying for pixels that carry nothing. Print the 3000.
+
+If you do need an exact pixel figure, for a template or a slot of a fixed size, export at 3000 and put the result through the [resizer](/photo/resize/) in exact-pixels mode. Going down from 3000 costs almost nothing; going up costs you sharpness for no information. The background to that arithmetic is in [print sizes in pixels](/blog/print-sizes-in-pixels/), and [what 300 DPI actually means](/blog/what-300-dpi-actually-means/) explains why 257 is a perfectly respectable number rather than a failure to reach a standard.
+
+Print it at **actual size with scaling off**. On a contact sheet a few percent of silent scaling does no real harm, which makes it a good sheet to discover your printer's defaults on before you print something where it matters.
+
+## Two limits worth knowing before you start
+
+**Twenty photos per sheet, maximum.** The collage maker caps it at twenty, which is slightly above the number that remains useful anyway. A 36-frame roll therefore becomes two sheets of eighteen — which is how most film contact sheets were organised in any case, and it keeps each frame at a size you can actually assess.
+
+**There are no captions.** This is the real difference between what you can build here and a contact sheet from a cataloguing application. There is no filename, no frame number and no exposure data under each cell. If you need to tell someone which frame you mean, the options are to write numbers on the printed sheet by hand, the way everyone did with a chinagraph pencil, or — much simpler — to keep the import order identical to the file order and refer to frames by position: row three, second from the left.
+
+Position-based reference works because the grid fills in order, left to right and top to bottom, and the order is the order of the list you added. Rename files with zero-padded numbers before you add them — `01`, `02`, … `10` — and every piece of software sorts them the same way, so the sheet's positions match the folder's.
+
+## When a PDF is the better container
+
+If the sheets are going to someone else rather than onto your own printer, build the images first and then bundle them: one contact sheet per page through [photos to PDF](/photo/pdf/) at A4, contain, 10 mm margin. One file, fixed page size, pages in the order you set, and whoever opens it gets the same geometry you did.
+
+What that will not be is searchable. The pages are pictures; there is no text in them to find, and that includes any numbering you drew on. For a review sheet that is fine. It is worth knowing before you send a sixty-image index to someone who expects to search it.
+
+Everything here — the layout, the export and the PDF — runs in the browser on your own machine. Nothing is uploaded, which matters more than usual for a contact sheet, since the whole point is that it contains every frame you shot rather than the ones you chose to show.

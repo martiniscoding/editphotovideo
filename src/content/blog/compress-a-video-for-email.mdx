@@ -1,0 +1,102 @@
+---
+title: "How to Send a Video That Is Too Big to Email"
+slug: compress-a-video-for-email
+description: "Email caps apply to the whole message, and the recipient has a limit you cannot see. Work out whether to attach or link before you compress anything."
+date: 2027-08-21
+author: epv-team
+category: Video guides
+tags: [video, compression, file size, upload forms]
+cover:
+  path: /blog/video-size.svg
+  alt: "A bitrate-by-duration diagram beside the question of whether a video belongs in an email at all"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/compress/
+  - /video/trim/
+faq:
+  - q: "What size video can I actually email?"
+    a: "Gmail's published sending limit is 25 MB, and it counts every attachment on the message together. The receiving server has its own limit, often but not always 50 MB, and you have no way to see it. Below 10 MB an attachment is unlikely to bounce anywhere; above 25 MB, send a link."
+  - q: "Why did my 24 MB video bounce when the limit is 25 MB?"
+    a: "Because 24 MB of file is not 24 MB of message. Attachments are base64-encoded for transport, which represents every three bytes as four characters — about 33% larger. A 24 MB file travels as roughly 32 MB of message, and the server measures the message."
+  - q: "Gmail turned my attachment into a Drive link by itself. Is that a problem?"
+    a: "Only if the recipient is outside your organisation, or your Drive sharing is restricted, in which case they will get a permission request instead of a video. If the file matters, check the sharing setting on it or use a link you control."
+  - q: "Is it rude to send a video as an attachment?"
+    a: "It is inconsiderate above a few megabytes. The file lands in the recipient's mailbox quota, gets copied again into every reply that quotes the message, and is often downloaded on a phone over mobile data. A link costs them nothing until they choose to watch it."
+---
+
+Most advice on this subject starts compressing immediately. It is worth two minutes to decide whether you should be compressing at all, because the arithmetic for email is not the arithmetic for an upload form, and the answer is frequently that the video does not belong in the message.
+
+## Four limits, not one
+
+An upload form has a single number. Email has at least four, and only one of them is visible to you.
+
+**Your provider's sending limit.** Gmail publishes 25 MB and states that multiple attachments cannot add up to more than that. Other providers set their own, commonly between 10 and 35 MB. This is the number people quote.
+
+**The encoding overhead.** Attachments are not sent as raw bytes. They are base64-encoded, which turns every three bytes into four characters — roughly 33% inflation. A 20 MB video travels as about 27 MB of message. Your mail client usually shows you the file size and the server measures the message size, which is why a file comfortably under the limit can still be refused.
+
+**The recipient's receiving limit.** Entirely invisible to you, frequently lower than your sending limit, and set by an administrator who has never met you. This is what produces a bounce an hour after you thought the mail had gone.
+
+**The recipient's mailbox quota.** Not a hard refusal, but real. A 24 MB attachment lands in their storage and gets copied again into every reply that quotes the thread.
+
+Put those together and the usable figure is nothing like the advertised one. **Below about 10 MB, an attachment will go almost anywhere. Above 25 MB, it will not go reliably anywhere at all.** Between the two it depends on a server you cannot inspect.
+
+## So: attach, or link?
+
+A short decision, and most of the time it is already made for you.
+
+**Attach** when the clip is genuinely short — under about thirty seconds — and the content is the kind that belongs in the thread rather than beside it. A ten-second clip of a fault on a machine, attached to the maintenance request, is the right call. Compressed to 5–8 MB it will reach anyone.
+
+**Link** when the clip is longer than a minute, when the recipient is outside your organisation, when more than one person needs it, or when you are not sure what their mail server will accept. Upload it somewhere — a cloud drive, a file transfer service, anywhere you control the sharing — and paste the URL.
+
+Gmail already behaves this way. Above 25 MB it stops attaching and inserts a Google Drive link instead, which works well inside an organisation and causes a specific, common failure outside one: the recipient gets a permission-request page rather than a video, because the file's sharing setting was never opened up. If you let a mail client make this decision for you, check what it shared.
+
+The reason this matters for a video specifically is the compression maths. Getting a two-minute clip under 10 MB means a total budget of about 0.67 Mbit/s, which at 480p is watchable and at 1080p is a mosaic. You would be degrading the video substantially to satisfy a constraint you could have sidestepped with a URL. The general shape of that trade is in [why video files are so big](/blog/why-is-my-video-file-so-big/); the specific point here is that email is the one destination where the constraint is usually optional.
+
+## If you are attaching, the arithmetic
+
+Pick a target of **8 MB**, not 25. That is low enough to clear the encoding overhead, the receiving limit and the quota objection in one move, and it leaves room for the rest of the message.
+
+**bitrate = 8 MB × 8 ÷ duration in seconds**
+
+| Clip length | Budget at 8 MB | Realistic resolution |
+| --- | --- | --- |
+| 10 s | 6.4 Mbit/s | 1080p |
+| 20 s | 3.2 Mbit/s | 720p |
+| 45 s | 1.4 Mbit/s | 720p, soft on motion |
+| 90 s | 0.7 Mbit/s | 480p |
+| 3 min | 0.36 Mbit/s | link it |
+
+Then open the [video compressor](/video/compress/), drop the clip in, choose **A number I was given**, and type `8 MB`. It shows the size it expects to produce, the frame it will use and whether the audio still fits, all before anything encodes, so you can see the cost of the target rather than discovering it afterwards. If the clip is already under your target, it says so and tells you to keep the file you have rather than re-encoding a second generation of loss into it for no reason.
+
+Before you compress, [cut the clip down](/blog/trim-a-video-online/). On a video destined for an email this is almost always the biggest win available: the useful part of a forty-second clip is usually about twelve seconds, and duration multiplies everything else in the equation.
+
+If the number you were handed really is 25 MB — from an upload form rather than a mail server — the full arithmetic for that figure is in [compressing a video to 25 MB](/blog/compress-a-video-to-25-mb/), and for a chat app rather than mail, [compressing for WhatsApp](/blog/compress-a-video-for-whatsapp/) covers the recompression that happens after you send.
+
+## If you are linking, link well
+
+A URL in an email is only as good as what happens when the recipient clicks it. Three things to check, each of which fails often enough to be worth thirty seconds.
+
+**Open the link in a private window.** This is the single most useful test, and it catches the most common failure by a wide margin: a cloud file that is shared with you and nobody else, which looks perfect from your own account and shows a permission-request page to everyone else.
+
+**Say what it is in the message.** "Here is the video" with a bare URL reads like something a compromised account would send, and in a corporate inbox it may be stripped or flagged before anyone sees it. One line of context — what the clip shows, how long it runs, and that it is a link rather than an attachment — fixes that.
+
+**Check how long it lives.** File-transfer services commonly expire links after a week or two. If the message is going into a thread that will be read in a month, use somewhere permanent, or attach a genuinely small version alongside the link so there is something to fall back on.
+
+None of this is video advice, which is rather the point. Once the clip is a link, the problem stops being a compression problem.
+
+## One format note
+
+Send **MP4 with H.264** unless you know otherwise. Not because it is the best codec — it is the oldest of the modern set and the least efficient — but because the recipient is opening it on an unknown device, possibly a work laptop with an old media player, possibly a phone preview inside a mail app. H.265 and WebM will be a third smaller and will fail to open for some proportion of the people you send them to.
+
+This is the one place where efficiency should lose to compatibility without a second thought. An email attachment has exactly one chance to work.
+
+## The trade-off
+
+The honest summary is that **email is a bad transport for video, and compressing hard enough to make it a good one ruins the video.**
+
+Every megabyte you remove costs detail, and email's effective ceiling is low enough that a clip of any length arrives visibly damaged. The trade is not "smaller file for slightly softer picture" the way it is at 25 MB on an upload form; at 8 MB for ninety seconds it is "smaller file for a picture nobody enjoys watching".
+
+A link has none of that cost. It is slightly less convenient, it requires the recipient to click, and it is the right answer for anything over a few megabytes. Attach the short clips, link the rest, and compress only when the destination genuinely insists.

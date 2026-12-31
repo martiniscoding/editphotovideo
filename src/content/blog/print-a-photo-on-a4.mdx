@@ -1,0 +1,121 @@
+---
+title: "Printing a Photo on A4 Properly"
+slug: print-a-photo-on-a4
+description: "A4 is 1:1.414 and no camera shoots that shape. Choose the margin deliberately, work out the pixels it needs, and stop the driver resizing it behind you."
+date: 2028-03-12
+author: epv-team
+category: Photo guides
+tags: [printing, dimensions, dpi, crop]
+cover:
+  path: /blog/print-paper.svg
+  alt: "An A4 sheet with a landscape photo centred inside it and even margins marked on all four sides"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/pdf/
+  - /photo/resize/
+howTo:
+  name: "Print a photograph on A4 at a size you chose"
+  steps:
+    - name: "Decide the orientation before anything else"
+      text: "Turn the paper to match the photo. A landscape photo on portrait A4 either loses half its width or sits in a 78 mm band of white at the top and bottom."
+    - name: "Pick the margin, which fixes the printed size"
+      text: "A4 is 210 x 297 mm. Choose a margin — 15 mm is a good default — and the image area is what remains: 180 x 267 mm on portrait A4."
+    - name: "Work out the printed size of the photo inside that area"
+      text: "Scale the photo to fit the image area without distorting it. A 3:2 photo in a 180 mm wide area is 180 x 120 mm, and the leftover height becomes extra top and bottom margin."
+    - name: "Convert the printed size to pixels"
+      text: "Pixels = millimetres divided by 25.4, times the density you want. A 180 x 120 mm photo at 300 DPI needs 2126 x 1417 pixels."
+    - name: "Resize the photo to that figure"
+      text: "Crop first if you are filling the page, then resize once. Cropping at full resolution and resampling a single time is sharper than scaling first and cropping afterwards."
+    - name: "Turn off every scaling option in the print dialogue"
+      text: "Set the dialogue to Actual size or 100%, with fit-to-page, shrink-oversized-pages and borderless all off. Each of them silently resizes the image on its way to the paper."
+    - name: "Print one on plain paper and measure it"
+      text: "Put a ruler across the printed image. If 180 mm reads 170 mm, the driver scaled the page and the photo paper would have been wasted."
+---
+
+A4 has a reputation for being an awkward size to print a photograph on, and the reputation is half deserved. The shape really is wrong — 210 x 297 mm is a ratio of 1:1.414, and no camera on earth produces that. But the loss it forces is small. The reason A4 prints go wrong is almost never the ratio. It is orientation, and it is the print dialogue.
+
+If you have arrived here because a print came back with a strip missing, [why your print came out cropped](/blog/why-your-print-came-out-cropped/) is the general case; this page is specifically about making A4 work.
+
+## A4 is actually a good fit, until you turn it the wrong way
+
+A-series paper is 1:√2 — 1.4142 — at every size, which is the property that lets you halve A3 into A4 and A4 into A5 without changing the shape. That number sits almost exactly between the two shapes cameras produce: 1.333 for a phone and 1.5 for a camera.
+
+Fill an A4 sheet with a 3:2 photo and you lose 5.7% of its long edge. With a 4:3 photo, also 5.7%. Compare that with an 8 x 10 print, which takes 16.7% off a 3:2 photo, and A4 is one of the kinder sizes on the price list.
+
+The catastrophe is orientation. A landscape photo on **portrait** A4 is a different problem entirely:
+
+- Fit the whole photo inside the width and it comes out 210 x 140 mm, leaving 78.5 mm of blank paper above and below it. Over half the sheet is border.
+- Fill the sheet instead and the photo must be scaled to 297 mm tall, making it 445.5 mm wide. The paper is 210 mm. **53% of the width is thrown away.**
+
+So: turn the paper. Landscape photo, landscape page. The rest of this page assumes you have.
+
+## The margin is the decision
+
+On a fixed sheet, choosing the margin is the same as choosing the printed size of the photograph. You only get to pick one of them.
+
+Start from portrait A4, 210 x 297 mm, and a margin you like:
+
+| Margin | Image area | A 3:2 photo inside it | A 4:3 photo inside it |
+| --- | --- | --- | --- |
+| 0 mm | 210 x 297 | 210 x 140 mm | 210 x 157.5 mm |
+| 10 mm | 190 x 277 | 190 x 126.7 mm | 190 x 142.5 mm |
+| 15 mm | 180 x 267 | 180 x 120 mm | 180 x 135 mm |
+| 20 mm | 170 x 257 | 170 x 113.3 mm | 170 x 127.5 mm |
+| 25 mm | 160 x 247 | 160 x 106.7 mm | 160 x 120 mm |
+
+The arithmetic in the third column: image area width 180 mm, photo ratio 1.5, so the height is 180 ÷ 1.5 = 120 mm. Nothing more complicated than that.
+
+Notice what the fourth column does not say. With a landscape photo on portrait paper, the width always runs out first, so the height you calculated leaves a lot of spare vertical space — 267 − 120 = 147 mm of it at a 15 mm margin. Split evenly that is 73.5 mm above and below the image, plus the 15 mm you asked for. The photo ends up in a letterbox, which is the **A4 portrait** case again. On a landscape sheet the same arithmetic produces a photo that nearly fills the page.
+
+Two practical notes on margins:
+
+**Your printer has a minimum.** Most inkjets cannot print to the paper edge at all and reserve a few millimetres on each side, usually more on the trailing edge. The driver knows the figure; the page setup dialogue will refuse a margin smaller than it can deliver. Asking for 0 mm on a printer that cannot do it is how you get a silently scaled page.
+
+**Optical centring is a real thing.** A photograph mounted with mathematically equal margins looks slightly low on the page. Galleries and framers answer this by making the bottom margin a little larger than the top — a few millimetres is enough. It is a matter of taste, not geometry, and it is worth knowing it is deliberate when you see it.
+
+## Turning millimetres into pixels
+
+One line, the same one that governs everything printed:
+
+> **pixels = millimetres ÷ 25.4 × DPI**
+
+For the 15 mm-margin row above, a 180 x 120 mm photo at 300 DPI:
+
+- 180 ÷ 25.4 = 7.087 inches, × 300 = 2126 pixels
+- 120 ÷ 25.4 = 4.724 inches, × 300 = 1417 pixels
+
+So **2126 x 1417** is the figure to resize to. Any 12-megapixel phone photo has well over three times that many pixels, so for ordinary photographs on A4 you are never short. [Print sizes in pixels](/blog/print-sizes-in-pixels/) has the full-sheet figures — A4 edge to edge at 300 DPI is 2480 x 3508 — and the same arithmetic for sizes not listed here.
+
+Crop first, then resize once. Cropping at full resolution and resampling a single time gives a cleaner result than scaling the image down and then cutting a smaller version of it. The [resizer](/photo/resize/) takes an exact width and height, reports the real output dimensions and the byte count before you download, and resamples with a Lanczos 3 filter rather than a single canvas draw, which is visible on fine detail when you are reducing by a factor of three.
+
+## The PDF route, and when it is right
+
+There is a way to fix the geometry before it reaches the printer at all: build a one-page PDF at A4 with the margin you chose.
+
+[Photos to PDF](/photo/pdf/) places a photo on a page of a size you pick — A4, Letter, Legal or A5 — with a margin in millimetres and a fit mode. Choose A4, set the margin, choose **contain** so the whole photo stays on the page, and you get a file whose page is exactly 210 x 297 mm with the image scaled to fit inside the margin. The page geometry is then fixed in the file rather than negotiated by a driver, and every print dialogue in the world knows what to do with an A4 page.
+
+It is worth being exact about why that is helpful here and unhelpful elsewhere. The PDF scales your image to fit the area you defined. That is precisely what you want when the thing you care about is the page — a photo centred on A4 with a 15 mm border. It is precisely what you do not want when the thing you care about is the image's own physical size, which is the case for [passport photo sheets](/blog/print-passport-photos-at-home/), where a frame has to measure 35 x 45 mm with a ruler and no scaling of any kind is acceptable. Same behaviour, opposite verdict, depending on which measurement is the fixed one.
+
+One more caution, taken from how the tool actually works: with orientation set to **Auto**, each page follows its own photo, so a landscape image produces a landscape A4 page. That is usually right. If you want every page the same way up regardless, set Portrait or Landscape explicitly.
+
+## The setting that undoes all of this
+
+You can get the ratio, the margin and the pixel count right and still pull a wrongly sized print out of the tray, because the print dialogue resized it on the way.
+
+The culprits, in order of how often they do it:
+
+- **Fit to page / Scale to fit.** Resizes the image to the paper. If your page is already A4, this changes nothing; if it is anything else, it changes everything.
+- **Shrink oversized pages.** A PDF-reader default that scales down anything with a page slightly larger than the paper — which includes an A4 page sent to a printer whose driver thinks the paper is Letter.
+- **Borderless.** Enlarges the image by a small amount so ink reaches the edges even if the sheet feeds crooked. Great for a full-bleed print, fatal for a measured one.
+- **The wrong paper size in the driver.** A4 content with the driver set to Letter, fitted, comes out 5.9% small, because Letter is shorter than A4 and the fit takes the smaller of the two scale factors.
+
+Set the dialogue to **Actual size** or **100%**, scaling off, borderless off, paper size A4. Then print one copy on ordinary paper, put a ruler across it, and confirm that the 180 mm edge measures 180 mm before you feed in the photo paper. That check takes ten seconds and is the only one that catches a driver that scaled quietly.
+
+## Which to give up
+
+The honest trade-off on A4, stated once: **you can have the whole photograph, or you can have it filling the sheet, and not both.** 5.7% is a small price for a full-bleed A4 print and it is often worth paying. But it is a price, it comes off the long edge, and it should come off where you decided — not from wherever a centred automatic crop happens to land.
+
+The crop, the resize and the PDF all happen in your browser on your own machine. Nothing is uploaded and the page makes no third-party requests, which you can confirm in the Network tab: let the page load, clear the list, then work.

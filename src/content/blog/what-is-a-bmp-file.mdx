@@ -1,0 +1,94 @@
+---
+title: "What Is a BMP File, and Why Do You Have One?"
+slug: what-is-a-bmp-file
+description: "A BMP is pixels written down with almost no cleverness applied. Why it is enormous, where they still come from, and what to convert yours into."
+date: 2028-03-08
+author: epv-team
+category: File formats
+tags: [file formats, conversion, png, troubleshooting]
+cover:
+  path: /blog/icons-favicons.svg
+  alt: "The layout of a BMP file: a small header followed by uncompressed pixel rows stored bottom to top"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/convert/
+  - /photo/compress/
+---
+
+A BMP is a bitmap: a small header followed by the colour of every pixel, written down one after another, with almost no cleverness applied. That is the entire format, and it explains everything people find odd about it — why the files are so large, why they open everywhere, why nothing on the web uses them, and why you cannot make one in a browser without writing the bytes by hand.
+
+Microsoft introduced it with Windows in the 1980s, and it has barely changed since. If one has landed on your disk, it almost certainly came out of a Windows program that has not changed much either.
+
+It shares that last property — no browser can encode it — with exactly one other format we support, the icon container behind every `favicon.ico`. The two are related in more than that, as it turns out; [how to make a favicon](/blog/how-to-make-a-favicon/) is the practical end of that story and the connection is explained below.
+
+## Why it is so big
+
+There is no compression. A PNG looks for repetition and encodes it compactly; a JPEG throws away detail your eye is unlikely to miss. A BMP does neither. Every pixel gets three bytes — blue, green, red — or four if there is transparency.
+
+The arithmetic is unforgiving and completely predictable. **A one-megapixel image is about three megabytes as a 24-bit BMP, whatever it started as.** A 12-megapixel phone photo is about 36 MB. A 4K screenshot is around 25 MB. Convert a 200 KB JPEG to BMP and you get a file fifteen times larger holding exactly the same picture — our converter warns you about this before you press the button, because it is the single most common surprise in the whole tool.
+
+That predictability is the one thing the format has going for it. A BMP's size is a function of its dimensions and nothing else. No image is unusually expensive, no image is unusually cheap, and you can work out the size in your head.
+
+## What is inside one
+
+Simple enough to describe completely in a few lines.
+
+**A 14-byte file header.** The two characters `BM`, the total file size, four reserved bytes, and the byte offset where the pixels begin.
+
+**An information header, usually 40 bytes.** Width, height, colour planes, bits per pixel, a compression flag, the size of the pixel block, horizontal and vertical resolution in pixels per metre, and two palette counts. Most writers put 2835 in the resolution fields, which is 72 pixels per inch — a default that means nothing and that no printer should trust.
+
+**The pixels.** Rows of colour values, each row padded out to a multiple of four bytes.
+
+Two quirks in that last part catch everyone who tries to read the format.
+
+**The rows run bottom to top.** A BMP with a positive height stores its last row first. This is a holdover from a coordinate system where the origin sat at the bottom left, and it is why a half-written BMP appears upside down rather than truncated.
+
+**The channels are in BGR order,** not RGB. Blue byte, green byte, red byte. Get this wrong and skies come out orange.
+
+### Transparency, when it is there at all
+
+Plain 24-bit BMP has no alpha channel. For transparency, a writer has to use a longer header — the 108-byte BITMAPV4HEADER — set the compression flag to "bit fields", declare four channel masks explicitly, and write 32 bits per pixel. That is the only widely-read way to keep alpha in a BMP, and it is what our encoder does when, and only when, the image actually uses its alpha channel; otherwise it writes the plain 24-bit form, which is a third smaller and opens in more places.
+
+The practical consequence: **do not use BMP to move a transparent image around.** Support for alpha in BMP readers is patchy, and the thing you want is PNG. [Why a transparent PNG shows a white box](/blog/transparent-png-why-white-box/) covers the usual transparency confusions.
+
+## Where yours came from
+
+- **Microsoft Paint**, which has saved BMP by default for most of its life.
+- **Scanner and fax software**, particularly older bundled drivers.
+- **Industrial, medical and embedded equipment** — anything whose firmware needs to write an image with no library and no CPU budget. BMP is the format you implement in an afternoon.
+- **Windows screenshot workflows** of a certain vintage, and the clipboard, which stores a DIB internally.
+- **Inside an icon file.** Classic ICO entries are BMP pixel data with the file header removed. If you have ever wondered why icons and bitmaps feel related, this is why — and [what an ICO file is](/blog/what-is-an-ico-file/) has the rest of it.
+- **A deliberate intermediate step**, where someone wanted a format with no compression artefacts and reached for the first lossless thing they thought of.
+
+## No browser can write one
+
+This is a genuinely odd corner of the web platform. Browsers *display* BMP perfectly well — it is one of the oldest image types they handle. But the canvas API, which is how a web page turns pixels into a file, offers PNG, JPEG and usually WebP, and nothing else. Ask it for `image/bmp` and it quietly hands back a PNG with the wrong name attached.
+
+So any site that offers BMP export is either sending your file to a server, or writing the format itself. Ours writes it: a 14-byte header, the information header, then the rows assembled bottom-up in BGR with the padding bytes left as zeros. It comes to about sixty lines, and it is the same reason our ICO support exists — two formats, no encoder anywhere in the browser, simple enough to implement correctly.
+
+The nice consequence is that converting to or from BMP needs no upload. Drop the file on [the converter](/photo/convert/), pick a format, download. You can verify the claim rather than take it: open your browser's Network tab, load the page, clear the log, and convert. The log stays empty.
+
+## What to convert it to
+
+**PNG, nearly always.** Lossless, so nothing is lost relative to the BMP, and typically a quarter the size or less. It keeps transparency properly, and every program that reads BMP reads PNG.
+
+**JPEG if it is a photograph** and the size still matters after PNG. A photo that is 36 MB as a BMP might be 8 MB as a PNG and 1.5 MB as a good JPEG. [Image file formats explained](/blog/image-file-formats-explained/) covers what each format can and cannot carry if you want the comparison properly.
+
+**WebP if the destination is a website**, where it is smaller again at matched quality.
+
+**Back to BMP, occasionally** — when a piece of equipment or a legacy program demands it. That is the only reason to create one.
+
+## Is there ever a case for keeping it?
+
+Three, and they are narrow.
+
+**Something demands it.** Industrial controllers, laboratory instruments, old point-of-sale and signage systems. If the manual says BMP, give it a BMP.
+
+**You are writing an image with no library.** The format is simple enough to emit from scratch, which is exactly why it persists in firmware.
+
+**You want a raw pixel dump you can inspect.** A BMP is readable with a hex editor and a calculator, which makes it a reasonable debugging artefact.
+
+Outside those, BMP has no advantage over PNG. It is not higher quality — both are lossless, so the pixels are identical. It is not more compatible; PNG has been universal for two decades. It is just larger, and the extra bytes buy nothing. If a BMP is sitting in a folder taking up thirty megabytes, converting it costs you nothing at all.

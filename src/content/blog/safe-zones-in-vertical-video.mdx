@@ -1,0 +1,101 @@
+---
+title: "Where Not to Put Text in a Vertical Video"
+slug: safe-zones-in-vertical-video
+description: "The app draws its own interface over your video. Here is why no platform publishes one safe-zone rectangle, and how to measure yours in five minutes."
+date: 2027-11-29
+author: epv-team
+category: Video guides
+tags: [video, vertical, aspect ratio, social media, troubleshooting]
+cover:
+  path: /blog/video-ratio.svg
+  alt: "Four video frames of the same width, with the tall 9:16 frame showing where an app interface would cover it"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/vertical/
+  - /video/edit/
+faq:
+  - q: "Is there one safe zone that works on every platform?"
+    a: "No, and TikTok's own help page explains why: it says the safe zone size is determined by the dimension of the video, the caption length and any additional formats used. A rectangle that is safe for a one-line caption is not safe for a four-line one. The figures circulating as universal numbers are measurements of one platform's template under one set of conditions."
+  - q: "Why do the safe-zone numbers I find online disagree with each other?"
+    a: "Because most of them are third-party measurements of a downloadable template, taken at different times and for different ad formats, then republished without the conditions attached. Check the date on anything you find, and prefer a template you download from the platform yourself over a number someone typed into a blog post."
+  - q: "Does the safe zone apply to the video or to the captions I add in the app?"
+    a: "To anything burned into the video. Text you add inside the app is positioned by the app and will be placed clear of its own interface. Text you burned in during editing is part of the picture and the interface sits on top of it."
+  - q: "Will the platform warn me if my text is covered?"
+    a: "Generally not. The upload succeeds, the video plays, and the only sign is that nobody mentions the thing you wrote. This is the main reason to check it yourself before posting rather than after."
+  - q: "Does this matter for a video that is not vertical?"
+    a: "Less, but it still applies. A square or 4:5 video sits in the middle of the screen with interface above and below it rather than over it, so there is far less overlap. That is one of the quieter arguments for not shooting full vertical."
+---
+
+You export a 1080 × 1920 video with a line of text across the bottom. It looks correct in every preview you have. Then it goes up, and in the app the text is behind a username, a caption, a progress bar and a row of buttons.
+
+Nothing went wrong with the export. The app draws its own interface over the top of your video, because in a full-screen vertical feed there is nowhere else for that interface to go. Your frame and the viewer's frame are not the same frame, and the difference is the subject of this article.
+
+If you have not met the vocabulary — why 9:16 fills a phone screen and 16:9 does not — [the ratio article](/blog/video-aspect-ratios-explained/) covers it in a couple of minutes and the rest of this will read more easily afterwards.
+
+## Nobody publishes one rectangle, and here is why
+
+The number you will find most often is a specific pixel margin at 1080 × 1920: so many pixels from the top, so many from the bottom, so many from each side. It gets republished constantly. It is not a figure the platforms state as a universal rule, and at least one of them says plainly that it cannot be one.
+
+TikTok's own Auction In-Feed Ads help page, read on 31 December 2026, puts it like this: the safe zone size "is determined by the dimension (vertical, horizontal, or square), ad caption length, and any additional formats used". The same page offers **downloadable safe zone files** rather than a number, and a separate note on its add-on formats says the longer a caption is, the smaller the safe zone becomes.
+
+That is a precise statement that the safe area is a function of several variables, one of which is text the viewer's own app lays out at render time. A single rectangle cannot describe it.
+
+YouTube's Shorts help pages, read the same day, give no safe-zone guidance at all — they cover length, resolution and how a video is classified, and stop there. Instagram's help centre does not serve its pages to automated requests, so there is no quotable figure from it either.
+
+So: do not plan around a number you read somewhere. Plan around the two zones that are always gone, and then measure the rest.
+
+## The two zones that are always gone
+
+Whatever the exact figures, the shape of the interference is the same in every vertical feed, and it has been for years:
+
+**A column down the right-hand side.** The account avatar, the like, comment, share and save controls, usually a sound or music chip at the bottom of the stack. It starts somewhere below the middle of the frame and runs to near the bottom.
+
+**A block across the bottom.** The account name, the caption, any hashtags, often a music ticker, and a progress bar beneath all of it. This block grows downward-to-upward as the caption gets longer, which is the variable TikTok's page is describing.
+
+There is usually something at the top too — a back control, a tab selector, a "Following / For You" header — but it is smaller and it is the part that varies most between apps and between where in the app the viewer found your video.
+
+The practical consequence is asymmetric and worth stating: **the bottom-right of a vertical frame is the worst place to put anything that has to be read, and the bottom is worse than the top.** If you take nothing else from this, take that.
+
+## Measure it yourself, in about five minutes
+
+This is the only method that gives you an answer you can trust, and it is much faster than it sounds.
+
+1. **Make a ruler clip.** Take any clip, put it in a 9:16 frame, and burn in a column of numbers down the left edge and a row down the right — 5, 10, 15, 20 and so on, as a percentage of frame height. Ten seconds of it is plenty. The [reframing tool](/video/vertical/) will give you the 1080 × 1920 frame; the numbers themselves go on as text overlays in the full editor.
+2. **Post it privately.** Every platform has a way to upload something only you can see — private, draft, or scheduled and then deleted. Give it a caption of the length you normally write, because the caption is one of the variables.
+3. **Screenshot it in the feed.** Not in the upload preview, which usually shows a clean frame. In the actual feed, on the actual phone.
+4. **Read the numbers.** Whatever is covered is covered. Write down the top figure and the bottom figure and keep them. Repeat for each platform you post to and take the most pessimistic value from the set.
+
+Five minutes, once, and you have a margin that is measured rather than remembered. Redo it when an app noticeably redesigns itself, which is roughly annually.
+
+## Captions are the variable everyone forgets
+
+Two different things are called captions and they behave differently.
+
+**Burned-in subtitles**, encoded into the picture during editing, are part of the video. The interface sits on top of them, and if you placed them in the standard position — the bottom of the frame — they are exactly where the caption block goes. The fix is to move them up, into the middle third, which looks wrong in your editor and correct in the feed. If you are [adding subtitles to a video](/blog/add-subtitles-to-a-video/), decide this before you position the first one, because moving them afterwards means moving all of them.
+
+**The app's own captions**, typed into the upload screen, are laid out by the app and will not collide with its interface. They will, however, collide with *your* burned-in text, and the longer they are, the taller the block they occupy. TikTok's spec sheet notes a maximum of four displayed lines for the caption on one of its formats, which gives a sense of how much of the frame a long caption can take.
+
+The rule that follows: if you write long captions, you have a smaller safe area than someone who writes short ones, and the difference is yours to absorb.
+
+## Composing for a frame that is partly borrowed
+
+Once you accept that the outer edges belong to the app, the composition changes in three ways.
+
+**Faces go above the middle.** A face centred in a 9:16 frame sits lower than it looks, because the lower part of the frame is visually occupied by the interface. Roughly a third of the way down is the position that reads as centred once the app has drawn itself.
+
+**Anything that must be read lives in the middle band.** Prices, URLs, a name, a call to action. The middle of a vertical frame is the only part that is reliably yours on every platform, and it is also where the viewer is already looking.
+
+**Logos go top-left, not bottom-right.** Bottom-right is the button column. Top-left is the quietest corner in every app on this list.
+
+If you are cropping landscape footage down to vertical, the safe area should be in your head while you choose the crop window rather than afterwards — [the cropping article](/blog/crop-a-video-for-reels-or-tiktok/) covers choosing that window, and the margin you measured above is what tells you whether a given framing survives.
+
+## The trade-off: safe is small
+
+Here is the cost, stated honestly. A vertical frame is 1080 × 1920. Reserve the top and bottom for the interface and keep clear of the right-hand column, and the region you can genuinely rely on is a block in the middle that is a good deal smaller than the frame you exported. You paid for 1920 pixels of height and you can confidently use maybe two thirds of them.
+
+That is a real loss and there is no setting that recovers it. What it buys is the full width of a phone screen and a format the feed is built around, which is usually the right trade — but it is a trade, and it is the reason a video designed for a feed looks oddly sparse when you watch it back on a laptop.
+
+The other way out is not to take the full-screen format at all. A square or 4:5 video does not sit under the interface in the same way, because it does not reach the top and bottom of the display. That is a genuine argument and it has [its own article](/blog/square-video-for-a-feed-post/). It is also the reason that [shooting with reframing in mind](/blog/shoot-video-so-it-reframes-well/) means leaving space at the edges rather than filling the frame — the edges were never entirely yours.

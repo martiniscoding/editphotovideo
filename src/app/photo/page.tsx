@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import ToolHub from "../../components/ToolHub";
+import { ToolHubJsonLd } from "../../components/tools/ToolJsonLd";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
   title: "Free Photo Editing Tools — Crop, Resize, Blur",
   description:
-    "Pick a photo tool and start straight away: crop, straighten, resize, adjust colour, apply filters, add text, blur a face or export. Free, no sign-up, no watermark, nothing uploaded.",
+    "Pick a photo tool and start straight away: crop, resize, convert, compress, add text, blur a face or cut out a background. Nothing is uploaded.",
   alternates: { canonical: "/photo/" },
   // Relative on purpose: metadataBase in the root layout resolves it. An
   // absolute URL here would be used as-is and silently ignore the base, so
@@ -21,5 +22,10 @@ export const metadata: Metadata = {
 };
 
 export default function PhotoPage() {
-  return <ToolHub />;
+  return (
+    <>
+      <ToolHubJsonLd kind="photo" />
+      <ToolHub />
+    </>
+  );
 }

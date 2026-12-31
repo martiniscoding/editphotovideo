@@ -29,7 +29,7 @@ import {
   speedRamp,
   type SpeedRamp,
 } from "@/video/anim";
-import { clipDuration, type AnimatableKey, type Clip, type Project } from "@/video/types";
+import { clipBaseDuration, clipDuration, type AnimatableKey, type Clip, type Project } from "@/video/types";
 import { BarButton, Chip, Hint, Row } from "../editor/ui";
 import { Group } from "./ui.video";
 import { CurveEditor, type KeySel } from "./CurveEditor";
@@ -88,6 +88,10 @@ export function MotionPanel({ api, clip }: { api: EditorApi; clip: Clip }) {
 
   const ramp = rampOf(clip);
   const ramped = rampedDuration(clip);
+  // What the clip would run at a flat 1x — the "was" half of the readout.
+  // `ramped` and `dur` are the same number now that `clipDuration` knows about
+  // ramps, so comparing against them would print one length twice.
+  const flat = clipBaseDuration(clip);
   // A collapsed panel still has to admit it is doing something.
   const animated = clip.keyframes.some((t) => t.keys.length > 0) || rampOf(clip) !== null;
 
@@ -179,7 +183,7 @@ export function MotionPanel({ api, clip }: { api: EditorApi; clip: Clip }) {
           <span className="text-shell-text">Resulting length</span>
           <span className="font-mono tabular-nums text-shell-ink">
             {fmtDuration(ramped)}
-            {ramp ? <span className="ml-1.5 text-shell-text">was {fmtDuration(dur)}</span> : null}
+            {ramp ? <span className="ml-1.5 text-shell-text">was {fmtDuration(flat)}</span> : null}
           </span>
         </div>
         <div className="mt-2">

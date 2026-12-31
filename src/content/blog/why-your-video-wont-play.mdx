@@ -1,0 +1,125 @@
+---
+title: "Why Your Video Will Not Play"
+slug: why-your-video-wont-play
+description: "Sorted by what you are actually seeing: no picture, no sound, nothing at all, or fine here and broken there. Each symptom points at a different cause."
+date: 2027-10-04
+author: epv-team
+category: Video guides
+tags: [video, codecs, troubleshooting, mp4]
+cover:
+  path: /blog/video-formats.svg
+  alt: "A video file failing in four different ways, each symptom pointing at a different cause"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/convert/
+faq:
+  - q: "The video plays on my phone but not on my TV. Why?"
+    a: "Usually the codec or the codec level. A television's decoder is fixed silicon with a hard ceiling on resolution and frame rate, and a file encoded above that ceiling is refused even though the format is nominally supported. The TV will not tell you which of the two it was. Re-exporting at 1080p with H.264 clears both at once."
+  - q: "Does a file with no thumbnail mean it is broken?"
+    a: "No. The thumbnail is drawn by whatever is browsing the folder, using its own decoders. A missing thumbnail usually means that program cannot decode the codec, which is information — the file may still play perfectly in VLC."
+  - q: "How can I tell whether the file or my player is at fault?"
+    a: "Open it in a second program with different decoders. VLC bundles its own and plays most things; if VLC plays it and your usual software does not, the file is fine and the software is missing a decoder. If VLC fails too, suspect the file."
+  - q: "Can a damaged video be repaired?"
+    a: "Sometimes. A recording cut off mid-write — the battery died, the app crashed — is often missing the index at the end that says how long it is, and desktop repair tools can rebuild it from what remains. A file with bytes genuinely missing from the middle cannot be repaired, only partly salvaged."
+  - q: "Is converting the video always the fix?"
+    a: "No, and converting a file whose problem is elsewhere wastes a generation of quality. If the file plays fine in one program and not another, the file is not the problem. Convert when the codec is genuinely unsupported everywhere you need it, not as a first reflex."
+---
+
+"Video will not play" is five different problems wearing the same sentence. Which one you have is written all over the symptom, and the fixes have almost nothing in common — so start by matching what you are seeing to a heading below rather than reaching for a converter.
+
+Before any of that, one question settles half of these in ten seconds.
+
+**Does it play anywhere at all?** Try a second program with its own decoders — VLC is the usual choice because it bundles them rather than borrowing the operating system's. If something plays it, the file is intact and you are looking at a software gap. If nothing plays it, suspect the file itself. Everything below assumes you know which of those you are in.
+
+## Nothing happens at all
+
+The player shows an error, a black window, or refuses to open the file.
+
+**What it usually means:** the codec inside is one that program cannot decode, or the container is one it cannot read. [The extension does not tell you which](/blog/container-vs-codec/), which is why the error is so unhelpful — the software often does not know either.
+
+**What to check:** the file's real contents, in VLC's Tools → Codec Information panel. If it names HEVC, MPEG-4 Visual, ProRes, DNxHD, AC-3 or DTS, you have found your answer. Those are the common members of the "not everything decodes this" set.
+
+**What to do:** convert to H.264 in an MP4. If the file opens in your browser, [the converter](/video/convert/) will do it in one pass with no upload. If it is an MKV or an AVI and the browser refuses it outright, [a browser is the wrong tool](/blog/why-your-mkv-or-avi-wont-convert/) and a desktop application is the answer.
+
+## Sound plays, no picture
+
+You hear it. The window stays black or grey.
+
+**What it means:** the audio codec is supported and the video codec is not. This is the cleanest diagnosis on the list, because it tells you exactly which track is the problem.
+
+The overwhelmingly common instance is HEVC on a machine without HEVC support — an iPhone clip recorded in High Efficiency, opened on Windows. Occasionally it is the reverse of a hardware acceleration problem, where a driver fails and nothing falls back.
+
+**What to do:** convert the video to H.264. On Windows, Microsoft's HEVC extension from the Store also works and is widely reported as a paid item of about a dollar; converting avoids the question entirely. [H.264 or H.265](/blog/h264-vs-h265/) covers why this keeps happening.
+
+## Picture plays, no sound
+
+The video runs correctly and in silence.
+
+**What it means:** one of three things, in rough order of likelihood.
+
+1. **There is no audio track.** Screen recorders do this constantly — system audio was not captured, or the microphone was never granted permission. Nothing is broken and nothing can be recovered.
+2. **The audio codec is unsupported.** AC-3, E-AC-3 and DTS come from discs and broadcast and are not decoded by browsers or by much consumer software. The picture is modern, the sound is not.
+3. **It is muted somewhere.** The player, the system mixer, the output device. Worth ten seconds before anything else.
+
+**What to check:** drop the file into any of the video tools here. If the file has no sound, the page says so directly rather than leaving you to work it out, and that is a faster answer than opening a mixer.
+
+**What to do:** if there is a track and it is an unsupported codec, a re-encode fixes it — any conversion here writes AAC, which plays everywhere.
+
+## It plays, then freezes or stops partway
+
+It starts fine. At some point it stalls, or the player jumps to the end.
+
+**What it means:** the file is probably incomplete. Recordings that were interrupted — the app crashed, the battery went, the laptop slept, the upload was cut off — are missing the trailing index that says how long the video is and where each frame lives.
+
+Our own importer has a specific message for this case: the file opened, but the browser could not work out how long it is, which usually means it is truncated or still being written.
+
+**What to do:** if it is still being written, wait. If it came from a download, download it again — a truncated download looks identical to a truncated recording from the inside. If it was genuinely interrupted, a desktop repair tool can often rebuild the index from the frames that survived, which is the most complete fix. The error message here also points at the full editor, where a clip whose length could not be determined can be given one by hand; that will not restore missing frames, but it is often enough to get the surviving footage out.
+
+## It plays here and not there
+
+Fine on the laptop, dead on the television. Fine in VLC, dead in the editor. Fine for you, broken for the person you sent it to.
+
+**What it means:** the file is good and the destination is missing something. Codec support is per-application, not per-machine: a browser, a media player and an editor each carry a different list.
+
+Two mechanisms produce this, and they look identical from outside.
+
+**A missing codec**, as above.
+
+**A codec level above what the hardware allows.** This one is less well known and catches people with 4K footage. H.264 encodes a *level* into the stream that caps how much work the decoder must do. A television's decoder has a fixed ceiling; a file above it is refused even though H.264 is nominally supported, and the error says nothing about levels because the firmware has no vocabulary for it. [Video formats explained](/blog/video-formats-explained/) goes into how those strings work.
+
+**What to do:** re-export at 1080p with H.264. That lands comfortably under the ceiling of essentially every device that has one.
+
+## It plays, but the picture is wrong
+
+Sideways, upside down, stretched, or tinted green and pink.
+
+**Sideways or upside down** is the rotation flag. A phone recording you on its side does not rotate the pixels — it writes a display matrix into the file saying "turn this ninety degrees on playback". Well-behaved players obey it; some players, some editors and a number of upload pipelines ignore it. That is why a clip looks right in your gallery and arrives rotated on someone else's screen. Re-encoding with a tool that reads the matrix bakes the correct orientation into the pixels, which ends the argument permanently.
+
+**Stretched** is usually a non-square pixel aspect ratio, which old and broadcast-derived footage carries and modern players sometimes mishandle.
+
+**Green, pink or heavily blocky** is normally a hardware decoding fault rather than a file fault. Turn off hardware acceleration in the player and try again; if it plays correctly, the file was always fine and the graphics driver was not.
+
+## It plays, but badly — stuttering, slow seeking
+
+Not a format problem at all, most of the time.
+
+4K60 is a lot of work, and a machine that manages it in one player may not in another. Seeking that takes seconds usually means the player has to decode forward from the last keyframe, and a file with keyframes several seconds apart makes every jump expensive.
+
+If this is happening inside a browser tool, there is a structural reason worth knowing: MP4 and MOV are parsed directly and decoded exactly, while other containers are played through a hidden video element and read frame by frame, which is slower and seeks approximately. [Why browser video editing is slow](/blog/why-browser-video-editing-is-slow/) explains what the wait consists of.
+
+## The short version
+
+| What you see | Most likely cause | First thing to do |
+| --- | --- | --- |
+| Nothing at all | Unsupported codec or container | Check in VLC, then convert to H.264 MP4 |
+| Sound, no picture | Unsupported video codec, usually HEVC | Convert the video to H.264 |
+| Picture, no sound | No audio track, or AC-3 / DTS audio | Check whether a track exists at all |
+| Freezes partway | Truncated file | Re-download, or repair with a desktop tool |
+| Works here, not there | Missing codec, or level above the device | Re-export at 1080p H.264 |
+| Sideways or stretched | Rotation flag or pixel aspect ratio | Re-encode so the orientation is baked in |
+| Stutters or seeks slowly | Decoding cost, not a fault | Lower the resolution, or convert to MP4 |
+
+Where the answer is a conversion, [the converter](/video/convert/) does it on your own machine with no upload, no account and no watermark, and once the page has loaded you can disconnect the network and it still works. Where the answer is a desktop tool, this site will say so rather than sell you a round trip that was never going to succeed.

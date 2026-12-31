@@ -1,0 +1,94 @@
+---
+title: "Making a Set of Product Photos Match"
+slug: consistent-product-photos
+description: "A set is judged against itself, not against ideal. Why auto-enhance pulls a set apart, and the manual pass that holds twelve photos together."
+date: 2028-06-12
+author: epv-team
+category: Photo guides
+tags: [exposure, lighting, white balance, enhance]
+cover:
+  path: /blog/colour-light.svg
+  alt: "Six product photographs in a grid, two of them visibly brighter and warmer than the rest"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/enhance/
+  - /photo/resize/
+howTo:
+  name: "Make a set of product photos match"
+  steps:
+    - name: "Fix the conditions before the first frame"
+      text: "One light source, one background, one distance, one height. Turn off any lamp that competes with the window, or close the curtain — two light sources mean two white balances and no single correction fits both."
+    - name: "Lock the camera's automatics"
+      text: "On a phone, tap the subject and hold until the exposure and focus lock. Automatic metering re-decides for every frame, so a dark product and a light one come back exposed to the same average rather than to the same light."
+    - name: "Shoot a reference frame"
+      text: "Photograph a sheet of white paper or a grey card under the same light before you start. It gives you a known-neutral surface to correct the whole set against later."
+    - name: "Correct one photo completely"
+      text: "Pick the most representative frame, run the enhancer on it, and finish it — white balance, exposure, black point, everything. This is the one you will match the others to."
+    - name: "Copy its numbers to the rest by hand"
+      text: "The panel labels every slider with its value. Set the same values on each remaining photo rather than running the automatic pass again, which would analyse each image separately and pull them apart."
+    - name: "Judge the set as a grid, not one at a time"
+      text: "Put the finished photos side by side at thumbnail size. Inconsistency is far more visible small than large, and anything that reads as odd in the grid is what a customer will see first."
+---
+
+A single product photo is judged against expectation. A set of twelve is judged against itself — and people are extraordinarily good at spotting the one that is slightly warmer, slightly brighter, or framed slightly closer than the others, without being able to say what is wrong.
+
+That changes what "good" means. The best version of each individual photograph is not the goal. Agreement is. And the uncomfortable fact underneath this whole article is that agreement is almost free at the moment of shooting and expensive afterwards, so most of what follows is about the camera rather than the editor.
+
+## What to fix before the first frame
+
+**One light, in one position.** The largest single cause of a set that will not match is mixed light: a window on one side and a lamp on the other. Two illuminants mean two colour temperatures in one frame, and no correction serves both — the reasoning is in [what white balance actually is](/blog/what-is-white-balance/). Turn the lamp off, or close the curtain. One source, even a mediocre one, beats two good ones.
+
+**One background.** The same sheet, board or roll, in the same place, not "a white-ish wall" photographed from two angles. A wall's brightness changes with distance from the light, so the same wall is two different greys in two shots.
+
+**One distance and one height.** Moving closer changes the perspective as well as the size, so a product shot from 30 cm and another from 80 cm will not match even after cropping to the same frame.
+
+**No automatics.** This is the big one. A camera metering automatically exposes each frame for its own average, so a dark product comes back lightened and a pale one comes back darkened — the camera is deliberately making them *more* similar to each other in average brightness, which makes them *less* similar in actual exposure. Lock exposure and focus, usually by tapping the subject and holding, and leave them locked for the whole set.
+
+**A reference frame.** Photograph a sheet of white paper or a grey card under the light before you start. It costs one frame and gives you a surface you know is neutral to correct everything against.
+
+## Why running auto-enhance on each photo is the wrong move
+
+This deserves its own section because it is the most common mistake, and it is a mistake made by people being conscientious.
+
+Automatic enhancement analyses the photograph in front of it. It measures that image's own black point, white point, median, clipping and colour cast, and returns the sliders that image needs. Run it on twelve photographs and you get twelve different corrections, each individually reasonable and each pulling its frame in a slightly different direction.
+
+A pale product in the set gets a different exposure decision from a dark one. A frame where the subject happens to sit in the middle may trip the backlight test and receive a shadow lift that its neighbour does not. The result is twelve good photos that do not belong together — which, for a listing, a catalogue or a shop, is worse than twelve mediocre ones that do.
+
+So use the automatic pass **once**, as a measuring instrument rather than as a treatment.
+
+## The pass that actually works
+
+1. **Choose the hero frame.** The most typical photograph in the set: average brightness, representative colour, nothing unusual in the composition.
+2. **Correct it properly** in the [photo enhancer](/photo/enhance/). Run the automatic pass, read what it says it did, then finish by hand — white balance against your reference frame or a known-neutral surface, exposure, and a real black point so the picture is not flat.
+3. **Write the numbers down.** Every control in the panel is labelled with its current value, and where the automatic pass set it, the panel shows that figure too. Copy the list into a note: exposure, contrast, highlights, shadows, whites, blacks, warmth, tint.
+4. **Apply the same numbers to each remaining photo.** Open the next one, use the control to show every slider rather than only what changed, and set the values you wrote down. Because the adjustments are absolute values rather than relative decisions, the same numbers do the same thing to every frame — which is exactly what you want when the frames were shot under the same light.
+5. **Vary only what genuinely differs.** If one frame really was a stop darker — you moved, the cloud came over — adjust its exposure alone and leave the rest of the list untouched.
+6. **Compare as a grid.** Lay the finished set out at thumbnail size. A mismatch that is invisible at full screen is obvious in a row of six, and the row of six is how a customer will meet them.
+
+## The limitation, stated plainly
+
+There is no batch mode in the enhancer, and no "copy settings to all". It takes one photo at a time, and so do the filters and the colour picker. Matching a set here is manual work: twelve photos means twelve times through the panel.
+
+Batch input does exist elsewhere on the site — the converter, resizer, rotator, watermark, collage, PDF, HEIC and metadata tools all accept a pile of files at once — so the sensible division of labour is to do the tonal work one photo at a time and then handle the mechanical, identical operations in bulk. Finishing with a trip through the [resizer](/photo/resize/) to put every file on the same long edge is both quicker and more reliable than resizing them one by one, and consistent dimensions are part of what makes a set look like a set.
+
+## What has to match, in order of how much it shows
+
+Not everything is equally visible, and knowing the order tells you where to spend the effort.
+
+1. **Background brightness.** The single most noticeable inconsistency. A white background at one value in one shot and slightly darker in the next reads as *grey*, and grey reads as cheap. If the background is meant to be pure white, [putting a product on a pure white background](/blog/white-background-product-photo/) covers how to get there and why nearly-white fails automated checks.
+2. **White balance.** A set where one photo is a touch warmer than the others looks like a mistake even when nobody can name it. This is why the reference frame is worth one shutter press.
+3. **Exposure of the product itself.** Close behind, and the one people actually try to fix.
+4. **Scale and crop.** The product occupying 60% of the frame in one shot and 80% in another breaks a grid badly. Decide a crop ratio and a product size, and hold them.
+5. **Colour treatment.** If you are applying a look, apply the same one at the same strength — and apply it *after* the photos agree with each other, never as a way of making them agree. A look applied to two differently-balanced photos produces two differently-wrong photos.
+6. **Sharpening.** Last, least visible, and the easiest to overdo. Same amount everywhere.
+
+## The trade-off worth accepting
+
+Matching a set means every photograph in it is slightly worse than it could have been on its own. The frame that would have looked best a little warmer stays where the others are; the one that would have taken more contrast does not get it.
+
+That is the correct trade. A set is a single object as far as a viewer is concerned, and the thing they notice is not the quality of the best photo but the inconsistency between any two. Decide the treatment once, apply it everywhere, and resist improving individual frames afterwards — which is one specific case of the general discipline covered in [making a photo better without overcooking it](/blog/enhance-without-overdoing-it/).
+
+One last practical note: shoot more frames than you need, in one sitting, under one light. Coming back three days later to add "just one more angle" is how a set that matched stops matching, and no amount of slider work fully repairs a different afternoon.

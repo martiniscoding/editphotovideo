@@ -1,0 +1,89 @@
+---
+title: "Square Video: When 1:1 Beats 9:16"
+slug: square-video-for-a-feed-post
+description: "Vertical is the default advice and it is often wrong. A square clip takes 78% more feed height than widescreen and survives being reposted anywhere."
+date: 2027-12-02
+author: epv-team
+category: Video guides
+tags: [video, aspect ratio, square, social media, dimensions]
+cover:
+  path: /blog/video-ratio.svg
+  alt: "Four video frames of the same width, with the square 1:1 frame shown between the tall and wide options"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/vertical/
+  - /video/edit/
+---
+
+The standard advice is vertical, and the standard advice is a reasonable default. It is also applied far more widely than it deserves, usually by people who have never worked out what the alternatives cost.
+
+This is the case for 1:1. Not as a general rule — the general rule is still 9:16 — but for the specific and fairly common situation where a video has more than one destination, or an unknown one.
+
+If the terms are unfamiliar, [the ratio article](/blog/video-aspect-ratios-explained/) sets them out; the short version is that 1:1 is square, 9:16 is the full-screen phone shape, and 16:9 is widescreen.
+
+## The arithmetic nobody does
+
+A scrolling feed gives every post the same width and lets the height fall out of the ratio. So for a fixed feed width — call it W — the vertical space a post occupies is:
+
+- **16:9** → 0.5625 × W
+- **1:1** → 1.00 × W
+- **4:5** → 1.25 × W
+
+A square post therefore takes **78% more vertical space** than a widescreen one at the same width. On a phone held in the hand, that is roughly the difference between a post that occupies half the screen as it goes past and one that occupies all of it.
+
+That is the entire commercial argument for square and it is a strong one. Vertical space in a feed is attention. A 16:9 video in a scrolling feed is a small window surrounded by other people's posts; a square one fills the view.
+
+The argument stops exactly where the feed stops scrolling. In the full-screen formats — Reels, TikTok, Shorts — the post is not competing for height with anything, because it is the whole screen. There, 9:16 fills it and square does not, and no arithmetic rescues the square.
+
+So the real question is not "which ratio is better" but "is this video going into a scrolling feed or a full-screen player". Square wins the first and loses the second, cleanly.
+
+## One master instead of three
+
+The second argument is about work rather than attention, and it is the one that usually decides it in practice.
+
+A square master is accepted essentially everywhere. TikTok's own ad specification page lists square at 1:1, 640 × 640 pixels or larger, alongside vertical and horizontal — read on 31 December 2026. YouTube's help page on three-minute Shorts, read the same day, says that videos uploaded with "a square or vertical aspect ratio up to three minutes in length" are categorised as Shorts. A square clip is not a second-class upload on either; it is a listed, supported shape.
+
+That matters because of what actually happens to a video after you make it. It gets reposted. Someone drops it into a newsletter, embeds it in a page, pastes it into a chat, puts it on a slide, sends it to a client who views it on a laptop. A 9:16 master in any of those contexts is pillarboxed — two thirds of the width empty — and looks like a phone video someone forgot to reformat, because it is.
+
+A square clip looks deliberate in all of them. It is not optimal in any of them, which is precisely the point: a shape that is acceptable everywhere is the right choice when you do not know where it is going.
+
+## Square crops both ways; vertical crops neither
+
+The third argument is about what you can still do afterwards.
+
+Start with a 1080 × 1080 square. You can crop a 16:9 strip out of it — 1080 × 608 — and you can crop a 4:5 portrait out of it — 864 × 1080. Both are centre crops, both lose edges rather than requiring you to invent anything, and both are sharp if the square was shot with any headroom.
+
+Start with a 1080 × 1920 vertical. You cannot get to 16:9 at all without either bars down the sides or a crop so severe — 1080 × 608 taken from a frame that is 1920 tall — that you are discarding 68% of the height and almost certainly cutting the subject in half. The pixels at the left and right of a widescreen frame were never recorded, so there is nothing to crop *to*.
+
+Square sits in the middle of the shape range, and the middle is where options live. This is the same reason a square crop is the safe default for [a still image destined for several places](/blog/crop-a-photo-to-a-square/).
+
+There is a sharpness consequence worth knowing too. A 1:1 crop from a 1920 × 1080 widescreen frame keeps a 1080 × 1080 block — 56% of the width, against the 32% a 9:16 crop keeps. Exported at 1080 × 1080, that block needs no enlargement at all: it is already exactly the size you are delivering. The vertical crop from the same source is 608 pixels wide and has to be stretched by 1.78 to fill a 1080-wide frame, which costs real sharpness on anything shot at 1080p.
+
+So on a 1080p source, square is not merely the more portable shape — it is the only one of the three that arrives at delivery size without being enlarged. That stops mattering if you shot in 4K, where there are pixels to spare in every direction, and it matters a great deal if you did not.
+
+## Where square is simply wrong
+
+Being honest about this is what makes the rest of the argument worth reading.
+
+**Full-screen feeds.** If the video is for Reels, TikTok or Shorts specifically and nowhere else, make it 9:16. A square clip in a full-screen player gets bars above and below, the viewer's thumb is already moving, and the format rewards filling the display. Do not use a compromise shape in a place where no compromise is needed.
+
+**Anything with a lot of horizontal content.** A wide product shot, a landscape, two people side by side, a screen recording. Square crops the sides off these as surely as vertical does — slightly less of them, but enough to matter.
+
+**Text-heavy video.** A square frame is 1080 pixels wide and so is a vertical one; the difference is height, and height is not where text runs out of room. Square buys you nothing here.
+
+**Where the platform has already decided.** If a video is going to be classified a particular way based on its shape, that classification may matter more than the shape does. A square video under three minutes becomes a Short on YouTube whether or not you wanted it to, which has [consequences worth understanding first](/blog/youtube-shorts-requirements/).
+
+## The trade-off, stated plainly
+
+**Square buys you portability and costs you immersion.**
+
+A 1:1 video works in every feed, every embed, every slide and every chat window, and it is never the best-looking version of itself in any of them. A 9:16 video is unbeatable in the one place it belongs and awkward everywhere else. You are choosing between a video that is good in many contexts and a video that is excellent in one.
+
+The honest way to decide is to ask where the second-most-likely viewing is. If the answer is "a laptop, a website or a slide", go square. If the answer is "there isn't one, it's a Reel", go vertical and stop reading.
+
+If you want to see both before committing, [the reframing tool](/video/vertical/) offers 1:1 at 1080 × 1080 and 9:16 at 1080 × 1920 from the same source file, and the preview it draws is a real frame from the export pipeline rather than an approximation. Making both takes two exports and about a minute, which is usually cheaper than guessing.
+
+And if you are still deciding and the shoot has not happened, there is a shape between the two that takes more feed height than square without the full vertical commitment — [4:5](/blog/four-five-the-forgotten-ratio/), which is the one most people never consider at all.

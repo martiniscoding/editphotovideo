@@ -1,0 +1,103 @@
+---
+title: "How to Highlight Part of a Screenshot"
+slug: highlight-part-of-a-screenshot
+description: "Four ways to make one part of a screenshot the thing the eye lands on first — crop, dim, box, arrow — and how to choose between them for a busy interface."
+date: 2028-04-27
+author: epv-team
+category: Photo guides
+tags: [screenshot, annotation, markup, documentation]
+cover:
+  path: /blog/screenshots-docs.svg
+  alt: "A screenshot with one control framed and washed in colour while the surrounding interface sits dimmed"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/annotate/
+  - /photo/crop/
+faq:
+  - q: "Is highlighting the same thing as redacting?"
+    a: "They are opposites. Highlighting makes one region louder than the rest so the eye goes there first; redaction destroys information so nobody can read it. A translucent wash over a password hides nothing — the pixels are still in the file and the text is often still legible. If the goal is that something cannot be read, that is a different operation with different rules."
+  - q: "Does a coloured wash over text make the text harder to read?"
+    a: "A little, and that is the limit on how strong you can make it. A fill at low opacity tints the area and leaves the text legible. Push the opacity up and you gain emphasis while losing the content you were trying to draw attention to, which defeats the point."
+  - q: "How do I dim everything except one area?"
+    a: "Draw filled rectangles in a near-black colour around the region you want to keep bright — typically four of them, above, below, left and right. Set the opacity low enough that the dimmed interface is still readable, around 40 to 60 per cent, and set the stroke width to its minimum so the panel edges do not leave visible lines."
+  - q: "Should I use a rectangle or a circle?"
+    a: "Rectangles, nearly always. Interfaces are built out of rectangles, so a box aligns with the thing it contains and looks intentional. An ellipse around a rectangular button leaves four awkward gaps at the corners. Circles earn their place on irregular subjects — a face in a photo, a point on a map, a spot in a chart."
+---
+
+Highlighting a screenshot is the opposite job to hiding something in one, and the two get confused because they use the same shapes. Drawing a box can mean "look here" or it can mean "this is covered up", and the difference is not in the shape — it is in whether information is being added to the frame or destroyed in it.
+
+This page is entirely about the first one: making one region of a screenshot the thing a reader's eye lands on before anything else. If what you actually need is for something to be unreadable, stop here and read [redacting a screenshot so it stays redacted](/blog/redact-a-screenshot-safely/) instead, because a translucent wash over a password is not a redaction and a dark rectangle drawn in an annotation tool leaves the original pixels in the file.
+
+There are four ways to highlight, and they are not equally good. They are listed here from strongest to weakest, which is also roughly the reverse of how often they are used.
+
+## 1. Remove everything else
+
+The strongest highlight is a crop. Nothing competes with the subject when nothing else is in the frame, and no mark you can draw beats simply not showing the reader anything they have to ignore.
+
+This is underused because it does not feel like highlighting — it feels like editing. But if your screenshot needs an arrow because the subject is lost in a wide interface, the first question is whether the wide interface has to be there at all. Crop to the panel, and the arrow becomes unnecessary. [Cropping a screenshot down to what matters](/blog/crop-a-screenshot-to-what-matters/) is the longer treatment, and the pillar for this whole subject is [taking a screenshot that explains something](/blog/screenshots-that-explain-something/).
+
+Reach for a drawn mark when cropping cannot do the job: when the surrounding interface is the point, when the reader needs to see *where* in a screen the thing sits, or when there are two subjects in different places.
+
+## 2. Dim everything else
+
+The second strongest, and the one almost nobody does by hand, is to keep the frame and lower the brightness of everything outside the subject. The reader's eye goes to the bright patch instantly, before they have read anything, because contrast against a dim surround is the most primitive attention cue there is.
+
+There is no one-click spotlight in the [annotate tool](/photo/annotate/), so you build it: choose the rectangle tool, tick **Fill the shape as well as outline it**, pick the near-black swatch, and draw rectangles over the regions you want pushed back. Usually four — above, below, left and right of the subject — meeting at the edges of the area you are keeping.
+
+Two settings make the difference between this looking designed and looking like an accident:
+
+- **Opacity.** The fill paints at a fraction of the opacity you set, so you have more headroom than you expect. Somewhere between 40 and 60 per cent gives a surround that is clearly suppressed but still readable, which is what you want: the dimmed interface is still doing its job of telling the reader where they are.
+- **Stroke width at its minimum.** The outline of a filled shape draws at full strength, so a dimming panel at the default stroke leaves a solid dark line along its edge. At a stroke of 1 px on a large screenshot that line is a hairline, and the four panels read as a single dimmed field with a clean window in it.
+
+Done properly this is the most legible highlight available in a complicated screen, and it costs nothing in readability, because you have not drawn anything *over* the subject at all.
+
+## 3. Box it, or wash it
+
+The everyday option. A rectangle around the subject, optionally filled.
+
+**Outline only** is the right default for a control, a field or a region: it says "this one" without touching the pixels inside. **Filled** turns the box into a highlighter — the fill lands as a translucent tint over the content, which is good on a line of text and bad on anything you need read precisely.
+
+The limit here is worth being clear about. A wash emphasises by colouring, and colouring is the same action as obscuring. The more emphasis you buy, the less readable the thing you were emphasising becomes. That is why the fill is deliberately gentle at any given opacity, and why the right move when a highlight is not showing up is usually to change the colour rather than to crank the opacity.
+
+Colour and stroke weight are their own subject, and the short version is that the mark has to be a colour the interface does not contain — a red box on an error page is an invisible box. [Annotating a screenshot with arrows and boxes](/blog/annotate-a-screenshot-with-arrows/) covers that choice in detail, along with how thick to draw so the mark survives being displayed at a third of its captured size.
+
+## 4. Point at it
+
+An arrow is the weakest highlight, which is surprising given it is the first one everybody reaches for.
+
+It is weak because it does not change the subject at all. It adds an object to the frame and asks the reader to follow it — one extra step, in a picture that already has forty things in it. In a busy interface an arrow is just one more line among the lines.
+
+Arrows are still the right answer in three cases:
+
+- **The subject is tiny.** A box around a 12-pixel icon is barely visible as a box; an arrow pointing at it from open space reads instantly.
+- **The subject cannot be enclosed.** A boundary, a gap, an alignment problem, the point where two things meet.
+- **The subject is a direction or a sequence.** Drag this there. First here, then there.
+
+Give the arrow room to start. An arrow that begins at the frame edge looks accidental; one that begins in a clear area and travels a short distance looks placed.
+
+## When the thing to highlight is text
+
+Interfaces are mostly text, and text takes a different treatment from a button.
+
+**Underline rather than box.** The line tool drawn beneath a phrase marks it without enclosing it, which looks like what a reader does with a pen and does not add a rectangle to a screen already made of rectangles.
+
+**Wash rather than outline** if you want a whole paragraph. A box around a block of text competes with the text's own container; a tint behind it does not.
+
+**Do not box one word in a sentence.** The box is taller than the word, it collides with the lines above and below, and the result looks like a rendering bug.
+
+## The trade-off
+
+**Every highlight makes the picture louder, and loudness does not add up.**
+
+Two highlights are half as effective each. Four are decoration. If three things in your screenshot are marked, the reader has no idea which one you meant and will read all of them in the order the layout suggests, which is the order you were trying to override.
+
+So the real cost of a second highlight is paid by the first one. Before adding one, check whether you are actually describing two steps — in which case you want two images, or numbered markers that give the reader an order to follow rather than a tie to break.
+
+The related trap is highlighting something that is already the most prominent thing on screen. A red validation message in an otherwise calm form does not need an arrow. It is already doing the pointing. Adding a mark to it signals that you had a tool open, not that you had something to say.
+
+## Save it as PNG
+
+Whatever mark you use, export the finished image as PNG. The annotate tool starts on PNG unless the file you dropped in was already a JPG or WebP, and for a screenshot that default is right: a coloured mark with a hard edge over flat interface colour is precisely the content JPEG smears, and the fringing shows up along the edge of every box you just drew. [Should a screenshot be PNG or JPG?](/blog/screenshot-png-or-jpg/) has the reasoning.

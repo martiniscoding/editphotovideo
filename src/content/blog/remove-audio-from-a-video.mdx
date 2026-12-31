@@ -14,20 +14,21 @@ cover:
 draft: true
 featured: false
 relatedTools:
+  - /video/audio/
   - /video/edit/
 howTo:
   name: "Remove the audio from a video"
   steps:
-    - name: "Open the editor and add the clip"
-      text: "Open the EPV video editor and drop the video in. It is read from your disk and decoded in the tab, so nothing is uploaded."
+    - name: "Open the audio tool and add the clip"
+      text: "Open the EPV audio extractor and drop the video in. It is read from your disk and decoded in the tab, so nothing is uploaded."
     - name: "Decide whether you want silence or no track at all"
       text: "Silence means the file still carries an audio track that plays nothing. No track means the file has no audio in it whatsoever and is smaller."
-    - name: "For silence, mute the clip"
-      text: "Select the clip and switch on Mute in the audio panel. The exported audio track will contain silence for the length of that clip, which is what you want if other clips in the timeline still have sound."
-    - name: "For no track at all, turn off Include audio at export"
-      text: "Press Cmd or Ctrl plus E, open Advanced, and switch off Include audio. No audio encoder runs and no audio track is written."
     - name: "Save the soundtrack first if you might want it"
-      text: "Before exporting a silent version, use the Audio only button in the export dialog to save the mixed soundtrack as a WAV file. Once the video is exported without it, it is only in your original."
+      text: "Choose 'Just the sound' and take the M4A, or the WAV if it is going into another editor. This finishes in seconds however long the video is, because no picture is encoded."
+    - name: "For no track at all, take the video with the sound removed"
+      text: "Choose 'The video, with the sound removed'. No audio encoder runs and no audio track is written to the file."
+    - name: "For silence on one clip only, mute it in the editor instead"
+      text: "A per-clip mute is a timeline job: select the clip in the EPV video editor and switch on Mute in the audio panel, so the other clips keep their sound."
     - name: "Export and check"
       text: "Export, then open the file and look at its properties. A file with no audio track reports no audio codec at all, which is how you confirm it worked."
 ---
@@ -40,9 +41,11 @@ There are two things people mean by "remove the audio", and they produce differe
 
 For a whole video with no sound at all — a screen recording, a timelapse, a silent demo, a clip whose soundtrack you are replacing later — stripping is what you want. Muting is for when some clips in a timeline keep their sound and others do not.
 
-## Doing both in the editor
+## Doing both in the browser
 
-Open the [video editor](/video/edit/) and drop the clip in.
+If the whole video is losing its sound, the [audio extractor](/video/audio/) is one step: drop the clip in and pick **The video, with the sound removed**. The same page saves the soundtrack on its own as an M4A or a WAV, which is the thing to do *before* you throw it away.
+
+Muting one clip among several is a timeline job, so the rest of this section is the [video editor](/video/edit/). Drop the clip in there instead.
 
 **To mute a clip:** select it and switch on **Mute** in the audio panel. The volume slider greys out, the clip's waveform flattens, and that clip contributes silence to the mixed soundtrack. Everything else in the timeline still plays. This is a per-clip setting and it is reversible at any time, because nothing is written until you export.
 
@@ -50,7 +53,7 @@ Open the [video editor](/video/edit/) and drop the clip in.
 
 One detail that saves people a re-export: if the project has no audio at all, Include audio is already off. If it has audio, it is on, and muting every clip does **not** turn it off — you get a file with a silent track, which is exactly the thing you were trying to avoid.
 
-**To split the sound off and keep it:** there is a **Detach audio** button in the audio panel, which lifts the clip's sound onto its own track where you can trim it, move it or delete it independently. Useful when you want the audio from the first three seconds and nothing after.
+**To split the sound off and keep it inside the project:** there is a **Detach audio** button in the audio panel, which lifts the clip's sound onto its own track where you can trim it, move it or delete it independently. Useful when you want the audio from the first three seconds and nothing after.
 
 ## What stripping actually saves you
 
@@ -82,9 +85,11 @@ Second, the honest part. Removing a soundtrack because you do not have the right
 
 ## Saving the soundtrack before you throw it away
 
-The export dialog has an **Audio only** button that mixes the timeline's audio and saves it as a WAV file. It runs in seconds regardless of how long the video is, because it never touches the picture.
+The [audio extractor](/video/audio/) will hand you the sound on its own in two formats. The editor has an **Audio only** export for a whole timeline, which always writes the compressed one. Either runs in seconds regardless of how long the video is, because neither touches the picture.
 
-Worth knowing before you use it: WAV is uncompressed. At 48 kHz, 16-bit, stereo, that is 1,536,000 bits a second — about **11.5 MB per minute**, so an hour-long recording is roughly 690 MB. That is the correct format if the audio is going into another editor, and the wrong one if you wanted a podcast file to email. Convert it afterwards with whatever you use for audio.
+Which format: **M4A** (AAC) is the compressed one, and it is the one to take unless you have a reason not to — it is what a phone records in, and every player, editor and upload form accepts it. There is no MP3 encoder in a browser and we will not ship a dependency to fake one, so if you were told "MP3" specifically, an M4A is the honest substitute and almost everything that asked for an MP3 will take it.
+
+**WAV** is uncompressed. At 48 kHz, 16-bit, stereo, that is 1,536,000 bits a second — about **11.5 MB per minute**, so an hour-long recording is roughly 690 MB. That is the correct format if the audio is going into another editor, and the wrong one if you wanted a file to email.
 
 The useful habit: if you are about to export a silent version of something, save the audio first. The original file still has it, but the original file is the thing you are most likely to tidy away.
 

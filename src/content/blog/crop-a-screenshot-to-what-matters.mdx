@@ -1,0 +1,111 @@
+---
+title: "Cropping a Screenshot Down to What Matters"
+slug: crop-a-screenshot-to-what-matters
+description: "The highest-leverage edit a screenshot can get, and the one almost everybody skips. How far to crop, where to stop, and why cropping is not hiding."
+date: 2028-04-24
+author: epv-team
+category: Photo guides
+tags: [screenshot, crop, documentation, dimensions]
+cover:
+  path: /blog/screenshots-docs.svg
+  alt: "A full-screen capture with most of the window trimmed away, leaving one dialog in the frame"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+howTo:
+  name: "Crop a screenshot to what matters"
+  steps:
+    - name: "Open the screenshot in the crop tool"
+      text: "Drop the full-size capture into the EPV crop tool. It decodes in your browser, so a screenshot of an internal system is not uploaded anywhere."
+    - name: "Cut the obvious nothing first"
+      text: "Drag the selection in past the dock, the desktop, the empty half of the window and any other large region that carries no information."
+    - name: "Cut the chrome that proves nothing"
+      text: "Remove toolbars, sidebars and tabs unless they tell the reader which page, which account or which version they are looking at."
+    - name: "Stop at the last recognisable landmark"
+      text: "Keep one heading, label or window edge so the reader can place the fragment. A control floating on a plain field is unidentifiable."
+    - name: "Lock the ratio if the image joins a set"
+      text: "If the screenshot sits in a guide or a slide with others, lock the selection to the shape the others use so the set stays tidy."
+    - name: "Save as PNG"
+      text: "Export PNG, not JPG, so the interface text stays crisp at full size."
+---
+
+Crop the screenshot.
+
+That is the advice. It is the single edit with the best ratio of effort to improvement available anywhere in this subject, and most screenshots never get it, because an uncropped screenshot does not look broken. It looks like a screenshot. Nothing warns you.
+
+What a crop buys, in one operation: the subject gets larger in the reader's view without a pixel being enlarged, the file gets several times smaller, the privacy problem shrinks because the sensitive thing is often simply gone, and roughly half the annotation you were about to draw becomes unnecessary. An arrow pointing at the only button in the frame is an arrow nobody needed.
+
+If you want the thinking behind the whole set of decisions, [taking a screenshot that explains something](/blog/screenshots-that-explain-something/) is the longer version. This page is about the one edit.
+
+## Why people skip it
+
+Three reasons, and it is worth naming them because each has a one-line answer.
+
+**"They can see it fine."** You can see it fine, on the monitor you captured it on, at full size. Your reader sees it at 600 pixels wide in a chat window, on a laptop, in a hurry.
+
+**"The context is useful."** Some of it is. Most of it is the dock, your bookmarks and three hundred pixels of empty table. Context that proves something earns its place; context that is merely present does not.
+
+**"Cropping takes a tool."** It takes about twenty seconds in [the crop tool](/photo/crop/) — drop the file in, drag the box, download. The screenshot is decoded in your browser, which for a picture of an admin panel or a bank statement is the difference between an edit and a disclosure.
+
+## How far to go
+
+Crop in three passes, in this order, because each one makes the next easier to judge.
+
+**Pass one: whole regions of nothing.** The desktop behind the window. The dock or taskbar. The empty right-hand half of a page whose content is in a narrow column. The footer. These are big rectangles that carry no information at all, and cutting them often halves the image before you have made a single real decision.
+
+**Pass two: chrome that proves nothing.** Toolbars, tab strips, sidebars, breadcrumbs. Ask one question of each: *does this tell the reader which page, which account, which version or which moment?* If yes it is evidence and it stays. If no it is furniture and it goes. The same URL bar is essential in a bug report and pure clutter in a guide where the reader is already on the page.
+
+**Pass three: stop.** This is the one that goes wrong, because the subject keeps getting bigger as you squeeze, and bigger feels better right up until the image becomes unreadable.
+
+## Where to stop, precisely
+
+**Leave one landmark.** A heading, a field label, the window's own edge — one thing that lets the reader say "ah, that panel" without being told. A toggle switch cropped to a grey rectangle with a toggle in it could be anywhere in any application.
+
+**Leave a margin.** Cropping flush to the edge of a dialog makes the dialog look cut off rather than isolated. Twenty or thirty pixels of surrounding interface reads as deliberate framing; zero reads as an accident.
+
+**Leave room for the mark.** If an arrow is coming, it needs somewhere to start. Arrows that begin at the frame edge look like they wandered in.
+
+A useful test: show the cropped image to someone who knows the product but has not seen your screenshot. If their first words are "where is this?", you went one pass too far.
+
+## When the two things you need are at opposite corners
+
+This is the awkward case, and the wrong answer is the common one: give up and keep the whole screen.
+
+Better options, roughly in order:
+
+1. **Two images.** One for each thing. Nearly always the right answer, and the one people resist because it feels like twice the work. It is twice the work and it is still right.
+2. **Make the screen smaller before you capture.** Narrowing the window or reducing the app's zoom pulls distant elements closer together, which is free and is done at capture time rather than in an editor.
+3. **Keep the wide crop and lean on the marks.** If both things genuinely have to be in one frame, accept the wide frame and make the two marks carry the explanation — see [how to highlight part of a screenshot](/blog/highlight-part-of-a-screenshot/) for which kind of mark survives a busy frame.
+
+What not to do is cut the middle out and butt the two halves together. It is a lie about the layout, and anyone who knows the interface will notice.
+
+## Shape matters when the image has neighbours
+
+A screenshot that will sit in a document beside other screenshots should share their shape. Mismatched aspect ratios in a column of images are the thing that makes a set look thrown together, and they are free to avoid — lock the selection to a ratio and crop every image with the lock on. [Cropping to an exact aspect ratio](/blog/crop-to-an-exact-aspect-ratio/) covers the ratio presets and the custom ratio box.
+
+For a single image sent in a message, ignore all of that and crop to whatever the content is.
+
+## Cropping and sizing are one step
+
+If the image has a destination with a fixed width — a slide, a ticket template, a documentation theme — do the crop and the sizing together rather than cropping now and resizing later. The crop tool has a "give me an exact output size" option that locks the selection to the shape you typed and scales whatever you select to exactly those pixels, so one drag produces a correctly framed image at the width the destination wants.
+
+It also warns you when you have asked for more pixels than you selected, which is the case where the result will be soft. If you see that warning, select a larger area rather than accepting a blurry upscale.
+
+## The trade-off
+
+**A crop is destructive, and the only honest version of this advice says so.**
+
+Everything cut is gone from that file. If you crop to the error dialog and someone later asks which account you were in, the answer is no longer in the image and may no longer be on your screen. For a set of guide screenshots the same cut has to be re-made every time the interface moves, from originals you may not have kept.
+
+So the rule is: **crop the copy, keep the capture.** Screenshots are small and your screenshots folder is already a landfill — one more untouched original costs nothing and buys you the ability to re-crop, re-frame and re-answer questions later. Export the cropped version under a new name and leave the original where it fell.
+
+## Cropping is not hiding
+
+One thing a crop genuinely does do: pixels removed by a crop are removed from the file. Nothing survives outside the selection. That makes cropping the *first* and cheapest privacy move, and it is often the whole fix, because the sensitive thing was in the part you did not want anyway.
+
+What it is not is a general answer to covering something up. The moment the thing you need gone sits *inside* the region you need to keep — a name in the middle of the table you are showing, an email address in a header you need for context — cropping cannot help you, and drawing a dark box over it in an annotation tool does not remove it from the file either. That is a different job with different rules, and [redacting a screenshot so it stays redacted](/blog/redact-a-screenshot-safely/) is the page that covers it properly.
+
+Crop first anyway. It makes the redaction job smaller, and sometimes it makes it disappear.

@@ -1,0 +1,100 @@
+---
+title: "Cutting the Dead Air Out of a Recording"
+slug: remove-dead-air-from-a-recording
+description: "Where the pauses in a recording actually are, why cutting on them sounds natural, and how to take them out without making the speaker sound robotic."
+date: 2028-01-09
+author: epv-team
+category: Video guides
+tags: [video, trim, video editing, quality]
+cover:
+  path: /blog/video-trim.svg
+  alt: "A speech waveform with the quiet stretches between phrases marked for removal"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/edit/
+  - /video/trim/
+howTo:
+  name: "Remove the silences from a recording"
+  steps:
+    - name: "Open the editor and drop the recording in"
+      text: "Open the EPV video editor and drag the file onto the page. It is decoded in the tab, so nothing is uploaded and a long recording costs you no waiting."
+    - name: "Select the clip and find 'Remove silences'"
+      text: "Click the clip on the timeline, then open the Remove silences panel in the inspector. It works on one clip at a time."
+    - name: "Scan for the pauses"
+      text: "Press 'Find the pauses'. The whole clip is read once to measure its levels. Nothing is changed by the scan — it produces a proposal, not an edit."
+    - name: "Look at what it is proposing before you accept it"
+      text: "The pauses are drawn on a strip of the waveform with the cuts marked. Click any one of them to put it back. This is the step that stops a laugh or a deliberate beat from disappearing."
+    - name: "Choose how hard to cut"
+      text: "Gentle takes only the long pauses and leaves plenty of room around them. Tight shortens every pause as far as it will go, which is podcast pacing and not always what you want."
+    - name: "Apply it, listen through the joins, and undo if it is wrong"
+      text: "The whole edit is a single step, so one undo puts the recording back exactly as it was. Listen to three or four of the joins at full speed before you export."
+---
+
+Record yourself talking for ten minutes without a script and somewhere between one and two of those minutes will be nothing. Not mistakes — just gaps. The pause while you remember a name, the half-second after a question, the stretch where you were reading something on screen.
+
+Taking that out is the single highest-value edit there is on a spoken recording. It costs no content, it makes the delivery sound more confident than it was, and on a long recording it is the difference between something people finish and something they close after ninety seconds.
+
+It is also the edit most likely to be done badly, and the failure has a very specific signature. The complaint in reviews of every paid tool in this category is never that it did not work. It is *"it cut my laughter and I could not get it back."*
+
+## Three kinds of quiet, and only two of them should go
+
+Before any tool, the distinction that makes the difference:
+
+**Structural pauses.** The gap at the end of a sentence, the beat before a new idea. These are doing work. They are how a listener knows a clause has finished, and a recording with all of them removed is exhausting to listen to — not fast, exhausting. Shorten them if you must. Do not remove them.
+
+**Thinking pauses.** The two seconds while you searched for a word, the "um" with a gap either side. Nobody needs these. They are the main target and there are usually a lot of them.
+
+**Dead air.** Stretches where nothing at all is happening: you walked away, you were scrolling, the recording ran on after you stopped talking. These are not pauses in speech, they are absences, and they should come out completely.
+
+The practical consequence is that "remove silence" as a blanket instruction is wrong. What you want is to remove the second and third kinds and *shorten* the first.
+
+## Why a cut on a pause is inaudible
+
+Sound is where an edit gives itself away, and the reason is simple: a waveform cut in the middle of a vowel jumps discontinuously, and your ear hears that jump as a click or a lurch, even at a frame boundary.
+
+In a pause there is almost nothing to jump. The room tone either side is the same room tone, so the two pieces fit together. This is why you can remove four seconds of a recording in the middle of a silence and nobody can point to where it happened, and why the same cut forty milliseconds earlier, clipping the tail of a word, is audible to everyone.
+
+Two corollaries that matter when you are doing it by hand:
+
+**Do not cut flush against the speech.** Leave a quarter of a second of quiet at each end. The published guidance for this sits between 100 and 400 milliseconds, and padding that is too tight is the named cause of clipped word endings — the plosive at the end of "stop" lives in what sounds like silence.
+
+**Do not cut the breath.** An intake of breath before a sentence is quiet enough to look like a pause on a meter and is not one. Edited speech with every breath removed is the classic uncanny result: technically clean, obviously processed. A pause has to last about four tenths of a second before it is worth treating as a pause at all; below that you are cutting breath.
+
+## Letting the editor find them
+
+Doing this by hand across a forty-minute recording is a lot of dragging. The [video editor](/video/edit/) has a **Remove silences** panel in the clip inspector that does the finding, and it is deliberately built so that the finding and the cutting are separate steps.
+
+Press **Find the pauses** and the clip is read once to produce a level track. What happens next is the part worth understanding, because it is where most tools in this category go wrong.
+
+**The threshold is measured, not assumed.** Published advice — and a lot of software — uses a fixed level like −30 or −45 dBFS as the line between silence and sound. That works on exactly the recording it was written for. Here the tenth percentile of the measured levels is taken as the noise floor and the gate sits a few decibels above it, so the same settings behave correctly in a treated room and on a laptop microphone next to a fan.
+
+**It will not split one pause into two.** There is a few decibels of hysteresis and a short run requirement before a pause is considered over, so a single keyboard tap in the middle of a long gap does not break it into two short gaps that both then fail the minimum-length test.
+
+**It refuses when there is nothing to find.** If the quiet parts are not meaningfully quieter than the speech — a music bed under the whole thing, continuous traffic, a noisy room — it says so, in those words, instead of reporting zero pauses or, far worse, starting to cut words. That refusal is the most useful thing in the panel. If you get it, clean the audio up first and scan again.
+
+**Nothing is cut until you say so.** The proposal is drawn on a strip of the waveform with each cut marked. You can click any individual pause and put it back before applying anything. This is the answer to the laughter complaint: the one gap in the recording that was a deliberate beat is visible, and you keep it with one click.
+
+Three presets set how aggressive it is. **Gentle** takes only the long pauses and leaves generous room at every join. **Normal** is the middle. **Tight** is podcast pacing — every pause shortened as far as it will go. There is also an **avoid harsh cuts** option, on by default, which widens the margins and dissolves each join over a few hundredths of a second so the room tone fades rather than steps.
+
+Applying it is one edit and therefore one undo. That matters more than it sounds: the recorded complaint about every tool in this category is not that the cuts were wrong, it is that they could not be taken back.
+
+One behaviour to know about if you have more than one clip: the cuts ripple across every unlocked track, including music and overlays, because a talking head cut sixty times while the music under it stays put is sixty sync errors rather than a kindness. If you want a track left alone, lock it.
+
+## When it is one long gap, not forty short ones
+
+If the problem is a single stretch — you left the room for ninety seconds in the middle of a screen recording — do not scan for pauses. Open the [video trimmer](/video/trim/), put the two handles around the gap, switch the selection to "cut this part out", and export. One pass, one file, and [the whole job takes about a minute](/blog/cut-the-middle-out-of-a-video/).
+
+The detector is for when the slack is distributed. A single hole is a single cut.
+
+## The trade-off
+
+This is the one place in editing where the default setting is a genuine aesthetic choice rather than a technical one, so it is worth stating.
+
+**You cannot have tight pacing and natural speech.** Cut to the tight end and the recording is faster, denser and more professional-sounding, and it gives the listener nowhere to rest; sustained for forty minutes that is tiring, which is why podcast editors who cut this hard also add music beds and chapter breaks to put the air back somewhere else. Cut gently and the speaker sounds like a person thinking, and the file is longer.
+
+For a short promotional clip, cut tight. For a lecture, a tutorial or an interview, cut gently and take the length. If you have a hard limit to hit as well, [cutting a video down to a time limit](/blog/shorten-a-video-to-a-time-limit/) sets out which things to cut in which order — and removing the dead air should be the fourth thing you try, not the first.
+
+The background on what any of this costs in quality terms, since everything here is re-encoded on export, is in [the trimming guide](/blog/trim-a-video-online/).

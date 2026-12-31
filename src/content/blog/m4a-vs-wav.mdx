@@ -1,0 +1,99 @@
+---
+title: "M4A or WAV: Which to Save"
+slug: m4a-vs-wav
+description: "One is a megabyte a minute, the other is eleven and a half. The difference between them is smaller than the size gap suggests, and here is when it matters."
+date: 2027-10-28
+author: epv-team
+category: Video guides
+tags: [video, audio, m4a, wav, aac, file formats, file size]
+cover:
+  path: /blog/video-audio.svg
+  alt: "A soundtrack written out in two formats, one compressed and one uncompressed"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/audio/
+  - /video/compress/
+---
+
+When you pull the sound out of a video you are offered two formats, and the page does not pick one for you. M4A is about a megabyte a minute. WAV is 11.5 MB a minute. That is a factor of roughly ten, which looks like it ought to settle the matter one way or the other, and it does not.
+
+This is the article that settles it. The whole procedure, if that is what you came for, is in [how to extract the audio from a video](/blog/extract-the-audio-from-a-video/); what follows is only the format decision.
+
+## What each one is
+
+**M4A** is an MPEG-4 container holding AAC. AAC is a lossy codec: it analyses the sound, decides which parts of it you were never going to hear, and does not store those. [The audio tool](/video/audio/) asks for 192 kbps, stereo, at 48 kHz — a rate at which the discarding is inaudible on anything that came off a camera or a phone.
+
+**WAV** is not a codec at all. It is a 44-byte header followed by the raw samples, in order. Ours are 16-bit, two channels, 48,000 samples a second. Nothing is analysed, nothing is discarded, and nothing is clever. A WAV of silence is exactly as large as a WAV of an orchestra.
+
+That last sentence is the whole difference in character. One format's size depends on what is in it; the other's depends only on how long it is.
+
+## The arithmetic
+
+For WAV there is nothing to estimate. The sample rate, the sample size and the channel count are fixed, so:
+
+> 48,000 samples per second × 2 bytes per sample × 2 channels = **192,000 bytes a second**
+
+Which gives you, exactly:
+
+| Duration | WAV size |
+| --- | --- |
+| 1 minute | 11.52 MB |
+| 10 minutes | 115.2 MB |
+| 30 minutes | 345.6 MB |
+| 1 hour | 691.2 MB |
+| 2 hours | 1.38 GB |
+
+Plus 44 bytes for the header, which you can safely ignore.
+
+For M4A the arithmetic starts the same way — 192,000 bits a second is 24,000 bytes a second, so 1.44 MB a minute — and then stops being reliable, because a bitrate request to an AAC encoder is a ceiling rather than a target. The encoder spends what the material needs. On quiet speech it spends much less than it was offered.
+
+We measured this on three clips of the same material and got yields of 0.55, 0.74 and 0.81 of the requested rate on a ten-second, a thirty-second and a two-minute clip. There is no single constant that is right for all three, so the size panel assumes three-quarters, adds a couple of per cent for the container, and says "about" — which is why the figure you see before you export is usually a little higher than the file you end up with. [Where all these numbers come from](/blog/how-big-is-an-audio-file/) goes through it properly.
+
+Call it a megabyte a minute, with a tendency to come in under.
+
+## Where WAV's advantage is real
+
+WAV does not re-compress. That is its single advantage, and in three situations it is a genuine one.
+
+**Something downstream is going to encode it again.** If the file is going into a podcast editor, a DAW, a video project or any tool that will export its own compressed version at the end, handing it a WAV means only one lossy generation happens — theirs. Handing it an M4A means two, stacked. The audible result is still usually fine, but there is no reason to pay for it when the alternative is just a bigger intermediate file that you delete afterwards.
+
+**Something is going to process it hard.** Noise reduction, heavy equalisation, time-stretching and pitch correction all amplify codec artefacts that were inaudible before you started. Working from uncompressed material keeps those artefacts out of the chain.
+
+**Something specifically demands PCM.** Some forensic, broadcast, scientific and legal workflows require uncompressed audio by policy. If you are in one of those, you already knew.
+
+## Where its advantage is imaginary
+
+Everywhere else — and this is the part worth being honest about.
+
+**WAV does not improve the sound.** The soundtrack inside your video was already compressed, almost certainly as AAC, by the camera or phone that recorded it. Extracting to WAV gives you a perfect, uncompressed, eleven-times-larger copy of something that was already thrown away once. The detail the camera discarded is not in the file and saving it uncompressed does not bring it back.
+
+**WAV is not more faithful to the original.** Neither format is. There is no stream-copy path in a browser, so both options decode the soundtrack and write it out again; the WAV simply stops there rather than compressing a second time.
+
+**Nobody downstream will notice.** A transcription service resamples everything to mono at a low rate before it looks at it. A phone, a messaging app, a lecture archive and a pair of headphones will all do exactly the same thing with the M4A as with the WAV, except that the M4A got there ten times faster.
+
+### The trade-off, stated plainly
+
+The better file is the worse choice most of the time. WAV is unambiguously the higher-fidelity format and unambiguously the wrong default: it is ten times the size, it will not fit through an email attachment limit, it takes ten times as long to upload, and the quality it protects was spent before you opened the file. You cannot have small and lossless at once. For a soundtrack that arrived lossy, small is nearly always the one worth having.
+
+## The size problem is not only about storage
+
+An hour of WAV is about 691 MB. That is not a disk-space problem on any machine made this decade, but it is a problem in four other places:
+
+- **Email.** Attachment limits are usually reported somewhere around 20–25 MB, and your provider's is in its own help pages. An hour of WAV is nowhere near either figure, and an hour of M4A is still over — but the M4A is close enough that trimming or splitting solves it.
+- **Upload forms.** Transcription services, course platforms and shared drives frequently cap individual files.
+- **Your browser, while it is being made.** The WAV is assembled in memory as a single block before it is written out, so a very long recording is a large allocation in one go. An hour is around 691 MB of RAM for that step alone.
+- **Time.** Not processing time — the extraction itself is seconds either way — but every minute you spend moving the file somewhere afterwards.
+
+That memory point is the one that catches people with a two-hour lecture or a day-long interview. [Getting the audio out of a lecture recording](/blog/audio-from-a-lecture-recording/) deals with the long-file case specifically, and the answer there is M4A for reasons that go beyond taste.
+
+## A decision in four lines
+
+- **Going to a transcription service, a phone, a messaging app, a podcast feed, or your own ears?** M4A.
+- **Going into an editor that will export its own compressed version?** WAV.
+- **Going to be noise-reduced, stretched, or heavily processed?** WAV.
+- **Not sure, and the recording is longer than about twenty minutes?** M4A. The size is a real cost today and the second generation of compression is a theoretical one.
+
+If you picked wrong, nothing is lost: the original video still has its soundtrack in it, and the extraction takes seconds. Open the video again and save the other format.

@@ -1,0 +1,95 @@
+---
+title: "How to Compress a Screen Recording"
+slug: compress-a-screen-recording
+description: "Screen content compresses far better than camera footage, and it needs the opposite treatment: keep the pixels, cut the frame rate. Here is why, and how."
+date: 2027-08-28
+author: epv-team
+category: Video guides
+tags: [video, compression, file size, screenshot]
+cover:
+  path: /blog/video-size.svg
+  alt: "A bitrate-by-duration diagram applied to a screen recording, where flat colour and text change the arithmetic"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/compress/
+  - /video/trim/
+howTo:
+  name: "Compress a screen recording without making the text unreadable"
+  steps:
+    - name: "Trim to the part that demonstrates something"
+      text: "A screen recording usually opens with several seconds of nothing and ends after the point has been made. Cut both. Duration multiplies every other term in the file-size equation."
+    - name: "Decide whether the audio earns its place"
+      text: "A silent walkthrough costs 64–128 kbit/s for a track of nothing, about half a megabyte a minute. If there is no narration, remove it rather than muting it."
+    - name: "Keep the resolution where it is"
+      text: "Text is the one kind of content that cannot survive a resolution drop. Halving the dimensions of a screen recording turns 12-pixel type into 6-pixel type, which is not small text but a grey smear."
+    - name: "Cut the frame rate instead"
+      text: "A screen recording captured at 60 fps rarely needs more than 15 or 24. Pointer movement and scrolling stay legible, and the saving is substantial because the frames were nearly identical anyway."
+    - name: "Compress to a target and read the prediction"
+      text: "Open the EPV video compressor, name the limit you were given, and check the predicted size and the frame it intends to use before you start. If it wants to reduce the resolution, raise the target instead."
+    - name: "Check the smallest text in the result"
+      text: "Open the exported file and look at the smallest label or menu item in it, at full size. If that is readable, the compression was acceptable; nothing else in the frame will have suffered more."
+---
+
+Screen recordings sit at the easy end of video compression and are routinely compressed as though they were at the hard end. The result is a file that is both larger than it needed to be and harder to read than it should have been, because the settings that help camera footage are precisely the wrong ones here.
+
+The whole difference comes from what is in the frame.
+
+## Why screen content is cheap, and camera footage is not
+
+A codec spends bits on change and on detail. Screen content has very little of either.
+
+**Large flat areas.** A window is mostly one colour. A spreadsheet is a grid of white. Flat regions cost almost nothing to encode, because a block of identical pixels is a handful of bits however large it is.
+
+**No grain.** Every camera sensor produces noise, and noise is random, and random does not compress — a codec has to spend real bits describing it or throw it away and leave the picture looking waxy. A screen capture has none. The pixels are exactly the values the operating system drew.
+
+**Most frames are identical.** Between two frames of someone reading a document, nothing has changed except possibly the cursor. The codec stores "same as before" for almost the whole frame. Between two frames of a handheld shot, every pixel has moved slightly, and all of it has to be described.
+
+Put together, a five-minute screen recording will often compress to a tenth of what five minutes of camera footage needs for the same apparent quality. If your screen recording is enormous, it is almost never because the content is expensive. It is because the capture tool wrote it at a generous fixed bitrate without looking at what it was recording.
+
+## And why it is also fragile
+
+The flip side, and the reason the usual advice goes wrong: **screen content is almost entirely edges and text, which is the one thing compression damages first and most visibly.**
+
+JPEG and every video codec descended from the same ideas work by discarding high-frequency detail. A photograph tolerates this, because the detail being discarded is leaves and skin texture that your eye was averaging anyway. Text is nothing but high-frequency detail. Discard it and letterforms grow halos, thin strokes break up, and a 12-pixel menu label stops being a word and becomes a grey smudge.
+
+So the trade-off for a screen recording is inverted. The camera-footage instinct — drop the resolution first, keep the bitrate reasonable — destroys exactly what the recording is for. The general picture of these levers is in [why video files are so big](/blog/why-is-my-video-file-so-big/); what follows is the screen-specific version.
+
+## The order to try things in
+
+**1. Trim.** Always first, and worth more here than anywhere else, because screen recordings are full of dead time: finding the window, waiting for the page to load, the three seconds after you have made your point. Duration is the only term in the file-size equation that is strictly proportional, so cutting a quarter of the length takes a quarter off the file for nothing. [Trimming a clip](/video/trim/) is a thirty-second job.
+
+**2. Remove the audio if it is empty.** A silent walkthrough still carries an audio track unless you take it out, and that track costs 64–128 kbit/s — around half a megabyte a minute of absolutely nothing. Note that muting and removing are different operations: a muted track is a track of silence that still occupies bits. [Removing audio properly](/blog/remove-audio-from-a-video/) covers the distinction.
+
+**3. Cut the frame rate.** This is the screen-recording lever, and it is the one most people never touch. Capture tools default to 30 or 60 frames a second. A demonstration of software does not need either. At 15 fps, pointer movement is still smooth enough to follow and scrolling is still legible; at 24 fps it is indistinguishable from the original to anyone not looking for it. Because consecutive frames were nearly identical to begin with, the saving is real but sub-linear — expect a fifth to a third, not a half.
+
+**4. Lower the bitrate, within reason.** Screen content genuinely does look fine at bits-per-pixel figures that would ruin camera footage, because the flat regions cost nothing and give their budget to the edges. The thresholds in [bitrate explained](/blog/video-bitrate-explained/) are tuned for photographic content; for a screen recording you can often go 30–40% below them before text starts to suffer.
+
+**5. Only then, the resolution.** And ideally not at all. If you must, drop by a clean factor — 2560 wide to 1280, not to 1600 — because an integer division keeps pixel edges aligned and a fractional one blurs every letterform in the frame.
+
+## Doing it
+
+Open the [video compressor](/video/compress/), drop the recording in, and name your limit. The panel shows the predicted size and, importantly for this job, **the frame it intends to use**. If it reports that it is dropping to a smaller frame to make your target, that is the warning to act on: raise the target, trim more, or accept that the text is going.
+
+The tool decides between resolution and bitrate using a bits-per-pixel threshold tuned for ordinary video. For a screen recording that threshold is conservative — your content will survive a lower figure than it assumes. The practical consequence is that you can often give it a target it would consider tight and get a perfectly readable result, so it is worth trying a smaller number than you expected to need and looking at the output rather than trusting the warning.
+
+For finer control than a single target, the editor's export dialog has a **Set it myself** view where frame rate, rate control, bitrate and codec are separate fields, which is the route if you specifically want 1440p at 15 fps and a low bitrate — a combination no size-targeted planner will arrive at on its own.
+
+Everything happens in the browser. For a two-gigabyte screen recording of a long meeting, that is a practical point rather than a philosophical one: there is no upload to sit through before the work starts.
+
+## Check the right thing afterwards
+
+Do not judge the result by scrubbing through it at a quarter size. Open the exported file, pause on the busiest frame, and look at **the smallest piece of text in it** at 100%. Menu items, tab labels, the status bar. That is where compression damage shows first, and if it is legible, nothing else in the recording is in trouble.
+
+If the text has gone soft and you have already trimmed and dropped the frame rate, you have hit the real limit: the target is too small for the length of the recording. Split it into two shorter videos rather than compressing harder. Two readable three-minute clips are worth more than one unreadable six-minute one.
+
+## The contrast worth keeping
+
+This advice is the reverse of what camera footage needs, and the two are easy to confuse because both end with "the file is too big".
+
+- **Screen recording:** keep the pixels, cut the frame rate, accept a low bitrate. The enemy is a resolution drop.
+- **Camera footage:** cut the pixels first, keep the bitrate sensible. The enemy is blocking on motion, and dropping to 720p is what prevents it.
+
+Phone footage is the clearest case of the second kind, and [making an iPhone video smaller](/blog/compress-an-iphone-video/) works through it — reading that alongside this one is the quickest way to see why there is no single right answer to "what settings should I use".

@@ -1,0 +1,100 @@
+---
+title: "Compress a Video Without Losing Quality (Mostly)"
+slug: compress-a-video-without-losing-quality
+description: "The phrase is mostly a lie — re-encoding always discards something. But five reductions are genuinely close to free, and most files have all five available."
+date: 2027-09-15
+author: epv-team
+category: Video guides
+tags: [video, compression, quality, file size]
+cover:
+  path: /blog/video-size.svg
+  alt: "A bitrate-by-duration diagram showing which reductions in a video file cost picture quality and which do not"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/compress/
+  - /video/trim/
+faq:
+  - q: "Is there any truly lossless way to make a video smaller?"
+    a: "Not meaningfully. Lossless video codecs exist and produce files larger than the compressed original you started with. The only bit-identical operation on an existing file is changing its container, which copies the compressed samples untouched — and that changes the size by a rounding error, not by anything useful."
+  - q: "Does converting MOV to MP4 lose quality?"
+    a: "It depends entirely on whether the tool re-encodes or copies. A container swap that copies the compressed samples is bit-identical. A decode-and-re-encode is a fresh generation of loss, and most browser-based converters, including ours, do the second."
+  - q: "How many times can I re-encode before it shows?"
+    a: "At a generous bitrate, several. At a tight one, twice is often visible — the second encode is working from the first one's artefacts and spends real bits preserving them. Always go back to the original rather than compressing a copy you compressed last month."
+  - q: "If I export at a higher bitrate than the source, is that lossless?"
+    a: "No, and it is worse than pointless. A re-encode at any bitrate throws away some information, and a higher one means a bigger file that is still slightly worse than the original. If you want the original quality, keep the original."
+---
+
+"Compress without losing quality" is, for video, mostly a lie. It survives because it is what people want to hear and because the alternative sentence is harder to sell.
+
+Here is the alternative sentence. **Any operation that makes a video file meaningfully smaller requires decoding it and encoding it again, and the second encode cannot recover what the first one discarded.** There is no clever repacking, no redundancy left on the table, no setting your editor has been hiding. Modern codecs are already extremely good; the bytes in your file are not padding.
+
+So the honest version of the question is not "how do I avoid losing quality" but "which reductions cost almost nothing, and have I taken them all before I start paying?" There are five, and most files have all five available.
+
+## What "lossless" actually means here
+
+Worth being precise, because the word gets used for three different things.
+
+**Lossless codecs exist** — FFV1, lossless H.264, and others. They reconstruct every pixel exactly. They also produce files several times *larger* than the lossy file you already have, because your file is already a lossy compression of the original frames. Encoding it losslessly preserves the compression artefacts perfectly, at great expense. This is not a route to a smaller file.
+
+**A container change is genuinely bit-identical.** MP4 and MOV are the same underlying format wearing different hats, so converting between them can be done by copying the compressed samples across without decoding anything. The picture and sound that come out are byte for byte the ones that went in. It is the only truly lossless thing you can do to a finished video — and it changes the file size by a fraction of a per cent, because all you altered was the box. Useful for compatibility, useless for size.
+
+**Everything else is a re-encode**, including every "compress" button in every tool, ours included. Our exporter decodes, composites and encodes again every time. That is a deliberate design choice, not an oversight — it is what allows mismatched clips to be joined and resolutions to be changed — but it means a fresh generation of loss on every pass, and we would rather say so than let you find out by compressing the same clip three times.
+
+That is the refusal. Now the useful part.
+
+## The five near-free reductions
+
+### 1. Trim the footage you do not want
+
+The only reduction with no quality cost whatsoever. Duration is strictly proportional to file size — [the equation is here](/blog/why-is-my-video-file-so-big/) — so removing a fifth of the running time removes a fifth of the bytes, and every remaining frame is untouched if you are copying, and encoded at the same rate if you are not.
+
+Almost every clip has this available. The seconds before anything happens, the seconds after the point has been made, the middle where someone adjusted the camera. [Trim it](/video/trim/) and you may find you have already solved the problem.
+
+### 2. Remove an audio track nobody needs
+
+A silent screen recording, a muted background loop, a clip whose sound is wind noise: all of them carry 64–128 kbit/s of audio, which is half to one megabyte a minute of nothing. Removing the track — not muting it, removing it — costs nothing anyone will perceive.
+
+### 3. Drop a frame rate that was never chosen
+
+If the source is 60 fps and the subject is not fast sport, 30 fps is indistinguishable in normal viewing and saves 20–30%. Not the 50% you might expect, because frames at 60 fps are nearly identical to each other and therefore cheap to store, but a real saving for an invisible change.
+
+This is a default that almost nobody set deliberately. Phones and screen capture tools pick it, and most footage does not need it.
+
+### 4. Match the resolution to where it will actually be shown
+
+A 4K clip destined for a chat window, an email, a form upload or a 1280-pixel web page is carrying four to nine times the pixels anybody will see. Reducing it to the display size is not a quality loss in any meaningful sense — nobody can display the detail you are discarding.
+
+The subtlety, and it catches people: lowering the resolution does not automatically shrink the file, because bitrate is set rather than derived. [That relationship has its own article](/blog/resolution-vs-file-size-in-video/), and the summary is that a resolution drop is permission to lower the bitrate, not a saving by itself.
+
+### 5. Fix a wastefully encoded source
+
+Some files are simply over-encoded. Screen capture tools often write a fixed high bitrate regardless of content; exports from editing software frequently default to "maximum"; anything that came out of a camera in an intermediate format is deliberately generous because it was meant for editing, not for sending.
+
+Check with one division: file size in megabytes × 8 ÷ length in seconds gives the bitrate in Mbit/s. Compare it against [what the resolution actually needs](/blog/video-bitrate-explained/). If a 1080p30 screen recording is sitting at 20 Mbit/s against a comfortable figure of around 8, more than half the file is genuinely spare, and a re-encode will take it out with no visible change at all.
+
+**This is the only case where "compress without losing quality" is close to true**, and it is also the most common case among people who search for the phrase. If your file is badly over-encoded, you can halve it and see nothing.
+
+## Doing it quality-first
+
+The other articles in this cluster work backwards from a limit. This one works forwards from the footage.
+
+Take the five reductions in order: trim, strip the audio if it is empty, halve the frame rate if it was 60 for no reason, bring the resolution down to where it will be shown, and then look at the bitrate.
+
+For the last step, open the [video compressor](/video/compress/) and start by naming a target **close to what the five reductions suggest, not as small as you can bear**. The panel shows the predicted size and the frame it intends to use before anything runs, and the number worth watching is whether it reports a resolution drop. If it does not, it has judged that your target leaves enough bits per pixel at the original frame size, which is as close as a size-targeted encode gets to "no visible change".
+
+If it does want to drop the resolution, your target is tighter than quality-first allows. Raise it, or go back and take more off the duration.
+
+One behaviour worth knowing, because it is the quality-first case made explicit: if the file you drop in is already under the limit you named, the page tells you so and advises keeping the file you have, rather than re-encoding a second generation of loss into it for no gain. That is the correct answer to "compress without losing quality" surprisingly often.
+
+## The trade-off
+
+**You can keep the quality or keep the size, and the only free lunch is content you did not want.**
+
+The five reductions above are near-free precisely because none of them is about compression. Trimming removes footage. Dropping the audio removes a track. Lowering the frame rate and resolution remove information nobody was going to perceive. Fixing an over-encoded source removes waste. Not one of them improves the exchange rate between bits and picture, because nothing improves that except a better codec — and a better codec costs you compatibility with whoever you were sending it to.
+
+Once those five are spent, every further megabyte comes out of the picture, and it comes out of motion first: fast movement breaks into blocks while static shots stay fine, because a codec spends its budget where things change.
+
+The same logic governs stills, where the floor is lower and the vocabulary is different but the honesty requirement is identical — [compressing a photo without losing quality](/blog/compress-a-photo-without-losing-quality/) is the companion piece. In both cases the useful question is the same: what in this file is waste, and what in it is the thing I came for?

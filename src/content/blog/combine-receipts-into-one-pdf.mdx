@@ -1,0 +1,104 @@
+---
+title: "Combining Receipts Into One PDF"
+slug: combine-receipts-into-one-pdf
+description: "An expense claim is judged on whether the total, the date and the vendor are readable. Fidelity is irrelevant — here is what to optimise instead."
+date: 2028-04-06
+author: epv-team
+category: Photo guides
+tags: [pdf, documents, legibility, scanning]
+cover:
+  path: /blog/print-paper.svg
+  alt: "Several till receipts photographed and assembled as numbered pages of one PDF"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/collage/
+  - /photo/pdf/
+howTo:
+  name: "Turn a pile of receipts into one PDF for an expense claim"
+  steps:
+    - name: "Flatten every receipt before you photograph it"
+      text: "Till receipts curl. Press them under a book for a few minutes, because a curled receipt photographs with a shadow down the fold and a band of unreadable text."
+    - name: "Shoot on a dark surface in even light"
+      text: "White thermal paper on a dark worktop near a window, phone parallel to the receipt, your own shadow out of the frame. No flash."
+    - name: "Crop to the paper and raise the contrast"
+      text: "Crop away the worktop, then lift contrast until the background is white and the print is black. Thermal receipts are grey on grey and this is the step that makes them legible."
+    - name: "Group several short receipts onto one sheet"
+      text: "A small receipt alone on an A4 page is enlarged more than twice, which exaggerates every bit of blur. Two or three side by side on one canvas look better and make a shorter document."
+    - name: "Put them in date order and name them so they sort"
+      text: "Rename with the date first and zero-padded numbers, then fix the order in the list before building. Finance departments read in date order."
+    - name: "Build at A4 or Letter, contain, with a 10 mm margin"
+      text: "Contain keeps the whole receipt visible; cover would crop the total off the bottom. Apply a size limit only if the expense system states one."
+    - name: "Read the total, date and vendor on every page before you send it"
+      text: "At 100% zoom. If you cannot read the total, the person approving the claim cannot either, and it will come back."
+---
+
+An expense claim is not a photography assignment. Nobody opening it cares about colour fidelity, sharpness in the corners, or whether the paper's texture came through. They are looking for four things on each receipt: the vendor, the date, the total, and often the tax line. If those are readable, the claim goes through. If they are not, it comes back, and the fact that the photograph was technically excellent does not help you.
+
+That single criterion changes every decision below, and it is why receipts need their own method rather than general advice about scanning.
+
+One piece of geometry underlies the middle of this page, so it is worth naming early: a till receipt is a tall, narrow rectangle and a sheet of paper is not, and whenever those two shapes disagree something gets cropped or enlarged. [Why your print came out cropped](/blog/why-your-print-came-out-cropped/) is the general case; receipts are its most extreme version.
+
+## Thermal paper is the enemy
+
+Most till receipts are thermal: no ink, just heat-darkened coating. Three consequences you have to work around.
+
+**They are low contrast from the start.** The print is dark grey on light grey, not black on white. A straight photograph looks washed out before any compression gets near it.
+
+**They curl.** A receipt that has lived in a wallet has a permanent curve, and a curved page photographs with a shadow down the fold and a stretched, defocused band of text. Flatten it under a heavy book for a few minutes first. This is the highest-value thirty seconds in the whole process and no editing step replaces it.
+
+**They fade.** Heat, sunlight and time take them away, and a receipt from three months ago may already be half gone. Photograph them the week you get them; nothing recovers print that is no longer on the paper.
+
+## Shoot it so that editing has something to work with
+
+Dark, matte surface. Receipt flat on it. Daylight from a window, not direct sun, and not the ceiling light directly overhead, which puts your own shadow across the page. Phone parallel to the receipt rather than tilted — an angled shot becomes a trapezoid, and nothing downstream can square it back up. Tap to focus on the middle of the print. No flash: on glossy thermal paper a flash produces a blown white stripe exactly where the total usually is.
+
+Then crop to the paper's edges and lift the contrast until the background reads as white and the print as black. On a thermal receipt that will be a bigger adjustment than feels right — push it until the faint text is solid, and do not worry about what it does to the paper's tone. [Scanning documents with a phone camera](/blog/scan-documents-with-a-phone-to-pdf/) covers the shooting and correction in more detail; everything there applies here, only more so, because the starting contrast is worse.
+
+**Greyscale is the right look, with a caveat.** Dropping the saturation to zero — or using one of the mono filters — removes the colour cast that indoor light puts on white paper and makes faint print easier to read. It also shrinks the file, because flat colour channels compress to very little. What it does not do is what a scanner's greyscale mode does: the file is still an ordinary colour JPEG whose colour simply happens to be absent, not a single-channel image. The saving is real, the mechanism is different, and nobody assessing your claim will know or care.
+
+## The problem nobody warns you about: a small receipt on a big page
+
+Put a 70 x 90 mm coffee receipt on an A4 page with a 10 mm margin and it does not sit there politely at its own size. It is scaled to fit the page area — 190 x 277 mm — and it fits by width, at **2.7 times** its real size.
+
+That enlargement is exactly where a phone photograph of a small object falls apart. Every bit of camera shake, every soft edge, every JPEG artefact is multiplied by 2.7 and presented at full page width. The receipt that looked fine on your phone looks like a fax.
+
+Two fixes, and the second is better.
+
+**Crop tighter.** The scaling is driven by the shape of what you hand over. If a third of your photo is worktop, a third of the enlargement is wasted on worktop.
+
+**Put several receipts on one sheet.** This is the one that genuinely solves it. Lay three short receipts side by side on a single A4-shaped canvas in [the collage maker](/photo/collage/), export that, and feed the sheets into the PDF builder as pages. Each receipt now occupies about a third of the page width instead of all of it, so it is enlarged roughly a third as much, and a twelve-receipt claim becomes a four-page document instead of a twelve-page one.
+
+Use the grid layout, **whole photo** rather than fill — fill would crop the top and bottom off a long receipt, and the bottom is where the total is — a white background, and a visible gap so one receipt cannot be mistaken for part of another.
+
+The trade-off, because there is one: some expense systems want one receipt per page, or one file per claim line, and a grouped sheet will be rejected on process grounds no matter how legible it is. Check the rule before you spend the effort. Where grouping is allowed, it produces a better-looking and smaller document; where it is not, keep one receipt per page, crop tightly, and accept the enlargement.
+
+Long receipts are the opposite case and need no help at all. An 80 x 250 mm supermarket receipt on A4 with a 10 mm margin fits by height at about 1.1 times its real size, nearly filling the page vertically with wide white strips at the sides. It looks odd and it reads perfectly.
+
+## Assembling
+
+Add every image to [the PDF builder](/photo/pdf/), fix the order in the list, and build.
+
+- **Page size:** A4 or Letter, by geography. A fixed paper size means the claim prints predictably if anyone prints it, and some finance teams still do.
+- **Orientation:** set **portrait** explicitly rather than leaving it on auto, or a landscape grouped sheet will produce one landscape page in the middle of a portrait document.
+- **Fit:** contain. Cover crops the overflow, and on a receipt the overflow is the bottom of the page, which is the total.
+- **Margin:** around 10 mm.
+- **Order:** date order, always. Rename the files with the date first — `2028-03-04-taxi`, `2028-03-05-hotel` — and they sort themselves everywhere; then confirm in the list, because file pickers return files in an order the operating system chose rather than the one you clicked.
+
+Set a size limit only if the expense system states one. If it does, remember the limit re-encodes every image to fit, which is the opposite of what you want on content that was already hard to read — [why your PDF is enormous](/blog/why-your-pdf-is-huge/) explains why compressing the images properly first, and leaving the limit off, gives a better document at the same size. [Turning photos into a PDF an office will accept](/blog/photos-to-pdf-for-an-application/) covers the rest of the submission rules.
+
+## What the PDF will not be
+
+Every page is a picture. There is no selectable text, nothing to search, and no OCR step here — so a system that promises to read your totals automatically will not be able to, and an approver cannot copy a figure out of the file.
+
+For most expense processes that is exactly what is wanted: a visual record, in order, one file. For a system that advertises automatic receipt capture, use the app it gives you, because it is doing recognition and this is not.
+
+## The check that takes one minute
+
+Open the finished PDF. On each page, at 100% zoom, read the vendor, the date and the total out loud. If you hesitate on any of them, that page needs reshooting — not re-editing, reshooting, because contrast cannot rescue print that was never recorded sharply enough.
+
+It is a tedious check and it is still faster than the email that arrives four days later asking what the third one says.
+
+The photographs, the sheet layout and the PDF are all built in your browser on your own machine. Nothing is uploaded, which for a document that records where you were and what you spent on which day is a more interesting property than it first appears.

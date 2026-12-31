@@ -15,15 +15,23 @@
  */
 import {
   clipDuration,
+  clipRamp,
   projectDuration,
   type Clip,
   type Project,
   type Track,
 } from "../types";
+import { needsRewrittenBuffer } from "./clarity";
 import { decodeAt } from "./decode";
 import { timeStretch } from "./dsp";
 import { buildClipGraph, type AudioFx } from "./graph";
-import { fxForClip } from "./mix";
+import {
+  DEFAULT_TARGET_LUFS,
+  fxForClip,
+  prepareSegment,
+  rampedClipAudio,
+  segmentKey,
+} from "./mix";
 import { clamp } from "./util";
 
 /** Seconds of timeline scheduled ahead of the playhead. */
@@ -62,9 +70,26 @@ export class AudioPreview {
   private blobs = new Map<string, Blob>();
   private decoded = new Map<string, AudioBuffer | null>();
   private decoding = new Set<string>();
-  /** Pitch-preserved speed changes, pre-rendered in the background. */
-  private stretched = new Map<string, AudioBuffer>();
-  private stretching = new Set<string>();
+  /**
+   * Clips whose samples have to be rewritten before they can be played —
+   * reversed, denoised, normalised, voice-enhanced, or pitch-preserved at a
+   * speed other than 1. Built in the background by `prepareFor`, which runs
+   * `prepareSegment`: the *same* function the mixdown runs, so what is heard
+   * here and what lands in the file are the same samples.
+   *
+   * Before this existed the preview played the decoded asset straight through
+   * a rate change for every one of those cases, so denoise and normalise were
+   * export-only and inaudible until the file came out.
+   */
+  private prepared = new Map<string, AudioBuffer>();
+  private preparing = new Set<string>();
+  /**
+   * Speed-ramped clips, warped onto their curve in the background. Separate
+   * from `prepared` because a missing one means silence rather than a
+   * rate-shifted fallback: see `startVoice`.
+   */
+  private warped = new Map<string, AudioBuffer>();
+  private warping = new Set<string>();
 
   private voices: Voice[] = [];
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -113,12 +138,44 @@ export class AudioPreview {
    */
   setProject(project: Project): void {
     this.project = project;
+    this.pruneBuffers();
     if (this.playing) {
       const t = this.currentTime;
       this.stopVoices();
       this.scheduledTo = t;
       this.schedule();
     }
+  }
+
+  /**
+   * A rewritten buffer is the length of the whole clip — tens of megabytes
+   * for a long shot — so both caches are swept whenever the project changes.
+   * Dragging the strength slider on "Make the voice clear", or a ramp point,
+   * would otherwise leave a copy behind on every frame of the drag.
+   */
+  private pruneBuffers(): void {
+    const p = this.project;
+    if (!p) return;
+    const liveWarp = new Set<string>();
+    const livePrep = new Set<string>();
+    for (const clip of p.clips) {
+      const track = p.tracks.find((t) => t.id === clip.trackId);
+      if (!track) continue;
+      const fx = this.fxOf(clip, track);
+      const key = segmentKey(clip, fx);
+      if (clipRamp(clip)) liveWarp.add(key);
+      else if (needsRewrittenBuffer(clip, fx)) livePrep.add(key);
+    }
+    for (const key of Array.from(this.warped.keys())) {
+      if (!liveWarp.has(key)) this.warped.delete(key);
+    }
+    for (const key of Array.from(this.prepared.keys())) {
+      if (!livePrep.has(key)) this.prepared.delete(key);
+    }
+  }
+
+  private fxOf(clip: Clip, track: Track): AudioFx {
+    return this.opts.fxFor ? this.opts.fxFor(clip, track) : fxForClip(clip, track);
   }
 
   /** The asset bytes. Decoding happens lazily, off the scheduling path. */
@@ -137,6 +194,22 @@ export class AudioPreview {
     for (const id of Array.from(ids)) {
       if (signal?.aborted || this.disposed) return;
       await this.decode(id);
+    }
+    // A ramped clip is silent until its warped buffer exists, and a clip whose
+    // samples have to be rewritten plays unprocessed until its buffer exists,
+    // so both are warmed here. This is the difference between pressing play
+    // and hearing the edit, and pressing play and hearing the raw recording
+    // for a second before it swaps.
+    for (const clip of p.clips) {
+      if (signal?.aborted || this.disposed) return;
+      const track = p.tracks.find((t) => t.id === clip.trackId);
+      const asset = this.decoded.get(clip.assetId);
+      if (!track || !asset) continue;
+      const fx = this.fxOf(clip, track);
+      if (clipRamp(clip)) this.prepareWarp(clip, fx, asset);
+      else if (needsRewrittenBuffer(clip, fx)) this.prepareFor(clip, fx, asset);
+      else continue;
+      await new Promise((r) => setTimeout(r, 0));
     }
   }
 
@@ -232,7 +305,8 @@ export class AudioPreview {
     this.pause();
     this.stopVoices();
     this.decoded.clear();
-    this.stretched.clear();
+    this.prepared.clear();
+    this.warped.clear();
     try {
       this.master.disconnect();
       this.splitter.disconnect();
@@ -313,7 +387,15 @@ export class AudioPreview {
       if (end <= from || clip.start >= until) continue;
       const startAt = Math.max(clip.start, from);
       if (startAt >= end) continue;
-      const key = `${clip.id}@${startAt.toFixed(3)}`;
+      // One voice per clip, keyed by the clip and not by where in it this
+      // pass happened to begin. A voice runs to the clip's end, not to the
+      // end of the lookahead window, so a clip longer than the window comes
+      // round again every tick with a different `startAt` — and a key with
+      // `startAt` in it did not match the voice already playing, so each tick
+      // laid a second copy on top of the first. Measured before this line
+      // went in: a nine-second clip reached twenty-two overlapping voices and
+      // twenty-two times the level, hard-clipped, by the time it ended.
+      const key = clip.id;
       if (this.voices.some((v) => v.key === key)) continue;
 
       const buffer = this.decoded.get(clip.assetId);
@@ -335,7 +417,7 @@ export class AudioPreview {
     startAt: number,
     end: number,
   ): void {
-    const fx = this.opts.fxFor ? this.opts.fxFor(clip, track) : fxForClip(clip, track);
+    const fx = this.fxOf(clip, track);
     const speed = clamp(clip.speed, 0.05, 16);
     const elapsed = startAt - clip.start;
     const remaining = end - startAt;
@@ -350,26 +432,57 @@ export class AudioPreview {
     };
 
     const node = this.context.createBufferSource();
-    const stretchKey = `${clip.assetId}|${clip.inPoint.toFixed(3)}|${clip.outPoint.toFixed(3)}|${speed.toFixed(3)}`;
-    const pre = fx.pitchPreserved ? this.stretched.get(stretchKey) : undefined;
+    const key2 = segmentKey(clip, fx);
+    const ramp = clipRamp(clip);
+    // Everything the export rewrites, the preview rewrites — reversal,
+    // denoise, normalise and the voice chain included. `needsRewrittenBuffer`
+    // is the mixdown's own question, asked here so the two cannot drift.
+    const rewrite = !ramp && needsRewrittenBuffer(clip, fx);
+    const pre = rewrite ? this.prepared.get(key2) : undefined;
+    // A rewritten buffer is in output time only when the pitch was preserved
+    // across a speed change; otherwise it is the source slice and still has
+    // to be rate-shifted, exactly as the mixdown rate-shifts it.
+    const preIsOutputTime = fx.pitchPreserved && Math.abs(speed - 1) > 1e-4;
 
     let offset: number;
     let sourceDuration: number;
-    if (pre) {
-      node.buffer = pre;
+    if (ramp) {
+      // A ramped clip has no honest fallback. Rate-shifting it would start in
+      // the right place and then slide away from the picture over the length
+      // of the shot, and a voice here is scheduled to the clip's end, not to
+      // the end of the lookahead window — so the drift would be the whole
+      // clip's worth. Silence until the warp lands is the lesser evil, and
+      // `finishWarp` re-schedules the moment it does.
+      const warped = this.warped.get(key2);
+      if (!warped) {
+        this.prepareWarp(clip, fx, asset);
+        return;
+      }
+      node.buffer = warped;
       offset = elapsed;
       sourceDuration = remaining;
+    } else if (pre) {
+      node.buffer = pre;
+      if (preIsOutputTime) {
+        offset = elapsed;
+        sourceDuration = remaining;
+      } else {
+        // The slice starts at the clip's in-point, so the offset into it is
+        // measured from the clip's own start, not from the asset's.
+        node.playbackRate.value = speed;
+        offset = elapsed * speed;
+        sourceDuration = remaining * speed;
+      }
     } else {
       node.buffer = asset;
-      // Reversal and pitch-preserved stretching both need a rewritten buffer;
-      // until one exists the preview falls back to a plain rate change, which
-      // is audibly a pitch shift but keeps playback in sync.
+      // No rewritten buffer yet: play the raw asset through a rate change.
+      // It is in sync and audible, which beats silence, and `prepareFor`
+      // re-schedules the moment the processed buffer lands — usually before
+      // a note has been heard, because `prime` builds them before play.
       node.playbackRate.value = speed;
       offset = clip.inPoint + elapsed * speed;
       sourceDuration = remaining * speed;
-      if (fx.pitchPreserved && Math.abs(speed - 1) > 1e-4) {
-        this.prepareStretch(stretchKey, clip, asset, speed);
-      }
+      if (rewrite) this.prepareFor(clip, fx, asset);
     }
 
     const when = Math.max(this.context.currentTime, this.contextTimeFor(startAt));
@@ -389,6 +502,42 @@ export class AudioPreview {
 
   /* ----- lazy work ----------------------------------------------------- */
 
+  /**
+   * Warps a ramped clip onto its curve, off the scheduling path.
+   *
+   * Deferred to a macrotask for the same reason as `prepareStretch`: this is
+   * hundreds of milliseconds of arithmetic on a long clip, and the scheduler
+   * runs every 250 ms. Unlike a stretch, though, the clip is *silent* until
+   * this lands, so when it does the schedule is torn down and rebuilt from
+   * the playhead rather than waiting for the next seek.
+   */
+  private prepareWarp(clip: Clip, fx: AudioFx, asset: AudioBuffer): void {
+    const key = segmentKey(clip, fx);
+    if (this.warped.has(key) || this.warping.has(key)) return;
+    this.warping.add(key);
+    setTimeout(() => {
+      if (this.disposed) return;
+      try {
+        this.warped.set(key, rampedClipAudio(asset, clip, fx));
+      } catch {
+        // Out of memory on an absurdly long freeze, most likely. The clip
+        // stays silent; the picture is unaffected.
+      } finally {
+        this.warping.delete(key);
+      }
+      if (this.warped.has(key)) this.refresh();
+    }, 0);
+  }
+
+  /** Rebuilds everything scheduled from the playhead on. */
+  private refresh(): void {
+    if (!this.playing || this.disposed) return;
+    const t = this.currentTime;
+    this.stopVoices();
+    this.scheduledTo = t;
+    this.schedule();
+  }
+
   private async decode(assetId: string): Promise<void> {
     if (this.decoded.has(assetId) || this.decoding.has(assetId)) return;
     const blob = this.blobs.get(assetId);
@@ -405,42 +554,38 @@ export class AudioPreview {
   }
 
   /**
-   * WSOLA is far too slow to run inside the scheduler, so it is deferred to a
-   * macrotask; the clip plays rate-shifted once and correctly from then on.
+   * Rewrites a clip's samples the way the mixdown will, off the scheduling
+   * path.
+   *
+   * The whole chain — denoise, the voice enhancement, normalise, WSOLA — is
+   * far too slow to run inside a scheduler that wakes every 250 ms, so it is
+   * deferred to a macrotask. The clip plays raw for at most one tick and
+   * correctly from then on, and `refresh` makes that swap happen immediately
+   * rather than at the next seek.
+   *
+   * This is deliberately the same two calls `mixdown` makes, in the same
+   * order, with the same arguments. If you change one, change both — or
+   * better, do not: put the change in `prepareSegment`.
    */
-  private prepareStretch(
-    key: string,
-    clip: Clip,
-    asset: AudioBuffer,
-    speed: number,
-  ): void {
-    if (this.stretched.has(key) || this.stretching.has(key)) return;
-    this.stretching.add(key);
+  private prepareFor(clip: Clip, fx: AudioFx, asset: AudioBuffer): void {
+    const key = segmentKey(clip, fx);
+    if (this.prepared.has(key) || this.preparing.has(key)) return;
+    this.preparing.add(key);
     setTimeout(() => {
       if (this.disposed) return;
       try {
-        const rate = asset.sampleRate;
-        const a = clamp(Math.floor(clip.inPoint * rate), 0, asset.length);
-        const b = clamp(Math.ceil(clip.outPoint * rate), a, asset.length);
-        const slice = this.context.createBuffer(
-          asset.numberOfChannels,
-          Math.max(1, b - a),
-          rate,
-        );
-        for (let c = 0; c < asset.numberOfChannels; c++) {
-          slice.getChannelData(c).set(asset.getChannelData(c).subarray(a, b));
+        let buffer = prepareSegment(asset, clip, fx, DEFAULT_TARGET_LUFS);
+        if (fx.pitchPreserved && Math.abs(clip.speed - 1) > 1e-4) {
+          buffer = timeStretch(buffer, clip.speed, true);
         }
-        if (clip.reversed) {
-          for (let c = 0; c < slice.numberOfChannels; c++) {
-            slice.getChannelData(c).reverse();
-          }
-        }
-        this.stretched.set(key, timeStretch(slice, speed, true));
+        this.prepared.set(key, buffer);
       } catch {
-        // Leave the rate-shifted fallback in place.
+        // Out of memory, most likely. The raw fallback stays in place: the
+        // clip is heard unprocessed rather than not at all.
       } finally {
-        this.stretching.delete(key);
+        this.preparing.delete(key);
       }
+      if (this.prepared.has(key)) this.refresh();
     }, 0);
   }
 }

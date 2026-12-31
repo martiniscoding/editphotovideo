@@ -1,0 +1,111 @@
+---
+title: "Compress a Video for Discord's Upload Limit"
+slug: compress-a-video-for-discord
+description: "Discord's free upload cap has moved three times. Here is how to read the current one off Discord's own page, and the arithmetic to get a clip under it."
+date: 2027-08-18
+author: epv-team
+category: Video guides
+tags: [video, compression, file size, upload forms]
+cover:
+  path: /blog/video-size.svg
+  alt: "A bitrate-by-duration diagram showing a clip shrunk to fit a chat app's attachment cap"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/compress/
+  - /video/trim/
+howTo:
+  name: "Get a video under Discord's upload limit"
+  steps:
+    - name: "Read the current cap off Discord's own help page"
+      text: "Search Discord's support site for the File Attachments FAQ and read the figure for your tier. Do not trust a number from a blog post, including this one — the free cap has changed three times since 2024."
+    - name: "Take 10% off it"
+      text: "Aim under the stated cap rather than at it. Encoders overshoot slightly, and a file that is a hundred kilobytes over is rejected exactly as hard as one that is double."
+    - name: "Convert the target into a bitrate"
+      text: "Multiply the target in megabytes by 8, then divide by the clip's length in seconds. That is your budget in megabits per second for picture and sound together."
+    - name: "Trim first if the clip has dead air"
+      text: "Duration multiplies everything else. Cutting the lead-in and the trailing seconds is free size, and on a clip posted for one joke it is often most of the job."
+    - name: "Open the compressor and name the number"
+      text: "Open the EPV video compressor, drop the clip in, choose 'A number I was given' and type the figure you read off Discord's page. The predicted size appears before anything encodes."
+    - name: "Post it, and check what the mobile app does"
+      text: "Discord's mobile apps have historically compressed before checking the size and now check first. If a file is accepted on desktop and refused on your phone, that is why — send it from the desktop app."
+faq:
+  - q: "What is Discord's upload limit right now?"
+    a: "Read it off Discord's File Attachments FAQ rather than from a guide. When this article was researched, Discord's own help centre gave 20 MB for accounts without Nitro, 50 MB for Nitro Basic and a larger figure again for Nitro. The free cap was 25 MB before 2024, 10 MB after a change in late 2024, and 20 MB after a change in 2026, so it is not a number worth memorising."
+  - q: "Why was my file rejected on my phone but accepted on my laptop?"
+    a: "Discord's mobile apps and desktop app have not always measured the file at the same point in the upload. The FAQ notes that mobile now checks the size before compression, matching desktop, and that files from Android tend to be larger to begin with. If one surface refuses a file, try the other."
+  - q: "Does Nitro actually solve this?"
+    a: "For you, yes — it raises your own cap substantially. It does nothing for anyone else in the server, so a clip you can post may still be one that a friend cannot re-share. If the video needs to move around, compressing it is the more durable fix."
+  - q: "Is it better to post a link instead?"
+    a: "For anything over a couple of minutes, yes. A heavily compressed five-minute clip is unpleasant to watch, and Discord renders a player for most video links inline anyway, so the experience in the channel is similar."
+---
+
+Discord's free upload limit is a moving target. It was 25 MB for years, dropped to 10 MB in late 2024, and went back up to 20 MB in 2026. Any article that states it as a fact is one policy change away from being wrong, including this one.
+
+So the method comes first and the number comes second.
+
+## Read the cap, do not recall it
+
+Discord publishes the figure in its own help centre, in the article called **File Attachments FAQ**. Search for that title on `support.discord.com` and read the number for your tier off the page. It takes fifteen seconds and it is the only source that is right by definition.
+
+When this article was researched, that page gave **20 MB for accounts without Nitro**, **50 MB for Nitro Basic**, and a larger figure again for full Nitro — along with a note that some accounts are able to upload more than the published cap. Treat those as the state of play at the time of writing, not as a specification.
+
+Whatever number you read, **aim about 10% under it**. Two reasons. Encoders overshoot a requested bitrate slightly, so a file targeted at exactly the cap lands over it often enough to be annoying. And a file one kilobyte over is rejected precisely as hard as one that is twice the size, so there is no prize for cutting it fine.
+
+## Turn the cap into a bitrate
+
+With a number in hand the rest is the equation from [why video files are so big](/blog/why-is-my-video-file-so-big/), run backwards:
+
+**bitrate = target size in MB × 8 ÷ duration in seconds**
+
+For an 18 MB target — 20 MB with the safety margin taken off — that gives:
+
+| Clip length | Budget | What it supports |
+| --- | --- | --- |
+| 10 s | 14.4 Mbit/s | 1080p, no compromise |
+| 30 s | 4.8 Mbit/s | 1080p, fine unless it is a game capture |
+| 1 min | 2.4 Mbit/s | 720p |
+| 3 min | 0.8 Mbit/s | 480p, and visibly so |
+| 10 min | 0.24 Mbit/s | post a link instead |
+
+The clip most people are trying to send to Discord is between ten and sixty seconds, which is comfortably inside what the cap supports. If yours is three minutes of gameplay, the arithmetic is telling you something real: at that length and that cap, the result will look bad no matter which tool you use, and the honest options are to trim it or to host it somewhere and paste the URL.
+
+Game capture deserves a specific warning. Fast camera movement, particle effects and a scrolling HUD are the most expensive content there is for a codec — everything in the frame changes every frame. A thirty-second gameplay clip needs roughly twice the bitrate of a thirty-second talking-head clip to look equally good. Budget for that by dropping a resolution step rather than by hoping.
+
+## Doing it
+
+Open the [video compressor](/video/compress/), drop the clip in, choose **A number I was given**, and type the figure you read off Discord's page.
+
+The panel then shows what you are going to get before anything runs: the predicted file size, the frame it will use, whether the resolution had to come down, whether the sound still fits in the budget, and roughly how long the encode will take on your machine. If the target is impossible for the length of the clip, it says so rather than producing a mosaic and calling it a success.
+
+Nothing leaves the tab. For this job that is less a privacy point than a time one — the file you are compressing is the file you were going to upload, and doing the work locally means you upload it once, to Discord, rather than twice.
+
+If the finished file lands slightly over the line, the page tells you by how much and offers a single corrected pass. Browser encoders treat a bitrate as a suggestion rather than a cap; the correction scales the rate by exactly the amount it missed by, which gets it under in one go.
+
+## Why a file that worked last year is refused now
+
+This is worth a paragraph because it produces a genuinely confusing experience: you post clips at a size you have posted at for months, and one day they bounce.
+
+The free cap is a product decision, not a technical constant, and Discord has moved it in both directions. It sat at 25 MB for years, came down to 10 MB in late 2024, and went back up in 2026. Nothing about your file changed; the line did. The same applies in the other direction — an old guide telling you to target 8 MB is leaving you half the allowance you now have.
+
+There is a second source of confusion that is not about the cap at all. Discord's apps have not always measured a file at the same point: the FAQ notes that mobile now checks the size before compression, as desktop does, which was not previously the case, and that files coming off Android devices tend to be larger to begin with. So "it uploaded from my laptop and not from my phone" is a real and explicable outcome rather than a glitch.
+
+The lesson for both is the same: read the number off the page before you compress, and leave yourself a margin.
+
+## Three things that save more than compression does
+
+**Trim the dead air.** The clip is almost certainly longer than the moment you want to share. Removing the four seconds before anything happens and the three seconds of silence afterwards is 20% off a thirty-five-second clip, at zero cost to the picture. [Trimming a video](/blog/trim-a-video-online/) is the whole job here.
+
+**Drop the frame rate if it was recorded at 60.** Screen and game capture defaults to 60 fps on most hardware. Halving it to 30 does not halve the file — consecutive frames at 60 fps are nearly identical and therefore cheap — but it typically saves a fifth to a third, and on a clip being watched in a chat window nobody will notice.
+
+**Drop the audio if there is nothing in it.** A muted gameplay clip or a silent screen recording is carrying 64–128 kbit/s of nothing, which is half a megabyte a minute. The compressor has a **Drop it (smaller)** option for exactly this.
+
+## The trade-off
+
+Here is the part no tool can decide for you: **a clip that needs heavy compression to fit is usually a clip that should have been trimmed or linked instead.**
+
+Compression trades detail for size, and the exchange rate gets worse the further you push it. Under about 1 Mbit/s a 720p picture stops being a video of something and becomes a video of compression artefacts. People in the channel will watch three seconds of it and move on, which means you did the work for nothing.
+
+If the arithmetic above puts you under that line, you have three better options than squeezing harder: cut the clip to its best twenty seconds, post a link to it hosted elsewhere, or — if it is short and you want it to autoplay silently — export it small and muted, which is a genuinely good format for a reaction clip. The one thing not worth doing is spending ten minutes producing a mosaic. [Compressing without losing quality](/blog/compress-a-video-without-losing-quality/) sets out where the free gains actually are, and there are fewer of them than the phrase suggests. The arithmetic for a specific 25 MB cap is laid out in [compressing a video to 25 MB](/blog/compress-a-video-to-25-mb/) if that is the number you were given instead.

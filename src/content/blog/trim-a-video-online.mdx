@@ -14,25 +14,26 @@ cover:
 draft: true
 featured: false
 relatedTools:
+  - /video/trim/
   - /video/edit/
 howTo:
   name: "Trim a video in the browser"
   steps:
-    - name: "Open the editor and drop the file in"
-      text: "Open the EPV video editor and drag the clip onto the page. The file is read from disk and decoded in the tab — nothing is uploaded, so a 2 GB file is ready in about as long as your disk takes to read it."
-    - name: "Find the first frame you want to keep"
-      text: "Scrub the playhead, then step one frame at a time with the left and right arrow keys. Shift plus an arrow key moves a whole second."
-    - name: "Mark the in point"
-      text: "Press I. That sets the start of the clip at the playhead and discards everything before it."
-    - name: "Find the last frame you want and mark the out point"
-      text: "Scrub to the end of the part you are keeping and press O."
-    - name: "Cut a piece out of the middle, if you need to"
-      text: "Put the playhead where the unwanted section starts and press S to split, do the same at the end of it, then select the middle piece and press Delete. The gap closes."
-    - name: "Export"
-      text: "Press Cmd or Ctrl plus E, choose 'Same as source' so the quality matches what you put in, and save the file."
+    - name: "Open the trimmer and drop the file in"
+      text: "Open the EPV video trimmer and drag the clip onto the page. The file is read from disk and decoded in the tab — nothing is uploaded, so a 2 GB file is ready in about as long as your disk takes to read it."
+    - name: "Choose whether you are keeping a piece or cutting one out"
+      text: "Keep means everything outside the selection goes. Cut means the selection goes and the rest closes up behind it."
+    - name: "Set the start of the selection"
+      text: "Drag the left handle along the filmstrip, or type the time into the box beside it. The preview follows the handle you are dragging, so you are judging the actual cut."
+    - name: "Set the end of the selection"
+      text: "Drag the right handle, or type its time. The boxes accept 7, 7.5 or 0:07.5."
+    - name: "Check the length you will get"
+      text: "The page shows the length and the predicted file size of the result before anything encodes."
+    - name: "Make the cut and save it"
+      text: "Press the button at the bottom — it reads 'Keep this part' or 'Cut it out', whichever mode you are in — and save the file. The export matches the source's resolution and frame rate, so the quality is as close to the original as a re-encode gets."
 faq:
   - q: "Does trimming a video reduce its quality?"
-    a: "In a browser editor, yes, slightly — every frame is decoded and re-encoded, which is one generation of lossy compression. Exporting with the 'Same as source' or 'Maximum quality' preset makes the loss hard to see. A true lossless trim exists but can only cut on keyframes, which is usually not where you wanted the cut."
+    a: "In a browser editor, yes, slightly — every frame is decoded and re-encoded, which is one generation of lossy compression. Exporting at the source's own resolution and bitrate — which is what the trimmer does, and what the editor's 'Same as source' preset does — makes the loss hard to see. A true lossless trim exists but can only cut on keyframes, which is usually not where you wanted the cut."
   - q: "Is there a file size limit?"
     a: "There is no limit imposed by the tool, because there is no server to impose one. The practical ceiling is your machine's memory and patience: 1080p clips of any ordinary length are comfortable, and a long 4K timeline is where a desktop editor starts to win."
   - q: "Can I trim a video on a phone?"
@@ -43,7 +44,7 @@ faq:
 
 Trimming is the most common video edit there is, and the thing most tools get wrong about it is not the cutting. It is the ten minutes you spend uploading a file before you are allowed to cut anything.
 
-The fix is a tool that reads the file off your disk instead. Open the [video editor](/video/edit/), drag the clip in, press `I` where you want it to start and `O` where you want it to end, and export. There is no upload step because there is no server: the decoding, the cutting and the encoding all happen in the tab.
+The fix is a tool that reads the file off your disk instead. Open the [video trimmer](/video/trim/), drag the clip in, drag the two handles — or type the times — and press **Keep this part**. There is no upload step because there is no server: the decoding, the cutting and the encoding all happen in the tab. Cutting a piece out of the middle is the same two handles with the mode switched from *keep* to *cut*, and the rest closes up behind it.
 
 ## Why no upload is a speed argument before it is a privacy one
 
@@ -61,7 +62,7 @@ A trim in a timeline editor is non-destructive. Marking an in point does not del
 
 That has a practical consequence worth knowing: you can keep adjusting. Drag the clip's left edge back out and the footage you "cut" is still there, because it was never gone. If you have ever trimmed in a phone app, hit save, and then wished you had kept two more seconds, this is the difference.
 
-The keyboard is faster than the mouse here:
+When the trim is one step in a longer edit, the same cut lives on a timeline in the [full editor](/video/edit/), and there the keyboard is faster than the mouse:
 
 - `Space` plays and pauses.
 - `J`, `K` and `L` shuttle backwards, stop and shuttle forwards — press `L` twice to go faster.

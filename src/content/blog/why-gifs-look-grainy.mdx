@@ -1,0 +1,90 @@
+---
+title: "Why GIFs Look Grainy and Banded"
+slug: why-gifs-look-grainy
+description: "256 colours a frame, a palette chosen afresh for every frame, and dithering to hide the gaps. Where the speckle comes from and what genuinely helps."
+date: 2027-07-22
+author: epv-team
+category: Video guides
+tags: [gif, video, quality, file formats]
+cover:
+  path: /blog/gif-maker.svg
+  alt: "How a GIF frame is reduced to a small palette, with dithering standing in for the colours that were dropped"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/gif/
+  - /video/compress/
+faq:
+  - q: "Can I make a GIF with more than 256 colours?"
+    a: "Not in a single frame. The format allows at most 256 entries in a frame's colour table and there is no extension that changes it. Because our encoder writes a fresh palette for each frame, a whole animation can contain far more than 256 colours in total — but any one frame cannot."
+  - q: "Would turning dithering off make it look cleaner?"
+    a: "Cleaner in flat areas and much worse everywhere else. Without dithering a gradient becomes a set of hard-edged bands, and on moving footage those bands slide around, which is more distracting than the speckle. The tool dithers at full strength for that reason and does not offer a switch."
+  - q: "Why does the noise seem to crawl when it plays?"
+    a: "Because each frame gets its own palette and its own dither pattern, calculated independently. Two near-identical frames can land on slightly different colours, so the texture shifts frame to frame. It is most visible on a large area of near-flat colour, such as a wall or a sky."
+  - q: "Does a smaller GIF look less grainy?"
+    a: "Usually yes, for an unfair reason: at 320 pixels wide the dither pattern is smaller than your eye resolves comfortably and reads as texture rather than speckle. The same clip at 960 pixels shows you every dot."
+  - q: "Is the graininess in the original video?"
+    a: "Sometimes. Camera noise in a dark clip gives the quantiser a different picture every frame and the result looks far worse as a GIF than it did as a video. If your source is noisy, that is worth fixing before the GIF, not after."
+---
+
+A GIF frame can hold 256 colours. Not 256 shades of each channel — 256 colours in total, listed in a table written into the file. Everything that looks wrong about a GIF comes from that one number, and no setting in any tool repairs it, because it is the format rather than the encode.
+
+What is worth understanding is *how* those 256 are chosen and what is done about the millions that did not make the list, because that explains both the banding and the speckle, and it tells you the one thing that genuinely helps. None of it changes the procedure — [making a GIF from a video](/blog/how-to-make-a-gif-from-a-video/) is still four controls and a button — but it changes which clip you choose to point them at.
+
+## Choosing 256 out of sixteen million
+
+Your source frame has up to 16.7 million possible colours and perhaps a hundred thousand distinct ones actually present. The encoder has to pick 256 that represent the rest.
+
+The method is called median cut. Every pixel is sorted into a coarse three-dimensional grid of colour — our encoder uses a 32 × 32 × 32 cube, so 32,768 buckets — and then the cube is repeatedly split along whichever axis has the widest spread of colours in it, until there are as many boxes as palette entries. Each box contributes one colour: the true average of the pixels that fell into it.
+
+The consequence is that the palette follows the picture. A frame that is mostly sky and skin spends almost all 256 entries on blues and flesh tones, with perhaps four left for the red jacket in the corner, which is why the jacket comes out wrong while the sky looks fine. A frame of a forest spends everything on greens. The algorithm is doing exactly what it should; there just are not enough entries.
+
+## Why the gaps show up as bands
+
+Once the palette exists, every pixel is replaced by its nearest entry. Where the original had a smooth ramp — a sky getting slowly lighter, a studio backdrop falling into shadow, a fade — hundreds of distinct values collapse onto a handful of palette colours, and the ramp becomes a staircase. Flat strips of one colour, with visible edges between them.
+
+This is the classic GIF look, and it is worst in exactly the places people most want to use: gradients, out-of-focus backgrounds, and skin. Skin is the cruel one. Human faces are one long gentle gradient and your eye is specialised in reading them, so it finds the steps immediately.
+
+## And why dithering turns bands into speckle
+
+The fix, such as it is, is dithering: instead of rounding every pixel to the nearest palette colour and accepting the staircase, the error from each rounding is pushed into the neighbouring pixels that have not been processed yet. The result is a fine scatter of two adjacent palette colours in a proportion that averages out to the colour that was wanted. Stand back and the gradient is smooth again; look closely and it is dots.
+
+Our encoder applies Floyd–Steinberg dithering at full strength on every export, and there is no switch for it. That is a deliberate decision rather than a missing feature. The choice is not between speckle and clean — it is between speckle and banding, and on an image that moves, bands are considerably worse, because they shift position between frames and the eye tracks the edges.
+
+**That is the trade-off, and it has no third option: you can have visible dots or visible steps. The format does not offer "neither".**
+
+## The crawl
+
+There is a second artefact that is specific to how this encoder works, and it is worth knowing because it surprises people who have only ever seen GIFs that sat still.
+
+Each frame gets its own palette, calculated from that frame alone, rather than one shared palette for the whole animation. That makes the encoder faster — it can write frames as it goes instead of reading the entire clip twice — and it genuinely looks better on footage where the colours change, because every frame gets a palette tailored to it.
+
+The cost is that two nearly identical frames can land on slightly different palettes and therefore slightly different dither patterns. Across a wall, a sky or a blurred background, the texture shifts a little every frame. Played at speed, it reads as a faint crawling or shimmer in the flat areas. It is most obvious at wide widths and on long takes of nothing much.
+
+Nothing in the settings removes it. What reduces it is reducing the flat area — see below.
+
+## What actually helps
+
+**Fewer colours in the frame, not fewer colours in the palette.** This is the real lever and it is the opposite of what the controls suggest. A GIF of something simple — a graphic, a UI, a person against a plain backdrop — looks clean at 256 colours because 256 is plenty for it. A GIF of a sunset over a city looks bad because no palette of 256 would have been enough. Choose a shot with fewer distinct colours in it and the format stops fighting you.
+
+**A smaller width.** At 320 pixels the dither pattern falls below the size your eye picks apart and reads as texture. At 960 it reads as dirt. This is an honest improvement and not only a hiding place, since GIF was never a format for inspecting detail.
+
+**Fixing the source first.** A dark, noisy clip is the worst possible input: sensor noise means every frame is genuinely different, the quantiser has to chase it, and the dither sits on top. If the footage is underexposed, correcting the exposure before it becomes a GIF helps more than any GIF setting will — and if it cannot be corrected, pick a brighter two seconds.
+
+**Avoiding long slow gradients across most of the frame.** A sky filling two thirds of the image is the hardest thing you can ask of 256 colours. Crop in, or pick a different two seconds.
+
+**Dropping to 128 or 64 colours when the frame is simple.** On flat graphic content this is nearly free and makes the file much smaller — see [why your GIF is too big](/blog/why-your-gif-is-too-big/). On a photograph it makes everything written above worse.
+
+## What does not help
+
+Raising the frame rate does nothing for colour; it only adds frames that look the same amount of wrong. Exporting twice makes it worse, since the second pass quantises an image that has already been quantised and dithered. Converting a bad GIF to another format does not recover anything — the colours were discarded when it was written, and nothing puts them back.
+
+And no amount of care makes a photographic GIF look like the video it came from. If the subject is a sunset, a gradient, a product shot or a face in soft light, the honest answer is that [GIF is the wrong format for it](/blog/gif-vs-mp4-which-to-send/) and nothing in the panel changes that.
+
+## Where GIF looks good
+
+The flip side of all of the above: content that was already made of flat colour and sharp edges — screen recordings, UI demonstrations, diagrams, text, line art, anything from a computer rather than a camera — has fewer than 256 distinct colours to begin with. For those, quantisation discards nothing at all, the dither has nothing to do, and the result is pixel-identical to the source. [Turning a screen recording into a GIF](/blog/screen-recording-to-gif/) is the case where this format is genuinely the right tool, and it is worth knowing that the advice there is close to the reverse of the advice here.
+
+If you want to see the difference for yourself, make both: the [GIF maker](/video/gif/) shows you the measured size before you export and the result plays as itself on the page, so comparing a camera clip against a screen clip at the same settings takes about two minutes. For the wider context on which formats throw away what, [image file formats explained](/blog/image-file-formats-explained/) covers the rest of the family.

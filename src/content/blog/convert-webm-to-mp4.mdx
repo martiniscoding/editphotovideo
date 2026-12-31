@@ -1,0 +1,100 @@
+---
+title: "How to Convert WebM to MP4"
+slug: convert-webm-to-mp4
+description: "Browsers record WebM and almost everything else wants MP4. Here is how to convert one in a browser tab, and what the re-encode costs you along the way."
+date: 2027-09-20
+author: epv-team
+category: Video guides
+tags: [video, conversion, webm, mp4]
+cover:
+  path: /blog/video-formats.svg
+  alt: "A WebM file being rewritten as an MP4, with the video and audio tracks re-encoded on the way"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/convert/
+  - /video/compress/
+howTo:
+  name: "Convert a WebM file to MP4 in the browser"
+  steps:
+    - name: "Open the converter"
+      text: "Open the EPV video converter and drop the .webm file onto the page. The file stays on your machine; nothing is uploaded and there is no queue."
+    - name: "Check that it opened"
+      text: "The page reports the file's dimensions, length, frame rate and size. If it shows those, your browser decoded the WebM and the conversion will work."
+    - name: "Leave the format on MP4"
+      text: "MP4 is the default and it is the right answer here. The converter writes H.264 video with AAC audio, which is the combination that plays on effectively everything."
+    - name: "Leave the size on Same size"
+      text: "Only drop to 1080p or 720p if something downstream is rejecting the file for being too large. Shrinking throws detail away and cannot be undone."
+    - name: "Decide about the sound"
+      text: "Keep it unless you want a silent clip. Opus audio in the WebM is re-encoded to AAC in the MP4."
+    - name: "Convert and check it where it failed"
+      text: "Press Convert to MP4, save the result, and open it in whatever refused the WebM. The converter shows an estimated output size before you start."
+---
+
+WebM is what your browser produces. MP4 is what everything else asks for. That mismatch is behind almost every search for this conversion, and the fix is a few seconds of work once you know which of two problems you have.
+
+The file probably came from one of these: a browser-based screen recorder, a meeting tool's local recording, a web app that captured your camera, or a download from a site that serves WebM for the same bandwidth reasons that make it popular on the web. Anything recording video through a browser's own media APIs writes WebM by default, because that is the container those APIs were built around.
+
+Then you try to put it somewhere. Premiere, Final Cut and iMovie do not import WebM. PowerPoint will not place it. A fair number of upload forms reject the extension outright without looking inside. None of them are being obstinate — WebM is a web format and these are not web tools.
+
+## Convert it
+
+Drop the file into [the video converter](/video/convert/) and press the button. MP4 is already selected, Same size is already selected, and the defaults are the right ones here. On a short clip this takes seconds; on a long one the page shows a progress bar and an estimate, and you can cancel it.
+
+What you get back is **H.264 video with AAC audio in an MP4 container**. That pairing is the most widely playable combination in existence and it is what every piece of software that refused your WebM was hoping for.
+
+The whole thing runs in the browser on your own machine. The file is not uploaded, there is no size limit beyond what your machine can hold, and the result carries no watermark. Once the page has loaded you can turn the network off and the conversion still completes, which is a quicker way to verify that than reading a privacy policy.
+
+## What the conversion costs
+
+This is the part worth understanding before you do it twice.
+
+The converter does not copy the compressed data across into a new box. It decodes every frame of VP8 or VP9 back to pixels, then compresses those pixels again as H.264. There is no shortcut available: VP9 and H.264 are different compression schemes, so there is no way to put VP9 data in an MP4 that anything would play. [The container and the codec are separate things](/blog/container-vs-codec/), and this conversion changes both.
+
+That costs you one generation of lossy compression. In practice, on a screen recording or a camera capture, it is close to invisible — the converter targets a quality level rather than a fixed bitrate, so it spends whatever bits the picture needs. What you should not do is convert the same clip repeatedly through several tools, because each pass pays the cost again.
+
+It also costs time. Decoding WebM in a browser is slower than decoding MP4, for a structural reason: the engine reads MP4 and MOV with its own demuxer and feeds the compressed samples straight to a hardware decoder, which is exact and fast. For everything else, including WebM, it drives a hidden video element and reads frames out of it, which works on anything your browser can play at all and is noticeably slower. A ten-minute WebM is not a ten-second job. [Why browser video editing is slow](/blog/why-browser-video-editing-is-slow/) goes into what is actually happening during that wait.
+
+## The sound
+
+A WebM normally carries Opus audio. The MP4 gets AAC, because that is what belongs in an MP4 and because mixing Opus into an MP4 produces a file that almost nothing opens.
+
+That re-encode is lossy too, and audio is where people notice it least. At the bitrates the converter uses, speech and music from a screen recording come through unchanged to any ear that is not specifically listening for it.
+
+If the clip has no sound at all, the page says so and the result is silent either way. If you want it silent on purpose, switch the sound chip to Silent before converting — that is one pass instead of two.
+
+## What to check in the result
+
+When the conversion finishes, the page states what it produced: the dimensions, the final file size, the container, and that there is no watermark. Two of those numbers answer questions people otherwise discover much later.
+
+**The dimensions** should match the source unless you asked for something smaller. If they do not, a size chip was left selected from a previous file.
+
+**The file size** is the one that surprises people. An MP4 of the same footage is frequently *larger* than the WebM it came from, because H.264 needs more bits than VP9 for a given picture. That is the compatibility you are buying, paid for in megabytes. If the result has come out too big for wherever it is going, treat that as a separate problem rather than converting again at a lower quality and stacking a second generation of loss on the first.
+
+Then open the MP4 in whatever refused the WebM, before you delete anything. The conversion is the easy part; confirming that the thing which rejected your file now accepts it is what actually ends the task.
+
+## When MP4 is not what you want
+
+Two cases, and both are worth checking before you convert.
+
+**You are putting it on a web page you control.** Then WebM was already the right format and converting it is a step backwards: VP9 in WebM is meaningfully smaller than H.264 in MP4 at matched quality, and every current browser plays it. Serve the WebM and give an MP4 as a fallback source if you care about old devices. [Converting the other way](/blog/convert-mp4-to-webm/) covers when that trip is worth making.
+
+**The file is too big for wherever it is going.** Converting to MP4 does not make a file smaller — if anything, H.264 at matched quality is larger than the VP9 you started with. If the real problem is a size cap, use [the compressor](/video/compress/) instead and give it the number, or drop a resolution step in the converter's size chips. Changing container does almost nothing for size; bitrate and resolution do nearly all of it.
+
+## If the WebM will not open
+
+The converter reads whatever your browser can play. WebM is one of the formats browsers are best at, so a flat refusal here is unusual and normally means one of three things.
+
+**The file is incomplete.** A browser recording that was interrupted — the tab closed, the laptop slept, the meeting ended badly — can be left without the index at the end that says how long it is. The converter has a specific message for this: it opened the file but could not work out its duration, which usually means it is truncated or still being written. Converting will not repair it. Some desktop tools will rebuild the index of a truncated recording from the frames that survived, and that is the route to take.
+
+**It holds AV1 and your browser or machine is older.** AV1 in a WebM is legal and increasingly common, and support for decoding it is newer than support for VP9.
+
+**It is not actually a WebM.** Sites and apps rename things. If it opens nowhere, check what is really inside it before converting anything — [the symptom-by-symptom version](/blog/why-your-video-wont-play/) sorts that out faster than guessing.
+
+## The short version
+
+Converting WebM to MP4 is the right move whenever the file is leaving the browser: into an editor, into a deck, into an upload form, onto someone else's machine. It costs one generation of quality and some waiting, and it buys compatibility with essentially everything.
+
+Converting MP4 to WebM is the right move whenever the file is staying on the web, and it is a much narrower case. If you are not sure which side of that line you are on, pick MP4. The file is for somebody else to open, and MP4 is the format that assumes nothing about who they are.

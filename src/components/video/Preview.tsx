@@ -27,9 +27,10 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { rampedMediaTime } from "@/video/anim";
 import { openFrameSource, type FrameSource } from "@/video/frames";
 import { Renderer, type RenderLayer } from "@/video/gl/renderer";
+import { lutForClip } from "@/video/gl/lut";
 import { disposeOverlayImages, drawCaptions, drawOverlays, primeOverlayImages } from "@/video/overlay";
 import { stabilisedTransform } from "@/video/stabilise";
-import { pushBackdropUnder } from "@/video/backdrop";
+import { frameBackground, pushBackdropUnder } from "@/video/backdrop";
 import { PerfRecorder, type PerfStats, EMPTY_STATS } from "@/video/perf";
 import { RenderCache, blitLayer, captureFrame, hashFrame, type CacheStats } from "@/video/rendercache";
 import { ProxyStore } from "@/video/proxy";
@@ -398,7 +399,9 @@ export default function Preview({ api }: { api: Editor }) {
         }
 
         const cropping = cropId === clip.id;
-        const lut = clip.lutId ? (p.luts.find((l) => l.id === clip.lutId) ?? null) : null;
+        // Built-in looks live in code, not in project.luts, so resolving only
+        // the project's own list made all twelve of them silently do nothing.
+        const lut = lutForClip(p, clip.lutId);
         const trans =
           clip.transition &&
           clip.transition.kind !== "none" &&
@@ -454,12 +457,12 @@ export default function Preview({ api }: { api: Editor }) {
     const drawn = hit ? [blitLayer(hit)] : layers;
     if (renderer) {
       try {
-        renderer.draw(drawn, p.background);
+        renderer.draw(drawn, frameBackground(visibleClipsAt(p, t), p.background));
       } catch {
         /* a lost context recovers on the next frame */
       }
     } else if (soft.current) {
-      fallbackDraw(soft.current, drawn, p.background, cw, ch);
+      fallbackDraw(soft.current, drawn, frameBackground(visibleClipsAt(p, t), p.background), cw, ch);
     }
 
     recorder.mark("present");

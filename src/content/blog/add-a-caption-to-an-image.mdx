@@ -1,0 +1,119 @@
+---
+title: "Adding a Caption to an Image"
+slug: add-a-caption-to-an-image
+description: "A caption is information, not a headline. What it should say, how to set it so it reads, and the safe area that keeps it from being cropped off elsewhere."
+date: 2028-05-05
+author: epv-team
+category: Photo guides
+tags: [captions, screenshot, annotation, documentation]
+cover:
+  path: /blog/screenshots-docs.svg
+  alt: "An image with a short caption set on a dark plate along the lower edge, inside the safe area"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/add-text/
+  - /photo/crop/
+howTo:
+  name: "Add a caption to an image"
+  steps:
+    - name: "Write the caption before you open anything"
+      text: "Decide what the reader needs: what this is, where and when if that matters, and who to credit. Keep it to one sentence or two short lines."
+    - name: "Crop the image first"
+      text: "Crop to its final shape before adding text. Text placed before a crop ends up in the wrong position or cut in half."
+    - name: "Place the text in the lower part of the frame, inside the safe area"
+      text: "Keep the caption at least ten per cent in from every edge and within the central square, so a platform that re-crops the image does not cut it off."
+    - name: "Set it small, left-aligned and in sentence case"
+      text: "A caption is read, not shouted. Use a size that is clearly subordinate to the picture, align it left, and write it in sentence case rather than capitals."
+    - name: "Give it a background plate rather than an outline"
+      text: "For running text, a dark translucent plate behind the words is more readable than an outline on every letter, and it reads as a caption bar rather than a sticker."
+    - name: "Check the worst pixel, not the average"
+      text: "Zoom to full size and look at the lightest spot under the text. If the caption disappears there, increase the plate opacity or move the text."
+    - name: "Repeat the caption in the post or document text"
+      text: "Burned-in text is not selectable, searchable or available to a screen reader. Put the same words in the caption field or the body text as well."
+---
+
+Most advice about putting words on a picture is about headlines — big type, strong contrast, a message that works at thumbnail size. A caption is a different thing with different rules, and applying the headline rules to it produces the thing you have seen a hundred times: a photograph with "SUMMER 2027" stamped across the middle of it in white Impact, carrying no information at all.
+
+A caption's job is to tell the reader something the picture cannot: what it is, where and when it was taken, who made it, what to look at. It is subordinate to the image by design. If it is the loudest thing in the frame, it is not a caption.
+
+## Decide what it has to say first
+
+Write the words before you open any tool, because the words determine the size, and the size determines the placement.
+
+A caption usually carries some subset of four things:
+
+- **What this is**, when it is not obvious. "The settings panel after the update."
+- **Where and when**, when it matters. A date is often the single most valuable word in a caption and the most frequently omitted.
+- **Credit**, when the image is not yours.
+- **What to look at**, when the picture is busy. "Note the two highlighted rows."
+
+What it should not carry is a restatement of what anybody can see, a joke that the picture already made, or a slogan. "Beautiful sunset" is not a caption.
+
+Length follows from this. One sentence, or two short lines. Anything longer belongs in the body text around the image, not burned into it, for reasons the last section covers.
+
+## Crop before you caption
+
+Text is placed in the image's own coordinates, so a caption added before a crop ends up somewhere you did not intend or sliced in half. Get the frame right first — the whole sequence of composition decisions is in [taking a screenshot that explains something](/blog/screenshots-that-explain-something/) if the image is a screenshot, and the principle is the same for a photograph.
+
+Cropping first also tends to create the space for the caption. A picture with no quiet area has nowhere for words to sit, and a slightly wider crop that includes some sky, some table, some wall is a picture with a caption area.
+
+## Set it like a caption, not like a poster
+
+The typographic defaults for a caption are close to the opposite of the ones for a headline.
+
+**Small.** The caption should be clearly subordinate to the picture. As a starting point, somewhere around a fortieth of the image's width for the cap height — big enough to read comfortably on a phone, nowhere near big enough to compete.
+
+**Left-aligned.** Centred text reads as a title. Left-aligned reads as information. Two centred lines of different lengths also make a ragged shape that draws the eye for no reason.
+
+**Sentence case.** Capitals are harder to read in long strings because the word shapes disappear, and a caption is read as a sentence rather than scanned as a label.
+
+**A plain typeface at a normal weight.** The body-text faces — Helvetica, the system face, Verdana — are the right choices. Verdana in particular holds up well at small sizes against a busy background because its letterforms are wide and open. Save the display faces for headlines, which this is not.
+
+**One or two lines.** Three is a paragraph, and a paragraph over a picture is something nobody reads.
+
+In the [add text tool](/photo/add-text/) these are all on one panel: typeface, weight, size, letter spacing and line height, with the text block positioned by dragging or by typing its centre coordinates if you want several images to match exactly.
+
+## Contrast: a plate beats an outline for running text
+
+White text over a photograph is white-on-white somewhere in the frame. There are three standard fixes — an outline around each letter, a drop shadow, and a translucent plate behind the text block — and [adding text to a photo that stays readable](/blog/add-text-to-a-photo/) works through choosing between them in general.
+
+For captions specifically, the plate wins most of the time.
+
+An outline adds a stroke to every letter, which thickens the type and costs legibility at small sizes — exactly where captions live. A shadow is gentler but needs the background to be reasonably dark already. A plate solves the problem once, for the whole block, and it looks like what it is: a caption bar. Set it to a near-black at somewhere around half opacity with generous padding, and the text is readable over anything underneath it.
+
+The one case for an outline is a very short caption set over a plain, predictable area — a single credit line in the corner of a photograph with an empty sky behind it.
+
+## The safe area, and why captions vanish
+
+Here is the failure that catches people out, and it happens after the image has left your hands.
+
+Platforms re-crop images. A wide image in a feed is often shown cropped towards a square or a 4:5 portrait. A link preview card crops to a wide strip. A thumbnail crops to a square. A messaging app may show a cropped preview until someone taps. None of these ask you which part to keep — they crop from the centre, or to a fixed ratio, and your beautifully placed caption along the bottom edge is the first thing to go.
+
+The defence is a safe area:
+
+- **Keep the caption inside the central square** of a non-square image. If the image is 1600 × 900, the safe square is the middle 900 × 900, and a caption outside it is at risk in any square crop.
+- **Inset at least ten per cent from every edge.** Edge-hugging text is cut off by rounded corners, overlaid by play buttons and interface chrome, and clipped by crops.
+- **Avoid the bottom-right corner specifically.** It collects duration badges, carousel dots and "more" buttons across several platforms.
+
+Platform crop behaviour changes without notice, which is a reason to design for the safe area rather than to memorise anyone's current pixel dimensions. Where exact figures do matter — if you are producing for one platform at a known size — [Instagram image sizes](/blog/instagram-image-sizes/) covers the ratio-locking behaviour that causes most of the surprises.
+
+## The trade-off nobody mentions
+
+**A burned-in caption cannot be read by anything except an eye.**
+
+It is not selectable, so nobody can copy the date out of it. It is not searchable, so neither a search engine nor your own file search will ever find it. It is not available to a screen reader, so a reader using one gets an image with words in it that they are not told about. And it cannot be corrected: a typo in a burned-in caption means re-exporting the image and replacing it everywhere it has been posted.
+
+Text in the caption field, the alt text or the surrounding document has none of those problems.
+
+So the honest rule is: **burn in a caption when the image will travel without its context**, which is the real case — a screenshot pasted into a chat, an image downloaded and re-shared, a photo in a slide deck that someone will screenshot. In every other case the caption belongs in the text next to the picture.
+
+And when you do burn one in, put the same words in the caption field as well. It costs one paste and it is the version that gets read by everything that is not an eye.
+
+## One caption, consistently placed
+
+If you are captioning a set — a comparison, a report, a series of steps — place every caption in the same spot at the same size. A caption that moves from the bottom left of one image to the top right of the next makes the reader hunt for it each time.
+
+For paired images in particular, matching caption placement is part of what makes the pair read as a pair rather than as two pictures; [making a before-and-after image](/blog/make-a-before-and-after-image/) covers the rest of that alignment problem, where the labels carry more weight than anywhere else.

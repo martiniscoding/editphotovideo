@@ -58,6 +58,15 @@ export type Mp4Track = {
   channels: number;
   /** avcC / hvcC / AudioSpecificConfig / OpusHead bytes, or null. */
   description: Uint8Array | null;
+  /**
+   * What the edit list said, in seconds. Already folded into every `cts`, so
+   * a decoder needs nothing here — but a *remuxer* does: to rebuild an
+   * equivalent `elst` it has to know how much head the source trimmed
+   * (`mediaStart`, an AAC encoder's priming) and how long it stayed silent
+   * first (`emptyLead`). Without them the two corrections get applied twice
+   * or not at all, and the audio lands tens of milliseconds out.
+   */
+  edit: { emptyLead: number; mediaStart: number; presented: number };
   samples: Mp4Sample[];
   rotation: 0 | 90 | 180 | 270;
 };
@@ -263,6 +272,11 @@ function parseTrak(
     description: info?.description ?? null,
     samples: [],
     rotation,
+    edit: {
+      emptyLead: edits.emptyLead,
+      mediaStart: edits.mediaStart,
+      presented: edits.presented,
+    },
   };
 
   return {

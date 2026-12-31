@@ -15,8 +15,10 @@
  * are re-exported from here.
  */
 import {
+  clipConsumed,
   clipDuration,
   clipEnd,
+  clipRampAfterSplit,
   uid,
   type Caption,
   type Clip,
@@ -162,8 +164,13 @@ export function splitAt(p: Project, clipId: string, t: number): Project {
   const len = clipDuration(c);
   if (local < MIN_CLIP || local > len - MIN_CLIP) return p;
 
-  const media = local * c.speed;
+  const media = clipConsumed(c, local);
   const cut = c.reversed ? c.outPoint - media : c.inPoint + media;
+  // The right half starts where the left one stopped, so its speed curve has
+  // to be rebased onto the cut. Without this it replays the head of the ramp
+  // and comes out the wrong length — and `insertGap` and `rippleDelete` both
+  // razor every clip they touch, so that would be an everyday edit.
+  const tailRamp = clipRampAfterSplit(c, local);
 
   const left: Clip = c.reversed
     ? { ...c, inPoint: cut, keyframes: sliceKeys(c.keyframes, 0, local), fadeOut: 0 }
@@ -174,6 +181,7 @@ export function splitAt(p: Project, clipId: string, t: number): Project {
         id: uid("c"),
         start: t,
         outPoint: cut,
+        ramp: tailRamp,
         transition: null,
         fadeIn: 0,
         keyframes: sliceKeys(c.keyframes, local, len),
@@ -183,6 +191,7 @@ export function splitAt(p: Project, clipId: string, t: number): Project {
         id: uid("c"),
         start: t,
         inPoint: cut,
+        ramp: tailRamp,
         transition: null,
         fadeIn: 0,
         keyframes: sliceKeys(c.keyframes, local, len),
@@ -420,11 +429,18 @@ export function setSpeed(p: Project, id: string, speed: number, ripple = false):
   if (Math.abs(s - c.speed) < 1e-9) return p;
 
   const before = clipDuration(c);
-  const after = (c.outPoint - c.inPoint) / s;
-  const scaled = after / Math.max(EPS, before);
+  // Scale by the *speed* ratio, not by a length ratio. For a clip with no ramp
+  // this is the identical number; for a ramped one it is the factor that keeps
+  // the curve's shape, because scaling every point's time by it makes the new
+  // length come out at exactly `before * scaled`.
+  const scaled = c.speed / s;
+  const after = before * scaled;
   const updated: Clip = {
     ...c,
     speed: s,
+    ramp: c.ramp
+      ? { points: c.ramp.points.map((q) => ({ ...q, t: q.t * scaled })) }
+      : c.ramp,
     keyframes: c.keyframes.map((tr) => ({
       key: tr.key,
       keys: tr.keys.map((k) => ({ ...k, t: k.t * scaled })),

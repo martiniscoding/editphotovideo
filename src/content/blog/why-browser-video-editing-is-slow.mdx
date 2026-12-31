@@ -15,6 +15,7 @@ draft: true
 featured: false
 relatedTools:
   - /video/edit/
+  - /video/trim/
 ---
 
 Browser video editors have a reputation for being slow, and it is half deserved. The half that is deserved is worth understanding, because it tells you exactly which jobs to give one and which to give a desktop editor — and because the difference between a browser editor that is fine and one that is unusable comes down to a single architectural choice you can check in about a minute.
@@ -85,4 +86,4 @@ A one-gigabyte file on a 10 Mbit/s uplink takes about thirteen minutes to reach 
 
 That is the real shape of the trade. Browser editing is slower per frame and faster per job, on everything short. The crossover is somewhere around "a long project you were going to leave rendering overnight anyway", and below that line the tab wins on wall-clock time while also [never sending your footage anywhere](/blog/best-free-video-editor-no-watermark/).
 
-If you want to see where your own machine sits, the cheapest test is the one that answers several questions at once: [trim a short clip](/blog/trim-a-video-online/) in the [editor](/video/edit/), export it at full quality, and watch how long it takes. If a ten-second export finishes in a couple of seconds, you have hardware encoding and the rest of this article mostly does not apply to you. If it takes ten seconds, you are on the real-time fallback, and you now know to keep the jobs short — or to [compress with a preset](/blog/compress-a-video-for-whatsapp/) rather than fighting a long export.
+If you want to see where your own machine sits, the cheapest test is the one that answers several questions at once: [trim a short clip](/blog/trim-a-video-online/) in the [trimmer](/video/trim/), export it, and watch how long it takes. It exports at the source's own resolution and frame rate, so you are timing a full-quality encode rather than a cheap one. If a ten-second export finishes in a couple of seconds, you have hardware encoding and the rest of this article mostly does not apply to you. If it takes ten seconds, you are on the real-time fallback, and you now know to keep the jobs short — or to [compress with a preset](/blog/compress-a-video-for-whatsapp/) rather than fighting a long export.

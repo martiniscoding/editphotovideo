@@ -1,0 +1,97 @@
+---
+title: "How to Cut the Middle Out of a Video"
+slug: cut-the-middle-out-of-a-video
+description: "Taking a section out of the middle is two cuts and a join, not one range. Here is how to do it in one pass, and where the join will show."
+date: 2027-12-30
+author: epv-team
+category: Video guides
+tags: [video, trim, video editing, export]
+cover:
+  path: /blog/video-trim.svg
+  alt: "A clip with a section marked in the middle, lifted out, and the two ends closing up into a shorter file"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/trim/
+  - /video/edit/
+howTo:
+  name: "Cut a section out of the middle of a video"
+  steps:
+    - name: "Open the trimmer and drop the file in"
+      text: "Open the EPV video trimmer and drag the clip onto the page. It is read off your disk and decoded in the tab, so there is no upload to wait through."
+    - name: "Put the two handles around the part you do not want"
+      text: "Drag the left handle to where the unwanted section starts and the right handle to where it ends. The preview frame follows whichever handle you are dragging, so you are looking at the cut you are making."
+    - name: "Type the times if dragging is not precise enough"
+      text: "The two boxes under the bar take 7, 7.5 or 0:07.5. Reading a timecode off a playback and typing it in beats nudging a handle."
+    - name: "Switch the selection from Keep to Cut"
+      text: "Choose 'Cut this part out'. The highlighted piece is the part that goes, and everything after it moves earlier to meet the part before it."
+    - name: "Check the predicted length and export"
+      text: "The panel shows what you will get — the new length, the frame size and the predicted file size — before anything runs. Press 'Cut it out' and save the file."
+faq:
+  - q: "Does cutting the middle out leave a gap or a black frame?"
+    a: "No. The two halves are joined, so what played after the cut now starts the moment the part before it ends. The sound moves with the picture by exactly the same amount, so nothing goes out of sync."
+  - q: "Can I take out two separate sections at once?"
+    a: "Not in the trimmer, which works on one range at a time. Cut the later section first, then cut the earlier one from the result — doing it in that order means the first cut has not already moved the timecodes you wrote down for the second."
+  - q: "Will the cut be audible?"
+    a: "It will if you cut in the middle of a word, a breath or a sustained note, because the waveform jumps discontinuously. Move both handles onto silence and the join becomes hard to hear. There is no crossfade in the trimmer; the full editor has one."
+  - q: "Is the original file changed?"
+    a: "No. Trimming writes a new file to your downloads folder and never touches the one you dropped in, which is the file the browser only ever read."
+---
+
+Most trim tools are built around one idea: you have a video, and you want a piece of it. Two handles, keep what is between them, done. That covers the front and the back of a clip, which is most edits.
+
+It does not cover the other job, which is just as common and much worse served: there is a section *in the middle* you want gone, and you want to keep everything either side of it. The cough. The thirty seconds where you went to find the right window. The bit where somebody said a name that should not be in the recording.
+
+That is not one cut. It is two cuts and a join, and the number of editors that make it awkward is remarkable. In CapCut it is split, split, select, delete. In Premiere, the documented way to close the gap afterwards is a modifier-held delete — which is a quiet admission that the default behaviour leaves you a hole to tidy up.
+
+## It is one pass here, not two
+
+Worth answering plainly, because it is the thing people assume they will have to do: you do **not** export the first half, export the second half, and then join the two files.
+
+In the [browser video trimmer](/video/trim/) it is a radio button. Put the handles around the section you want gone, switch the selection from "Keep this part" to "Cut this part out", and export once. One decode, one encode, one file in your downloads folder.
+
+Underneath, that button is a ripple delete: the clip is split at your first time and again at your second, the piece between them is dropped, and every clip that started after the second cut is pulled earlier by exactly the length of what came out. Overlays and captions move with it. The result is a single timeline that is shorter by the length of the section, with no gap anywhere in it, and the export walks that timeline once.
+
+Two passes would also cost you quality twice. Export half one, export half two, join them, and the joined file has been through two generations of compression where this has been through one. Doing it in a single pass is not just fewer clicks.
+
+If you want the general background on trimming in the browser — in and out points, the keyboard, the proxy — [the main trimming guide](/blog/trim-a-video-online/) covers it, and this article is the one job it does not.
+
+## Finding the two times
+
+The handles are for getting close and the boxes are for getting it right.
+
+Drag the left handle to roughly where the unwanted section begins. The preview above the bar follows the handle you are holding rather than a playhead, so you are judging the actual frame your cut will land on. Do the same with the right handle. For most cuts — a long silence, a change of scene — that is accurate enough and you are finished in fifteen seconds.
+
+When it is not, use the timecode boxes underneath. They take `7`, `7.5` or `0:07.5`, all of which mean the same thing, so you can play the video somewhere else, note the two times, and type them in. This is much the faster route when the section you are removing is bounded by something you can hear but not see — a sentence in a voiceover, a phone ringing off camera.
+
+A detail that saves a retake: **check the frame on each side of the cut, not the middle of the section.** What you are removing does not matter. What matters is the last frame before the cut and the first frame after it, because those two are about to become neighbours.
+
+## Where the join will show, and how to hide it
+
+A ripple delete produces a hard cut. There is no crossfade, no dissolve, nothing smoothing the boundary. That is the right default — a dissolve on a cut that did not need one looks like a holiday slideshow — but it means the join is as good or as bad as the two frames you chose.
+
+Three rules cover almost every case:
+
+**Cut on silence, not on sound.** Sound is where the join betrays you. The picture can change abruptly and the eye forgives it instantly; the ear does not forgive a word that stops mid-vowel. If there is a pause anywhere near where you wanted to cut, move the handle onto the pause. A cut that is a quarter of a second away from where you intended and lands in silence beats a frame-perfect cut that lands on a consonant.
+
+**Cut on a movement, not on a hold.** If the subject is still on both sides of the cut and the background is identical, the join reads as a jump cut — the person teleports slightly. If they are mid-gesture on both sides, the eye assumes it followed the motion. This is why interview editors cut on the hand coming up.
+
+**Watch for the things that are continuous.** Music under the whole recording is the obvious one: cut nine seconds out of the middle and the music jumps a bar. A clock on the wall, a progress bar on a screen recording, rain, a passing car — anything the viewer can use to measure time will show the edit. Sometimes that is fine. Sometimes it means you want the cut somewhere else entirely.
+
+If the join genuinely needs softening, that is what the full [video editor](/video/edit/) is for: it has a crossfade on the transition between two clips, and the material it dissolves through comes out of the footage you were discarding anyway.
+
+## Two sections, and other shapes of the same job
+
+**Two separate sections to remove.** Do the later one first. Each cut moves every timecode after it earlier, so if you noted down "remove 1:20–1:35 and 3:10–3:40" and you cut the first one, the second one is no longer at 3:10 — it is fifteen seconds earlier. Cutting from the back forwards means every time you wrote down stays correct. The trimmer keeps your file loaded after an export, so the second cut is a drag and a click, not a re-import.
+
+**You want both halves as separate files.** Then you are not cutting the middle out, you are [splitting the video into parts](/blog/split-a-video-into-parts/), which is two exports and a different set of decisions about where the boundary goes.
+
+**The middle is the only bit you want.** That is the plain keep: leave the radio on "Keep this part", put the handles around the good bit, export. Everything outside them is dropped and the result starts at zero.
+
+## The trade-off, stated plainly
+
+Cutting the middle out of a video in the browser re-encodes the whole thing. Every frame is decoded, composited and encoded again, which costs one generation of lossy compression — and that is the price of being able to cut at the exact frame you chose rather than at the nearest keyframe, which is where a copy-the-bytes trim would have to land. [Why that is unavoidable here](/blog/why-trimming-re-encodes-here/) is its own article, and worth reading before you trim anything precious.
+
+The second half of the trade is less obvious and catches people out: a shorter video is not automatically a smaller file. If the clip you dropped in was heavily compressed already, the new encode may well write more bytes per second than the original did, and a thirty-second result can be larger than the sixty-second source. The panel shows the predicted size before you commit, so you will see it coming — and [there is a whole article on why it happens](/blog/why-trimming-made-the-file-bigger/).

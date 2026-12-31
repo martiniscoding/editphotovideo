@@ -1,0 +1,86 @@
+---
+title: "Cutting a Video Down to a Time Limit"
+slug: shorten-a-video-to-a-time-limit
+description: "When the constraint is a number of seconds rather than a moment, the job changes. What to cut first, in what order, and when to stop trimming."
+date: 2028-01-06
+author: epv-team
+category: Video guides
+tags: [video, trim, video editing, upload forms]
+cover:
+  path: /blog/video-trim.svg
+  alt: "A clip measured against a fixed time budget, with the overrun marked for removal"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/trim/
+  - /video/edit/
+faq:
+  - q: "How much can I cut before it stops making sense?"
+    a: "As a rough rule, a talking-head recording carries 10–20% of its length in pauses, throat-clearing and restarts, and that much can come out without anyone noticing. Past about a quarter of the length you are removing content, not slack, and the honest move is to decide what the video is no longer about."
+  - q: "Is speeding the video up cheating?"
+    a: "It is a legitimate tool below about 1.15×, where speech still sounds natural if the pitch is preserved. Above that it starts to read as rushed, and above 1.3× it sounds like a disclaimer at the end of a radio advert. Use it to recover the last few percent, not the first thirty."
+  - q: "Should I cut from the start or the end?"
+    a: "The start, almost always. The opening of an unedited recording is where the dead weight lives — the setup, the hello, the waiting for everyone to join. The ending is usually a conclusion that the video needs."
+  - q: "The limit is a file size, not a length. Does trimming help?"
+    a: "Yes, but it is the weaker lever. File size is roughly bitrate times duration, and the bitrate is usually the bigger one. Halving the length halves the size; a compressor aimed at a target size can often get you the same reduction without losing any of the content."
+---
+
+There are two completely different reasons to shorten a video, and almost everything written about trimming addresses only the first one.
+
+The first is that part of the footage is bad: the camera was pointing at the floor, the first forty seconds are you adjusting the microphone. You cut it because it is not worth keeping, and you stop when it is all gone.
+
+The second is that the footage is fine and there is simply too much of it. A submission form says ninety seconds. A competition says three minutes. A platform will not take anything longer. Nothing in the recording is bad; it just does not fit. This article is about that one, because the method is genuinely different — you are not looking for the worst part, you are spending a budget.
+
+## Start by writing down the number you have to lose
+
+Before you touch a handle, do the subtraction. Not "it needs to be under three minutes" — *"it is 3:41 and I need to lose 51 seconds."*
+
+This matters more than it sounds. Fifty-one seconds is a quantity you can go shopping for. "Too long" is a mood, and the way people edit when they are in a mood is to shave two seconds off the start, watch the whole thing again, shave two seconds off the end, watch it again, and lose an hour.
+
+Then add a margin. Aim for 2:50, not 3:00. Encoders do not reproduce a length to the millisecond, some platforms measure the container's duration rather than the stream's, and a rejection after a long upload costs you far more than ten seconds of content did.
+
+## What to cut, in order of how cheap it is
+
+Work down this list. Stop when you have found your number.
+
+**1. The top.** Almost every unedited recording opens with ten to thirty seconds that nobody needs: the pause before you started talking, the "right, okay", the shuffling. This is free. It is not content and removing it improves the video regardless of the limit. If your overrun is small, you may be finished here — see [topping and tailing a recording](/blog/top-and-tail-a-screen-recording/) for where exactly to put the cut.
+
+**2. The tail.** Cheaper than it looks, but less so than the top: the ending usually contains a conclusion that is doing real work. Cut the part after the conclusion — the reaching for the stop button, the trailing "yeah, so" — and leave the conclusion itself.
+
+**3. The restarts.** Anywhere you said a sentence badly, stopped, and said it again. Both versions are in the file and only one is needed. These are pure profit and they are often five to ten seconds each. Take them out with a [middle cut](/blog/cut-the-middle-out-of-a-video/), which is one pass in the trimmer rather than a split-and-rejoin.
+
+**4. The pauses.** A talking-head recording typically carries 10–20% of its length in dead air, and taking it out usually makes the delivery sound *better*, not worse. This is the single largest reservoir of slack in most recordings and it costs no content at all. It is also the fiddliest to do by hand, which is why [cutting the dead air out](/blog/remove-dead-air-from-a-recording/) is its own article and why the full editor has a tool for it.
+
+**5. The digression.** Now you are cutting content. Find the one part that is genuinely least connected to the rest and take all of it, as a block. One clean removal of thirty seconds is far better than six seconds shaved off five different sections, because trimming everything evenly removes the air that made each part comprehensible.
+
+**6. Speed.** The last resort and a real one. In the full video editor, the clip's Playback panel has a speed slider from 0.1× to 8× and a **Preserve pitch** toggle. At 1.05× to 1.15× with pitch preserved, speech sounds normal to almost everybody and you recover 5–13% of the length without removing a word. Above 1.2× listeners start to describe the speaker as rushed even when they cannot say why.
+
+Do not reach for speed first. A video that is 20% too long and has been sped up by 1.2× sounds worse than the same video with the pauses taken out, and the pauses were free.
+
+## Doing the cuts
+
+For a single range — keep this part, or lift that part out — the [browser trimmer](/video/trim/) is the shortest path: two handles or two typed timecodes, a radio button for whether the selection is the part you keep or the part that goes, and the resulting length shown before you export anything. That last detail is what makes the budget method work: you can watch the number come down towards your target as you adjust, rather than exporting to find out.
+
+The file stays loaded after an export, so removing three separate restarts is three rounds of *drag, drag, export* rather than three imports.
+
+One ordering rule, and it is the one that catches everybody: **when you are removing several sections, work backwards through the file.** Every cut moves all the timecodes after it earlier by the length of what came out. If you wrote down four places to cut and you start at the front, the other three are all wrong by the time you get to them.
+
+If the edit has grown past four or five separate removals, stop using a single-range tool and open the full editor, where the whole plan lives on one timeline and you export once at the end.
+
+## When trimming is not the answer
+
+Two cases, both common.
+
+**The limit is a file size.** Then length is the weaker of the two levers. Size is roughly bitrate times duration: cutting the video in half halves the file, but so does halving the bitrate, and that costs you no content at all. Try the size-targeted route first and only trim if it will not reach. Be aware, too, that a trimmed file is not automatically smaller — [sometimes it is bigger](/blog/why-trimming-made-the-file-bigger/), which is the single most confusing thing about editing video in any tool.
+
+**The limit belongs to a specific platform.** Length caps move, and they frequently differ by account type and by whether you are posting from a browser or a phone. Find the number that applies to *your* account — from the platform's own help pages while signed in, or by attaching the full-length file to the composer and reading the error — rather than trusting the figure a blog post from two years ago quotes.
+
+## The trade-off
+
+If the overrun is small — under about a fifth of the length — you can almost always hit the limit without losing any content, because that much slack exists in any unedited recording as pauses and false starts, and removing it is an improvement.
+
+Past that, you are making an editorial decision, and the honest framing is this: **you cannot keep everything and keep the pacing.** If you take the remaining time evenly off every section, you get a video that covers everything badly. If you remove one section entirely, you get a shorter video that is still good, about a smaller subject. The second is almost always the better film, and the first is what people do under time pressure.
+
+The general background on cutting in the browser, including what re-encoding costs you, is in [the trimming guide](/blog/trim-a-video-online/).

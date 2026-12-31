@@ -1,0 +1,111 @@
+---
+title: "Why Your PDF Is Enormous"
+slug: why-your-pdf-is-huge
+description: "A PDF of photos is the photos plus about half a kilobyte. The size is decided before you assemble it, which is also the only place you can fix it."
+date: 2028-04-02
+author: epv-team
+category: File formats
+tags: [pdf, file size, compression, documents]
+cover:
+  path: /blog/print-paper.svg
+  alt: "A PDF file broken into its parts, with the photographs filling almost all of the bar"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/pdf/
+  - /photo/compress/
+faq:
+  - q: "How do I reduce the size of a PDF?"
+    a: "If it is a PDF of photographs, shrink the photographs and rebuild it. The PDF structure around them is a rounding error — under a kilobyte for a ten-page file — so there is nothing else in there to remove. Compressing an assembled PDF just re-encodes the same images a second time, which costs quality for the same result."
+  - q: "Why is my scanned PDF bigger than a PDF of photographs?"
+    a: "Scanner defaults. A 600 DPI colour scan of an A4 page is roughly 35 million pixels, several times a phone photograph, and scans of text compress badly as JPEG because sharp black edges on white are exactly what JPEG handles worst. 300 DPI greyscale removes most of the problem before compression starts."
+  - q: "Why did my PDF get bigger when I added screenshots?"
+    a: "Screenshots are usually PNG, and a PNG has to be re-encoded as JPEG to go into the PDF. JPEG is poor at flat colour and sharp text, so a 200 KB screenshot can land as an 800 KB page — bigger and slightly blurrier at the same time."
+  - q: "Does setting a size limit damage the photos?"
+    a: "Yes, deliberately. Every image is re-encoded smaller — fewer pixels and lower JPEG quality — until the whole file fits. That includes JPEGs which would otherwise have been copied in untouched with no loss at all, so leave the limit off unless a portal is forcing it."
+  - q: "Can I compress a PDF someone sent me?"
+    a: "Not here. This site builds PDFs from images and never opens an existing one, so there is nothing to compress. If you have the original photographs, rebuild. If you only have the PDF, you need software that can open it."
+---
+
+Ten pages of photographed documents came out as a 34 MB file and the portal accepts 5 MB. The instinct is to look for a setting inside the PDF that is wrong. There isn't one.
+
+A PDF built from photographs is, almost exactly, **the photographs**. Everything else — the page objects, the content streams, the cross-reference table, the structural scaffolding that makes it a document — is measured in hundreds of bytes. Measured on real files, the builder here adds about **460 bytes per page** plus about **760 bytes fixed**. For a ten-page file:
+
+> 760 + (460 × 10) = **5,160 bytes**, or about 5 KB
+
+Against 34 MB of photographs, that is 0.015% of the file. There is no overhead to trim, no clever setting, no compression pass that has been left switched off. If the PDF is enormous, the images in it are enormous, and that is the entire diagnosis.
+
+(If the complaint is that the pages come out *cropped* rather than large, that is a shape problem rather than a size one and it starts at [why your print came out cropped](/blog/why-your-print-came-out-cropped/) — nothing on this page will help with it.)
+
+## The arithmetic, which you can run on your own folder
+
+Select the source images, look at the total size, and you have your answer before you build anything.
+
+| Source | Typical size each | Ten pages |
+| --- | --- | --- |
+| Phone photo of a document, 12 MP | 3–4 MB | 30–40 MB |
+| Phone photo, HEIC | 1.5–2.5 MB | 15–25 MB |
+| 300 DPI colour scan of A4 | 3–6 MB | 30–60 MB |
+| 600 DPI colour scan of A4 | 10–25 MB | 100–250 MB |
+| Compressed JPEG at 1600 px | 200–400 KB | 2–4 MB |
+| Screenshot, PNG | 150 KB–2 MB | varies wildly |
+
+The bottom rows are the point. The same ten pages are a 34 MB file or a 3 MB file depending entirely on what you fed in, and the PDF builder had no say in it either way.
+
+## The two things that make it worse than you expect
+
+**JPEGs go in untouched; everything else does not.** A PDF can carry JPEG data directly, so a JPEG page is literally your original file — no quality lost, and no size saved either. Anything that is not a JPEG has to be converted on the way in, and here that means re-encoding as JPEG at about 92% quality.
+
+For photographs, that conversion is invisible and roughly size-neutral. For **screenshots and anything with flat colour and sharp text, it is a double penalty**: JPEG is bad at exactly that content, so the page both gains halos around the lettering and frequently comes out larger than the PNG it replaced. A 200 KB screenshot of a spreadsheet can land as an 800 KB page. If your PDF grew when you added screenshots, this is why.
+
+**Scans are bigger than photographs, which surprises everyone.** A 600 DPI colour scan of an A4 page is about 35 million pixels — three times a 12-megapixel phone photo — and scanner software defaults to settings nobody chose. Dropping to 300 DPI quarters the pixel count, and greyscale removes two of the three colour channels on content that has no colour worth keeping. [Compressing a scanned document](/blog/compress-a-scanned-document/) covers why scans respond to completely different levers from photographs, and it is the single most useful thing to read if your pages came off a scanner bed.
+
+## Compress before you assemble, not after
+
+This is the whole practical lesson, and it follows directly from the arithmetic above.
+
+Shrink the images as images — at full control, one at a time or in a batch, checking legibility as you go — and then build the PDF from the shrunk files. The [compressor](/photo/compress/) takes a target size per image and searches for the highest JPEG quality that lands under it, which is a better outcome than any blanket reduction.
+
+Working the other way round costs you twice. Re-encoding an assembled PDF means decoding JPEGs and encoding them again, which is a second generation of loss on top of the first, and JPEG damage accumulates — every save discards a little more, permanently. You get the same file size for a worse-looking document.
+
+There is a rule of thumb for what to aim at per page. Divide your cap by the number of pages, take 90% of that for safety, and compress each image to the result. For a 5 MB cap over ten pages: 500 KB each, call it 450 KB. A photographed A4 page at 450 KB is comfortably legible. At 70 KB it is not, and no amount of tool choice changes that.
+
+## The built-in size limit, and what it actually does
+
+[The PDF builder](/photo/pdf/) has a size budget: tick the limit, type a number like `2 MB`, and it shrinks the images until the whole file fits.
+
+How it works, because knowing changes how you use it. The budget is for the finished file, so the overhead is subtracted first and the remainder divided among the pages:
+
+> room = budget − 760 − (460 × pages)
+> per image = room ÷ pages
+
+It then shrinks every image to that per-image budget, builds the file, **measures it**, and if the result is still over, scales the per-image figure down by how far out it was and tries again — up to three passes. If it cannot get there without dropping images below a readable size, it stops, hands you the smallest it managed, and says so plainly rather than silently producing something unusable.
+
+Two things to take from that. First, the limit re-encodes **everything**, including JPEGs that would have been copied in losslessly, so a file built with the limit off and one built with a generous limit on are not the same file. Leave it off when nothing is forcing it. Second, it reports how far the images had to be scaled — and if it tells you they were reduced to a third of their width, open the result and read the small print before you submit it. The tool can hit a number; only you can tell whether the document is still a document.
+
+One ambiguity worth pre-empting: the size field treats `MB` as 1024-based, so `2 MB` means 2,097,152 bytes. Portals vary on this. Ask for a little under the stated cap and the question evaporates.
+
+## Things that will not help
+
+**Changing the page size.** A4 against Letter against fit-to-image alters a handful of bytes in the page box and nothing else. [PDF page sizes](/blog/pdf-page-size-explained/) covers what that setting does do, which is a geometry question rather than a size one.
+
+**Removing the margin.** It changes where the image sits, not how many pixels it has.
+
+**Printing to PDF from a PDF viewer.** On some systems this re-encodes every image at an unknown quality; on others it embeds the originals unchanged and produces a file the same size or larger. You cannot tell which you got without measuring, and you have no control over either.
+
+**Converting to a different format first.** PNG, WebP and HEIC all have to become JPEG to go into a PDF, so converting to PNG on the way in makes the file larger, not smaller.
+
+**Hoping.** A 34 MB folder of photographs does not become a 5 MB PDF by being assembled differently. The pixels have to go.
+
+## The order that works
+
+1. Count the pages and divide the cap by that number to get a per-page budget.
+2. Compress each image to about 90% of that figure, checking the smallest text on each as you go.
+3. Assemble, with the size limit **off**, because step 2 has already done the work properly.
+4. Open the result, check the size, check the page count, read the small print.
+
+That sequence gives you a document that is under the cap and still readable, which is the pair of properties that actually matters. [Turning photos into a PDF an office will accept](/blog/photos-to-pdf-for-an-application/) is the rest of the submission checklist.
+
+Everything here — the compression, the measurement, the assembly — runs in your browser on your own machine. For a document set that usually contains a passport page, a payslip or a signed contract, the fact that none of it is uploaded is worth as much as the file size.

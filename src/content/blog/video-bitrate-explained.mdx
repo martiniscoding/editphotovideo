@@ -1,0 +1,99 @@
+---
+title: "Video Bitrate Explained, With Numbers"
+slug: video-bitrate-explained
+description: "Bitrate is bits per second, but the number that decides how a video looks is bits per pixel per frame. Here is the model, the constants, and the arithmetic."
+date: 2027-08-25
+author: epv-team
+category: Video guides
+tags: [video, bitrate, file size, quality]
+cover:
+  path: /blog/video-size.svg
+  alt: "A bitrate-by-duration diagram used to explain what bits per second buy in a video file"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/compress/
+  - /video/edit/
+---
+
+Bitrate is the number of bits a video file spends on each second of itself. It is usually written in megabits per second, `Mbit/s` or `Mbps`, and the lower-case `b` matters: a megabit is an eighth of a megabyte, so 8 Mbit/s is one megabyte of file per second of footage.
+
+That definition is easy and almost useless on its own, because the same bitrate produces an excellent picture in one clip and a broken one in the next. The number that predicts how a video will look is a ratio, and this article is about that ratio.
+
+Bitrate is one of the five terms that decide a video's file size; if you have not met the others, [why video files are so big](/blog/why-is-my-video-file-so-big/) introduces all of them. This one gets its own article because everything else in the subject leans on it.
+
+## Bits per pixel per frame
+
+Take the bitrate and divide it by how many pixels the encoder has to describe each second:
+
+**bits per pixel per frame = bitrate ÷ (width × height × frame rate)**
+
+A 1080p clip at 30 frames a second asks the encoder to produce 1920 × 1080 × 30 = 62.2 million pixels every second. At 8 Mbit/s that is 8,000,000 ÷ 62,200,000 = **0.129 bits per pixel per frame**.
+
+That figure is the anchor for everything below. It is roughly where every streaming service converges for 1080p H.264, it is where our own bitrate model is calibrated, and it is a good working definition of "looks right and is not wasteful".
+
+Now watch what happens when the resolution changes and the bitrate does not. The same 8 Mbit/s spread over 4K at 30 fps — 249 million pixels a second — is 0.032 bits per pixel per frame, a quarter of the anchor. Same bitrate, same encoder, same content, and the result is visibly broken. The bitrate did not change; what it was asked to cover did.
+
+This is why "what bitrate should I use" cannot be answered without knowing the resolution and frame rate, and why the answer to a lot of compression problems is to reduce the pixels rather than to raise the bits.
+
+## A table to keep
+
+Multiply the pixel count by the frame rate, multiply by the bits-per-pixel figure you want, and you have a bitrate. Done once, it looks like this:
+
+| Resolution and rate | Pixels per second | At 0.13 bpp (good) | At 0.07 bpp (web) | At 0.042 bpp (floor) |
+| --- | --- | --- | --- | --- |
+| 480p30 (854 × 480) | 12.3 M | 1.6 Mbit/s | 0.9 Mbit/s | 0.5 Mbit/s |
+| 720p30 | 27.6 M | 3.6 Mbit/s | 1.9 Mbit/s | 1.2 Mbit/s |
+| 1080p30 | 62.2 M | 8.1 Mbit/s | 4.4 Mbit/s | 2.6 Mbit/s |
+| 1080p60 | 124 M | 13.5 Mbit/s * | 7.3 Mbit/s * | 4.4 Mbit/s * |
+| 4K30 | 249 M | 32 Mbit/s | 17 Mbit/s | 10 Mbit/s |
+
+\* Frame rate is sub-linear in practice — see below — so the 60 fps row overstates what you actually need by roughly 20%.
+
+The three columns are worth naming. **0.13** is a good-looking export you would be happy to keep. **0.07** is a web file: obviously compressed if you look for it, perfectly watchable if you do not. **0.042** is the floor — the point below which a picture stops holding together and starts breaking into blocks on movement. That last figure is not a standard; it is the threshold our own size planner uses when it decides whether to drop a clip down a resolution step rather than keep it big and let it fall apart.
+
+## Four corrections to the simple model
+
+The ratio above is the first approximation. Four things bend it.
+
+**Codec efficiency.** The table assumes H.264. A newer codec needs fewer bits for the same look. As rough multipliers against H.264: VP9 about 0.72, H.265 about 0.65, AV1 about 0.58. Those are deliberately more conservative than the headline "half the bitrate" claims, because those claims come from slow software encoders at high settings, and what a browser or a phone actually reaches for is a hardware encoder that gives up a good part of the theoretical gain. Which codec is in which file is a separate question, covered in [video formats explained](/blog/video-formats-explained/).
+
+**Frame rate is sub-linear.** Doubling the frame rate does not double the bits needed. Consecutive frames at 60 fps are more similar to each other than consecutive frames at 30, so the differences the codec stores are smaller. A reasonable exponent is around 0.75: twice the frames costs about 1.7 times the bits, not 2. This is why dropping 60 fps to 30 saves perhaps 20–30% rather than half.
+
+**Content.** The largest correction and the one no formula captures. A codec spends bits where the picture changes. A static shot of a presenter against a plain wall might look perfect at half the table's figure. A handheld pan across foliage, a snowstorm, confetti, or a game capture with particle effects will blow through it, because every pixel changes every frame and there is nothing to predict. Grain and sensor noise do the same thing: they are random, and random does not compress.
+
+**Motion headroom.** Because of the point above, a bitrate tuned on average content fails on the difficult minute. Adding 10–15% of headroom is cheap insurance against smeared, blocky motion in the one shot that mattered.
+
+## Variable bitrate, and why your export missed
+
+Two modes, and the difference explains a common frustration.
+
+**Constant bitrate (CBR)** spends the same number of bits on every second regardless of what is happening. Predictable size, wasteful on easy footage, inadequate on hard footage. Used where the transport demands a steady rate — live streaming, broadcast.
+
+**Variable bitrate (VBR)** moves bits around: more on the difficult seconds, fewer on the easy ones, aiming at a stated average. Better picture for the same total size, and the right default for a file you are going to send somewhere.
+
+The catch, and it is worth knowing before it surprises you: **a requested bitrate is a target the encoder aims at, not a ceiling it enforces.** Give a VBR encoder a hard clip and a modest rate and it will frequently land a few per cent over. Browser encoders in particular treat the figure as a suggestion. This is why a size-targeted export sometimes needs a second pass with the rate scaled down by exactly how much it missed by — the correction a two-pass encoder makes internally, done once, after the fact.
+
+A tool that reports the overshoot and offers that pass is behaving correctly. A tool that hands you a file over the limit without mentioning it has simply moved the discovery to your upload screen.
+
+## Audio bitrate
+
+Smaller, simpler, and usually ignorable. Stereo AAC at 128 kbit/s is transparent for speech and fine for music in a clip; 192 kbit/s is generous; 64 kbit/s is noticeably thin but perfectly intelligible for a voice.
+
+In megabytes: 128 kbit/s is about 0.96 MB per minute. On a 25 MB budget for a short clip that is noise. On a tight budget for a long clip it is a real fraction, which is why a size-targeted encode will reduce the audio rate first, and only drop the track entirely when keeping it would leave no picture at all.
+
+## What to do with all this
+
+Two uses, and they are the only ones you need.
+
+**Forwards.** You have a bitrate and want to know if it is sensible: divide by width × height × frame rate and compare against 0.13 / 0.07 / 0.042. Above 0.13 you are probably wasting file size. Below 0.042 you are probably wasting your time.
+
+**Backwards.** You have a size limit and want to know what it supports: multiply the limit in megabytes by 8, divide by the clip's length in seconds, and look the result up in the table. If the budget lands below the floor column for your resolution, the resolution has to come down. That decision — which it is a mistake to make by eye — is the one the [video compressor](/video/compress/) makes for you: you give it a size and it works out which rung of the resolution ladder leaves enough bits per pixel to be worth looking at, then shows you the predicted size before it starts.
+
+## The trade-off
+
+Bitrate is the only setting in video that buys quality directly, which makes it tempting to treat it as the single dial that matters. It is not, because the thing you perceive is the ratio, not the rate.
+
+**You can spend the same bits on more pixels or on better pixels, and you cannot have both.** A 1080p export at 2 Mbit/s and a 720p export at 2 Mbit/s produce identically sized files, and the 720p one looks better to everyone, on every screen. The 1080p number looks better on the export dialog. That is the whole of the choice, and getting it wrong is the most common reason a compressed video looks broken rather than merely small — which is also the subject of [does lowering resolution shrink a video](/blog/resolution-vs-file-size-in-video/), where the same relationship catches people from the other direction. If you would rather pay nothing at all for a smaller file, [compressing without losing quality](/blog/compress-a-video-without-losing-quality/) explains how little that actually buys you.

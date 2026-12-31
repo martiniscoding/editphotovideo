@@ -5,8 +5,9 @@
    and referenced everywhere else rather than restated per page with slightly
    different values — which is how a knowledge panel ends up confused. */
 
-import { SITE, SITE_NAME, ORG_ID, WEBSITE_ID, abs } from "./site";
+import { SITE, SITE_NAME, APP_ID, ORG_ID, WEBSITE_ID, abs } from "./site";
 import type { Post } from "./content";
+import type { Tool } from "./site";
 import type { Author } from "../content/authors";
 
 export type Json = Record<string, unknown>;
@@ -153,6 +154,101 @@ export function collectionNodes(opts: {
       })),
     },
   ];
+}
+
+/* -------------------------------------------------------------------------
+   Tool pages
+
+   The tool pages take the most search traffic on the site and, until these
+   existed, carried nothing but the site-wide @graph from app/layout.tsx —
+   twenty-eight pages all describing the same one application at the same one
+   URL. A product query ("free video trimmer") that lands on /video/trim/ had
+   no machine-readable statement that /video/trim/ is a free application at
+   all, and no breadcrumb to tell Google where it sits.
+
+   Everything here references `#org`, `#website` and `#app` by @id rather than
+   restating them, so there is exactly one description of the publisher in the
+   graph and twenty-eight pointers to it.
+------------------------------------------------------------------------- */
+
+/** "photo" or "video" — the hub a tool hangs under. */
+export type ToolKind = "photo" | "video";
+
+export function toolKind(path: string): ToolKind {
+  return path.startsWith("/video/") ? "video" : "photo";
+}
+
+const HUB: Record<ToolKind, { name: string; path: string; sub: string }> = {
+  photo: { name: "Photo tools", path: "/photo/", sub: "Photo editing" },
+  video: { name: "Video tools", path: "/video/", sub: "Video editing" },
+};
+
+/* `price: "0"` with `isAccessibleForFree` is the pair Google's own docs use
+   for a free application; one without the other is routinely read as a
+   missing price rather than a free product. `operatingSystem` and
+   `browserRequirements` are copied in intent from the site-wide node — they
+   are the honest answer to "will this run on my machine", and they are the
+   properties a software result is built from. */
+export function toolAppNode(tool: Tool): Json {
+  const url = abs(tool.path);
+  const kind = toolKind(tool.path);
+  return {
+    "@type": "WebApplication",
+    "@id": `${url}#app`,
+    name: tool.name,
+    url,
+    description: tool.blurb,
+    applicationCategory: "MultimediaApplication",
+    applicationSubCategory: HUB[kind].sub,
+    operatingSystem: "Any browser (Windows, macOS, Linux, Android, iOS)",
+    browserRequirements: "Requires a modern browser. No account, no install.",
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": APP_ID },
+    inLanguage: "en",
+  };
+}
+
+/** Home → Photo/Video tools → this tool. */
+export function toolCrumbs(tool: Tool): Crumb[] {
+  const hub = HUB[toolKind(tool.path)];
+  return [
+    { name: "Home", path: "/" },
+    { name: hub.name, path: hub.path },
+    { name: tool.name, path: tool.path },
+  ];
+}
+
+/** Home → Photo/Video tools. */
+export function hubCrumbs(kind: ToolKind): Crumb[] {
+  return [
+    { name: "Home", path: "/" },
+    { name: HUB[kind].name, path: HUB[kind].path },
+  ];
+}
+
+/** The ItemList a hub page publishes for the tools it links to. */
+export function toolListNode(tools: Tool[], pagePath: string): Json {
+  const url = abs(pagePath);
+  return {
+    "@type": "ItemList",
+    "@id": `${url}#tools`,
+    name: `${HUB[toolKind(pagePath)].name} on ${SITE_NAME}`,
+    numberOfItems: tools.length,
+    itemListElement: tools.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.name,
+      description: t.blurb,
+      url: abs(t.path),
+    })),
+  };
 }
 
 /** Wraps nodes in the @graph envelope the rest of the site uses. */

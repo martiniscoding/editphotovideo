@@ -1,0 +1,103 @@
+---
+title: "MP4 or MOV: What Actually Differs"
+slug: mp4-vs-mov
+description: "These two are the same format, and one parser reads both. The real differences are a brand code, what else each may hold, and who will open the file."
+date: 2027-10-07
+author: epv-team
+category: Video guides
+tags: [video, file formats, mp4, comparison]
+cover:
+  path: /blog/video-formats.svg
+  alt: "An MP4 and a MOV shown side by side as nearly identical boxes with different brand labels"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /video/convert/
+faq:
+  - q: "Is MP4 better quality than MOV?"
+    a: "Neither container affects quality at all. They are boxes; the picture quality is set by the codec inside and the bitrate it was given. An MP4 and a MOV holding the same H.264 stream are visually identical, because they are the same stream."
+  - q: "Is a MOV bigger than an MP4?"
+    a: "Not because of the container, which accounts for a fraction of a percent. MOV files are often bigger in practice because the things that produce them — professional cameras, finishing software — also tend to use lightly compressed codecs like ProRes. That is the codec, not the box."
+  - q: "Can I just rename .mov to .mp4?"
+    a: "It often appears to work, because the two structures are so close, and it is still a bad idea. Some players check the brand declared inside the file rather than the extension, and a MOV holding something an MP4 is not supposed to hold will fail in ways that are hard to diagnose later. Convert properly."
+  - q: "Which should I keep as my master copy?"
+    a: "Whatever your original is, untouched. Both containers hold the same data equally well, and every conversion costs a generation. Keep the camera file and export delivery copies from it."
+  - q: "Why does my MOV not play on Windows?"
+    a: "Almost always the codec inside rather than the container. Recent iPhones record HEVC by default, and Windows does not decode it out of the box. Converting the video to H.264 removes the problem regardless of which box it ends up in."
+---
+
+Short answer: structurally, nothing that matters. MP4 was standardised from Apple's QuickTime file format, and the two are close enough that one piece of code reads both and that converting between them needs no decoder at all.
+
+That is not a figure of speech. The demuxer in this site's video engine is described in its own header as handling "MP4/MOV/M4V/M4A" — one parser, one set of box-walking logic, four extensions. They are not four formats that happen to be similar; they are one structure with different labels on the front.
+
+So the interesting question is not what differs technically. It is why the two names persist, and which one you should be holding.
+
+## The same bones
+
+Both store everything in nested boxes: a header box, a movie box describing the tracks, sample tables saying where each frame lives and when it should be shown, and the media data itself. Open either in a hex editor and the four-character box names are the same ones.
+
+This is because MP4 is a descendant. Apple submitted the QuickTime file format as the basis for the MPEG-4 container, and the standards body built on it. MOV did not copy MP4; MP4 came out of MOV.
+
+The practical consequence is that nearly every structural question about one has the same answer for the other. Seeking works the same way. Rotation is signalled the same way, through a display matrix in the track header, which is why a phone clip can arrive sideways from either container. Edit lists, timescales, fragment support — all shared.
+
+## The four characters that tell them apart
+
+Near the start of every such file there is a `ftyp` box carrying a list of **brands**: four-character codes declaring which flavour of the specification the file conforms to. `qt  ` means QuickTime. `isom`, `mp42` and friends mean MP4.
+
+That is genuinely the main thing distinguishing them, and it is the thing our demuxer reads for the purpose — the brands are noted as "useful for telling MOV from MP4 in the UI", because after you have parsed the file the extension is no longer the authority on what it is.
+
+The brand matters because it tells a strict reader which rules apply. QuickTime permits things the MP4 specification does not, and a player that has been told "this is an MP4" may refuse a structure that is perfectly legal QuickTime.
+
+## Why swapping between them needs no decoder
+
+Here is the consequence that proves how close these two are, and it is the most useful fact in the article.
+
+Both are **ISO base media files**. Both hold a `moov` box describing the tracks and an `mdat` box holding the media. The differences come down to three things: the brand in the `ftyp`, the layout of the metadata box, and the MIME type the file is served with.
+
+So converting one to the other does not require decoding anything. You read the compressed samples out of one container and write the same bytes into the other. The picture and the sound come out **bit-identical** — not "visually indistinguishable", identical — and the job takes about as long as reading the file, rather than the twenty minutes a decode-and-re-encode would cost on a large one. That operation is called a remux, or a stream copy.
+
+It is not quite free of difficulty, and the difficulties are instructive about how much timing information these containers carry. Two in particular:
+
+**Edit lists.** An `elst` box can say "start the media here" or "hold silence for this long first", and a reader that has already applied those corrections must not hand the corrected times to a writer that is about to apply them again. Get that wrong and the correction lands twice.
+
+**Audio priming.** An AAC encoder emits a few silent samples before the real audio begins, and the edit list is what hides them. The number is encoder-specific: Apple's AudioToolbox primes 2,112 samples where Chrome's bundled encoder primes 1,024. Assume the local figure for a file made somewhere else and the sound shifts by roughly 22 milliseconds against the picture — small enough to pass unnoticed and large enough to be wrong.
+
+Both of those are solvable, and the fact that they are the hard part tells you how trivial the container difference itself is. Between an MP4 and a WebM there is no equivalent shortcut at all, because the codecs on either side have nothing in common.
+
+## What a MOV is allowed to hold
+
+This is where the difference stops being cosmetic. In practice, MOV is the container of the production floor, and the things produced there are not things MP4 readers expect.
+
+**Professional intermediate codecs.** ProRes and DNxHD live in MOV. They are lightly compressed by design, because they exist to be edited rather than delivered — enormous files that decode cheaply. Very little outside professional software can read them, and no browser can. If a `.mov` from a camera or an edit suite refuses to open anywhere consumer, this is overwhelmingly the reason.
+
+**Alpha channels.** ProRes 4444 carries transparency, which is how a graphic with a transparent background moves between applications. An H.264 MP4 has nowhere to put that.
+
+**Timecode tracks.** Broadcast and multi-camera workflows depend on them, and they are routine in MOV and unusual in MP4.
+
+**Several audio tracks.** Separate microphone feeds kept apart rather than mixed. The container supports it on both sides; the software that produces it writes MOV.
+
+None of these appear in a MOV from your phone. A phone MOV holds H.264 or HEVC with AAC, which is exactly what a phone MP4 holds. That is worth knowing, because it means the MOV sitting on your desktop is probably not special in any way.
+
+## So why did yours not play
+
+Because of the codec, not the box. A MOV that fails on Windows is nearly always an HEVC recording from a recent iPhone, and the same video in an `.mp4` would have failed identically. A MOV that fails everywhere is nearly always ProRes.
+
+[The extension names the container, not what is inside it](/blog/container-vs-codec/), and this pair is the clearest demonstration of the point: two names, one structure, and all the observable differences coming from a layer the names never mention. If something is refusing your file, [work through the symptoms](/blog/why-your-video-wont-play/) rather than assuming the container is at fault.
+
+## Which to use
+
+**For anything leaving your machine: MP4.** Not because it is better, but because it is the name everything expects. Upload forms match on extension. Slide software filters on it. Android handles MP4 without a thought and treats MOV as an oddity. The box is the same; the assumptions people have made about the box are not.
+
+**For an Apple-native workflow with footage that is staying there: MOV is fine** and may be necessary, if the codec you need only exists there.
+
+**For a master copy: keep whatever the camera gave you.** Converting a MOV to an MP4 to tidy up your folder costs a generation of quality for no benefit, because the container was never the thing taking up space.
+
+If you do need to move one across, [the converter](/video/convert/) will take a MOV your browser can decode and write an H.264 MP4 of it on your own machine, with no upload. Be aware of what that costs: it decodes and re-encodes rather than copying the compressed data across, which is the right behaviour when the codec is the problem and an unnecessary expense when it is not. The full walkthrough, including when a stream-copy tool is the better choice, is in [converting MOV to MP4](/blog/convert-mov-to-mp4/).
+
+## The trade-off worth naming
+
+MOV is the richer container and MP4 is the one people open. Everything that makes MOV useful — the professional codecs, the extra tracks, the timecode — is also what makes a MOV an awkward thing to hand to someone.
+
+So keep the capable version while you are working, and deliver the compatible one. The cost of getting it the wrong way round is asymmetric: an unnecessary MP4 loses you some options you were not using, and an unnecessary MOV loses you a recipient.

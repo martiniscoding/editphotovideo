@@ -21,6 +21,11 @@
 /blog/*/opengraph-image
   Content-Type: image/png
 
+# Author social preview images, from src/app/authors/[slug]/opengraph-image.tsx.
+# Extensionless like the two above, and so needing the same declaration.
+/authors/*/opengraph-image
+  Content-Type: image/png
+
 # Matting model weights and the onnxruntime WASM binary.
 #
 # `immutable` is safe here for the same reason it is safe on /_next/static/*

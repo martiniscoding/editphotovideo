@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="8" y="8" width="1184" height="614" fill="none" stroke="#e6e1ee" stroke-width="2"/>
+
+  <!-- Left: the claim -->
+  <text x="72" y="130" font-family="Verdana,DejaVu Sans,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#5a46d6">PRINT, PAPER &amp; PDF</text>
+  <text x="72" y="238" font-family="Verdana,DejaVu Sans,sans-serif" font-size="50" font-weight="700" fill="#16101c">Paper has a shape.</text>
+  <text x="72" y="302" font-family="Verdana,DejaVu Sans,sans-serif" font-size="50" font-weight="700" fill="#16101c">Your photo has</text>
+  <text x="72" y="366" font-family="Verdana,DejaVu Sans,sans-serif" font-size="50" font-weight="700" fill="#16101c">another one.</text>
+  <rect x="72" y="412" width="120" height="3" fill="#5a46d6"/>
+  <text x="72" y="470" font-family="Verdana,DejaVu Sans,sans-serif" font-size="22" fill="#16101c" opacity="0.72">The same 3:2 photo, on two sheets.</text>
+  <text x="72" y="548" font-family="Verdana,DejaVu Sans,sans-serif" font-size="20" fill="#16101c" opacity="0.45">editphotovideo.com — free, nothing uploaded</text>
+
+  <!-- Right, panel 1: 4x6 paper, 3:2 photo, exact fit -->
+  <g>
+    <rect x="636" y="150" width="252" height="168" fill="none" stroke="#16101c" stroke-width="2"/>
+    <rect x="636" y="150" width="252" height="168" fill="#1f8a5b" opacity="0.14"/>
+    <rect x="636" y="150" width="252" height="168" fill="none" stroke="#1f8a5b" stroke-width="3"/>
+    <path d="M660 300 L700 230 L730 262 L772 198 L864 300 Z" fill="#1f8a5b" opacity="0.5"/>
+    <circle cx="690" cy="188" r="16" fill="#1f8a5b" opacity="0.5"/>
+    <text x="636" y="134" font-family="Verdana,DejaVu Sans,sans-serif" font-size="20" font-weight="700" fill="#16101c">4 × 6 in — 1 : 1.5</text>
+    <text x="636" y="348" font-family="Verdana,DejaVu Sans,sans-serif" font-size="19" fill="#1f8a5b">photo fills it exactly</text>
+    <text x="636" y="376" font-family="Verdana,DejaVu Sans,sans-serif" font-size="17" fill="#16101c" opacity="0.5">nothing cropped, no border</text>
+  </g>
+
+  <!-- Right, panel 2: A4 portrait, same photo contained, coral bands -->
+  <g>
+    <rect x="960" y="110" width="160" height="226" fill="none" stroke="#16101c" stroke-width="2"/>
+    <rect x="960" y="110" width="160" height="60" fill="#c75429" opacity="0.22"/>
+    <rect x="960" y="277" width="160" height="59" fill="#c75429" opacity="0.22"/>
+    <rect x="960" y="170" width="160" height="107" fill="#1f8a5b" opacity="0.14"/>
+    <rect x="960" y="170" width="160" height="107" fill="none" stroke="#1f8a5b" stroke-width="3"/>
+    <path d="M975 266 L1000 222 L1019 242 L1046 201 L1104 266 Z" fill="#1f8a5b" opacity="0.5"/>
+    <circle cx="994" cy="195" r="10" fill="#1f8a5b" opacity="0.5"/>
+    <line x1="938" y1="110" x2="938" y2="170" stroke="#c75429" stroke-width="2"/>
+    <line x1="938" y1="277" x2="938" y2="336" stroke="#c75429" stroke-width="2"/>
+    <text x="960" y="94" font-family="Verdana,DejaVu Sans,sans-serif" font-size="20" font-weight="700" fill="#16101c">A4 — 1 : 1.414</text>
+    <text x="960" y="366" font-family="Verdana,DejaVu Sans,sans-serif" font-size="19" fill="#c75429">78 mm of band, twice</text>
+    <text x="960" y="394" font-family="Verdana,DejaVu Sans,sans-serif" font-size="17" fill="#16101c" opacity="0.5">or fill it and lose</text>
+    <text x="960" y="416" font-family="Verdana,DejaVu Sans,sans-serif" font-size="17" fill="#16101c" opacity="0.5">half the width</text>
+  </g>
+
+  <rect x="0" y="606" width="1200" height="24" fill="#5a46d6"/>
+</svg>

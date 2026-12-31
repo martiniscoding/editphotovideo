@@ -1,0 +1,105 @@
+---
+title: "Image Sizes for an Email Signature"
+slug: image-sizes-for-an-email-signature
+description: "Pick the display size, export at double, and declare the width. Why signature images look soft or enormous, and how to keep them small enough."
+date: 2028-03-03
+author: epv-team
+category: Photo guides
+tags: [dimensions, png, file size, resize]
+cover:
+  path: /blog/icons-favicons.svg
+  alt: "A logo and a headshot sized for an email signature, shown at display size and at double resolution"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/resize/
+  - /photo/compress/
+  - /photo/crop/
+faq:
+  - q: "What size should an email signature logo be?"
+    a: "Decide the width you want it drawn at — 120 to 200 pixels is a sensible range for a logo beside text — then export the file at twice that and declare the smaller number in the HTML. The display size is a design choice; the file size is double it, always."
+  - q: "Why does my signature logo look blurry?"
+    a: "Almost always because the file is the same pixel size as the display size, so on a high-density screen it is being stretched to twice its resolution. Export at 2× and set the width attribute to the 1× number."
+  - q: "Why is my signature image huge in the email?"
+    a: "Because no width was declared, so the client drew the file at its natural pixel size. Always set an explicit width on the image, and set it to the 1× number."
+  - q: "Should the signature image be attached or linked?"
+    a: "Linked from a URL if you can — it keeps the message small and does not add an attachment paperclip to every email you send. The cost is that blocked images show nothing, which is why the signature must still make sense as text."
+---
+
+An email signature image fails in two directions and people usually only notice one. Either it arrives blurry, because the file is exactly the size it is displayed at and half the world is reading on a high-density screen; or it arrives enormous, because no width was declared and the mail client drew the file at its natural size.
+
+Both are fixed by the same pair of decisions: choose the display size, and export at double it.
+
+This is the same family of problem as a site icon — a brand asset shown very small, inside someone else's interface, with no control over how it is drawn. [How to make a favicon](/blog/how-to-make-a-favicon/) covers the browser end of that family; this is the mail end, where the rules are stranger because mail clients are stranger.
+
+## Decide the display size, then double it
+
+Start with how big the image should *look* beside your text. For a logo sitting next to three lines of contact details, somewhere between 120 and 200 pixels wide is a comfortable range — enough to be recognisable, not so much that it dominates a reply chain. For a headshot, 80 to 120 pixels square is the usual territory.
+
+Those are design choices, not specifications; pick what suits the signature. The rule is what comes next.
+
+**Export the file at twice the display width.** A logo meant to be seen at 160 px wide is a 320 px file. A headshot meant to be seen at 100 px square is a 200 px square file.
+
+**Then declare the display size in the HTML.** On the image element, set `width="160"` — the 1× number. The client draws it at 160 points and uses the extra pixels on screens that have them.
+
+Miss the first step and it is soft on every modern phone and laptop. Miss the second and a 320 px logo lands 320 px wide in the message, which is about half the width of a typical reading pane.
+
+Resizing to an exact number is the whole job here, and [the resize tool](/photo/resize/) does it in one pass — type the target width, let the height follow the lock, and download. If you are producing signatures for a team, it takes the whole folder at once and gives the results back as a ZIP.
+
+## Weight matters more here than anywhere else
+
+A signature image is attached to, or loaded by, every single message you send — and then quoted again in every reply in the thread. A 400 KB logo in a twenty-message thread is eight megabytes of the same picture.
+
+Aim low. A flat-colour logo at 320 px wide should be well under 30 KB as a PNG; a small headshot at 200 px square should be under 40 KB as a JPEG. Those are recommendations rather than rules, but if you are far above them something has gone wrong — usually a photograph saved as PNG, or a logo exported at print resolution.
+
+If a file is stubbornly large, [compressing a photo for email](/blog/compress-a-photo-for-email/) covers the general case, and [the compressor](/photo/compress/) will hold a target size for you rather than making you guess at a quality slider.
+
+## Format: two safe choices and several traps
+
+**PNG for a logo or any flat-colour mark.** Hard edges, few colours, lossless. This is what signature logos should be.
+
+**JPEG for a photograph,** which in practice means a headshot. At signature sizes a high-quality JPEG is small and a PNG of the same photo is several times larger for no visible benefit.
+
+**Not SVG.** Vector would be the right idea in a browser. Support across desktop mail clients is poor and inconsistent, and a signature that renders as a broken-image icon in one corporate client is worse than a slightly soft PNG everywhere.
+
+**Not WebP or AVIF.** They are excellent formats and mail client support for them is uneven in a way that is hard to test. Email is the one place where "it works in every browser" is not the relevant question. Stick to PNG and JPEG; [the converter](/photo/convert/) turns anything you have into either.
+
+## Design for the image being blocked
+
+A large share of recipients see your signature with images switched off — corporate defaults, privacy settings, plain-text views, screen readers.
+
+So: **no essential information inside the image.** Not the phone number, not the email address, not the job title. Those belong in the HTML as text, where they are selectable, searchable and readable by everyone. The image carries the logo and nothing else.
+
+And give it real alt text — your organisation's name, not "logo" and not "image001.png". That one line is what a blocked-image reader actually sees.
+
+This is also an argument against the single-image signature, the kind where the whole block is one exported picture. It looks perfect in the designer's email client and it is a blank rectangle in a fifth of inboxes, with no way to copy a phone number out of it.
+
+## Dark mode
+
+Mail clients increasingly invert or recolour message backgrounds. A logo saved as a dark mark on a transparent background disappears against a dark ground; a logo on a baked-in white rectangle becomes a glowing white box in an otherwise dark message.
+
+Neither is good and there is no universal fix, because you cannot detect the client's theme reliably. The practical compromise is a mark with enough internal contrast to survive either — a logo on its own brand colour, or a mark that uses both a light and a dark tone so one of them always shows. Test by viewing your own signature with your client set to dark.
+
+## The headshot case
+
+If the signature includes a photo of you, it is the same problem as any small round-or-square portrait: crop tight to head and shoulders, keep the eyes slightly above centre, and judge it at the size it will be shown rather than full screen. [Making a profile picture from a photo](/blog/make-a-profile-picture-from-a-photo/) works through the composition properly, and the same crop serves both jobs.
+
+One extra point for email specifically: some clients apply a circular mask to signature images and most do not, which means your photo has to work both as a square and as a circle. Keep the corners free of anything you need, exactly as you would for an avatar.
+
+## Social icons are the usual bloat
+
+The row of small round icons linking to a company's profiles is where signature weight quietly accumulates: six separate images, each one a request, each one quoted again in every reply.
+
+If you must have them, keep them small — 48 pixels square as a file, displayed at 24 — and make them PNGs with a flat background. Six icons at that size should come to a few kilobytes in total. If they are coming to a hundred, they were exported at a size meant for a web page.
+
+The better answer is usually fewer of them. Two links people actually follow beat six that exist because the template had slots.
+
+## Linked or attached
+
+**Linked from a URL** keeps every message small and means you can update the logo everywhere by replacing one file. The cost is that blocked images show nothing at all, and that your mail server is now depending on a web server staying up.
+
+**Embedded as an attachment** always renders, and adds a paperclip to every email you send plus its weight to every reply.
+
+Linked is the better default for most people, and it only works if you took the advice above about not putting information in the picture. The signature has to make sense when the image never arrives, because sometimes it will not.

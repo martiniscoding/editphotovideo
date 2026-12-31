@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Collage from "../../../components/tools/Collage";
 import ToolGuides from "../../../components/tools/ToolGuides";
+import ToolJsonLd from "../../../components/tools/ToolJsonLd";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function CollagePage() {
   return (
     <>
+      <ToolJsonLd path="/photo/collage/" />
       <Collage />
       <ToolGuides path="/photo/collage/" />
     </>

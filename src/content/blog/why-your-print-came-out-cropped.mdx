@@ -1,0 +1,125 @@
+---
+title: "Why Your Print Came Out Cropped"
+slug: why-your-print-came-out-cropped
+description: "Paper has a shape and your camera has a different one. One line of arithmetic tells you exactly how much of the photo the paper is going to eat."
+date: 2028-03-09
+author: epv-team
+category: Photo guides
+tags: [printing, crop, aspect ratio, dimensions]
+cover:
+  path: /blog/print-paper.svg
+  alt: "A 3:2 photo filling a 4x6 sheet exactly, and the same photo leaving wide bands on an A4 sheet"
+  width: 1200
+  height: 630
+draft: true
+featured: false
+relatedTools:
+  - /photo/crop/
+  - /photo/resize/
+faq:
+  - q: "Why did the printer cut the top of someone's head off?"
+    a: "Because the photo was taller in proportion than the paper, and the printer filled the paper rather than fitting the photo inside it. Filling always removes a strip from the two edges that are too long — on a portrait photo on landscape paper, those edges are the top and the bottom."
+  - q: "Which print size does not crop a photo from a phone?"
+    a: "Most phones shoot 4:3, which matches a 6 x 8 inch print exactly and nothing else on the usual price list. A 4 x 6 print will take about 11% off the short edge of a 4:3 photo. A camera that shoots 3:2 is the opposite: 4 x 6 is exact and 6 x 8 costs 11%."
+  - q: "Is it better to crop or to leave a white border?"
+    a: "It is a choice, not a mistake. A border is honest and costs nothing but paper; a crop fills the frame and costs part of the picture. The only wrong answer is letting the print dialogue or the lab decide for you, because neither knows which part of the photo matters."
+  - q: "Why is the print slightly cropped even though the shapes match?"
+    a: "Borderless printing. Inkjets and photo labs enlarge the image by a small amount so that ink or dye reaches every edge even if the paper feeds a fraction out of line. The overshoot is deliberate, it is rarely stated, and it trims a sliver from all four sides."
+  - q: "Does cropping lose quality?"
+    a: "It loses pixels, which is not the same thing. Cropping 17% off the long edge of a 12-megapixel photo leaves about 10 megapixels, which is still far more than a 4 x 6 print can use. Quality only becomes a question when the crop is severe or the print is large."
+---
+
+You sent a photograph to be printed. What came back has somebody's forehead missing, or a strip of the beach gone, or a white band along two edges that was not in the picture on your screen.
+
+Nothing malfunctioned. A sheet of paper is a rectangle of a fixed shape, your photo is a rectangle of a different shape, and something has to give. The printer or the lab made that decision for you, silently, and it picked the option that fills the paper.
+
+This page is about the geometry, because once you can predict the loss you can choose where it falls.
+
+## The one piece of arithmetic
+
+Reduce both rectangles to a single number: the long side divided by the short side.
+
+- A 3:2 photo from a camera: 1.500
+- A 4:3 photo from a phone: 1.333
+- A 16:9 photo or a frame grabbed from video: 1.778
+- A square: 1.000
+- A 4 x 6 inch print: 6 ÷ 4 = 1.500
+- A 5 x 7 inch print: 1.400
+- A 6 x 8 inch print: 1.333
+- An 8 x 10 inch print: 1.250
+- US Letter: 11 ÷ 8.5 = 1.294
+- Any A-size paper, A6 through A0: 1.414
+
+Now the rule. When a printer fills the paper, the fraction of the photograph that gets cut off is:
+
+> **loss = 1 − (smaller ratio ÷ larger ratio)**
+
+It comes off the long edge when your photo is proportionally longer than the paper, and off the short edge when your photo is the squarer of the two. Either way the fraction is the same.
+
+A 3:2 photo on an 8 x 10 print: 1 − (1.250 ÷ 1.500) = **0.167**. One sixth of the long edge of the photograph is gone — a tenth off each end if it is centred. That is not a subtle trim; on a group shot it is the person at each end of the row.
+
+The same photo on a 4 x 6: 1 − (1.500 ÷ 1.500) = **0**. Nothing is lost, because 4 x 6 paper was sized for 35 mm film and 35 mm film is 24 x 36 mm, which is 3:2. That single historical coincidence is why 4 x 6 feels like the "normal" print size and every other size feels slightly wrong.
+
+## How much each print size will take
+
+Loss as a percentage of the dimension that gets cropped, when the print is filled edge to edge:
+
+| Print | Ratio | From a 3:2 camera | From a 4:3 phone | From a 16:9 frame |
+| --- | --- | --- | --- | --- |
+| 4 x 6 in | 1.500 | 0% | 11.1% | 15.6% |
+| 5 x 7 in | 1.400 | 6.7% | 4.8% | 21.3% |
+| 6 x 8 in | 1.333 | 11.1% | 0% | 25.0% |
+| 8 x 10 in | 1.250 | 16.7% | 6.3% | 29.7% |
+| US Letter | 1.294 | 13.7% | 2.9% | 27.2% |
+| A4, A5, A3 | 1.414 | 5.7% | 5.7% | 20.5% |
+| Square | 1.000 | 33.3% | 25.0% | 43.8% |
+
+Two things fall out of that table that nobody tells you at the counter.
+
+**A4 is the second-best fit for both common camera shapes.** It is 5.7% off a 3:2 photo and 5.7% off a 4:3 one, which is a pleasing symmetry and a genuinely small loss — it is 1.414 sitting almost exactly between 1.333 and 1.5. The reputation A4 has for being awkward comes from somewhere else, which the next section covers.
+
+**8 x 10 is the worst common size.** It is the one people choose for a framed portrait, and it takes a sixth of the long edge off a 3:2 photograph. If you are printing to fit an 8 x 10 frame, crop it yourself first, or you will find out at the framing stage which end of the photo the lab thought was expendable.
+
+## Where A4 actually goes wrong
+
+The numbers above assume the photo and the paper are the same way up. A landscape photo on landscape paper, a portrait photo on portrait paper.
+
+Send a landscape photo to a printer set to A4 portrait and the arithmetic changes completely. The photo is 1.5 wide-to-tall; the page is 0.707 wide-to-tall. Fit the whole photo inside the page and it occupies 210 x 140 mm, leaving a band of **78.5 mm of blank paper above and below it** — nearly 53% of the sheet is border. Fill the page instead and the photo has to be scaled until it is 297 mm tall, which makes it 445.5 mm wide against 210 mm of paper: **53% of the width is cut away.**
+
+That is the A4 failure everyone has actually experienced, and it is an orientation problem wearing a paper-size costume. The fix is one setting. [Printing a photo on A4 properly](/blog/print-a-photo-on-a4/) works through the margins and the orientation in detail.
+
+## The three outcomes, and who chooses
+
+When the shapes disagree there are exactly three things software can do.
+
+**Fill, also called cover or "fill frame".** Scale until the paper is covered and crop the overflow. This is the default nearly everywhere, because a print with no white edges looks finished. It is also the one that eats people's heads.
+
+**Fit, also called contain or "fit to page".** Scale until the whole photo is inside the paper and leave blank margins on two sides. Nothing is lost. The margins are uneven unless you intervene — small on two edges, large on the other two.
+
+**Stretch.** Distort the photo to the paper's shape. Nobody chooses this deliberately and it is occasionally the default in a kiosk's quick mode. It is instantly recognisable on faces, which go narrow or wide, and it cannot be undone.
+
+The decision is yours to make, but only if you make it before the file leaves your hands. Crop to the paper's ratio yourself, place the box where the picture can afford to lose something, and you will never be surprised by a print again. Then set the exact pixel figure for the size you are printing — the [resizer](/photo/resize/) takes a width and a height and shows you the real output before you download, which also lets you confirm you still have enough pixels after the crop. [Cropping to an exact aspect ratio](/blog/crop-to-an-exact-aspect-ratio/) covers turning a paper size into a ratio you can lock, and [print sizes in pixels](/blog/print-sizes-in-pixels/) is the lookup table for the figure itself.
+
+The trade-off, stated plainly: **you cannot have the whole photograph and a full-bleed print unless the shapes already agree.** Pick which one you want. There is no setting that gives you both.
+
+## The crops that are not about shape at all
+
+Two more things remove picture from a print, and neither shows up in the ratio arithmetic.
+
+**Borderless mode.** An inkjet printing to the edge of the paper enlarges the image slightly — typically a couple of percent — so that ink definitely covers every edge even when the sheet feeds a millimetre crooked. A photo lab's optical printer does the same thing for the same reason. The overshoot is uniform on all four sides and is rarely mentioned anywhere in the interface. If a print is right in shape but very slightly tighter than you expected, this is why.
+
+**The sideways photo.** A phone does not rotate pixels when you turn it; it writes the image as the sensor saw it and attaches a flag saying which way up it goes. Most software honours the flag. Some print paths do not, and a portrait photo arrives at the paper as a landscape one, where it is then cropped by the rules above with spectacular results. [Why your photo turns sideways](/blog/why-your-photo-turns-sideways/) covers the flag and how to make the rotation real rather than advisory.
+
+## A sanity check before you order
+
+Thirty seconds, and it catches nearly everything:
+
+1. Work out your photo's ratio: long side ÷ short side.
+2. Work out the paper's ratio the same way.
+3. If they differ, apply **1 − (smaller ÷ larger)** and decide whether you can afford that much off the long edge.
+4. If you cannot, crop deliberately, or order a size whose ratio is closer.
+5. Check the photo and the paper are the same way up.
+
+The whole point of doing it in that order is that cropping is a composition decision and nobody but you should be making it. A lab's automatic crop is centred, and the interesting part of a photograph almost never is.
+
+Everything here runs in your browser: the crop and the resize happen on your own machine, the file is never uploaded, and the page makes no third-party requests. Open the Network tab, let the page finish loading, clear the list, and work — your photo generates no traffic at all.

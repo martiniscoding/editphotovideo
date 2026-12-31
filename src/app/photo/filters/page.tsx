@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Filters from "../../../components/tools/Filters";
 import ToolGuides from "../../../components/tools/ToolGuides";
+import ToolJsonLd from "../../../components/tools/ToolJsonLd";
 
 export const metadata: Metadata = {
   // The root layout appends " | EPV" via its title template.
-  title: "Photo Filters Online — 29 Looks Previewed on Your Photo",
+  title: "Photo Filters Online — 29 Looks on Your Own Photo",
   description:
     "Free photo filters online: 29 film, mood, portrait and black-and-white looks previewed on your own photo, each with a strength slider. Add a .cube LUT.",
   alternates: { canonical: "/photo/filters/" },
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function FiltersPage() {
   return (
     <>
+      <ToolJsonLd path="/photo/filters/" />
       <Filters />
       <ToolGuides path="/photo/filters/" />
     </>

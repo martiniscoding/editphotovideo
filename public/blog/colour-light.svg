@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="0" y="0" width="1200" height="630" fill="none" stroke="#e6e1ee" stroke-width="2"/>
+
+  <!-- the same grey card, photographed under three different lights -->
+  <g>
+    <rect x="700" y="140" width="130" height="180" rx="14" fill="#fbeedd" stroke="#c75429" stroke-width="2"/>
+    <rect x="730" y="190" width="70" height="70" rx="6" fill="#d8ac7c"/>
+    <text x="765" y="300" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#c75429">WARM</text>
+
+    <rect x="850" y="140" width="130" height="180" rx="14" fill="#f6f4f9" stroke="#1f8a5b" stroke-width="2"/>
+    <rect x="880" y="190" width="70" height="70" rx="6" fill="#564d64"/>
+    <text x="915" y="300" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#1f8a5b">NEUTRAL</text>
+
+    <rect x="1000" y="140" width="130" height="180" rx="14" fill="#ece9fc" stroke="#5a46d6" stroke-width="2"/>
+    <rect x="1030" y="190" width="70" height="70" rx="6" fill="#9aa8d4"/>
+    <text x="1065" y="300" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#5a46d6">COOL</text>
+  </g>
+
+  <!-- the warmth axis the correction runs along, with the neutral mark -->
+  <g>
+    <rect x="700" y="370" width="143" height="18" rx="9" fill="#5a46d6"/>
+    <rect x="843" y="370" width="144" height="18" fill="#cfc6da"/>
+    <rect x="987" y="370" width="143" height="18" rx="9" fill="#c75429"/>
+    <path d="M915 352 l14 -22 h-28 z" fill="#16101c"/>
+    <text x="700" y="422" font-family="Verdana,DejaVu Sans,sans-serif" font-size="17" fill="#655c74">blue</text>
+    <text x="1130" y="422" text-anchor="end" font-family="Verdana,DejaVu Sans,sans-serif" font-size="17" fill="#655c74">orange</text>
+  </g>
+
+  <rect x="0" y="606" width="1200" height="24" fill="#16101c"/>
+  <text x="72" y="118" font-family="Verdana,DejaVu Sans,sans-serif" font-size="24" font-weight="700" letter-spacing="2" fill="#c75429">PHOTO GUIDE</text>
+  <text x="72" y="226" font-family="Verdana,DejaVu Sans,sans-serif" font-size="58" font-weight="700" fill="#16101c">Colour, light</text>
+  <text x="72" y="300" font-family="Verdana,DejaVu Sans,sans-serif" font-size="58" font-weight="700" fill="#16101c">and consistency</text>
+  <text x="72" y="372" font-family="Verdana,DejaVu Sans,sans-serif" font-size="26" fill="#655c74">One grey card, three lights,</text>
+  <text x="72" y="412" font-family="Verdana,DejaVu Sans,sans-serif" font-size="26" fill="#655c74">one correction to make</text>
+  <text x="72" y="540" font-family="Verdana,DejaVu Sans,sans-serif" font-size="24" fill="#655c74">editphotovideo.com — free, no sign-up, nothing uploaded</text>
+</svg>

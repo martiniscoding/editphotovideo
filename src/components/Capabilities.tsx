@@ -202,7 +202,7 @@ function ToolCard({
 
 export default function Capabilities() {
   return (
-    <section id="features" aria-labelledby="features-heading" className="scroll-mt-20">
+    <section id="features" aria-labelledby="features-heading" className="scroll-mt-28">
       <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 sm:py-24">
         <p className="font-display text-[0.8125rem] font-extrabold uppercase tracking-[0.14em] text-coral">
           Everything included

@@ -40,15 +40,29 @@ GitHub Pages does not have. Check the current free-tier terms before you commit.
 ## SEO
 
 - Metadata, Open Graph and Twitter cards: `src/app/layout.tsx`
-- JSON-LD (`WebSite`, `Organization`, `WebApplication` with a zero-price offer):
-  also `src/app/layout.tsx`
+- Site-wide JSON-LD (`WebSite`, `Organization`, `WebApplication` with a
+  zero-price offer): also `src/app/layout.tsx`
+- Per-tool JSON-LD: `src/components/tools/ToolJsonLd.tsx`. Every tool page
+  gets its own `WebApplication` (zero-price `Offer`, `isAccessibleForFree`)
+  and a `BreadcrumbList`; each hub gets an `ItemList` of the tools under it.
+  All of it is built from the `TOOLS` catalogue in `src/lib/site.ts` and
+  references `#org`, `#website` and `#app` by `@id` rather than restating
+  them, so there is one description of the publisher in the graph.
+  `scripts/check-links.mjs` fails the build if a built tool page is missing
+  either node, or is missing from its hub's list.
 - `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/manifest.ts`
 - Social preview image is generated at build time by
   `src/app/opengraph-image.tsx`. It is emitted without a file extension, so
   `public/_headers` declares its content type.
 
-`/photo` and `/video` are `noindex` and excluded from the sitemap until they
-hold a real editor.
+Link to the hubs as `/photo/` and `/video/`, with the trailing slash.
+`next.config.ts` sets `trailingSlash: true`, so `/photo` is a 308 — and these
+are the links in the nav, the footer, the hero and the CTA band, which makes a
+missing slash the most repeated redirect on the site.
+
+Tool-page titles must fit 60 characters *including* the ` | EPV` the root
+layout's title template appends, and descriptions belong in the 120-158 band
+`src/lib/seo-check.ts` scores articles against.
 
 ### Sitemap lastmod
 

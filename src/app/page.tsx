@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Nav from "../components/Nav";
 import Hero from "../components/Hero";
+import InsideTheEditor from "../components/InsideTheEditor";
 import Capabilities from "../components/Capabilities";
 import HowItWorks from "../components/HowItWorks";
 import FreeSection from "../components/FreeSection";
@@ -36,6 +37,7 @@ export default function Home() {
       <Nav />
       <main id="main" className="flex-1">
         <Hero />
+        <InsideTheEditor />
         <Capabilities />
         <HowItWorks />
         <FreeSection />
