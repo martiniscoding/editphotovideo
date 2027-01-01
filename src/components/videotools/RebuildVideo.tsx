@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useMemo, useRef, useState } from "react";
 import {
   Button,
   Chips,
@@ -16,6 +16,7 @@ import {
 import { demuxMp4 } from "../../video/mp4/demux";
 import { inspectFile, type VideoFileInfo } from "../../video/mp4/inspect";
 import { remuxContainer } from "../../video/mp4/remux";
+import { type RandomMeta, randomMeta } from "../../video/mp4/randomTags";
 import type { Mp4Tags } from "../../video/mp4/tags";
 import { exportProject } from "../../video/export";
 import { updateClip } from "../../video/timeline";
@@ -85,6 +86,7 @@ type Result = { blob: Blob; name: string; after: VideoFileInfo; reEncoded: boole
 
 const META_MODES = [
   { id: "strip", label: "Remove everything" },
+  { id: "random", label: "Invent everything" },
   { id: "keep", label: "Keep what is there" },
   { id: "custom", label: "Write my own" },
 ] as const;
@@ -154,6 +156,15 @@ export default function RebuildVideo() {
   const [metaMode, setMetaMode] = useState<MetaMode>("strip");
   const [custom, setCustom] = useState<Mp4Tags>({});
   const [stampDate, setStampDate] = useState("");
+  /**
+   * The invented identity, drawn once and shown before it is written.
+   *
+   * Held in state rather than generated at export time so that what the panel
+   * displays is what lands in the file. A tool that writes something other
+   * than what it just showed you is not one you can check.
+   */
+  const [rolled, setRolled] = useState<RandomMeta>(() => randomMeta());
+  const reroll = useCallback(() => setRolled(randomMeta()), []);
 
   const [cropPct, setCropPct] = useState(0);
   const [cornersOn, setCornersOn] = useState(false);
@@ -195,6 +206,9 @@ export default function RebuildVideo() {
       });
       // Default to the other container, which is the whole point of the page.
       setTarget(info.flavour === "mov" ? "mp4" : "mov");
+      // A fresh identity per file, so rebuilding several in a row does not
+      // stamp the same invented author on all of them.
+      setRolled(randomMeta());
     } catch (e) {
       setError(
         e instanceof Error && e.message
@@ -221,12 +235,24 @@ export default function RebuildVideo() {
   }, [loaded, src]);
 
   const tags = useMemo<Mp4Tags | undefined>(
-    () => (metaMode === "custom" ? custom : metaMode === "keep" ? loaded?.info.tags : undefined),
-    [metaMode, custom, loaded],
+    () =>
+      metaMode === "custom"
+        ? custom
+        : metaMode === "keep"
+          ? loaded?.info.tags
+          : metaMode === "random"
+            ? rolled.tags
+            : undefined,
+    [metaMode, custom, loaded, rolled],
   );
   const creationTime = useMemo(
-    () => (metaMode === "custom" && stampDate ? new Date(`${stampDate}T12:00:00`) : null),
-    [metaMode, stampDate],
+    () =>
+      metaMode === "random"
+        ? rolled.creationTime
+        : metaMode === "custom" && stampDate
+          ? new Date(`${stampDate}T12:00:00`)
+          : null,
+    [metaMode, stampDate, rolled],
   );
 
   /** The source project with the crop and the corner marks applied. */
@@ -462,6 +488,46 @@ export default function RebuildVideo() {
                   all.
                 </Note>
               )}
+              {metaMode === "random" && (
+                <div className="mt-4 space-y-4">
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+                    {(
+                      [
+                        ["Title", rolled.tags.title],
+                        ["Author", rolled.tags.artist],
+                        ["Album", rolled.tags.album],
+                        ["Comment", rolled.tags.comment],
+                        ["Date", rolled.tags.date],
+                        ["Genre", rolled.tags.genre],
+                        ["Made with", rolled.tags.encoder],
+                        ["Copyright", rolled.tags.copyright],
+                        ["Created", rolled.creationTime.toLocaleString()],
+                      ] as Array<[string, string | undefined]>
+                    )
+                      .filter(([, v]) => v)
+                      .map(([k, v]) => (
+                        <Fragment key={k}>
+                          <dt className="text-neutral-500">{k}</dt>
+                          <dd className="font-mono text-xs break-all">{v}</dd>
+                        </Fragment>
+                      ))}
+                  </dl>
+                  <Button onClick={reroll} tone="quiet">
+                    Roll again
+                  </Button>
+                  <Note>
+                    Drawn fresh for every file, and written exactly as shown. The old tags are
+                    gone either way — this differs from removing them only in that the output
+                    carries a story instead of a blank.
+                  </Note>
+                  <Warn>
+                    Invented tags are not anonymity. A file with none looks like every other
+                    stripped file; a file with these looks like itself and nothing else. If the
+                    aim is to give away less, <strong>Remove everything</strong> is the stronger
+                    choice.
+                  </Warn>
+                </div>
+              )}
               {metaMode === "keep" && (
                 <Note>
                   Everything named above is carried across. Anything this reader could not name is
@@ -638,7 +704,9 @@ export default function RebuildVideo() {
                       ? "Metadata removed"
                       : metaMode === "keep"
                         ? "Metadata kept"
-                        : "Metadata replaced"}{" "}
+                        : metaMode === "random"
+                          ? "Metadata invented"
+                          : "Metadata replaced"}{" "}
                     · {reEncode ? "re-encode" : "no re-encode"}
                   </Note>
                 )}

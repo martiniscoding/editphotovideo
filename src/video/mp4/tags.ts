@@ -121,16 +121,34 @@ function dataBox(value: string): Part {
 }
 
 /**
+ * Packed ISO 639-2 for "und", undetermined: 0x55C4.
+ *
+ * Three lowercase letters at five bits each, biased by 0x60 —
+ * `('u'-0x60) << 10 | ('n'-0x60) << 5 | ('d'-0x60)`.
+ */
+const LANG_UND = 0x55c4;
+
+/**
  * A QuickTime-style value: length, language, bytes.
  *
- * The length counts only the text, not the four-byte header, and the language
- * is a Macintosh code where 0 means English. Writing 0 is what ffmpeg does and
- * what every reader tolerates; the packed ISO 639-2 alternative is correct but
- * less widely handled.
+ * The length counts only the text, not the four-byte header. The language
+ * field is where the encoding is decided, and getting it wrong corrupts text
+ * silently rather than failing.
+ *
+ * Codes below 0x400 are Macintosh language codes, and for those QuickTime
+ * reads the bytes as MacRoman. Zero is one of them — it means Macintosh
+ * English. Writing UTF-8 under language 0 therefore hands MacRoman bytes to
+ * the reader: "©" goes out as C2 A9 and comes back as "¬©", and every
+ * accented or non-Latin character is mangled the same way. ASCII survives,
+ * which is exactly what makes the bug easy to miss.
+ *
+ * A code of 0x400 or more is a packed ISO 639-2 triplet and the text is read
+ * as UTF-8. "und" is what ffmpeg's own mov muxer writes, verified against its
+ * output byte for byte, so that is what goes here.
  */
 function qtText(value: string): Part {
   const bytes = utf8.encode(value);
-  return [u16(bytes.length), u16(0), bytes];
+  return [u16(bytes.length), u16(LANG_UND), bytes];
 }
 
 /**
